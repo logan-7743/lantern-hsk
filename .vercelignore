@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.local.example
+.neon
+node_modules
+dist
+docs
+scripts
+public/audition
+public/voices.html
+*.bak

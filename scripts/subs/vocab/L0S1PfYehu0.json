@@ -1,0 +1,520 @@
+{
+ "我们家": {
+  "e": "our home"
+ },
+ "最大": {
+  "e": "biggest"
+ },
+ "特点": {
+  "e": "feature; trait"
+ },
+ "空": {
+  "e": "empty",
+  "p": "kōng"
+ },
+ "总面积": {
+  "e": "total floor area"
+ },
+ "平": {
+  "e": "square meters (平米)",
+  "p": "píng"
+ },
+ "大件": {
+  "e": "large item"
+ },
+ "家具": {
+  "e": "furniture"
+ },
+ "九": {
+  "e": "nine"
+ },
+ "件": {
+  "e": "(measure word: items, clothes)"
+ },
+ "入住": {
+  "e": "move in"
+ },
+ "两年": {
+  "e": "two years"
+ },
+ "两": {
+  "e": "two"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "比": {
+  "e": "than; compared to"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "还要": {
+  "e": "even (more)"
+ },
+ "要": {
+  "e": "want; will; need"
+ },
+ "少": {
+  "e": "few; little"
+ },
+ "网络上": {
+  "e": "online"
+ },
+ "网上": {
+  "e": "online"
+ },
+ "卖": {
+  "e": "to sell"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "剁手": {
+  "e": "\"chop my hands\" (shopaholic)"
+ },
+ "大概": {
+  "e": "about; roughly"
+ },
+ "多": {
+  "e": "more than"
+ },
+ "顶": {
+  "e": "(measure word: hats)",
+  "p": "dǐng"
+ },
+ "帽子": {
+  "e": "hat"
+ },
+ "鞋子": {
+  "e": "shoes"
+ },
+ "超过": {
+  "e": "to exceed; over"
+ },
+ "口红": {
+  "e": "lipstick"
+ },
+ "一年": {
+  "e": "a year"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "六七十": {
+  "e": "sixty or seventy"
+ },
+ "支": {
+  "e": "(measure word: sticks)"
+ },
+ "耳朵": {
+  "e": "ear"
+ },
+ "一些": {
+  "e": "some"
+ },
+ "饰品": {
+  "e": "accessories; jewelry"
+ },
+ "也是": {
+  "e": "also"
+ },
+ "拥挤": {
+  "e": "crowded"
+ },
+ "九十": {
+  "e": "ninety"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "崩溃": {
+  "e": "to break down"
+ },
+ "来到": {
+  "e": "to arrive at"
+ },
+ "发货": {
+  "e": "to ship orders"
+ },
+ "坐": {
+  "e": "to sit"
+ },
+ "真真正正": {
+  "e": "truly, really"
+ },
+ "狗屋": {
+  "e": "doghouse"
+ },
+ "当时": {
+  "e": "at that time"
+ },
+ "搬家": {
+  "e": "to move house"
+ },
+ "所有": {
+  "e": "all"
+ },
+ "淘汰": {
+  "e": "to get rid of"
+ },
+ "全新": {
+  "e": "brand-new"
+ },
+ "风格": {
+  "e": "style"
+ },
+ "空间": {
+  "e": "space"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "一部": {
+  "e": "a (film / series)"
+ },
+ "日剧": {
+  "e": "Japanese TV drama"
+ },
+ "叫": {
+  "e": "to be called"
+ },
+ "空无一物": {
+  "e": "completely empty"
+ },
+ "没有": {
+  "e": "not have; didn't"
+ },
+ "赶紧": {
+  "e": "hurry up and"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "整个人": {
+  "e": "my whole being"
+ },
+ "立刻": {
+  "e": "immediately"
+ },
+ "马上": {
+  "e": "right away"
+ },
+ "行动": {
+  "e": "to take action"
+ },
+ "女主角": {
+  "e": "female lead"
+ },
+ "一样": {
+  "e": "the same"
+ },
+ "想法": {
+  "e": "way of thinking"
+ },
+ "和": {
+  "e": "and; with"
+ },
+ "当晚": {
+  "e": "that night"
+ },
+ "睡觉": {
+  "e": "to sleep"
+ },
+ "那一天": {
+  "e": "that day"
+ },
+ "出去": {
+  "e": "out"
+ },
+ "单品": {
+  "e": "single items"
+ },
+ "以上": {
+  "e": "or more; above"
+ },
+ "满满的": {
+  "e": "completely full"
+ },
+ "袋子": {
+  "e": "bag"
+ },
+ "整个": {
+  "e": "whole"
+ },
+ "屋子": {
+  "e": "room; house"
+ },
+ "神清气爽": {
+  "e": "fresh and clear-headed"
+ },
+ "第一": {
+  "e": "first"
+ },
+ "扔掉": {
+  "e": "to throw away"
+ },
+ "书桌": {
+  "e": "desk"
+ },
+ "送": {
+  "e": "to give away"
+ },
+ "贵": {
+  "e": "expensive"
+ },
+ "沙发": {
+  "e": "sofa"
+ },
+ "真皮": {
+  "e": "genuine leather"
+ },
+ "然后": {
+  "e": "then"
+ },
+ "价值": {
+  "e": "worth; value"
+ },
+ "合伙人": {
+  "e": "business partner"
+ },
+ "室友": {
+  "e": "roommate"
+ },
+ "住": {
+  "e": "to live"
+ },
+ "地方": {
+  "e": "place"
+ },
+ "电视柜": {
+  "e": "TV cabinet"
+ },
+ "茶几": {
+  "e": "coffee table"
+ },
+ "床": {
+  "e": "bed"
+ },
+ "床头柜": {
+  "e": "bedside table"
+ },
+ "餐椅": {
+  "e": "dining chair"
+ },
+ "置物架": {
+  "e": "storage shelf"
+ },
+ "化妆台": {
+  "e": "vanity table"
+ },
+ "上完班": {
+  "e": "after work"
+ },
+ "上班": {
+  "e": "to go to work"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "整理": {
+  "e": "to tidy up"
+ },
+ "舒缓": {
+  "e": "to ease; relieve"
+ },
+ "工作": {
+  "e": "work"
+ },
+ "压力": {
+  "e": "pressure; stress"
+ },
+ "桌面": {
+  "e": "tabletop"
+ },
+ "无物": {
+  "e": "nothing on it"
+ },
+ "灶台": {
+  "e": "stovetop"
+ },
+ "不能够": {
+  "e": "can't"
+ },
+ "能够": {
+  "e": "to be able to"
+ },
+ "接受": {
+  "e": "to accept"
+ },
+ "透明": {
+  "e": "transparent"
+ },
+ "杯子": {
+  "e": "cup; glass"
+ },
+ "指纹": {
+  "e": "fingerprint"
+ },
+ "从": {
+  "e": "from"
+ },
+ "远处": {
+  "e": "a distance"
+ },
+ "一下": {
+  "e": "(do) a bit"
+ },
+ "非常": {
+  "e": "very"
+ },
+ "今年": {
+  "e": "this year"
+ },
+ "断舍离": {
+  "e": "danshari (decluttering)",
+  "p": "duàn shě lí"
+ },
+ "第二年": {
+  "e": "second year"
+ },
+ "一整年": {
+  "e": "the whole year"
+ },
+ "彩妆": {
+  "e": "color makeup"
+ },
+ "每": {
+  "e": "every"
+ },
+ "新": {
+  "e": "new"
+ },
+ "进来": {
+  "e": "to come in"
+ },
+ "舍弃": {
+  "e": "to discard"
+ },
+ "掉": {
+  "e": "(away; off)"
+ },
+ "同类": {
+  "e": "of the same kind"
+ },
+ "或": {
+  "e": "or"
+ },
+ "物品": {
+  "e": "item; article"
+ },
+ "其实": {
+  "e": "actually"
+ },
+ "循序渐进": {
+  "e": "step by step"
+ },
+ "过程": {
+  "e": "process"
+ },
+ "比如说": {
+  "e": "for example"
+ },
+ "十天": {
+  "e": "ten days"
+ },
+ "到": {
+  "e": "to; up to"
+ },
+ "二十": {
+  "e": "twenty"
+ },
+ "有些": {
+  "e": "some"
+ },
+ "用力": {
+  "e": "to use force"
+ },
+ "太猛": {
+  "e": "too hard"
+ },
+ "猛": {
+  "e": "fierce; too hard"
+ },
+ "一次": {
+  "e": "once"
+ },
+ "又": {
+  "e": "again"
+ },
+ "原来": {
+  "e": "original"
+ },
+ "生活": {
+  "e": "life"
+ },
+ "作为": {
+  "e": "as"
+ },
+ "店主": {
+  "e": "shop owner"
+ },
+ "安利": {
+  "e": "to push products on (slang)"
+ },
+ "主动": {
+  "e": "on one's own initiative"
+ },
+ "链接": {
+  "e": "link"
+ },
+ "需要": {
+  "e": "to need"
+ },
+ "千万": {
+  "e": "by all means"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "理智": {
+  "e": "rational"
+ },
+ "地": {
+  "e": "(-ly: adverb marker)",
+  "p": "de"
+ },
+ "购物": {
+  "e": "to shop"
+ },
+ "连": {
+  "e": "even"
+ },
+ "帮忙": {
+  "e": "to help"
+ },
+ "朋友": {
+  "e": "friend"
+ },
+ "衣服": {
+  "e": "clothes"
+ },
+ "OK": {
+  "e": "OK"
+ },
+ "上": {
+  "e": "on; up"
+ },
+ "这部": {
+  "e": "this (show)"
+ },
+ "剧": {
+  "e": "drama; show"
+ },
+ "出": {
+  "e": "out"
+ },
+ "是不是": {
+  "e": "whether or not; isn't it"
+ }
+}

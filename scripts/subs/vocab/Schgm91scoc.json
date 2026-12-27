@@ -1,0 +1,781 @@
+{
+ "所有": {
+  "e": "all"
+ },
+ "可以": {
+  "e": "can"
+ },
+ "买到": {
+  "e": "to be able to buy"
+ },
+ "二手": {
+  "e": "secondhand"
+ },
+ "找不到": {
+  "e": "can't find"
+ },
+ "理由": {
+  "e": "reason"
+ },
+ "新的": {
+  "e": "new"
+ },
+ "我自己": {
+  "e": "I myself"
+ },
+ "家具": {
+  "e": "furniture"
+ },
+ "植物": {
+  "e": "plant"
+ },
+ "挂": {
+  "e": "to hang"
+ },
+ "衣钩": {
+  "e": "clothes hook"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "出": {
+  "e": "to sell off (secondhand)"
+ },
+ "半罐": {
+  "e": "half a jar"
+ },
+ "颜料": {
+  "e": "paint"
+ },
+ "用了": {
+  "e": "having used"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "那种": {
+  "e": "that kind of"
+ },
+ "肥皂": {
+  "e": "soap"
+ },
+ "最开始": {
+  "e": "at the very start"
+ },
+ "二手店": {
+  "e": "secondhand shop"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "浴巾": {
+  "e": "bath towel"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "恶心": {
+  "e": "gross; disgusting",
+  "p": "ěxin"
+ },
+ "感觉": {
+  "e": "feeling"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "后来": {
+  "e": "later"
+ },
+ "想了一下": {
+  "e": "thought about it"
+ },
+ "就像": {
+  "e": "just like"
+ },
+ "饭店": {
+  "e": "restaurant"
+ },
+ "吃饭": {
+  "e": "to eat"
+ },
+ "那些": {
+  "e": "those"
+ },
+ "汤匙": {
+  "e": "soup spoon"
+ },
+ "几万手": {
+  "e": "\"tens of thousands of hands\""
+ },
+ "然后": {
+  "e": "then"
+ },
+ "慢慢地": {
+  "e": "gradually"
+ },
+ "叫": {
+  "e": "to be called"
+ },
+ "苏一格": {
+  "e": "Su Yige (name)",
+  "p": "Sū Yīgé"
+ },
+ "今年": {
+  "e": "this year"
+ },
+ "岁": {
+  "e": "years old"
+ },
+ "关注": {
+  "e": "to focus on"
+ },
+ "环保": {
+  "e": "environmental protection; eco"
+ },
+ "苦行僧": {
+  "e": "ascetic monk"
+ },
+ "式": {
+  "e": "-style"
+ },
+ "吸引": {
+  "e": "to attract"
+ },
+ "更多": {
+  "e": "more"
+ },
+ "想": {
+  "e": "to want"
+ },
+ "去": {
+  "e": "to go"
+ },
+ "尝试": {
+  "e": "to try"
+ },
+ "前提": {
+  "e": "precondition"
+ },
+ "要": {
+  "e": "must; want"
+ },
+ "断舍离": {
+  "e": "declutter",
+  "p": "duàn shě lí"
+ },
+ "一些": {
+  "e": "some"
+ },
+ "全部": {
+  "e": "all"
+ },
+ "很难": {
+  "e": "hardly"
+ },
+ "撞衫": {
+  "e": "wear the same outfit as someone"
+ },
+ "每次": {
+  "e": "each time"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "卖": {
+  "e": "to sell"
+ },
+ "三手": {
+  "e": "third-hand"
+ },
+ "价格": {
+  "e": "price"
+ },
+ "损失": {
+  "e": "to lose"
+ },
+ "钱": {
+  "e": "money"
+ },
+ "非常": {
+  "e": "very"
+ },
+ "少": {
+  "e": "little"
+ },
+ "这件": {
+  "e": "this (garment)"
+ },
+ "毛衣": {
+  "e": "sweater"
+ },
+ "年轻时": {
+  "e": "when young"
+ },
+ "织": {
+  "e": "to knit"
+ },
+ "裙子": {
+  "e": "skirt; dress"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "废弃": {
+  "e": "discarded"
+ },
+ "边角料": {
+  "e": "offcuts; scraps"
+ },
+ "做的": {
+  "e": "made of"
+ },
+ "像": {
+  "e": "like; for example"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "买沙发": {
+  "e": "buy a sofa"
+ },
+ "沙发": {
+  "e": "sofa"
+ },
+ "干净": {
+  "e": "clean"
+ },
+ "没味儿": {
+  "e": "no smell"
+ },
+ "的话": {
+  "e": "as for; if"
+ },
+ "同城": {
+  "e": "same city; local"
+ },
+ "更好": {
+  "e": "better"
+ },
+ "养活": {
+  "e": "to keep alive"
+ },
+ "养不活": {
+  "e": "can't keep alive"
+ },
+ "活不到": {
+  "e": "won't survive until"
+ },
+ "线下": {
+  "e": "offline; in person"
+ },
+ "交易": {
+  "e": "to trade"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "你们家": {
+  "e": "your home"
+ },
+ "旁边": {
+  "e": "nearby"
+ },
+ "好吃的": {
+  "e": "tasty"
+ },
+ "小吃店": {
+  "e": "snack shop"
+ },
+ "见到": {
+  "e": "to meet"
+ },
+ "真实": {
+  "e": "real; genuine"
+ },
+ "不一样": {
+  "e": "different"
+ },
+ "生活方式": {
+  "e": "lifestyle"
+ },
+ "一种": {
+  "e": "a kind of"
+ },
+ "倾向": {
+  "e": "inclination; direction"
+ },
+ "各种": {
+  "e": "all kinds of"
+ },
+ "维度": {
+  "e": "dimension"
+ },
+ "事情": {
+  "e": "thing; matter"
+ },
+ "贵的": {
+  "e": "expensive (ones)"
+ },
+ "便宜": {
+  "e": "cheap"
+ },
+ "城市里": {
+  "e": "in the city"
+ },
+ "点外卖": {
+  "e": "to order takeout"
+ },
+ "蛮": {
+  "e": "pretty; quite",
+  "p": "mán"
+ },
+ "容易": {
+  "e": "easy"
+ },
+ "一个月": {
+  "e": "a month"
+ },
+ "包括": {
+  "e": "including"
+ },
+ "有的时候": {
+  "e": "sometimes"
+ },
+ "跟": {
+  "e": "with"
+ },
+ "喝一杯": {
+  "e": "have a drink"
+ },
+ "甜点": {
+  "e": "dessert"
+ },
+ "咖啡": {
+  "e": "coffee"
+ },
+ "超过": {
+  "e": "to exceed"
+ },
+ "块钱": {
+  "e": "yuan"
+ },
+ "男友": {
+  "e": "boyfriend"
+ },
+ "在一起": {
+  "e": "together"
+ },
+ "两个人": {
+  "e": "both of us"
+ },
+ "吃素": {
+  "e": "to be vegetarian"
+ },
+ "做饭": {
+  "e": "to cook"
+ },
+ "主要": {
+  "e": "main"
+ },
+ "蔬菜": {
+  "e": "vegetables"
+ },
+ "从": {
+  "e": "from"
+ },
+ "农场": {
+  "e": "farm"
+ },
+ "订": {
+  "e": "to order"
+ },
+ "当季": {
+  "e": "in season"
+ },
+ "没有": {
+  "e": "no; without"
+ },
+ "防腐剂": {
+  "e": "preservative"
+ },
+ "过度包装": {
+  "e": "overpackaging"
+ },
+ "食物": {
+  "e": "food"
+ },
+ "更": {
+  "e": "more"
+ },
+ "我们家": {
+  "e": "our home"
+ },
+ "堆肥箱": {
+  "e": "compost bin"
+ },
+ "一般": {
+  "e": "usually"
+ },
+ "厨余": {
+  "e": "kitchen scraps"
+ },
+ "丢到": {
+  "e": "to throw into"
+ },
+ "变成": {
+  "e": "to become"
+ },
+ "肥料": {
+  "e": "fertilizer"
+ },
+ "土": {
+  "e": "soil"
+ },
+ "种": {
+  "e": "to plant",
+  "p": "zhòng"
+ },
+ "顺": {
+  "e": "smooth; makes sense"
+ },
+ "逻辑": {
+  "e": "logic"
+ },
+ "挺多": {
+  "e": "quite a lot"
+ },
+ "角度": {
+  "e": "angle"
+ },
+ "问题": {
+  "e": "problem"
+ },
+ "比如": {
+  "e": "for example"
+ },
+ "月经贫穷": {
+  "e": "period poverty"
+ },
+ "月经": {
+  "e": "period; menstruation"
+ },
+ "很早以前": {
+  "e": "long ago"
+ },
+ "月亮杯": {
+  "e": "menstrual cup"
+ },
+ "很多年": {
+  "e": "many years"
+ },
+ "只用": {
+  "e": "only use"
+ },
+ "那一个": {
+  "e": "that one"
+ },
+ "这两年": {
+  "e": "these past two years"
+ },
+ "最重视": {
+  "e": "care most about"
+ },
+ "永续": {
+  "e": "sustainability"
+ },
+ "议题": {
+  "e": "issue; topic"
+ },
+ "下面": {
+  "e": "under"
+ },
+ "农场动物": {
+  "e": "farm animals"
+ },
+ "福利": {
+  "e": "welfare"
+ },
+ "吃鸡蛋": {
+  "e": "to eat eggs"
+ },
+ "直到": {
+  "e": "until"
+ },
+ "养殖场": {
+  "e": "poultry farm"
+ },
+ "那一天": {
+  "e": "that day"
+ },
+ "第一天": {
+  "e": "first day"
+ },
+ "参观": {
+  "e": "to visit"
+ },
+ "那家": {
+  "e": "that (farm)"
+ },
+ "不耐烦": {
+  "e": "impatient"
+ },
+ "跟着": {
+  "e": "to follow"
+ },
+ "一只鸡": {
+  "e": "a chicken"
+ },
+ "发现": {
+  "e": "to find"
+ },
+ "草": {
+  "e": "grass"
+ },
+ "颗": {
+  "e": "(measure word: small round things)"
+ },
+ "很热": {
+  "e": "very hot"
+ },
+ "蛋": {
+  "e": "egg"
+ },
+ "上一次": {
+  "e": "last time"
+ },
+ "手里": {
+  "e": "in one's hand"
+ },
+ "握着": {
+  "e": "holding"
+ },
+ "锅子": {
+  "e": "pot"
+ },
+ "刚": {
+  "e": "just"
+ },
+ "煮熟": {
+  "e": "cooked through"
+ },
+ "画": {
+  "e": "to draw; painting"
+ },
+ "母鸡": {
+  "e": "hen"
+ },
+ "母人": {
+  "e": "female human"
+ },
+ "经痛": {
+  "e": "period cramps"
+ },
+ "而": {
+  "e": "while"
+ },
+ "排卵": {
+  "e": "to ovulate"
+ },
+ "没有再": {
+  "e": "not again"
+ },
+ "吃蛋": {
+  "e": "eat eggs"
+ },
+ "世界上": {
+  "e": "in the world"
+ },
+ "重要": {
+  "e": "important"
+ },
+ "唯一": {
+  "e": "only"
+ },
+ "追求": {
+  "e": "to pursue"
+ },
+ "极致": {
+  "e": "extreme"
+ },
+ "解决方案": {
+  "e": "solution"
+ },
+ "很多时候": {
+  "e": "often"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "消失": {
+  "e": "to disappear"
+ },
+ "比如说": {
+  "e": "for example"
+ },
+ "化妆": {
+  "e": "makeup"
+ },
+ "方式": {
+  "e": "way"
+ },
+ "不化妆": {
+  "e": "wear no makeup"
+ },
+ "旅游": {
+  "e": "to travel"
+ },
+ "为": {
+  "e": "is"
+ },
+ "不旅游": {
+  "e": "not travel"
+ },
+ "不存在": {
+  "e": "not exist"
+ },
+ "但": {
+  "e": "but"
+ },
+ "毕竟": {
+  "e": "after all"
+ },
+ "尝试过": {
+  "e": "have tried"
+ },
+ "一段时间": {
+  "e": "a while"
+ },
+ "零浪费": {
+  "e": "zero waste"
+ },
+ "刚来": {
+  "e": "first arrived"
+ },
+ "上海": {
+  "e": "Shanghai"
+ },
+ "塑胶套": {
+  "e": "plastic wrap"
+ },
+ "苹果": {
+  "e": "apple"
+ },
+ "出于": {
+  "e": "out of"
+ },
+ "愧疚感": {
+  "e": "guilt"
+ },
+ "幸福": {
+  "e": "happy"
+ },
+ "不该": {
+  "e": "shouldn't"
+ },
+ "聚焦": {
+  "e": "to focus"
+ },
+ "垃圾": {
+  "e": "trash"
+ },
+ "本身": {
+  "e": "itself"
+ },
+ "享乐主义": {
+  "e": "hedonism"
+ },
+ "做到": {
+  "e": "to achieve"
+ },
+ "讨厌": {
+  "e": "to hate"
+ },
+ "让": {
+  "e": "to let"
+ },
+ "前几天": {
+  "e": "a few days ago"
+ },
+ "坐高铁": {
+  "e": "take the high-speed train"
+ },
+ "很想": {
+  "e": "really want to"
+ },
+ "泡面": {
+  "e": "instant noodles"
+ },
+ "袋装": {
+  "e": "bagged"
+ },
+ "带": {
+  "e": "to bring"
+ },
+ "便当盒": {
+  "e": "lunch box"
+ },
+ "吃得": {
+  "e": "eat (it)"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "选择": {
+  "e": "to choose"
+ },
+ "健康": {
+  "e": "healthy"
+ },
+ "其他": {
+  "e": "other"
+ },
+ "生命": {
+  "e": "living beings"
+ },
+ "带来": {
+  "e": "to bring"
+ },
+ "好的": {
+  "e": "good"
+ },
+ "改变": {
+  "e": "change"
+ },
+ "最好": {
+  "e": "best"
+ },
+ "人生": {
+  "e": "life"
+ },
+ "生活": {
+  "e": "to live; life"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "更好吃": {
+  "e": "tastier"
+ },
+ "还是": {
+  "e": "still"
+ },
+ "很多": {
+  "e": "many; a lot"
+ },
+ "两个": {
+  "e": "two"
+ },
+ "要是": {
+  "e": "if"
+ },
+ "到": {
+  "e": "to; arrive"
+ },
+ "上": {
+  "e": "on; up"
+ }
+}

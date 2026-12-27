@@ -1,0 +1,661 @@
+{
+ "叫": {
+  "e": "to be called; to call"
+ },
+ "房子": {
+  "e": "house; flat"
+ },
+ "年": {
+  "e": "year"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "的时候": {
+  "e": "when; at the time"
+ },
+ "属于": {
+  "e": "to belong to"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "大概": {
+  "e": "roughly; about"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "花": {
+  "e": "to spend"
+ },
+ "月": {
+  "e": "month"
+ },
+ "个月": {
+  "e": "month(s)"
+ },
+ "左右": {
+  "e": "about; or so"
+ },
+ "空间": {
+  "e": "space"
+ },
+ "更": {
+  "e": "more; even more"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "里边": {
+  "e": "inside"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "分钟": {
+  "e": "minute"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "到": {
+  "e": "to arrive; to reach"
+ },
+ "上海": {
+  "e": "Shanghai"
+ },
+ "高": {
+  "e": "tall; high"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "要": {
+  "e": "to want; to need; will"
+ },
+ "后": {
+  "e": "after; behind"
+ },
+ "平": {
+  "e": "flat"
+ },
+ "中": {
+  "e": "in; among; middle"
+ },
+ "分": {
+  "e": "to divide; distinguish"
+ },
+ "科": {
+  "e": "subject"
+ },
+ "空": {
+  "e": "empty"
+ },
+ "头": {
+  "e": "head"
+ },
+ "爱": {
+  "e": "to love"
+ },
+ "在家里": {
+  "e": "at home"
+ },
+ "长": {
+  "e": "to grow",
+  "p": "zhǎng"
+ },
+ "得": {
+  "e": "(complement particle: -ly; so that)",
+  "p": "de"
+ },
+ "成都": {
+  "e": "Chengdu"
+ },
+ "成都市": {
+  "e": "Chengdu city"
+ },
+ "繁华": {
+  "e": "bustling; prosperous"
+ },
+ "地段": {
+  "e": "area; location"
+ },
+ "一间": {
+  "e": "a (room/flat)"
+ },
+ "间": {
+  "e": "(measure word for rooms)"
+ },
+ "公寓": {
+  "e": "apartment"
+ },
+ "制造": {
+  "e": "to create; to make"
+ },
+ "空中": {
+  "e": "in the sky; mid-air"
+ },
+ "小花园": {
+  "e": "little garden"
+ },
+ "花园": {
+  "e": "garden"
+ },
+ "外": {
+  "e": "outside"
+ },
+ "乌云密布": {
+  "e": "dark clouds gather"
+ },
+ "屋里": {
+  "e": "indoors; in the room"
+ },
+ "随时": {
+  "e": "any time"
+ },
+ "喝": {
+  "e": "to drink"
+ },
+ "一杯茶": {
+  "e": "a cup of tea"
+ },
+ "杯": {
+  "e": "cup; glass"
+ },
+ "茶": {
+  "e": "tea"
+ },
+ "一种": {
+  "e": "a kind of"
+ },
+ "安逸": {
+  "e": "easy and comfortable"
+ },
+ "生活": {
+  "e": "life; to live"
+ },
+ "现代": {
+  "e": "modern"
+ },
+ "中年人": {
+  "e": "middle-aged people"
+ },
+ "来说": {
+  "e": "for (someone)"
+ },
+ "上有老，下有小": {
+  "e": "parents above, kids below"
+ },
+ "上有老": {
+  "e": "elderly parents to support"
+ },
+ "下有小": {
+  "e": "children to raise"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "释放": {
+  "e": "to release; let off steam"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "住": {
+  "e": "to live (somewhere)"
+ },
+ "离": {
+  "e": "away from"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "两": {
+  "e": "two"
+ },
+ "公里": {
+  "e": "kilometre"
+ },
+ "孩子": {
+  "e": "child; kid"
+ },
+ "上课": {
+  "e": "to be in class"
+ },
+ "期间": {
+  "e": "period"
+ },
+ "坐": {
+  "e": "to sit"
+ },
+ "一会儿": {
+  "e": "a little while"
+ },
+ "一会": {
+  "e": "a little while"
+ },
+ "过来": {
+  "e": "to come over"
+ },
+ "逃离": {
+  "e": "to escape"
+ },
+ "几个小时": {
+  "e": "a few hours"
+ },
+ "几": {
+  "e": "a few; how many"
+ },
+ "小时": {
+  "e": "hour"
+ },
+ "柴米油盐": {
+  "e": "daily chores (fuel, rice, oil, salt)"
+ },
+ "平方": {
+  "e": "square metres"
+ },
+ "挑高": {
+  "e": "ceiling height"
+ },
+ "九": {
+  "e": "nine"
+ },
+ "公尺": {
+  "e": "metre"
+ },
+ "三": {
+  "e": "three"
+ },
+ "既": {
+  "e": "both… (and)"
+ },
+ "中式": {
+  "e": "Chinese-style"
+ },
+ "第一层": {
+  "e": "the first floor"
+ },
+ "第二层": {
+  "e": "the second floor"
+ },
+ "第三层": {
+  "e": "the third floor"
+ },
+ "第": {
+  "e": "(ordinal prefix)"
+ },
+ "茶室": {
+  "e": "tea room"
+ },
+ "影音室": {
+  "e": "media room"
+ },
+ "小朋友": {
+  "e": "kid; child"
+ },
+ "各": {
+  "e": "each"
+ },
+ "留": {
+  "e": "to keep; to leave"
+ },
+ "一楼": {
+  "e": "ground floor"
+ },
+ "海岛春花": {
+  "e": "Haidao Chunhua (plant name)"
+ },
+ "每年": {
+  "e": "every year"
+ },
+ "开花": {
+  "e": "to bloom"
+ },
+ "新叶": {
+  "e": "new leaves"
+ },
+ "苔藓": {
+  "e": "moss"
+ },
+ "喷淋系统": {
+  "e": "sprinkler system"
+ },
+ "系统": {
+  "e": "system"
+ },
+ "夏天": {
+  "e": "summer"
+ },
+ "喷灌": {
+  "e": "to spray-water"
+ },
+ "一次": {
+  "e": "once"
+ },
+ "次": {
+  "e": "time(s)"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "园林": {
+  "e": "garden; landscaping"
+ },
+ "做成": {
+  "e": "to make into"
+ },
+ "垂直": {
+  "e": "vertical"
+ },
+ "平视": {
+  "e": "to look straight ahead"
+ },
+ "还是": {
+  "e": "or; still"
+ },
+ "抬头": {
+  "e": "to look up"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "植物": {
+  "e": "plant"
+ },
+ "一步一景": {
+  "e": "a new view at every step"
+ },
+ "上下": {
+  "e": "up and down"
+ },
+ "对望": {
+  "e": "to look at each other"
+ },
+ "角落": {
+  "e": "corner"
+ },
+ "不断": {
+  "e": "constantly"
+ },
+ "不断地": {
+  "e": "continually"
+ },
+ "带给": {
+  "e": "to bring to"
+ },
+ "反转": {
+  "e": "twist; reversal"
+ },
+ "惊喜": {
+  "e": "pleasant surprise"
+ },
+ "尺度": {
+  "e": "scale"
+ },
+ "圆": {
+  "e": "round; circle"
+ },
+ "造型": {
+  "e": "shape; form"
+ },
+ "化解": {
+  "e": "to soften; to resolve"
+ },
+ "方正": {
+  "e": "square; boxy"
+ },
+ "排烟": {
+  "e": "smoke extraction"
+ },
+ "管道": {
+  "e": "pipe; duct"
+ },
+ "封平": {
+  "e": "to seal flush"
+ },
+ "景观": {
+  "e": "landscape feature"
+ },
+ "阴晴圆缺": {
+  "e": "waxing and waning (moon)"
+ },
+ "满月": {
+  "e": "full moon"
+ },
+ "下弦月": {
+  "e": "waning moon"
+ },
+ "从": {
+  "e": "from"
+ },
+ "儿子": {
+  "e": "son"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "狗洞": {
+  "e": "doggy door"
+ },
+ "爬高上低": {
+  "e": "to climb up and down"
+ },
+ "一下": {
+  "e": "a bit; once"
+ },
+ "独属于": {
+  "e": "belonging only to"
+ },
+ "通过": {
+  "e": "to pass through"
+ },
+ "地": {
+  "e": "ground; place"
+ },
+ "女儿": {
+  "e": "daughter"
+ },
+ "的话": {
+  "e": "as for; if"
+ },
+ "青春期": {
+  "e": "adolescence"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "琐事": {
+  "e": "trivial matters"
+ },
+ "大吵一架": {
+  "e": "to have a big fight"
+ },
+ "小孩": {
+  "e": "child"
+ },
+ "书本": {
+  "e": "book"
+ },
+ "独处": {
+  "e": "to be alone"
+ },
+ "心平气和": {
+  "e": "calm and composed"
+ },
+ "情绪稳定": {
+  "e": "emotionally stable"
+ },
+ "父母": {
+  "e": "parents"
+ },
+ "一定": {
+  "e": "certain; definitely"
+ },
+ "年龄": {
+  "e": "age"
+ },
+ "安安静静": {
+  "e": "nice and quiet"
+ },
+ "耐看": {
+  "e": "pleasing for long"
+ },
+ "保持": {
+  "e": "to keep; maintain"
+ },
+ "热爱": {
+  "e": "love; passion"
+ },
+ "本": {
+  "e": "this"
+ },
+ "原创": {
+  "e": "original"
+ },
+ "录影带": {
+  "e": "video"
+ },
+ "著作权": {
+  "e": "copyright"
+ },
+ "一条": {
+  "e": "Yitiao (media company)"
+ },
+ "网路科技": {
+  "e": "internet technology"
+ },
+ "有限公司": {
+  "e": "limited company"
+ },
+ "不得": {
+  "e": "must not"
+ },
+ "删改": {
+  "e": "to delete or alter"
+ },
+ "盗用": {
+  "e": "to misappropriate"
+ },
+ "想": {
+  "e": "to think; to want"
+ },
+ "期": {
+  "e": "issue; episode; period"
+ },
+ "比": {
+  "e": "than; compared with"
+ },
+ "有限": {
+  "e": "limited"
+ },
+ "条": {
+  "e": "(measure word: paths, etc.)"
+ },
+ "上": {
+  "e": "on; above; up"
+ },
+ "打": {
+  "e": "to hit; to play"
+ },
+ "可": {
+  "e": "but; really"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "面对": {
+  "e": "to face"
+ },
+ "低": {
+  "e": "low"
+ },
+ "些": {
+  "e": "some"
+ },
+ "事": {
+  "e": "matter; thing"
+ },
+ "路": {
+  "e": "road; path"
+ },
+ "使": {
+  "e": "to make; cause"
+ },
+ "下": {
+  "e": "under; down; next"
+ },
+ "新": {
+  "e": "new"
+ },
+ "以": {
+  "e": "with; by means of"
+ },
+ "段": {
+  "e": "section; period"
+ },
+ "们": {
+  "e": "(plural suffix)"
+ },
+ "度": {
+  "e": "degree; measure"
+ },
+ "见": {
+  "e": "to see"
+ },
+ "成": {
+  "e": "to become; into"
+ },
+ "边": {
+  "e": "side"
+ },
+ "每": {
+  "e": "every; each"
+ },
+ "落": {
+  "e": "to fall; to land"
+ },
+ "通": {
+  "e": "through; to connect"
+ },
+ "老": {
+  "e": "old; long-time"
+ },
+ "断": {
+  "e": "broken; to break"
+ },
+ "右": {
+  "e": "right"
+ },
+ "左": {
+  "e": "left"
+ },
+ "化": {
+  "e": "to melt"
+ },
+ "为": {
+  "e": "for"
+ },
+ "开": {
+  "e": "to drive; to open"
+ },
+ "限": {
+  "e": "limit"
+ },
+ "转": {
+  "e": "to turn; to spin"
+ },
+ "逃": {
+  "e": "to skip; to escape"
+ },
+ "课": {
+  "e": "class; lesson"
+ },
+ "气": {
+  "e": "breath; air"
+ }
+}

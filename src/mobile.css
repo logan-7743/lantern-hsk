@@ -1,0 +1,91 @@
+/* ============ Phone & tablet chrome (MobileNav.jsx) ============
+   Loaded before styles.css, so it only styles its own new classes; overrides of existing
+   classes live in the responsive blocks of styles.css and the component CSS files. */
+:root { --tabbar-h: 62px; --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); }
+
+.main-col { min-width: 0; display: flex; flex-direction: column; }
+.m-head, .m-tabs { display: none; }
+
+/* ---- sticky stats header (whenever the right rail is hidden) ---- */
+@media (max-width: 1180px) {
+  .m-head {
+    position: sticky; top: 0; z-index: 25; display: flex; align-items: center; gap: 10px;
+    padding: calc(8px + var(--safe-t)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+    background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .m-head .m-seal { display: none; }
+  .m-stats { display: flex; gap: 6px; margin-right: auto; min-width: 0; }
+  .m-stat {
+    display: inline-flex; align-items: baseline; gap: 4px; padding: 6px 10px; border-radius: 99px;
+    background: var(--card); border: 1px solid var(--line); font-size: .95rem; white-space: nowrap;
+  }
+  .m-stat i { font-style: normal; font-size: .9rem; align-self: center; filter: grayscale(1) opacity(.5); }
+  .m-stat.lit i { filter: none; }
+  .m-stat b { font-variant-numeric: tabular-nums; }
+  .m-stat small { color: var(--muted); font-size: .72rem; font-weight: 600; }
+  .m-goal { position: relative; display: flex; align-items: center; gap: 6px; flex: none; }
+  .m-goal .ring { width: 34px; height: 34px; }
+  .m-goal .ring circle { stroke-width: 6; }
+  .m-goal-text { display: flex; align-items: baseline; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .m-goal-text small { color: var(--muted); font-size: .72rem; font-weight: 600; }
+  .m-log {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card); color: var(--accent); font-size: 1.25rem; font-weight: 700;
+    box-shadow: var(--shadow-sm); transition: transform .15s var(--ease);
+  }
+  .m-log:active { transform: scale(.94); }
+}
+
+/* ---- phones: bottom tab bar + More sheet ---- */
+@media (max-width: 760px) {
+  .m-head { gap: 8px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .m-head .m-seal { display: inline-grid; flex: none; width: 32px; height: 32px; border-radius: 10px; font-size: 1.02rem; }
+  .m-stats { gap: 4px; }
+  .m-stat { padding: 6px 8px; gap: 3px; font-size: .9rem; }
+  .m-stat small { display: none; }
+  .m-goal-text small { display: none; }
+
+  .m-tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; display: flex;
+    padding: 4px max(6px, env(safe-area-inset-right)) calc(4px + var(--safe-b)) max(6px, env(safe-area-inset-left));
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    border-top: 1px solid var(--line);
+  }
+  .m-tabs button {
+    flex: 1; min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: none; border: none; padding: 4px 2px; color: var(--muted); font-size: .7rem; font-weight: 650;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .m-tabs .nav-zh { width: 30px; height: 28px; border-radius: 9px; font-size: 1rem; }
+  .m-tabs button.active { color: var(--ink); }
+  .m-tabs button.active .nav-zh { background: var(--ink); color: var(--bg); }
+  .m-tab-label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .m-sheet-backdrop {
+    position: fixed; inset: 0; z-index: 45; display: flex; align-items: flex-end;
+    background: rgba(15, 12, 10, .4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: m-fade .2s var(--ease);
+  }
+  .m-sheet {
+    width: 100%; max-height: calc(100dvh - 40px - var(--safe-t)); overflow-y: auto; overscroll-behavior: contain;
+    display: flex; flex-direction: column; gap: 14px; padding: 14px 16px calc(var(--tabbar-h) + var(--safe-b) + 14px);
+    background: var(--card); border-radius: 22px 22px 0 0; box-shadow: var(--shadow-lg); animation: slide-up .3s var(--ease);
+  }
+  .m-grab { display: block; margin: -4px auto 0; }
+  .m-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .m-sheet-actions .btn { padding: 13px 10px; min-height: 48px; }
+  .m-sheet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .m-sheet-grid button {
+    display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 12px; border-radius: 14px; text-align: left;
+    background: var(--bg); border: 1px solid var(--line); font-weight: 650; font-size: .92rem; color: var(--ink-2);
+  }
+  .m-sheet-grid button.active { border-color: var(--ink); color: var(--ink); }
+  .m-sheet-grid button.active .nav-zh { background: var(--ink); color: var(--bg); }
+  .m-wotd { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 14px; background: var(--bg-2); border: none; }
+  .m-wotd-row { display: flex; align-items: baseline; gap: 10px; }
+  .m-wotd .wotd-zh { font-size: 1.8rem; margin: 0; }
+}
+@media (max-width: 359px) {
+  .m-goal-text { display: none; }
+}
+@keyframes m-fade { from { opacity: 0; } }

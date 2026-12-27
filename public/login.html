@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Lantern" />
+  <meta name="robots" content="noindex" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <title>Sign in · Lantern</title>
+  <style>
+    :root { --bg: #f6f4ef; --card: #fff; --ink: #1d1b19; --muted: #8a847b; --line: #e7e2d8; --accent: #e04f3c; --red: #d64545; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121212; --card: #1c1b1a; --ink: #f2efe9; --muted: #9a948a; --line: #2e2c29; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%), var(--bg);
+      color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+    form { width: min(380px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 30px 26px 26px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); }
+    .seal { width: 64px; height: 64px; margin: 0 auto 4px; display: grid; place-items: center; border-radius: 18px; transform: rotate(-5deg);
+      background: linear-gradient(135deg, #f0654d, #c8341f); color: #fff; font: 600 2rem "PingFang SC", "Songti SC", serif; box-shadow: 0 10px 24px -8px rgba(200,52,31,.55); }
+    h1 { margin: 0; text-align: center; font-size: 1.5rem; }
+    p.sub { margin: -8px 0 6px; text-align: center; color: var(--muted); font-size: .92rem; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; font-weight: 650; color: var(--muted); }
+    input { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+    button { margin-top: 6px; font: inherit; font-weight: 750; padding: 14px; border: 0; border-radius: 14px; color: #fff; background: var(--accent); box-shadow: 0 4px 0 #b53a2a; cursor: pointer; transition: transform .15s, filter .2s; }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 #b53a2a; }
+    button:disabled { filter: grayscale(.4) opacity(.7); }
+    .err { min-height: 1.3em; margin: 0; text-align: center; color: var(--red); font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <form id="f" autocomplete="on">
+    <div class="seal">灯</div>
+    <h1>Lantern</h1>
+    <p class="sub">欢迎回来 · Welcome back</p>
+    <label>Username <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+    <button id="go">Sign in</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <script>
+    const f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err')
+    f.username.focus()
+    f.addEventListener('submit', async e => {
+      e.preventDefault()
+      go.disabled = true; go.textContent = 'Signing in…'; err.textContent = ''
+      try {
+        const res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ username: f.username.value, password: f.password.value }) })
+        if (res.ok) {
+          const next = new URLSearchParams(location.search).get('next')
+          location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/')
+          return
+        }
+        err.textContent = res.status === 401 ? 'Wrong username or password.' : 'Something went wrong. Try again.'
+      } catch { err.textContent = 'No connection. Try again when you are online.' }
+      go.disabled = false; go.textContent = 'Sign in'
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Lantern · HSK 3–4
+
+A local web app for learning Mandarin at HSK 3–4, built around **independent tracks** you choose yourself.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+node scripts/validate.mjs   # check content files (pinyin is cross-checked with pinyin-pro)
+```
+
+## What's in it
+- **6 tracks**: Everyday Life, Food & Dining, Travel & Transport, Business & Work, Social Life, Study & Culture.
+  Each has 8 units (4 × HSK 3, then 4 × HSK 4) and its own progress, so tracks level up independently.
+- **Test out**: any locked unit has a "Test out" button. Score 80% or more to skip ahead within that track.
+- **Focus modes**: Mixed, Vocab, Listening, Speaking (mic scoring in Chrome), Writing (pinyin + characters via IME).
+- **36 stories** (6 per track): dialogues with audio, pinyin/English toggles, tap-to-gloss words and comprehension questions.
+- **Guides**: a grammar/usage tip per unit, shown at the start of Learn I and from the unit's 📖 button.
+- Spaced-repetition review per track, XP, streak, daily goal, progress page, light/dark themes, sound effects.
+
+## Content
+Content lives in `src/data/tracks/*.js`. The format is in [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md).
+To add a track, create a file and import it in `src/data/index.js`.
+Progress is stored in the browser's localStorage (`lantern-hsk-v2`).
+
+## Not included in this repo
+- `public/subs/`: caption files for the Watch & Listen videos. They are transcripts of other creators' videos, so they are kept out; `scripts/import-captions.mjs` and `scripts/build-subs.mjs` rebuild them.
+- `public/theater3d/models/*.vrm`: the two sample character models. Sources and licences are in `public/theater3d/models/CREDITS.txt`.
+- `public/watch/`: a large video file served by the hosted copy.
+- `.env.local`: keys for text-to-speech, the database and sign-in. See `.env.local.example`.

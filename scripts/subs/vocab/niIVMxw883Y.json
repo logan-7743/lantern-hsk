@@ -1,0 +1,2500 @@
+{
+ "今天": {
+  "e": "today"
+ },
+ "这一支": {
+  "e": "this (video)",
+  "p": "zhè yì zhī"
+ },
+ "支": {
+  "e": "(measure word: videos, songs)"
+ },
+ "就是": {
+  "e": "is exactly; that is"
+ },
+ "要": {
+  "e": "to want; going to"
+ },
+ "带": {
+  "e": "to take; to bring"
+ },
+ "大家": {
+  "e": "everyone"
+ },
+ "陪": {
+  "e": "to accompany"
+ },
+ "一起": {
+  "e": "together"
+ },
+ "回家": {
+  "e": "to go home"
+ },
+ "你们": {
+  "e": "you (plural)"
+ },
+ "体验": {
+  "e": "to experience"
+ },
+ "一下": {
+  "e": "a bit; briefly"
+ },
+ "蛮多": {
+  "e": "quite a lot",
+  "p": "mán duō"
+ },
+ "蛮": {
+  "e": "quite (colloquial)",
+  "p": "mán"
+ },
+ "观众": {
+  "e": "viewers"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "其实": {
+  "e": "actually"
+ },
+ "人": {
+  "e": "person"
+ },
+ "来自": {
+  "e": "to come from"
+ },
+ "这一次": {
+  "e": "this time"
+ },
+ "会": {
+  "e": "will"
+ },
+ "回": {
+  "e": "to return"
+ },
+ "天": {
+  "e": "day"
+ },
+ "可以": {
+  "e": "can"
+ },
+ "家": {
+  "e": "(brand's) store"
+ },
+ "真的": {
+  "e": "really"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "一直": {
+  "e": "all the time"
+ },
+ "最后": {
+  "e": "in the end"
+ },
+ "选择": {
+  "e": "choices"
+ },
+ "可是": {
+  "e": "but"
+ },
+ "脚": {
+  "e": "foot"
+ },
+ "爱": {
+  "e": "to love; to tend to"
+ },
+ "东西": {
+  "e": "things"
+ },
+ "奇怪": {
+  "e": "strange"
+ },
+ "放": {
+  "e": "to put"
+ },
+ "来": {
+  "e": "to come"
+ },
+ "然后": {
+  "e": "then"
+ },
+ "差不多": {
+  "e": "about; nearly the same"
+ },
+ "一样": {
+  "e": "the same"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "所以": {
+  "e": "so"
+ },
+ "按": {
+  "e": "to press"
+ },
+ "有时候": {
+  "e": "sometimes"
+ },
+ "可能": {
+  "e": "maybe"
+ },
+ "还是": {
+  "e": "or; still"
+ },
+ "什么": {
+  "e": "what"
+ },
+ "选": {
+  "e": "to choose"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "跟": {
+  "e": "and; with"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "他们": {
+  "e": "they"
+ },
+ "自己": {
+  "e": "own"
+ },
+ "就想说": {
+  "e": "so I thought"
+ },
+ "这个": {
+  "e": "this"
+ },
+ "开": {
+  "e": "to drive"
+ },
+ "整个": {
+  "e": "whole"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "买": {
+  "e": "to buy"
+ },
+ "像": {
+  "e": "similar; like"
+ },
+ "比": {
+  "e": "than"
+ },
+ "大": {
+  "e": "big"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "担心": {
+  "e": "worried"
+ },
+ "第一次": {
+  "e": "the first time"
+ },
+ "回到": {
+  "e": "to return to"
+ },
+ "而且": {
+  "e": "moreover"
+ },
+ "替": {
+  "e": "for"
+ },
+ "地方": {
+  "e": "place"
+ },
+ "不多": {
+  "e": "not many"
+ },
+ "发现": {
+  "e": "to discover"
+ },
+ "没有": {
+  "e": "not; haven't"
+ },
+ "已经": {
+  "e": "already"
+ },
+ "需要": {
+  "e": "need"
+ },
+ "叫做": {
+  "e": "called"
+ },
+ "不知道": {
+  "e": "don't know"
+ },
+ "怎么": {
+  "e": "how"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "说": {
+  "e": "to say"
+ },
+ "帮": {
+  "e": "to help"
+ },
+ "坐": {
+  "e": "to sit"
+ },
+ "分钟": {
+  "e": "minutes"
+ },
+ "看": {
+  "e": "look"
+ },
+ "吃": {
+  "e": "to eat"
+ },
+ "终于": {
+  "e": "finally"
+ },
+ "大概": {
+  "e": "roughly"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "讲": {
+  "e": "to say"
+ },
+ "一次": {
+  "e": "once"
+ },
+ "啦": {
+  "e": "(particle)"
+ },
+ "鸡": {
+  "e": "chicken"
+ },
+ "这样": {
+  "e": "so; like this"
+ },
+ "试": {
+  "e": "to try"
+ },
+ "等下": {
+  "e": "in a moment"
+ },
+ "拜拜": {
+  "e": "to pray (to ancestors); bye-bye",
+  "p": "bàibai"
+ },
+ "一定": {
+  "e": "surely"
+ },
+ "鱼": {
+  "e": "fish"
+ },
+ "菜": {
+  "e": "vegetables"
+ },
+ "还有": {
+  "e": "also"
+ },
+ "每次": {
+  "e": "every time"
+ },
+ "晚": {
+  "e": "night"
+ },
+ "一些": {
+  "e": "some"
+ },
+ "好像": {
+  "e": "seems"
+ },
+ "早安": {
+  "e": "good morning"
+ },
+ "在这里": {
+  "e": "here"
+ },
+ "想要": {
+  "e": "to want to"
+ },
+ "出发": {
+  "e": "to set off"
+ },
+ "废话不多说": {
+  "e": "without further ado"
+ },
+ "出门": {
+  "e": "to go out"
+ },
+ "喽": {
+  "e": "(particle)",
+  "p": "lou"
+ },
+ "早上": {
+  "e": "morning"
+ },
+ "马来西亚": {
+  "e": "Malaysia"
+ },
+ "里面": {
+  "e": "inside"
+ },
+ "比较": {
+  "e": "fairly; relatively"
+ },
+ "衣服": {
+  "e": "clothes"
+ },
+ "觉得": {
+  "e": "to feel; to think"
+ },
+ "自然": {
+  "e": "natural"
+ },
+ "重": {
+  "e": "heavy"
+ },
+ "挺": {
+  "e": "quite"
+ },
+ "方便": {
+  "e": "convenient"
+ },
+ "先": {
+  "e": "first"
+ },
+ "非常": {
+  "e": "very"
+ },
+ "之后": {
+  "e": "after that"
+ },
+ "上": {
+  "e": "to apply"
+ },
+ "一整天": {
+  "e": "a whole day"
+ },
+ "变得": {
+  "e": "to become"
+ },
+ "刚": {
+  "e": "just now"
+ },
+ "只是": {
+  "e": "just"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "看起来": {
+  "e": "to look"
+ },
+ "中间": {
+  "e": "middle"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "就好": {
+  "e": "is enough"
+ },
+ "下面": {
+  "e": "below"
+ },
+ "空": {
+  "e": "sparse"
+ },
+ "就点": {
+  "e": "just dab"
+ },
+ "点": {
+  "e": "to order"
+ },
+ "这样子": {
+  "e": "like this"
+ },
+ "深": {
+  "e": "dark"
+ },
+ "慢慢": {
+  "e": "slowly"
+ },
+ "两个": {
+  "e": "two"
+ },
+ "的话": {
+  "e": "if; as for"
+ },
+ "当": {
+  "e": "to use as"
+ },
+ "哪里": {
+  "e": "where"
+ },
+ "刷": {
+  "e": "to scroll"
+ },
+ "每个": {
+  "e": "every"
+ },
+ "又": {
+  "e": "and also"
+ },
+ "外面": {
+  "e": "outside"
+ },
+ "超好": {
+  "e": "super good"
+ },
+ "中古店": {
+  "e": "vintage shop"
+ },
+ "越来越": {
+  "e": "more and more"
+ },
+ "快点": {
+  "e": "hurry up"
+ },
+ "贪吃": {
+  "e": "greedy for food"
+ },
+ "朋友": {
+  "e": "friend"
+ },
+ "早餐": {
+  "e": "breakfast"
+ },
+ "一间": {
+  "e": "one (shop)"
+ },
+ "吧": {
+  "e": "(particle)"
+ },
+ "只有": {
+  "e": "only"
+ },
+ "口味": {
+  "e": "flavor"
+ },
+ "爽": {
+  "e": "great; satisfying"
+ },
+ "快": {
+  "e": "fast"
+ },
+ "没有什么": {
+  "e": "not much"
+ },
+ "做": {
+  "e": "to do"
+ },
+ "太大": {
+  "e": "too big"
+ },
+ "大部分": {
+  "e": "most"
+ },
+ "下午": {
+  "e": "afternoon"
+ },
+ "晚上": {
+  "e": "evening"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "才": {
+  "e": "only then"
+ },
+ "回来": {
+  "e": "to come back"
+ },
+ "走在": {
+  "e": "walking on"
+ },
+ "回忆": {
+  "e": "memories"
+ },
+ "有一种": {
+  "e": "there's a kind of"
+ },
+ "感觉": {
+  "e": "feeling"
+ },
+ "谁": {
+  "e": "who"
+ },
+ "个": {
+  "e": "(colloquial: your)"
+ },
+ "好吃": {
+  "e": "tasty"
+ },
+ "睡": {
+  "e": "to sleep"
+ },
+ "出去": {
+  "e": "to go out"
+ },
+ "很多": {
+  "e": "many"
+ },
+ "肉": {
+  "e": "meat"
+ },
+ "给": {
+  "e": "to give"
+ },
+ "养": {
+  "e": "to raise"
+ },
+ "不要": {
+  "e": "don't"
+ },
+ "虽然": {
+  "e": "although"
+ },
+ "另外": {
+  "e": "other"
+ },
+ "只": {
+  "e": "(measure word: animals)",
+  "p": "zhī"
+ },
+ "超级": {
+  "e": "super"
+ },
+ "不敢": {
+  "e": "don't dare"
+ },
+ "追": {
+  "e": "to chase"
+ },
+ "昨天": {
+  "e": "yesterday"
+ },
+ "找": {
+  "e": "to look for; to visit"
+ },
+ "玩": {
+  "e": "to hang out"
+ },
+ "给你们看": {
+  "e": "let me show you"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "店": {
+  "e": "shop"
+ },
+ "基本上": {
+  "e": "basically"
+ },
+ "那里": {
+  "e": "there"
+ },
+ "过来": {
+  "e": "over (here)"
+ },
+ "顺便": {
+  "e": "while I'm at it"
+ },
+ "也是": {
+  "e": "also is"
+ },
+ "来的": {
+  "e": "(it) is (Malaysian usage)"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "特别": {
+  "e": "especially"
+ },
+ "遇到": {
+  "e": "to run into"
+ },
+ "拍": {
+  "e": "to take (photos)"
+ },
+ "照片": {
+  "e": "photos"
+ },
+ "高": {
+  "e": "high"
+ },
+ "到此结束": {
+  "e": "ends here"
+ },
+ "今天的": {
+  "e": "today's"
+ },
+ "年": {
+  "e": "year"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "叫": {
+  "e": "called; to call"
+ },
+ "白": {
+  "e": "white; fair"
+ },
+ "定": {
+  "e": "to set"
+ },
+ "喝": {
+  "e": "to drink"
+ },
+ "到": {
+  "e": "to; until"
+ },
+ "但": {
+  "e": "but"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "们": {
+  "e": "(plural suffix)"
+ },
+ "小": {
+  "e": "small"
+ },
+ "等": {
+  "e": "to wait"
+ },
+ "拿": {
+  "e": "to take"
+ },
+ "日子": {
+  "e": "day"
+ },
+ "中": {
+  "e": "in"
+ },
+ "一条": {
+  "e": "a (path)"
+ },
+ "就没有": {
+  "e": "then had no"
+ },
+ "能": {
+  "e": "can"
+ },
+ "那个": {
+  "e": "that"
+ },
+ "好": {
+  "e": "so that"
+ },
+ "应该": {
+  "e": "should"
+ },
+ "到底": {
+  "e": "exactly"
+ },
+ "是因为": {
+  "e": "is because"
+ },
+ "就要": {
+  "e": "about to"
+ },
+ "书": {
+  "e": "book"
+ },
+ "为": {
+  "e": "for",
+  "p": "wèi"
+ },
+ "对": {
+  "e": "right"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "不能": {
+  "e": "can't"
+ },
+ "本地": {
+  "e": "local"
+ },
+ "时": {
+  "e": "when"
+ },
+ "很多人": {
+  "e": "many people"
+ },
+ "这边": {
+  "e": "here"
+ },
+ "猜": {
+  "e": "to guess"
+ },
+ "那边": {
+  "e": "over there"
+ },
+ "好多": {
+  "e": "lots of"
+ },
+ "城市": {
+  "e": "city"
+ },
+ "走": {
+  "e": "to walk"
+ },
+ "得": {
+  "e": "must",
+  "p": "děi"
+ },
+ "站": {
+  "e": "to stand"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "事": {
+  "e": "things"
+ },
+ "连": {
+  "e": "even"
+ },
+ "给我": {
+  "e": "give it to me"
+ },
+ "容易": {
+  "e": "easy"
+ },
+ "就": {
+  "e": "just"
+ },
+ "别的": {
+  "e": "other"
+ },
+ "出来": {
+  "e": "to come out"
+ },
+ "看看": {
+  "e": "to see"
+ },
+ "那些": {
+  "e": "those"
+ },
+ "一天": {
+  "e": "a day"
+ },
+ "也不知道": {
+  "e": "don't even know"
+ },
+ "都是": {
+  "e": "all"
+ },
+ "还好": {
+  "e": "OK"
+ },
+ "我们": {
+  "e": "we"
+ },
+ "牛": {
+  "e": "cow"
+ },
+ "他们家": {
+  "e": "their family"
+ },
+ "找到了": {
+  "e": "found"
+ },
+ "我去": {
+  "e": "damn (exclamation)"
+ },
+ "真的是": {
+  "e": "honestly"
+ },
+ "伤": {
+  "e": "to hurt"
+ },
+ "别": {
+  "e": "don't"
+ },
+ "一个人": {
+  "e": "alone"
+ },
+ "在": {
+  "e": "here; is in"
+ },
+ "可": {
+  "e": "really"
+ },
+ "马": {
+  "e": "horse"
+ },
+ "心": {
+  "e": "heart"
+ },
+ "死": {
+  "e": "death"
+ },
+ "重要": {
+  "e": "important"
+ },
+ "接": {
+  "e": "to pick up"
+ },
+ "不": {
+  "e": "(question tag)"
+ },
+ "记得": {
+  "e": "remember"
+ },
+ "是不是": {
+  "e": "are you"
+ },
+ "吃饱": {
+  "e": "to eat one's fill"
+ },
+ "羊": {
+  "e": "lamb"
+ },
+ "一阵子": {
+  "e": "a while"
+ },
+ "对的": {
+  "e": "the right"
+ },
+ "最好": {
+  "e": "best"
+ },
+ "带回": {
+  "e": "to take back"
+ },
+ "美": {
+  "e": "beautiful"
+ },
+ "哥": {
+  "e": "bro"
+ },
+ "忘": {
+  "e": "forget"
+ },
+ "结束": {
+  "e": "to end"
+ },
+ "真": {
+  "e": "really"
+ },
+ "太": {
+  "e": "too"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "更": {
+  "e": "even more"
+ },
+ "住": {
+  "e": "to live"
+ },
+ "不需要": {
+  "e": "no need"
+ },
+ "都没有": {
+  "e": "don't have at all"
+ },
+ "要是": {
+  "e": "if"
+ },
+ "过": {
+  "e": "to live"
+ },
+ "管": {
+  "e": "to care about"
+ },
+ "也不是": {
+  "e": "it's not that"
+ },
+ "地": {
+  "e": "(adverb marker)",
+  "p": "de"
+ },
+ "聊": {
+  "e": "to chat"
+ },
+ "不是": {
+  "e": "wasn't it"
+ },
+ "再": {
+  "e": "again"
+ },
+ "人口": {
+  "e": "population"
+ },
+ "一定要": {
+  "e": "must"
+ },
+ "次": {
+  "e": "times"
+ },
+ "内": {
+  "e": "within"
+ },
+ "还": {
+  "e": "still"
+ },
+ "以": {
+  "e": "by"
+ },
+ "万": {
+  "e": "ten thousand"
+ },
+ "多": {
+  "e": "much"
+ },
+ "不用": {
+  "e": "don't need"
+ },
+ "有人": {
+  "e": "someone"
+ },
+ "都有": {
+  "e": "already have"
+ },
+ "哪": {
+  "e": "where"
+ },
+ "这么": {
+  "e": "so"
+ },
+ "去": {
+  "e": "to go"
+ },
+ "中国": {
+  "e": "China"
+ },
+ "原因": {
+  "e": "reason"
+ },
+ "很喜欢": {
+  "e": "really like"
+ },
+ "想说": {
+  "e": "want to say"
+ },
+ "最主要": {
+  "e": "main"
+ },
+ "买了": {
+  "e": "bought"
+ },
+ "主要": {
+  "e": "major"
+ },
+ "找到": {
+  "e": "to find"
+ },
+ "基本": {
+  "e": "basically"
+ },
+ "旁边": {
+  "e": "beside"
+ },
+ "头": {
+  "e": "(a) head of"
+ },
+ "人民币": {
+  "e": "RMB"
+ },
+ "不管": {
+  "e": "whether"
+ },
+ "越多": {
+  "e": "the more"
+ },
+ "跟着": {
+  "e": "to follow"
+ },
+ "听到": {
+  "e": "to hear"
+ },
+ "原来": {
+  "e": "originally"
+ },
+ "刚刚": {
+  "e": "just"
+ },
+ "意思": {
+  "e": "meaning"
+ },
+ "那种": {
+  "e": "that kind"
+ },
+ "算是": {
+  "e": "counts as"
+ },
+ "不一样": {
+  "e": "different"
+ },
+ "息": {
+  "e": "interest"
+ },
+ "不到": {
+  "e": "less than"
+ },
+ "好多人": {
+  "e": "lots of people"
+ },
+ "而": {
+  "e": "and"
+ },
+ "以来": {
+  "e": "since"
+ },
+ "成": {
+  "e": "tenth (percent x10)"
+ },
+ "过去": {
+  "e": "to get through"
+ },
+ "最重要": {
+  "e": "most important"
+ },
+ "为了": {
+  "e": "in order to",
+  "p": "wèile"
+ },
+ "还没": {
+  "e": "not yet"
+ },
+ "或者": {
+  "e": "or"
+ },
+ "下": {
+  "e": "under"
+ },
+ "房": {
+  "e": "home; property"
+ },
+ "变": {
+  "e": "to change"
+ },
+ "些": {
+  "e": "some"
+ },
+ "乱": {
+  "e": "messy"
+ },
+ "满": {
+  "e": "full"
+ },
+ "后": {
+  "e": "after"
+ },
+ "那": {
+  "e": "there"
+ },
+ "年前": {
+  "e": "years ago"
+ },
+ "有": {
+  "e": "there was"
+ },
+ "就会": {
+  "e": "will then"
+ },
+ "手": {
+  "e": "hand"
+ },
+ "无敌": {
+  "e": "invincible"
+ },
+ "寂寞": {
+  "e": "lonely"
+ },
+ "逛街": {
+  "e": "to go shopping; stroll"
+ },
+ "排队": {
+  "e": "to line up"
+ },
+ "走过去": {
+  "e": "to walk over"
+ },
+ "前": {
+  "e": "in front of"
+ },
+ "部分": {
+  "e": "part"
+ },
+ "该": {
+  "e": "should"
+ },
+ "看到这里": {
+  "e": "having watched this far"
+ },
+ "有些": {
+  "e": "somewhat"
+ },
+ "灯": {
+  "e": "light"
+ },
+ "旁": {
+  "e": "beside"
+ },
+ "第": {
+  "e": "(ordinal prefix)"
+ },
+ "机场": {
+  "e": "airport"
+ },
+ "准备": {
+  "e": "to get ready"
+ },
+ "登机": {
+  "e": "to board (a plane)"
+ },
+ "差一点": {
+  "e": "almost"
+ },
+ "差一点点点": {
+  "e": "so very nearly"
+ },
+ "上不了": {
+  "e": "couldn't get on"
+ },
+ "飞机": {
+  "e": "plane"
+ },
+ "外当": {
+  "e": "\"takeaway\" (her slip for 麦当劳)",
+  "p": "wài dāng"
+ },
+ "麦当劳": {
+  "e": "McDonald's"
+ },
+ "很久": {
+  "e": "a long time"
+ },
+ "忘记": {
+  "e": "to forget"
+ },
+ "离": {
+  "e": "from"
+ },
+ "一段距离": {
+  "e": "quite a distance"
+ },
+ "距离": {
+  "e": "distance"
+ },
+ "边": {
+  "e": "while"
+ },
+ "慢慢悠悠": {
+  "e": "leisurely; dawdling"
+ },
+ "掉": {
+  "e": "(off; away)"
+ },
+ "miss掉": {
+  "e": "to miss"
+ },
+ "汗": {
+  "e": "sweat"
+ },
+ "流到": {
+  "e": "to drip down"
+ },
+ "贪吃鬼": {
+  "e": "glutton"
+ },
+ "接近": {
+  "e": "close to; nearly"
+ },
+ "睡得": {
+  "e": "slept"
+ },
+ "特别特别": {
+  "e": "really, really"
+ },
+ "短": {
+  "e": "short"
+ },
+ "元气满满": {
+  "e": "full of energy"
+ },
+ "西安": {
+  "e": "Xi'an"
+ },
+ "旅游": {
+  "e": "travel"
+ },
+ "第一天": {
+  "e": "the first day"
+ },
+ "身为": {
+  "e": "as"
+ },
+ "旅游达人": {
+  "e": "travel expert"
+ },
+ "寻找": {
+  "e": "to look for"
+ },
+ "探店": {
+  "e": "checking out shops"
+ },
+ "印象": {
+  "e": "impression"
+ },
+ "历史文化": {
+  "e": "history and culture"
+ },
+ "影片": {
+  "e": "video"
+ },
+ "深入了解": {
+  "e": "to get to know in depth"
+ },
+ "了解": {
+  "e": "to understand"
+ },
+ "好玩": {
+  "e": "fun"
+ },
+ "讲来讲去": {
+  "e": "over and over"
+ },
+ "待": {
+  "e": "to stay",
+  "p": "dāi"
+ },
+ "好一阵子": {
+  "e": "quite a while"
+ },
+ "酒店": {
+  "e": "hotel"
+ },
+ "通过": {
+  "e": "through"
+ },
+ "预定": {
+  "e": "to book"
+ },
+ "这一家": {
+  "e": "this one (place)"
+ },
+ "万豪酒店": {
+  "e": "Marriott hotel"
+ },
+ "旗下": {
+  "e": "under (a brand)"
+ },
+ "不仅": {
+  "e": "not only"
+ },
+ "地点": {
+  "e": "location"
+ },
+ "空间": {
+  "e": "space"
+ },
+ "性价比": {
+  "e": "value for money"
+ },
+ "同款": {
+  "e": "the same kind"
+ },
+ "口感": {
+  "e": "texture"
+ },
+ "面条": {
+  "e": "noodles"
+ },
+ "劲道": {
+  "e": "chewy; springy"
+ },
+ "味道": {
+  "e": "taste"
+ },
+ "便宜": {
+  "e": "cheap"
+ },
+ "一份": {
+  "e": "one serving"
+ },
+ "元": {
+  "e": "yuan"
+ },
+ "面": {
+  "e": "noodles"
+ },
+ "分": {
+  "e": "points"
+ },
+ "打": {
+  "e": "to give (a score)"
+ },
+ "打太高": {
+  "e": "to rate too high"
+ },
+ "不过": {
+  "e": "but"
+ },
+ "发明": {
+  "e": "to invent"
+ },
+ "下雨天": {
+  "e": "rainy day"
+ },
+ "不方便": {
+  "e": "inconvenient"
+ },
+ "市集": {
+  "e": "market"
+ },
+ "卖": {
+  "e": "to sell"
+ },
+ "小吃": {
+  "e": "snacks"
+ },
+ "很可惜": {
+  "e": "too bad"
+ },
+ "可惜": {
+  "e": "a pity"
+ },
+ "下雨": {
+  "e": "to rain"
+ },
+ "狼狈": {
+  "e": "bedraggled"
+ },
+ "超可爱": {
+  "e": "super cute"
+ },
+ "可爱": {
+  "e": "cute"
+ },
+ "西仓": {
+  "e": "Xicang (market)",
+  "p": "Xīcāng"
+ },
+ "小店": {
+  "e": "little shops"
+ },
+ "手工艺品": {
+  "e": "handicrafts"
+ },
+ "咖啡厅": {
+  "e": "café"
+ },
+ "星期四": {
+  "e": "Thursday"
+ },
+ "周末": {
+  "e": "weekend"
+ },
+ "选好": {
+  "e": "to pick"
+ },
+ "下一站": {
+  "e": "next stop"
+ },
+ "讲真的": {
+  "e": "honestly"
+ },
+ "伤心": {
+  "e": "sad"
+ },
+ "下到现在": {
+  "e": "until now"
+ },
+ "感觉上": {
+  "e": "it feels like"
+ },
+ "长命雨": {
+  "e": "endless rain",
+  "p": "chángmìng yǔ"
+ },
+ "休息": {
+  "e": "to rest"
+ },
+ "待会": {
+  "e": "later",
+  "p": "dāihuì"
+ },
+ "商场": {
+  "e": "mall"
+ },
+ "雨伞": {
+  "e": "umbrella"
+ },
+ "脚架": {
+  "e": "tripod"
+ },
+ "下午茶": {
+  "e": "afternoon tea"
+ },
+ "像是": {
+  "e": "looks like"
+ },
+ "沙拉": {
+  "e": "salad"
+ },
+ "甜品": {
+  "e": "dessert"
+ },
+ "万象城": {
+  "e": "MixC (mall)",
+  "p": "Wànxiàng Chéng"
+ },
+ "漂亮": {
+  "e": "pretty"
+ },
+ "树": {
+  "e": "tree"
+ },
+ "生命之树": {
+  "e": "Tree of Life"
+ },
+ "傍晚": {
+  "e": "evening; dusk"
+ },
+ "开灯": {
+  "e": "to light up"
+ },
+ "小红书": {
+  "e": "Xiaohongshu (RedNote)"
+ },
+ "亲眼": {
+  "e": "with my own eyes"
+ },
+ "逛逛": {
+  "e": "to stroll around"
+ },
+ "逛": {
+  "e": "to browse; stroll"
+ },
+ "进去": {
+  "e": "to go in"
+ },
+ "长这个样子": {
+  "e": "looks like this",
+  "p": "zhǎng zhège yàngzi"
+ },
+ "样子": {
+  "e": "look"
+ },
+ "品牌": {
+  "e": "brands"
+ },
+ "本地品牌": {
+  "e": "local brands"
+ },
+ "三楼": {
+  "e": "third floor"
+ },
+ "四楼": {
+  "e": "fourth floor"
+ },
+ "拍摄": {
+  "e": "to film"
+ },
+ "出国": {
+  "e": "to go abroad"
+ },
+ "来来去去": {
+  "e": "always the same"
+ },
+ "牌子": {
+  "e": "brands"
+ },
+ "那几个": {
+  "e": "those few"
+ },
+ "网球": {
+  "e": "tennis"
+ },
+ "超级无敌": {
+  "e": "super, super"
+ },
+ "忠心": {
+  "e": "loyal"
+ },
+ "那几家": {
+  "e": "those few shops"
+ },
+ "款式": {
+  "e": "styles"
+ },
+ "下次": {
+  "e": "next time"
+ },
+ "进来": {
+  "e": "to come in"
+ },
+ "包包": {
+  "e": "bag"
+ },
+ "分店": {
+  "e": "branch"
+ },
+ "没有人": {
+  "e": "nobody"
+ },
+ "pin错了": {
+  "e": "pinned the wrong"
+ },
+ "肉夹馍": {
+  "e": "roujiamo (Chinese burger)",
+  "p": "ròujiāmó"
+ },
+ "馍": {
+  "e": "mo (flatbread)",
+  "p": "mó"
+ },
+ "猪肉馅饼": {
+  "e": "pork-filled pie"
+ },
+ "馅饼": {
+  "e": "pie"
+ },
+ "号": {
+  "e": "number"
+ },
+ "到我了": {
+  "e": "my turn"
+ },
+ "晚餐": {
+  "e": "dinner"
+ },
+ "猪肠粉": {
+  "e": "rice noodle rolls"
+ },
+ "内馅": {
+  "e": "filling"
+ },
+ "超多": {
+  "e": "loads of"
+ },
+ "超大": {
+  "e": "super big"
+ },
+ "油": {
+  "e": "oil"
+ },
+ "油脂": {
+  "e": "grease"
+ },
+ "凉皮": {
+  "e": "liangpi (cold noodles)",
+  "p": "liángpí"
+ },
+ "多到": {
+  "e": "so much"
+ },
+ "大哥": {
+  "e": "big brother; sir"
+ },
+ "本地人": {
+  "e": "local"
+ },
+ "羊肉串": {
+  "e": "lamb skewers"
+ },
+ "羊肉": {
+  "e": "lamb"
+ },
+ "试试": {
+  "e": "to try"
+ },
+ "不一定": {
+  "e": "not necessarily"
+ },
+ "习惯": {
+  "e": "to get used to"
+ },
+ "羊肉小炒": {
+  "e": "stir-fried lamb"
+ },
+ "小炒": {
+  "e": "stir-fry"
+ },
+ "蒸饺": {
+  "e": "steamed dumplings"
+ },
+ "灌汤包子": {
+  "e": "soup dumplings"
+ },
+ "灌汤包": {
+  "e": "soup dumpling"
+ },
+ "刚好": {
+  "e": "just happened to"
+ },
+ "鲜虾": {
+  "e": "fresh shrimp"
+ },
+ "现点现蒸": {
+  "e": "steamed to order"
+ },
+ "观众先吃": {
+  "e": "viewers eat first (joke)"
+ },
+ "蘸点醋": {
+  "e": "dip in vinegar"
+ },
+ "汤汁": {
+  "e": "broth"
+ },
+ "汁": {
+  "e": "juice"
+ },
+ "全部": {
+  "e": "all"
+ },
+ "掉了": {
+  "e": "fell out"
+ },
+ "皮": {
+  "e": "skin; wrapper"
+ },
+ "厚": {
+  "e": "thick"
+ },
+ "给的很多": {
+  "e": "generous"
+ },
+ "羊肉小笼包": {
+  "e": "lamb xiaolongbao"
+ },
+ "小笼包": {
+  "e": "xiaolongbao"
+ },
+ "街": {
+  "e": "street"
+ },
+ "回民街": {
+  "e": "Muslim Quarter street",
+  "p": "Huímín Jiē"
+ },
+ "穆斯林": {
+  "e": "Muslim"
+ },
+ "牛肉": {
+  "e": "beef"
+ },
+ "好好吃": {
+  "e": "so tasty"
+ },
+ "麻酱凉皮": {
+  "e": "sesame-paste liangpi"
+ },
+ "超大份": {
+  "e": "huge portion"
+ },
+ "吃的完": {
+  "e": "to finish eating"
+ },
+ "芝麻酱": {
+  "e": "sesame paste"
+ },
+ "辣油": {
+  "e": "chili oil"
+ },
+ "比起": {
+  "e": "compared to"
+ },
+ "清爽": {
+  "e": "refreshing"
+ },
+ "之余": {
+  "e": "while; besides"
+ },
+ "浓郁": {
+  "e": "rich"
+ },
+ "香味": {
+  "e": "aroma"
+ },
+ "推荐": {
+  "e": "to recommend"
+ },
+ "食物": {
+  "e": "food"
+ },
+ "大众点评": {
+  "e": "Dianping (review app)"
+ },
+ "评价": {
+  "e": "rating"
+ },
+ "腊羊肉": {
+  "e": "cured lamb"
+ },
+ "档口": {
+  "e": "stall"
+ },
+ "煮馍": {
+  "e": "to cook mo"
+ },
+ "煮": {
+  "e": "to boil; to cook"
+ },
+ "糕点": {
+  "e": "pastries"
+ },
+ "年长": {
+  "e": "older",
+  "p": "niánzhǎng"
+ },
+ "当地人": {
+  "e": "locals"
+ },
+ "当地": {
+  "e": "local"
+ },
+ "地道": {
+  "e": "authentic"
+ },
+ "主街": {
+  "e": "main street"
+ },
+ "建议": {
+  "e": "to suggest"
+ },
+ "多几个人": {
+  "e": "a few more people"
+ },
+ "无意间": {
+  "e": "by chance"
+ },
+ "小巷子": {
+  "e": "little alley"
+ },
+ "后面": {
+  "e": "behind"
+ },
+ "舒服": {
+  "e": "comfortable"
+ },
+ "角落": {
+  "e": "corner"
+ },
+ "没有什么人": {
+  "e": "hardly anyone"
+ },
+ "一杯": {
+  "e": "a cup of"
+ },
+ "拿铁": {
+  "e": "latte"
+ },
+ "区": {
+  "e": "area"
+ },
+ "叫作": {
+  "e": "called"
+ },
+ "创意园区": {
+  "e": "creative park"
+ },
+ "竟然": {
+  "e": "surprisingly"
+ },
+ "蜥蜴": {
+  "e": "lizard",
+  "p": "xīyì"
+ },
+ "一只": {
+  "e": "one (animal)"
+ },
+ "怪怪的": {
+  "e": "weird"
+ },
+ "声音": {
+  "e": "sound"
+ },
+ "不懂": {
+  "e": "not sure"
+ },
+ "蚱蜢": {
+  "e": "grasshopper",
+  "p": "zhàměng"
+ },
+ "逛完": {
+  "e": "done browsing"
+ },
+ "几件": {
+  "e": "a few (items)"
+ },
+ "景点": {
+  "e": "sight; attraction"
+ },
+ "按摩": {
+  "e": "massage"
+ },
+ "肩膀": {
+  "e": "shoulders"
+ },
+ "酸": {
+  "e": "sore"
+ },
+ "连续": {
+  "e": "in a row"
+ },
+ "两天": {
+  "e": "two days"
+ },
+ "等不及": {
+  "e": "can't wait"
+ },
+ "打算": {
+  "e": "to plan"
+ },
+ "楼下": {
+  "e": "downstairs"
+ },
+ "中餐厅": {
+  "e": "Chinese restaurant"
+ },
+ "用餐": {
+  "e": "to dine"
+ },
+ "菜单": {
+  "e": "menu"
+ },
+ "店员": {
+  "e": "staff"
+ },
+ "粤菜": {
+  "e": "Cantonese food"
+ },
+ "好想吃": {
+  "e": "really want to eat"
+ },
+ "龙虾": {
+  "e": "lobster"
+ },
+ "乳鸽": {
+  "e": "squab",
+  "p": "rǔgē"
+ },
+ "外酥里嫩": {
+  "e": "crispy outside, tender inside"
+ },
+ "试试看": {
+  "e": "let's try"
+ },
+ "虾球": {
+  "e": "shrimp balls"
+ },
+ "聊两句": {
+  "e": "to chat a bit"
+ },
+ "半年前": {
+  "e": "half a year ago"
+ },
+ "节奏": {
+  "e": "pace"
+ },
+ "爱做的事": {
+  "e": "what you love doing"
+ },
+ "聊天": {
+  "e": "to chat"
+ },
+ "随时": {
+  "e": "anytime"
+ },
+ "内心深处": {
+  "e": "deep in my heart"
+ },
+ "真正": {
+  "e": "truly"
+ },
+ "当朋友": {
+  "e": "to be friends",
+  "p": "dāng péngyou"
+ },
+ "听起来": {
+  "e": "sounds"
+ },
+ "表达": {
+  "e": "to express"
+ },
+ "总之": {
+  "e": "anyway"
+ },
+ "勇敢": {
+  "e": "brave"
+ },
+ "独立": {
+  "e": "independent"
+ },
+ "很常去": {
+  "e": "go often"
+ },
+ "很远": {
+  "e": "far"
+ },
+ "短短的": {
+  "e": "short"
+ },
+ "放松": {
+  "e": "to relax"
+ },
+ "叽喳婆": {
+  "e": "chatterbox",
+  "p": "jīzhā pó"
+ },
+ "唠叨完毕": {
+  "e": "done rambling"
+ },
+ "泡馍": {
+  "e": "paomo (bread soup)",
+  "p": "pàomó"
+ },
+ "店家": {
+  "e": "shops"
+ },
+ "上网": {
+  "e": "online"
+ },
+ "搜": {
+  "e": "to search"
+ },
+ "死面饼": {
+  "e": "unleavened flatbread"
+ },
+ "一种": {
+  "e": "a kind of"
+ },
+ "掰": {
+  "e": "to break (by hand)",
+  "p": "bāi"
+ },
+ "捏": {
+  "e": "to pinch"
+ },
+ "捏成": {
+  "e": "to pinch into"
+ },
+ "碎块": {
+  "e": "small pieces"
+ },
+ "黄豆": {
+  "e": "soybean"
+ },
+ "大小": {
+  "e": "size"
+ },
+ "拿过去": {
+  "e": "to take over"
+ },
+ "替你": {
+  "e": "for you"
+ },
+ "掰法": {
+  "e": "way of breaking"
+ },
+ "折一半": {
+  "e": "to fold in half"
+ },
+ "有味道": {
+  "e": "more flavorful"
+ },
+ "懒惰": {
+  "e": "lazy"
+ },
+ "机器": {
+  "e": "machine"
+ },
+ "切好": {
+  "e": "pre-cut"
+ },
+ "弄": {
+  "e": "to do"
+ },
+ "面粉糕": {
+  "e": "flour cake"
+ },
+ "硬": {
+  "e": "hard"
+ },
+ "这样久": {
+  "e": "so long"
+ },
+ "不到一半": {
+  "e": "not even half"
+ },
+ "考验": {
+  "e": "to test"
+ },
+ "耐心": {
+  "e": "patience"
+ },
+ "一边": {
+  "e": "while"
+ },
+ "追剧": {
+  "e": "to binge a show"
+ },
+ "太大了": {
+  "e": "too big"
+ },
+ "更小一点": {
+  "e": "a bit smaller"
+ },
+ "累不累": {
+  "e": "tired?"
+ },
+ "还行": {
+  "e": "it's OK"
+ },
+ "看剧": {
+  "e": "to watch a show"
+ },
+ "摆了": {
+  "e": "spent (=掰了)"
+ },
+ "十多分钟": {
+  "e": "over ten minutes"
+ },
+ "掰好了": {
+  "e": "done breaking"
+ },
+ "打几分": {
+  "e": "what score"
+ },
+ "越来越多": {
+  "e": "more and more"
+ },
+ "门口": {
+  "e": "doorway"
+ },
+ "等到": {
+  "e": "to wait until"
+ },
+ "很饿": {
+  "e": "very hungry"
+ },
+ "排了": {
+  "e": "lined up"
+ },
+ "又要": {
+  "e": "also have to"
+ },
+ "多一个": {
+  "e": "another"
+ },
+ "白色": {
+  "e": "white"
+ },
+ "很会": {
+  "e": "good at"
+ },
+ "甜蒜": {
+  "e": "sweet garlic"
+ },
+ "冬粉": {
+  "e": "glass noodles"
+ },
+ "路人": {
+  "e": "passer-by"
+ },
+ "美女": {
+  "e": "miss; pretty lady"
+ },
+ "乱七八糟": {
+  "e": "a mess"
+ },
+ "炒": {
+  "e": "to stir-fry"
+ },
+ "锅气": {
+  "e": "wok hei (smoky flavor)"
+ },
+ "面包碎": {
+  "e": "bread crumbs"
+ },
+ "浸": {
+  "e": "to soak"
+ },
+ "厚实": {
+  "e": "dense"
+ },
+ "放上去": {
+  "e": "put on"
+ },
+ "散掉": {
+  "e": "to fall apart"
+ },
+ "咸口": {
+  "e": "savory"
+ },
+ "微辣": {
+  "e": "mildly spicy"
+ },
+ "麻麻的": {
+  "e": "numbing"
+ },
+ "香": {
+  "e": "fragrant; tasty"
+ },
+ "饭点": {
+  "e": "mealtime"
+ },
+ "顾客": {
+  "e": "customers"
+ },
+ "一直来": {
+  "e": "keep coming"
+ },
+ "肚子": {
+  "e": "stomach"
+ },
+ "最后一天": {
+  "e": "last day"
+ },
+ "安排": {
+  "e": "to schedule"
+ },
+ "行程": {
+  "e": "itinerary"
+ },
+ "幸好": {
+  "e": "luckily"
+ },
+ "小木屋": {
+  "e": "little wooden cabin"
+ },
+ "小贵": {
+  "e": "a bit pricey"
+ },
+ "马币": {
+  "e": "ringgit"
+ },
+ "拍照": {
+  "e": "to take photos"
+ },
+ "好看": {
+  "e": "nice-looking"
+ },
+ "突然间": {
+  "e": "suddenly"
+ },
+ "下起了": {
+  "e": "started (to rain)"
+ },
+ "毛毛雨": {
+  "e": "drizzle"
+ },
+ "红墙": {
+  "e": "red walls"
+ },
+ "寺庙": {
+  "e": "temples"
+ },
+ "没有办法": {
+  "e": "no way"
+ },
+ "天气": {
+  "e": "weather"
+ },
+ "变好": {
+  "e": "to improve"
+ },
+ "顺其自然": {
+  "e": "to go with the flow"
+ },
+ "好喝": {
+  "e": "tasty (drink)"
+ },
+ "蛋糕": {
+  "e": "cake"
+ },
+ "特意": {
+  "e": "specially"
+ },
+ "看戏": {
+  "e": "to watch a show"
+ },
+ "吃的": {
+  "e": "food"
+ },
+ "按摩完毕": {
+  "e": "done with the massage"
+ },
+ "体验感": {
+  "e": "experience"
+ },
+ "不错": {
+  "e": "pretty good"
+ },
+ "房间": {
+  "e": "room"
+ },
+ "太阳": {
+  "e": "sun"
+ },
+ "永宁门": {
+  "e": "Yongning Gate",
+  "p": "Yǒngníng Mén"
+ },
+ "墙": {
+  "e": "wall"
+ },
+ "简约": {
+  "e": "minimalist"
+ },
+ "这道墙": {
+  "e": "this wall"
+ },
+ "葫芦鸡": {
+  "e": "gourd-shaped chicken",
+  "p": "húlu jī"
+ },
+ "陕西": {
+  "e": "Shaanxi",
+  "p": "Shǎnxī"
+ },
+ "传统名菜": {
+  "e": "famous traditional dish"
+ },
+ "整只鸡": {
+  "e": "whole chicken"
+ },
+ "炸": {
+  "e": "to deep-fry",
+  "p": "zhá"
+ },
+ "形": {
+  "e": "shape"
+ },
+ "葫芦": {
+  "e": "gourd",
+  "p": "húlu"
+ },
+ "蒸熟": {
+  "e": "to steam through"
+ },
+ "孜然粉": {
+  "e": "cumin powder"
+ },
+ "辣椒粉": {
+  "e": "chili powder"
+ },
+ "鸡胸肉": {
+  "e": "chicken breast"
+ },
+ "嫩": {
+  "e": "tender"
+ },
+ "撕开": {
+  "e": "to tear apart"
+ },
+ "镜头": {
+  "e": "camera; lens"
+ },
+ "主食": {
+  "e": "staple dish"
+ },
+ "钟楼": {
+  "e": "Bell Tower"
+ },
+ "天空": {
+  "e": "sky"
+ },
+ "不用担心": {
+  "e": "no need to worry"
+ },
+ "就算": {
+  "e": "even if"
+ },
+ "美美的": {
+  "e": "beautiful"
+ },
+ "旅游景点": {
+  "e": "tourist spots"
+ },
+ "摄影师": {
+  "e": "photographer"
+ },
+ "揾食": {
+  "e": "to make a living (Cantonese)",
+  "p": "wěn shí"
+ },
+ "导": {
+  "e": "to send (files)"
+ },
+ "一位": {
+  "e": "one (person)"
+ },
+ "小黄鸭": {
+  "e": "Little Yellow Duck (name)"
+ },
+ "拍立得": {
+  "e": "Polaroid",
+  "p": "pāilìdé"
+ },
+ "做一个总结": {
+  "e": "to sum up"
+ },
+ "总结": {
+  "e": "summary"
+ },
+ "不怎么给力": {
+  "e": "not very cooperative"
+ },
+ "给力": {
+  "e": "awesome; helpful",
+  "p": "gěilì"
+ },
+ "推荐大家": {
+  "e": "recommend to you"
+ },
+ "第一个": {
+  "e": "first"
+ },
+ "莫名": {
+  "e": "inexplicable"
+ },
+ "亲切感": {
+  "e": "sense of familiarity"
+ },
+ "马洪小炒泡馍": {
+  "e": "Mahong Stir-fried Paomo (shop)",
+  "p": "Mǎhóng xiǎochǎo pàomó"
+ },
+ "面饼": {
+  "e": "flatbread"
+ },
+ "小小粒": {
+  "e": "tiny pieces"
+ },
+ "帮你": {
+  "e": "for you"
+ },
+ "文艺": {
+  "e": "artsy"
+ },
+ "印象深刻": {
+  "e": "memorable"
+ },
+ "附近": {
+  "e": "nearby"
+ },
+ "步行": {
+  "e": "to walk"
+ },
+ "美食篇": {
+  "e": "food section"
+ },
+ "裤带面": {
+  "e": "belt noodles",
+  "p": "kùdài miàn"
+ },
+ "裤带": {
+  "e": "belt"
+ },
+ "又长又厚": {
+  "e": "long and thick",
+  "p": "yòu cháng yòu hòu"
+ },
+ "合我的胃口": {
+  "e": "suits my taste"
+ },
+ "胃口": {
+  "e": "appetite"
+ },
+ "圆满": {
+  "e": "fulfilling"
+ },
+ "攒": {
+  "e": "to collect",
+  "p": "zǎn"
+ },
+ "感恩": {
+  "e": "grateful"
+ },
+ "幸福": {
+  "e": "happy; blessed"
+ },
+ "搭飞机": {
+  "e": "to take a plane"
+ },
+ "期待": {
+  "e": "to look forward to"
+ },
+ "揭晓": {
+  "e": "to reveal"
+ },
+ "西安之旅": {
+  "e": "Xi'an trip"
+ },
+ "晚安": {
+  "e": "good night"
+ },
+ "来的话": {
+  "e": "if (you) come"
+ },
+ "超": {
+  "e": "super"
+ },
+ "包": {
+  "e": "bun; dumpling"
+ },
+ "一半": {
+  "e": "half"
+ },
+ "排": {
+  "e": "to line up"
+ },
+ "话": {
+  "e": "words; (if)"
+ },
+ "茶": {
+  "e": "tea"
+ },
+ "块": {
+  "e": "(ringgit/yuan)"
+ },
+ "完": {
+  "e": "to finish"
+ },
+ "几": {
+  "e": "a few"
+ },
+ "就好像": {
+  "e": "just like"
+ },
+ "还没有": {
+  "e": "haven't yet"
+ },
+ "猜猜": {
+  "e": "guess"
+ },
+ "第一家": {
+  "e": "the first place"
+ },
+ "一家": {
+  "e": "one (shop)"
+ }
+}

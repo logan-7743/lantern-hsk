@@ -1,0 +1,1978 @@
+{
+ "蔚萱": {
+  "e": "Weixuan (host's name)",
+  "p": "Wèixuān"
+ },
+ "范范": {
+  "e": "Fanfan (host's name)",
+  "p": "Fànfan"
+ },
+ "智菲": {
+  "e": "Zhifei (a colleague)",
+  "p": "Zhìfēi"
+ },
+ "王总": {
+  "e": "Mr. Wang (the boss)",
+  "p": "Wáng zǒng"
+ },
+ "威海": {
+  "e": "Weihai (city)",
+  "p": "Wēihǎi"
+ },
+ "点半": {
+  "e": "half past"
+ },
+ "点": {
+  "e": "o'clock; a bit"
+ },
+ "半": {
+  "e": "half"
+ },
+ "醒": {
+  "e": "to wake up"
+ },
+ "早": {
+  "e": "early"
+ },
+ "早的": {
+  "e": "early"
+ },
+ "比较": {
+  "e": "fairly"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "学生": {
+  "e": "student"
+ },
+ "正在": {
+  "e": "in the middle of"
+ },
+ "播客": {
+  "e": "podcast"
+ },
+ "要": {
+  "e": "to want; to need to"
+ },
+ "跟": {
+  "e": "with; to"
+ },
+ "早晨": {
+  "e": "morning"
+ },
+ "课": {
+  "e": "class"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "分钟": {
+  "e": "minute(s)"
+ },
+ "十分钟": {
+  "e": "ten minutes"
+ },
+ "起床": {
+  "e": "to get up"
+ },
+ "然后": {
+  "e": "then"
+ },
+ "和": {
+  "e": "and; with"
+ },
+ "见面": {
+  "e": "to meet"
+ },
+ "挣": {
+  "e": "to earn"
+ },
+ "多少": {
+  "e": "how much"
+ },
+ "钱": {
+  "e": "money"
+ },
+ "没有": {
+  "e": "not have; not as"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "有些": {
+  "e": "some"
+ },
+ "表面上": {
+  "e": "on the surface"
+ },
+ "之间": {
+  "e": "between"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "一旦": {
+  "e": "once"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "竞争": {
+  "e": "competition"
+ },
+ "马上": {
+  "e": "immediately"
+ },
+ "不好": {
+  "e": "bad"
+ },
+ "大家好": {
+  "e": "hi everyone"
+ },
+ "欢迎来到": {
+  "e": "welcome to"
+ },
+ "今天": {
+  "e": "today"
+ },
+ "聊一聊": {
+  "e": "to chat about"
+ },
+ "聊": {
+  "e": "to chat"
+ },
+ "中国": {
+  "e": "China"
+ },
+ "上班": {
+  "e": "to work (at a job)"
+ },
+ "文化": {
+  "e": "culture"
+ },
+ "听起来": {
+  "e": "sounds"
+ },
+ "有意思": {
+  "e": "interesting"
+ },
+ "上过班": {
+  "e": "have worked"
+ },
+ "真的": {
+  "e": "really"
+ },
+ "而且": {
+  "e": "and also"
+ },
+ "工作": {
+  "e": "work; to work"
+ },
+ "很长时间": {
+  "e": "a long time"
+ },
+ "努力": {
+  "e": "hard-working"
+ },
+ "在哪": {
+  "e": "where"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "大学": {
+  "e": "university"
+ },
+ "从": {
+  "e": "from"
+ },
+ "国外": {
+  "e": "abroad"
+ },
+ "回国": {
+  "e": "to return to China"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "国际教育学院": {
+  "e": "school of international education"
+ },
+ "教学": {
+  "e": "teaching"
+ },
+ "副主任": {
+  "e": "deputy director"
+ },
+ "中文老师": {
+  "e": "Chinese teacher"
+ },
+ "所以": {
+  "e": "so"
+ },
+ "两份": {
+  "e": "two (jobs)"
+ },
+ "另外": {
+  "e": "another"
+ },
+ "行政": {
+  "e": "administration"
+ },
+ "非常": {
+  "e": "very"
+ },
+ "忙": {
+  "e": "busy"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "差不多": {
+  "e": "about; almost"
+ },
+ "几个": {
+  "e": "how many; a few"
+ },
+ "小时": {
+  "e": "hour"
+ },
+ "反正": {
+  "e": "anyway"
+ },
+ "开始": {
+  "e": "to start"
+ },
+ "早上": {
+  "e": "morning"
+ },
+ "第一节课": {
+  "e": "first class"
+ },
+ "下午": {
+  "e": "afternoon"
+ },
+ "最后": {
+  "e": "last"
+ },
+ "一节课": {
+  "e": "a class"
+ },
+ "一天": {
+  "e": "a day"
+ },
+ "八节课": {
+  "e": "eight classes"
+ },
+ "下课": {
+  "e": "after class"
+ },
+ "以后": {
+  "e": "after"
+ },
+ "别的": {
+  "e": "other"
+ },
+ "一些": {
+  "e": "some"
+ },
+ "或者": {
+  "e": "or"
+ },
+ "活动": {
+  "e": "activities"
+ },
+ "一般": {
+  "e": "usually"
+ },
+ "下半夜": {
+  "e": "after midnight"
+ },
+ "一两点": {
+  "e": "one or two o'clock"
+ },
+ "凌晨": {
+  "e": "early morning (small hours)"
+ },
+ "才": {
+  "e": "only then"
+ },
+ "睡觉": {
+  "e": "to sleep"
+ },
+ "好忙": {
+  "e": "so busy"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "怎么说呢": {
+  "e": "how to put it"
+ },
+ "也是": {
+  "e": "also"
+ },
+ "中文": {
+  "e": "Chinese"
+ },
+ "还是": {
+  "e": "still; after all"
+ },
+ "挺": {
+  "e": "quite"
+ },
+ "大学里边": {
+  "e": "at the university"
+ },
+ "教": {
+  "e": "to teach"
+ },
+ "留学生": {
+  "e": "international students"
+ },
+ "一直": {
+  "e": "all along"
+ },
+ "除了": {
+  "e": "apart from"
+ },
+ "以外": {
+  "e": "besides"
+ },
+ "比如说": {
+  "e": "for example"
+ },
+ "为": {
+  "e": "for"
+ },
+ "举办": {
+  "e": "to hold (an event)"
+ },
+ "篮球比赛": {
+  "e": "basketball game"
+ },
+ "春游": {
+  "e": "spring outing"
+ },
+ "秋游": {
+  "e": "autumn outing"
+ },
+ "春节联欢晚会": {
+  "e": "Spring Festival Gala"
+ },
+ "组织": {
+  "e": "to organize"
+ },
+ "晚会": {
+  "e": "evening party"
+ },
+ "唱": {
+  "e": "to sing"
+ },
+ "歌": {
+  "e": "song"
+ },
+ "跳": {
+  "e": "to dance"
+ },
+ "那种": {
+  "e": "that kind of"
+ },
+ "舞蹈": {
+  "e": "dance"
+ },
+ "需要": {
+  "e": "to need"
+ },
+ "老师": {
+  "e": "teacher"
+ },
+ "排练": {
+  "e": "to rehearse"
+ },
+ "三四个": {
+  "e": "three or four"
+ },
+ "好多": {
+  "e": "lots of"
+ },
+ "事情": {
+  "e": "things"
+ },
+ "以为": {
+  "e": "to (wrongly) think"
+ },
+ "当老师": {
+  "e": "to be a teacher"
+ },
+ "上课": {
+  "e": "to teach / have class"
+ },
+ "可是": {
+  "e": "but"
+ },
+ "其他": {
+  "e": "other"
+ },
+ "只是": {
+  "e": "only"
+ },
+ "简单": {
+  "e": "simple"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "负责": {
+  "e": "to be in charge of"
+ },
+ "部门": {
+  "e": "department"
+ },
+ "所有": {
+  "e": "all"
+ },
+ "明白了": {
+  "e": "got it"
+ },
+ "明白": {
+  "e": "I see; to understand"
+ },
+ "小": {
+  "e": "small"
+ },
+ "城市": {
+  "e": "city"
+ },
+ "都": {
+  "e": "all; both"
+ },
+ "工作过": {
+  "e": "have worked"
+ },
+ "怎么样": {
+  "e": "how was it"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "第一个": {
+  "e": "first"
+ },
+ "非洲": {
+  "e": "Africa"
+ },
+ "回来": {
+  "e": "to come back"
+ },
+ "想": {
+  "e": "to think; to want"
+ },
+ "老公": {
+  "e": "husband"
+ },
+ "那个时候": {
+  "e": "at that time"
+ },
+ "男朋友": {
+  "e": "boyfriend"
+ },
+ "方便": {
+  "e": "convenient"
+ },
+ "外卖": {
+  "e": "takeout"
+ },
+ "叫": {
+  "e": "to order; to call"
+ },
+ "出去玩": {
+  "e": "to go out"
+ },
+ "找": {
+  "e": "to look for"
+ },
+ "它": {
+  "e": "it"
+ },
+ "旋流器": {
+  "e": "hydrocyclone"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "听过": {
+  "e": "have heard"
+ },
+ "词": {
+  "e": "word"
+ },
+ "长": {
+  "e": "to look like; grow",
+  "p": "zhǎng"
+ },
+ "样子": {
+  "e": "appearance"
+ },
+ "后期": {
+  "e": "in post-production"
+ },
+ "配图": {
+  "e": "to add images"
+ },
+ "作用": {
+  "e": "function"
+ },
+ "矿": {
+  "e": "ore; mine"
+ },
+ "渣子": {
+  "e": "residue; sludge"
+ },
+ "进去": {
+  "e": "to go in"
+ },
+ "分开": {
+  "e": "to separate"
+ },
+ "离心力": {
+  "e": "centrifugal force"
+ },
+ "让": {
+  "e": "to let; make"
+ },
+ "转": {
+  "e": "to spin",
+  "p": "zhuàn"
+ },
+ "重": {
+  "e": "heavy"
+ },
+ "块": {
+  "e": "chunk"
+ },
+ "下面": {
+  "e": "bottom"
+ },
+ "走": {
+  "e": "to go; to leave"
+ },
+ "上面": {
+  "e": "top"
+ },
+ "另一个": {
+  "e": "another"
+ },
+ "专业": {
+  "e": "professional; major"
+ },
+ "好厉害": {
+  "e": "so impressive"
+ },
+ "会": {
+  "e": "can; to know how"
+ },
+ "不懂": {
+  "e": "don't understand"
+ },
+ "培训": {
+  "e": "training"
+ },
+ "用在": {
+  "e": "to be used in"
+ },
+ "选矿场": {
+  "e": "ore-processing plant"
+ },
+ "选矿厂": {
+  "e": "ore-processing plant"
+ },
+ "金矿": {
+  "e": "gold mine"
+ },
+ "用到": {
+  "e": "to use"
+ },
+ "分离": {
+  "e": "separation"
+ },
+ "设备": {
+  "e": "equipment"
+ },
+ "部分": {
+  "e": "part"
+ },
+ "花": {
+  "e": "to spend"
+ },
+ "美元": {
+  "e": "US dollars"
+ },
+ "一美元": {
+  "e": "one dollar"
+ },
+ "当时": {
+  "e": "at the time"
+ },
+ "那你想嘛": {
+  "e": "so just imagine"
+ },
+ "什么都": {
+  "e": "anything at all"
+ },
+ "刚开始": {
+  "e": "at first"
+ },
+ "想一下": {
+  "e": "imagine"
+ },
+ "土": {
+  "e": "dirt"
+ },
+ "泥": {
+  "e": "mud"
+ },
+ "天呐": {
+  "e": "oh my god"
+ },
+ "以前": {
+  "e": "before"
+ },
+ "矿的公司": {
+  "e": "mining company"
+ },
+ "对吧": {
+  "e": "right?"
+ },
+ "是的": {
+  "e": "yes"
+ },
+ "想到": {
+  "e": "to imagine"
+ },
+ "矿场": {
+  "e": "mine site"
+ },
+ "工厂": {
+  "e": "factory"
+ },
+ "生产": {
+  "e": "to produce"
+ },
+ "出来": {
+  "e": "out"
+ },
+ "待": {
+  "e": "to stay",
+  "p": "dāi"
+ },
+ "一个月": {
+  "e": "a month"
+ },
+ "工人": {
+  "e": "workers"
+ },
+ "不容易": {
+  "e": "not easy"
+ },
+ "辛苦": {
+  "e": "hard; tough"
+ },
+ "中午": {
+  "e": "noon"
+ },
+ "中国人": {
+  "e": "Chinese people"
+ },
+ "睡午觉": {
+  "e": "to nap"
+ },
+ "对不对": {
+  "e": "right?"
+ },
+ "地方": {
+  "e": "place"
+ },
+ "靠着": {
+  "e": "leaning against"
+ },
+ "好辛苦": {
+  "e": "so tough"
+ },
+ "热": {
+  "e": "hot"
+ },
+ "门": {
+  "e": "door"
+ },
+ "空调": {
+  "e": "air conditioning"
+ },
+ "风扇": {
+  "e": "fan"
+ },
+ "睡不着": {
+  "e": "can't sleep"
+ },
+ "安静": {
+  "e": "quiet"
+ },
+ "才能": {
+  "e": "only then can"
+ },
+ "睡着": {
+  "e": "to fall asleep"
+ },
+ "我也是": {
+  "e": "me too"
+ },
+ "每个人": {
+  "e": "everyone"
+ },
+ "女生": {
+  "e": "woman; girl"
+ },
+ "技术": {
+  "e": "technical"
+ },
+ "有关系": {
+  "e": "be related"
+ },
+ "带": {
+  "e": "to lead; to train",
+  "p": "dài"
+ },
+ "师傅": {
+  "e": "master; mentor"
+ },
+ "实习": {
+  "e": "to intern"
+ },
+ "学习": {
+  "e": "to learn"
+ },
+ "本来": {
+  "e": "originally"
+ },
+ "教给": {
+  "e": "to teach"
+ },
+ "最简单": {
+  "e": "simplest"
+ },
+ "不会是": {
+  "e": "surely not"
+ },
+ "工人们": {
+  "e": "workers"
+ },
+ "发": {
+  "e": "to hand out"
+ },
+ "盒饭": {
+  "e": "boxed lunch"
+ },
+ "放": {
+  "e": "to put"
+ },
+ "自己": {
+  "e": "ourselves"
+ },
+ "拿": {
+  "e": "to take"
+ },
+ "动作": {
+  "e": "motion; gesture"
+ },
+ "笨": {
+  "e": "stupid"
+ },
+ "拧螺丝": {
+  "e": "to tighten screws"
+ },
+ "拧": {
+  "e": "to twist"
+ },
+ "螺丝": {
+  "e": "screw"
+ },
+ "不太": {
+  "e": "not very"
+ },
+ "无聊": {
+  "e": "boring"
+ },
+ "那段时间": {
+  "e": "that period"
+ },
+ "这么大": {
+  "e": "this big"
+ },
+ "机器": {
+  "e": "machine"
+ },
+ "机器人": {
+  "e": "robot"
+ },
+ "过程": {
+  "e": "process"
+ },
+ "很难": {
+  "e": "very hard"
+ },
+ "多久": {
+  "e": "how long"
+ },
+ "大概": {
+  "e": "roughly"
+ },
+ "终于": {
+  "e": "finally"
+ },
+ "有一天": {
+  "e": "one day"
+ },
+ "同事": {
+  "e": "coworker"
+ },
+ "太好了": {
+  "e": "great"
+ },
+ "客户": {
+  "e": "client"
+ },
+ "哥伦比亚": {
+  "e": "Colombia"
+ },
+ "开会": {
+  "e": "to have a meeting"
+ },
+ "回": {
+  "e": "to go back to"
+ },
+ "办公室": {
+  "e": "office"
+ },
+ "离开": {
+  "e": "to leave"
+ },
+ "不用": {
+  "e": "no need"
+ },
+ "再": {
+  "e": "again; then"
+ },
+ "开车": {
+  "e": "to drive"
+ },
+ "带我回": {
+  "e": "took me back to"
+ },
+ "离": {
+  "e": "from (distance)"
+ },
+ "近": {
+  "e": "close"
+ },
+ "走路": {
+  "e": "to walk"
+ },
+ "远": {
+  "e": "far"
+ },
+ "路": {
+  "e": "road; way"
+ },
+ "大门": {
+  "e": "main gate"
+ },
+ "车间": {
+  "e": "workshop"
+ },
+ "那挺远的": {
+  "e": "that's pretty far"
+ },
+ "回归": {
+  "e": "to return"
+ },
+ "正常": {
+  "e": "normal"
+ },
+ "生活": {
+  "e": "life"
+ },
+ "外贸": {
+  "e": "foreign trade"
+ },
+ "翻译": {
+  "e": "translation"
+ },
+ "一年": {
+  "e": "a year"
+ },
+ "不一样": {
+  "e": "different"
+ },
+ "外国人": {
+  "e": "foreigners"
+ },
+ "线上": {
+  "e": "online"
+ },
+ "大部分": {
+  "e": "most"
+ },
+ "像": {
+  "e": "like"
+ },
+ "销售员": {
+  "e": "salesperson"
+ },
+ "助理": {
+  "e": "assistant"
+ },
+ "西班牙语": {
+  "e": "Spanish"
+ },
+ "英语": {
+  "e": "English"
+ },
+ "要求": {
+  "e": "requirements"
+ },
+ "聊天": {
+  "e": "chat"
+ },
+ "内容": {
+  "e": "content"
+ },
+ "发给": {
+  "e": "to send to"
+ },
+ "这边": {
+  "e": "my end"
+ },
+ "订单": {
+  "e": "order"
+ },
+ "包括": {
+  "e": "to include"
+ },
+ "配合": {
+  "e": "to coordinate with"
+ },
+ "加上": {
+  "e": "plus"
+ },
+ "聪明": {
+  "e": "clever"
+ },
+ "说得很对": {
+  "e": "you're right"
+ },
+ "问题": {
+  "e": "problem"
+ },
+ "出现": {
+  "e": "to arise"
+ },
+ "对接": {
+  "e": "to connect; coordinate"
+ },
+ "南美洲": {
+  "e": "South America"
+ },
+ "时差": {
+  "e": "time difference"
+ },
+ "随时": {
+  "e": "any time"
+ },
+ "打电话": {
+  "e": "to phone"
+ },
+ "接电话": {
+  "e": "to answer the phone"
+ },
+ "经常": {
+  "e": "often"
+ },
+ "半夜": {
+  "e": "middle of the night"
+ },
+ "着急": {
+  "e": "anxious; urgent"
+ },
+ "喂": {
+  "e": "hello? (on phone)"
+ },
+ "怎么怎么": {
+  "e": "so-and-so"
+ },
+ "困": {
+  "e": "sleepy"
+ },
+ "说完": {
+  "e": "finished saying"
+ },
+ "一份": {
+  "e": "a (copy)"
+ },
+ "半个小时": {
+  "e": "half an hour"
+ },
+ "好讨厌": {
+  "e": "so annoying"
+ },
+ "晚上": {
+  "e": "night"
+ },
+ "不行": {
+  "e": "no way"
+ },
+ "满意": {
+  "e": "satisfied"
+ },
+ "效率": {
+  "e": "efficiency"
+ },
+ "签合同": {
+  "e": "to sign a contract"
+ },
+ "错": {
+  "e": "fault"
+ },
+ "突然": {
+  "e": "suddenly"
+ },
+ "压力": {
+  "e": "pressure"
+ },
+ "好大": {
+  "e": "so big"
+ },
+ "打死": {
+  "e": "to beat to death"
+ },
+ "像你这样": {
+  "e": "like you"
+ },
+ "默默的": {
+  "e": "silently"
+ },
+ "生气": {
+  "e": "angry"
+ },
+ "又": {
+  "e": "yet; again"
+ },
+ "状态": {
+  "e": "state"
+ },
+ "有的时候": {
+  "e": "sometimes"
+ },
+ "国家": {
+  "e": "country"
+ },
+ "印度": {
+  "e": "India"
+ },
+ "伊朗": {
+  "e": "Iran"
+ },
+ "澳大利亚": {
+  "e": "Australia"
+ },
+ "工具": {
+  "e": "tool"
+ },
+ "害怕": {
+  "e": "scared"
+ },
+ "好像": {
+  "e": "as if"
+ },
+ "接到": {
+  "e": "to receive (a call)"
+ },
+ "感觉": {
+  "e": "feeling"
+ },
+ "有可能": {
+  "e": "possibly"
+ },
+ "不认识": {
+  "e": "unknown"
+ },
+ "电话": {
+  "e": "phone call"
+ },
+ "一定要": {
+  "e": "must"
+ },
+ "每次": {
+  "e": "every time"
+ },
+ "听到": {
+  "e": "to hear"
+ },
+ "手机": {
+  "e": "phone"
+ },
+ "响": {
+  "e": "to ring"
+ },
+ "紧张": {
+  "e": "nervous"
+ },
+ "找我": {
+  "e": "look for me"
+ },
+ "白天": {
+  "e": "daytime"
+ },
+ "还好": {
+  "e": "not too bad"
+ },
+ "怕": {
+  "e": "to fear"
+ },
+ "干": {
+  "e": "to do (a job)"
+ },
+ "辞职": {
+  "e": "to quit"
+ },
+ "不想干了": {
+  "e": "don't want to do it anymore"
+ },
+ "正好": {
+  "e": "just then"
+ },
+ "过年": {
+  "e": "Chinese New Year"
+ },
+ "领导": {
+  "e": "boss; leader"
+ },
+ "当然": {
+  "e": "of course"
+ },
+ "告诉": {
+  "e": "to tell"
+ },
+ "太累": {
+  "e": "too tiring"
+ },
+ "没关系": {
+  "e": "it's fine"
+ },
+ "英语区": {
+  "e": "English region"
+ },
+ "西语区": {
+  "e": "Spanish region"
+ },
+ "小一点": {
+  "e": "a bit smaller"
+ },
+ "更多": {
+  "e": "more"
+ },
+ "奖金": {
+  "e": "bonus"
+ },
+ "想了想": {
+  "e": "thought it over"
+ },
+ "考虑": {
+  "e": "to consider"
+ },
+ "过完年": {
+  "e": "after New Year"
+ },
+ "最大": {
+  "e": "biggest"
+ },
+ "总是": {
+  "e": "always"
+ },
+ "生病": {
+  "e": "to get sick"
+ },
+ "原因": {
+  "e": "reason"
+ },
+ "发烧": {
+  "e": "to have a fever"
+ },
+ "肚子疼": {
+  "e": "stomachache"
+ },
+ "身体": {
+  "e": "body; health"
+ },
+ "特别": {
+  "e": "especially"
+ },
+ "弱": {
+  "e": "weak"
+ },
+ "吹": {
+  "e": "to blow"
+ },
+ "风": {
+  "e": "wind"
+ },
+ "头疼": {
+  "e": "headache"
+ },
+ "做出": {
+  "e": "to make (a choice)"
+ },
+ "正确": {
+  "e": "correct"
+ },
+ "选择": {
+  "e": "choice; to choose"
+ },
+ "国内": {
+  "e": "in China"
+ },
+ "发消息": {
+  "e": "to message"
+ },
+ "不好意思": {
+  "e": "sorry"
+ },
+ "交接": {
+  "e": "handover"
+ },
+ "新": {
+  "e": "new"
+ },
+ "不好听": {
+  "e": "unpleasant"
+ },
+ "加": {
+  "e": "to add; raise"
+ },
+ "对你这么好": {
+  "e": "so good to you"
+ },
+ "安慰": {
+  "e": "to comfort"
+ },
+ "谈话": {
+  "e": "to have a talk"
+ },
+ "居然": {
+  "e": "actually (surprisingly)"
+ },
+ "不给我面子": {
+  "e": "disrespect me (\"give no face\")"
+ },
+ "面子": {
+  "e": "face; dignity"
+ },
+ "伤害": {
+  "e": "to hurt"
+ },
+ "尊重": {
+  "e": "to respect"
+ },
+ "发生": {
+  "e": "to happen"
+ },
+ "群": {
+  "e": "group chat"
+ },
+ "群里面": {
+  "e": "in the group"
+ },
+ "祝": {
+  "e": "to wish"
+ },
+ "事业": {
+  "e": "career"
+ },
+ "越来越好": {
+  "e": "better and better"
+ },
+ "踢出": {
+  "e": "to kick out"
+ },
+ "小气": {
+  "e": "petty"
+ },
+ "大度": {
+  "e": "magnanimous"
+ },
+ "大方": {
+  "e": "generous"
+ },
+ "加工资": {
+  "e": "to give a raise"
+ },
+ "你还想怎么样": {
+  "e": "what more do you want"
+ },
+ "经历": {
+  "e": "experience"
+ },
+ "可以": {
+  "e": "can; OK"
+ },
+ "不可以": {
+  "e": "cannot"
+ },
+ "这种": {
+  "e": "this kind of"
+ },
+ "突然之间": {
+  "e": "suddenly"
+ },
+ "焦虑": {
+  "e": "anxious"
+ },
+ "最重要": {
+  "e": "most important"
+ },
+ "为了": {
+  "e": "in order to"
+ },
+ "赚钱": {
+  "e": "to make money"
+ },
+ "牺牲": {
+  "e": "to sacrifice"
+ },
+ "健康": {
+  "e": "health"
+ },
+ "很多人": {
+  "e": "many people"
+ },
+ "最喜欢": {
+  "e": "favorite"
+ },
+ "工资": {
+  "e": "salary"
+ },
+ "待遇": {
+  "e": "benefits"
+ },
+ "幸运": {
+  "e": "lucky"
+ },
+ "上学": {
+  "e": "at school"
+ },
+ "学": {
+  "e": "to study"
+ },
+ "对外汉语": {
+  "e": "teaching Chinese as a foreign language"
+ },
+ "汉语国际教育": {
+  "e": "International Chinese Education"
+ },
+ "第一份": {
+  "e": "first (job)"
+ },
+ "孔子学院": {
+  "e": "Confucius Institute"
+ },
+ "线下": {
+  "e": "offline; in person"
+ },
+ "一共": {
+  "e": "in total"
+ },
+ "七年": {
+  "e": "seven years"
+ },
+ "变": {
+  "e": "to change"
+ },
+ "带来": {
+  "e": "to bring"
+ },
+ "成就感": {
+  "e": "sense of achievement"
+ },
+ "安全感": {
+  "e": "sense of security"
+ },
+ "交到": {
+  "e": "to make (friends)"
+ },
+ "各个": {
+  "e": "various"
+ },
+ "在一起": {
+  "e": "together"
+ },
+ "别人": {
+  "e": "others"
+ },
+ "家人": {
+  "e": "family"
+ },
+ "世界上": {
+  "e": "in the world"
+ },
+ "父母": {
+  "e": "parents"
+ },
+ "嫉妒": {
+  "e": "to envy"
+ },
+ "过得": {
+  "e": "to live (one's life)"
+ },
+ "感到": {
+  "e": "to feel"
+ },
+ "高兴": {
+  "e": "happy"
+ },
+ "不一定": {
+  "e": "not necessarily"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "多么": {
+  "e": "how (very)"
+ },
+ "成为": {
+  "e": "to become"
+ },
+ "这一段时间": {
+  "e": "during this period"
+ },
+ "利益": {
+  "e": "interests; stakes"
+ },
+ "做朋友": {
+  "e": "to be friends"
+ },
+ "慢慢的": {
+  "e": "gradually"
+ },
+ "不再": {
+  "e": "no longer"
+ },
+ "联系": {
+  "e": "contact; to keep in touch"
+ },
+ "微信": {
+  "e": "WeChat"
+ },
+ "照片": {
+  "e": "photos"
+ },
+ "什么的": {
+  "e": "and so on"
+ },
+ "有的人": {
+  "e": "some people"
+ },
+ "点一个赞": {
+  "e": "to give a like"
+ },
+ "很少": {
+  "e": "rarely"
+ },
+ "除非": {
+  "e": "unless"
+ },
+ "关系": {
+  "e": "relationship"
+ },
+ "读博士": {
+  "e": "to do a PhD"
+ },
+ "调研": {
+  "e": "research"
+ },
+ "之类的": {
+  "e": "and the like"
+ },
+ "采访": {
+  "e": "to interview"
+ },
+ "素材": {
+  "e": "material"
+ },
+ "有用": {
+  "e": "useful"
+ },
+ "交": {
+  "e": "to make (friends)"
+ },
+ "不在": {
+  "e": "no longer at"
+ },
+ "有一次": {
+  "e": "once"
+ },
+ "好久不见": {
+  "e": "long time no see"
+ },
+ "嗯": {
+  "e": "mm"
+ },
+ "女孩子": {
+  "e": "girl"
+ },
+ "一起": {
+  "e": "together"
+ },
+ "吃饭": {
+  "e": "to eat"
+ },
+ "周末": {
+  "e": "weekend"
+ },
+ "逛街": {
+  "e": "to go shopping"
+ },
+ "最近": {
+  "e": "lately"
+ },
+ "话题": {
+  "e": "topic"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "没有然后了": {
+  "e": "and that was it"
+ },
+ "一声": {
+  "e": "(a sound)"
+ },
+ "太多": {
+  "e": "too much"
+ },
+ "太少": {
+  "e": "too little"
+ },
+ "下次": {
+  "e": "next time"
+ },
+ "高": {
+  "e": "high"
+ },
+ "少一点": {
+  "e": "a bit less"
+ },
+ "普通": {
+  "e": "ordinary"
+ },
+ "可怜": {
+  "e": "pitiful"
+ },
+ "虽然": {
+  "e": "although"
+ },
+ "回消息": {
+  "e": "to reply"
+ },
+ "感觉出来": {
+  "e": "to sense"
+ },
+ "复杂": {
+  "e": "complicated"
+ },
+ "人际关系": {
+  "e": "interpersonal relationships"
+ },
+ "做好": {
+  "e": "to do well"
+ },
+ "照顾": {
+  "e": "to take care of"
+ },
+ "变得": {
+  "e": "to become"
+ },
+ "更好": {
+  "e": "better"
+ },
+ "相比": {
+  "e": "compared with"
+ },
+ "完全": {
+  "e": "completely"
+ },
+ "快乐": {
+  "e": "happy"
+ },
+ "安全": {
+  "e": "safe"
+ },
+ "就像": {
+  "e": "just like"
+ },
+ "不管": {
+  "e": "doesn't care about"
+ },
+ "可不可以": {
+  "e": "could you"
+ },
+ "永远": {
+  "e": "always"
+ },
+ "没问题": {
+  "e": "no problem"
+ },
+ "背锅": {
+  "e": "to take the blame (slang)"
+ },
+ "承认": {
+  "e": "to admit"
+ },
+ "情况": {
+  "e": "situation"
+ },
+ "走到一起": {
+  "e": "to come together"
+ },
+ "遇到": {
+  "e": "to encounter"
+ },
+ "期末考试": {
+  "e": "final exam"
+ },
+ "院长": {
+  "e": "dean"
+ },
+ "教室": {
+  "e": "classroom"
+ },
+ "巡考": {
+  "e": "to inspect exams"
+ },
+ "考试": {
+  "e": "exam"
+ },
+ "信息": {
+  "e": "message"
+ },
+ "范老师": {
+  "e": "Ms. Fan",
+  "p": "Fàn lǎoshī"
+ },
+ "班级": {
+  "e": "class"
+ },
+ "听力": {
+  "e": "listening"
+ },
+ "播放": {
+  "e": "to play (audio)"
+ },
+ "而是": {
+  "e": "but rather"
+ },
+ "读": {
+  "e": "to read aloud"
+ },
+ "肯定": {
+  "e": "definitely"
+ },
+ "想着": {
+  "e": "thinking"
+ },
+ "细节": {
+  "e": "details"
+ },
+ "审核": {
+  "e": "to check; review"
+ },
+ "道歉": {
+  "e": "to apologize"
+ },
+ "提前": {
+  "e": "in advance"
+ },
+ "处理好": {
+  "e": "to handle properly"
+ },
+ "认真": {
+  "e": "carefully"
+ },
+ "考完试": {
+  "e": "after the exam"
+ },
+ "推责任": {
+  "e": "to shift responsibility"
+ },
+ "推卸责任": {
+  "e": "to shirk responsibility"
+ },
+ "承担": {
+  "e": "to take on"
+ },
+ "责任": {
+  "e": "responsibility"
+ },
+ "只要": {
+  "e": "as long as"
+ },
+ "不在乎": {
+  "e": "doesn't care"
+ },
+ "推给": {
+  "e": "to push onto"
+ },
+ "团队": {
+  "e": "team"
+ },
+ "可怕": {
+  "e": "terrifying"
+ },
+ "吐槽": {
+  "e": "to complain about; roast"
+ },
+ "感情关系": {
+  "e": "romantic relationships"
+ },
+ "职场": {
+  "e": "workplace"
+ },
+ "冠军": {
+  "e": "champion"
+ },
+ "二十年": {
+  "e": "twenty years"
+ },
+ "充满": {
+  "e": "full of"
+ },
+ "精力": {
+  "e": "energy"
+ },
+ "同样": {
+  "e": "the same"
+ },
+ "自由": {
+  "e": "free"
+ },
+ "睡醒": {
+  "e": "to wake up"
+ },
+ "赶紧": {
+  "e": "quickly"
+ },
+ "洗脸": {
+  "e": "to wash one's face"
+ },
+ "刷牙": {
+  "e": "to brush teeth"
+ },
+ "吃一点东西": {
+  "e": "eat a little something"
+ },
+ "对我来说": {
+  "e": "for me"
+ },
+ "对不起": {
+  "e": "sorry"
+ },
+ "淡定": {
+  "e": "calm; unfazed"
+ },
+ "担心": {
+  "e": "to worry"
+ },
+ "网络": {
+  "e": "internet"
+ },
+ "电": {
+  "e": "electricity"
+ },
+ "出什么问题": {
+  "e": "something goes wrong"
+ },
+ "打开": {
+  "e": "to turn on"
+ },
+ "电脑": {
+  "e": "computer"
+ },
+ "做好准备": {
+  "e": "to get ready"
+ },
+ "上个厕所": {
+  "e": "go to the bathroom"
+ },
+ "喝一点水": {
+  "e": "drink some water"
+ },
+ "踏实": {
+  "e": "at ease"
+ },
+ "心里": {
+  "e": "inside; at heart"
+ },
+ "前一天": {
+  "e": "the day before"
+ },
+ "第二天": {
+  "e": "the next day"
+ },
+ "准备好": {
+  "e": "to prepare"
+ },
+ "睡不够": {
+  "e": "not enough sleep"
+ },
+ "太困": {
+  "e": "too sleepy"
+ },
+ "多睡": {
+  "e": "sleep more"
+ },
+ "完美": {
+  "e": "perfect"
+ },
+ "在家": {
+  "e": "at home"
+ },
+ "理想": {
+  "e": "ideal"
+ },
+ "解决不了": {
+  "e": "can't solve"
+ },
+ "一辈子": {
+  "e": "a lifetime"
+ },
+ "不要担心": {
+  "e": "don't worry"
+ },
+ "不然呢": {
+  "e": "what else?"
+ },
+ "就行": {
+  "e": "that's fine"
+ },
+ "女人": {
+  "e": "women"
+ },
+ "上": {
+  "e": "to have (class); on"
+ },
+ "上过": {
+  "e": "have done (a job)"
+ },
+ "人": {
+  "e": "person"
+ },
+ "到": {
+  "e": "until; to"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "帮": {
+  "e": "to help"
+ },
+ "水": {
+  "e": "water"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "这样": {
+  "e": "like this; this way"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "第二个": {
+  "e": "second"
+ },
+ "一下": {
+  "e": "(do) a bit"
+ },
+ "难": {
+  "e": "difficult"
+ },
+ "个月": {
+  "e": "months"
+ },
+ "接": {
+  "e": "to answer (a call)"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "睡不着觉": {
+  "e": "can't fall asleep"
+ },
+ "年": {
+  "e": "year(s)"
+ },
+ "比": {
+  "e": "than"
+ },
+ "学校": {
+  "e": "school"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "已经": {
+  "e": "already"
+ },
+ "加油": {
+  "e": "let's go! keep it up"
+ },
+ "比如": {
+  "e": "for example"
+ },
+ "一定": {
+  "e": "surely"
+ },
+ "当": {
+  "e": "to be; to serve as"
+ },
+ "很多": {
+  "e": "a lot of"
+ },
+ "不能": {
+  "e": "can't"
+ },
+ "一种": {
+  "e": "a kind of"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "有个": {
+  "e": "there's a"
+ },
+ "但": {
+  "e": "but"
+ },
+ "这样子": {
+  "e": "like this"
+ },
+ "觉": {
+  "e": "sleep",
+  "p": "jiào"
+ }
+}

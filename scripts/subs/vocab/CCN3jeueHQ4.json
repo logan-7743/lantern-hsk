@@ -1,0 +1,901 @@
+{
+ "为了": {
+  "e": "in order to"
+ },
+ "不用": {
+  "e": "no need to"
+ },
+ "拿": {
+  "e": "to take; to pick up"
+ },
+ "外卖": {
+  "e": "takeout delivery"
+ },
+ "外卖柜": {
+  "e": "takeout locker"
+ },
+ "外卖员": {
+  "e": "delivery rider"
+ },
+ "柜": {
+  "e": "cabinet; locker"
+ },
+ "柜子": {
+  "e": "cabinet; locker"
+ },
+ "柜门": {
+  "e": "locker door"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "中午": {
+  "e": "noon"
+ },
+ "点外卖": {
+  "e": "to order takeout"
+ },
+ "但": {
+  "e": "but"
+ },
+ "园区": {
+  "e": "business park; campus"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "门口": {
+  "e": "doorway; entrance"
+ },
+ "小推车": {
+  "e": "small cart"
+ },
+ "推车": {
+  "e": "cart"
+ },
+ "到": {
+  "e": "to arrive; to; until"
+ },
+ "饭点": {
+  "e": "mealtime"
+ },
+ "饭点儿": {
+  "e": "mealtime",
+  "p": "fàndiǎnr"
+ },
+ "找": {
+  "e": "to look for"
+ },
+ "像": {
+  "e": "like; to resemble"
+ },
+ "抽盲盒": {
+  "e": "to open a blind box (pure luck)"
+ },
+ "盲盒": {
+  "e": "blind box"
+ },
+ "要是": {
+  "e": "if"
+ },
+ "冷饭": {
+  "e": "cold food"
+ },
+ "所有": {
+  "e": "all"
+ },
+ "问题": {
+  "e": "problem; question"
+ },
+ "工作室": {
+  "e": "studio"
+ },
+ "终极": {
+  "e": "ultimate"
+ },
+ "透明": {
+  "e": "transparent"
+ },
+ "屏幕": {
+  "e": "screen"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "白天": {
+  "e": "daytime"
+ },
+ "拉": {
+  "e": "(slang) lame; to pull"
+ },
+ "有点拉": {
+  "e": "(slang) kind of lame"
+ },
+ "输入": {
+  "e": "to enter; to input"
+ },
+ "手机尾号": {
+  "e": "last digits of phone number"
+ },
+ "尾号": {
+  "e": "last digits (of a number)"
+ },
+ "对应": {
+  "e": "corresponding"
+ },
+ "不一样": {
+  "e": "different"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "当": {
+  "e": "to be; to act as",
+  "p": "dāng"
+ },
+ "放进去": {
+  "e": "to put in"
+ },
+ "出门": {
+  "e": "to go out"
+ },
+ "在里面": {
+  "e": "inside"
+ },
+ "拿到": {
+  "e": "to get; to receive"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "拆": {
+  "e": "to take apart; to remove"
+ },
+ "一扇门": {
+  "e": "a door"
+ },
+ "扇": {
+  "e": "(measure word for doors)"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "嵌": {
+  "e": "to embed; to inlay"
+ },
+ "门框": {
+  "e": "door frame"
+ },
+ "前后": {
+  "e": "front and back"
+ },
+ "两扇门": {
+  "e": "two doors"
+ },
+ "贯通": {
+  "e": "connected through"
+ },
+ "结构": {
+  "e": "structure"
+ },
+ "普通": {
+  "e": "ordinary"
+ },
+ "制热": {
+  "e": "to heat"
+ },
+ "制冷": {
+  "e": "to cool"
+ },
+ "装": {
+  "e": "to install; to fit"
+ },
+ "半导体": {
+  "e": "semiconductor"
+ },
+ "制冷片": {
+  "e": "cooling plate"
+ },
+ "正向": {
+  "e": "forward (direction)"
+ },
+ "反向": {
+  "e": "reverse (direction)"
+ },
+ "通电": {
+  "e": "to switch on power"
+ },
+ "加热": {
+  "e": "to heat"
+ },
+ "控制": {
+  "e": "to control"
+ },
+ "弹": {
+  "e": "to pop up"
+ },
+ "弹通知": {
+  "e": "to pop up a notification"
+ },
+ "通知": {
+  "e": "notification"
+ },
+ "点进去": {
+  "e": "to tap into"
+ },
+ "一键": {
+  "e": "one-tap"
+ },
+ "设置": {
+  "e": "to set; settings"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "就算": {
+  "e": "even if"
+ },
+ "开完会": {
+  "e": "after the meeting ends"
+ },
+ "取": {
+  "e": "to collect; to fetch"
+ },
+ "奶茶": {
+  "e": "milk tea"
+ },
+ "拿出来": {
+  "e": "to take out"
+ },
+ "冰冰的": {
+  "e": "icy cold"
+ },
+ "格子": {
+  "e": "compartment; grid cell"
+ },
+ "弹开": {
+  "e": "to pop open"
+ },
+ "随机": {
+  "e": "random"
+ },
+ "根据": {
+  "e": "according to"
+ },
+ "身高": {
+  "e": "height (of a person)"
+ },
+ "合适": {
+  "e": "suitable"
+ },
+ "有些时候": {
+  "e": "sometimes"
+ },
+ "有些": {
+  "e": "some"
+ },
+ "时候": {
+  "e": "time; moment"
+ },
+ "实在": {
+  "e": "really; truly"
+ },
+ "实在是": {
+  "e": "really; truly"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "自动": {
+  "e": "automatic"
+ },
+ "机械臂": {
+  "e": "robotic arm"
+ },
+ "稳稳地": {
+  "e": "steadily",
+  "p": "wěnwěn de"
+ },
+ "接住": {
+  "e": "to catch"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "送餐": {
+  "e": "to deliver meals"
+ },
+ "机器人": {
+  "e": "robot"
+ },
+ "带着": {
+  "e": "carrying; with"
+ },
+ "工伤": {
+  "e": "work injury"
+ },
+ "换成": {
+  "e": "to swap for"
+ },
+ "扫地机器人": {
+  "e": "robot vacuum"
+ },
+ "扫地": {
+  "e": "to sweep the floor"
+ },
+ "获得": {
+  "e": "to obtain; to get"
+ },
+ "全自动": {
+  "e": "fully automatic"
+ },
+ "系统": {
+  "e": "system"
+ },
+ "吃上": {
+  "e": "to get to eat"
+ },
+ "热热的": {
+  "e": "nice and hot"
+ },
+ "总是": {
+  "e": "always"
+ },
+ "感觉": {
+  "e": "to feel; feeling"
+ },
+ "套": {
+  "e": "set (measure word)"
+ },
+ "缺": {
+  "e": "to lack"
+ },
+ "缺了点什么": {
+  "e": "something's missing"
+ },
+ "能不能": {
+  "e": "can (we/you) or not"
+ },
+ "帮助": {
+  "e": "to help"
+ },
+ "旁边": {
+  "e": "next to"
+ },
+ "茶水台": {
+  "e": "drinks stand"
+ },
+ "一次性": {
+  "e": "disposable"
+ },
+ "纸杯": {
+  "e": "paper cup"
+ },
+ "零食": {
+  "e": "snacks"
+ },
+ "小零食": {
+  "e": "snacks"
+ },
+ "夏日": {
+  "e": "summer day"
+ },
+ "骑手": {
+  "e": "(delivery) rider"
+ },
+ "补给": {
+  "e": "supplies"
+ },
+ "送完餐": {
+  "e": "finish delivering"
+ },
+ "播放": {
+  "e": "to play (media)"
+ },
+ "动画": {
+  "e": "animation"
+ },
+ "表示": {
+  "e": "to express"
+ },
+ "感谢": {
+  "e": "thanks; to thank"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "赶": {
+  "e": "to be in a hurry"
+ },
+ "关门": {
+  "e": "to close the door"
+ },
+ "送下一单": {
+  "e": "deliver the next order"
+ },
+ "下一单": {
+  "e": "next order"
+ },
+ "电机": {
+  "e": "electric motor"
+ },
+ "关上": {
+  "e": "to shut"
+ },
+ "师傅": {
+  "e": "master; (polite address for workers)"
+ },
+ "师傅们": {
+  "e": "masters (polite: workers)"
+ },
+ "找不到": {
+  "e": "can't find"
+ },
+ "路": {
+  "e": "road; way"
+ },
+ "喂": {
+  "e": "hello (on phone)",
+  "p": "wéi"
+ },
+ "在哪": {
+  "e": "where"
+ },
+ "哪": {
+  "e": "which; where"
+ },
+ "等一下": {
+  "e": "wait a moment"
+ },
+ "屋顶": {
+  "e": "roof"
+ },
+ "气球人": {
+  "e": "inflatable tube man"
+ },
+ "遥控": {
+  "e": "remote control"
+ },
+ "升起": {
+  "e": "to rise"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "找见": {
+  "e": "to find (dialect)"
+ },
+ "正经": {
+  "e": "legitimate; proper"
+ },
+ "单位": {
+  "e": "work unit; organization"
+ },
+ "最后": {
+  "e": "finally; lastly"
+ },
+ "说过": {
+  "e": "have said"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "休息": {
+  "e": "to rest"
+ },
+ "对面": {
+  "e": "opposite"
+ },
+ "一排": {
+  "e": "a row"
+ },
+ "排": {
+  "e": "row; to line up"
+ },
+ "椅子": {
+  "e": "chair"
+ },
+ "按钮": {
+  "e": "button"
+ },
+ "按下": {
+  "e": "to press"
+ },
+ "按": {
+  "e": "to press"
+ },
+ "表演": {
+  "e": "to perform"
+ },
+ "换到": {
+  "e": "to switch to"
+ },
+ "石头": {
+  "e": "Roborock (brand; lit. \"stone\")"
+ },
+ "三线结构光": {
+  "e": "tri-line structured light"
+ },
+ "摄像头": {
+  "e": "camera"
+ },
+ "精准": {
+  "e": "precise"
+ },
+ "识别": {
+  "e": "to recognize"
+ },
+ "避障": {
+  "e": "obstacle avoidance"
+ },
+ "可升降": {
+  "e": "adjustable-height"
+ },
+ "升降": {
+  "e": "to raise and lower"
+ },
+ "底盘": {
+  "e": "chassis"
+ },
+ "轮足": {
+  "e": "wheel-legs"
+ },
+ "加持": {
+  "e": "boost; backing"
+ },
+ "面对": {
+  "e": "to face"
+ },
+ "地形": {
+  "e": "terrain"
+ },
+ "如履平地": {
+  "e": "as if on flat ground"
+ },
+ "多维": {
+  "e": "multi-dimensional"
+ },
+ "减震": {
+  "e": "shock absorption"
+ },
+ "算法": {
+  "e": "algorithm"
+ },
+ "汤汤水水": {
+  "e": "soups and liquids"
+ },
+ "稳当": {
+  "e": "steady; stable"
+ },
+ "拥有": {
+  "e": "to have; to own"
+ },
+ "超强": {
+  "e": "super strong"
+ },
+ "吸力": {
+  "e": "suction"
+ },
+ "整机": {
+  "e": "whole machine"
+ },
+ "缠绕": {
+  "e": "tangling"
+ },
+ "恒湿": {
+  "e": "constant humidity"
+ },
+ "加压": {
+  "e": "pressurized"
+ },
+ "热拖": {
+  "e": "hot-water mopping"
+ },
+ "扫拖": {
+  "e": "sweep and mop"
+ },
+ "超干净": {
+  "e": "super clean"
+ },
+ "干净": {
+  "e": "clean"
+ },
+ "全能": {
+  "e": "all-in-one"
+ },
+ "基站": {
+  "e": "base station"
+ },
+ "热水": {
+  "e": "hot water"
+ },
+ "洗布": {
+  "e": "to wash the mop cloth"
+ },
+ "热风": {
+  "e": "hot air"
+ },
+ "烘干": {
+  "e": "to dry"
+ },
+ "超薄": {
+  "e": "ultra-thin"
+ },
+ "机身": {
+  "e": "body (of a device)"
+ },
+ "轻松": {
+  "e": "easily; relaxed"
+ },
+ "穿梭": {
+  "e": "to shuttle through"
+ },
+ "低矮": {
+  "e": "low"
+ },
+ "空间": {
+  "e": "space"
+ },
+ "实现": {
+  "e": "to achieve"
+ },
+ "指哪打哪": {
+  "e": "goes wherever you point"
+ },
+ "同事们": {
+  "e": "colleagues"
+ },
+ "每": {
+  "e": "each; every"
+ },
+ "每个": {
+  "e": "each; every"
+ },
+ "上": {
+  "e": "on; up; above"
+ },
+ "后": {
+  "e": "after; behind"
+ },
+ "进": {
+  "e": "to enter; into"
+ },
+ "外": {
+  "e": "outside"
+ },
+ "工作": {
+  "e": "work; to work"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "机器人们": {
+  "e": "the robots"
+ },
+ "点": {
+  "e": "a bit; to order; o'clock"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "配合": {
+  "e": "to work with; combined with"
+ },
+ "下": {
+  "e": "under; down; next"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "扫地机器人们": {
+  "e": "the robot vacuums"
+ },
+ "好看": {
+  "e": "good-looking; nice"
+ },
+ "很多": {
+  "e": "many; a lot"
+ },
+ "没有": {
+  "e": "not have; there isn't"
+ },
+ "还是": {
+  "e": "still; or"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "但是": {
+  "e": "but; however"
+ },
+ "找到": {
+  "e": "to find"
+ },
+ "配": {
+  "e": "to go with"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "加": {
+  "e": "to add"
+ },
+ "时": {
+  "e": "when; time"
+ },
+ "两": {
+  "e": "two"
+ },
+ "三": {
+  "e": "three"
+ },
+ "帮": {
+  "e": "to help"
+ },
+ "一样": {
+  "e": "the same; like"
+ },
+ "片": {
+  "e": "slice"
+ },
+ "根": {
+  "e": "(measure word: long things)"
+ },
+ "布": {
+  "e": "cloth; fabric"
+ },
+ "不是": {
+  "e": "no; isn't"
+ },
+ "动": {
+  "e": "to move"
+ },
+ "手": {
+  "e": "hand"
+ },
+ "高": {
+  "e": "high; tall"
+ },
+ "总": {
+  "e": "total; overall"
+ },
+ "中": {
+  "e": "in; middle"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "完": {
+  "e": "to finish; done"
+ },
+ "有点": {
+  "e": "a bit; somewhat"
+ },
+ "可": {
+  "e": "but"
+ },
+ "打": {
+  "e": "to buy (soup etc.); to hit"
+ },
+ "口": {
+  "e": "mouthful; mouth"
+ },
+ "汤水": {
+  "e": "soup"
+ },
+ "薄": {
+  "e": "thin",
+  "p": "báo"
+ },
+ "空": {
+  "e": "empty; hollow",
+  "p": "kōng"
+ },
+ "不能": {
+  "e": "cannot"
+ },
+ "面": {
+  "e": "noodles; flour"
+ },
+ "成了": {
+  "e": "became"
+ },
+ "卖": {
+  "e": "to sell"
+ },
+ "到了": {
+  "e": "arrived at"
+ },
+ "算": {
+  "e": "to count as"
+ },
+ "干": {
+  "e": "dry"
+ },
+ "非": {
+  "e": "must insist on"
+ },
+ "人们": {
+  "e": "people"
+ },
+ "要": {
+  "e": "to want; should"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "区": {
+  "e": "area; district"
+ },
+ "热": {
+  "e": "hot"
+ },
+ "线": {
+  "e": "line"
+ },
+ "出来": {
+  "e": "to come out"
+ },
+ "半": {
+  "e": "half"
+ },
+ "顶": {
+  "e": "to press against"
+ },
+ "盘": {
+  "e": "plate"
+ },
+ "平": {
+  "e": "flat"
+ },
+ "格": {
+  "e": "compartment"
+ },
+ "杯": {
+  "e": "cup"
+ },
+ "超": {
+  "e": "super"
+ },
+ "开": {
+  "e": "to open"
+ },
+ "同": {
+  "e": "same"
+ },
+ "台": {
+  "e": "(measure word: machines)"
+ },
+ "水": {
+  "e": "water"
+ },
+ "事": {
+  "e": "thing; matter"
+ },
+ "光": {
+  "e": "just; only"
+ },
+ "常": {
+  "e": "often"
+ },
+ "指": {
+  "e": "to refer to"
+ },
+ "为": {
+  "e": "for"
+ },
+ "得": {
+  "e": "must; have to",
+  "p": "děi"
+ },
+ "地": {
+  "e": "(adverb particle: -ly)",
+  "p": "de"
+ }
+}

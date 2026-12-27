@@ -1,0 +1,719 @@
+{
+ "为了": {
+  "e": "in order to",
+  "p": "wèile"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "不倒": {
+  "e": "to not empty (the trash)"
+ },
+ "倒垃圾": {
+  "e": "to take out the trash",
+  "p": "dào lājī"
+ },
+ "倒掉": {
+  "e": "to dump out",
+  "p": "dàodiào"
+ },
+ "垃圾": {
+  "e": "trash; rubbish"
+ },
+ "垃圾桶": {
+  "e": "trash can"
+ },
+ "狂奔": {
+  "e": "to run wildly"
+ },
+ "工作室": {
+  "e": "studio"
+ },
+ "乱": {
+  "e": "messy"
+ },
+ "桌子上": {
+  "e": "on the table"
+ },
+ "桌子": {
+  "e": "table"
+ },
+ "地上": {
+  "e": "on the floor"
+ },
+ "总是": {
+  "e": "always"
+ },
+ "满": {
+  "e": "full"
+ },
+ "一开始": {
+  "e": "at first"
+ },
+ "以为": {
+  "e": "to (wrongly) think"
+ },
+ "桶": {
+  "e": "bin; bucket"
+ },
+ "数量": {
+  "e": "number; quantity"
+ },
+ "不够": {
+  "e": "not enough"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "买": {
+  "e": "to buy"
+ },
+ "更多": {
+  "e": "more"
+ },
+ "但": {
+  "e": "but"
+ },
+ "没想到": {
+  "e": "unexpectedly"
+ },
+ "还是": {
+  "e": "still"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "扔": {
+  "e": "to throw"
+ },
+ "扔垃圾": {
+  "e": "to throw trash"
+ },
+ "后": {
+  "e": "after"
+ },
+ "可以": {
+  "e": "can"
+ },
+ "接住": {
+  "e": "to catch"
+ },
+ "自己": {
+  "e": "by itself"
+ },
+ "自动": {
+  "e": "automatically"
+ },
+ "是不是": {
+  "e": "isn't it?"
+ },
+ "解决": {
+  "e": "to solve"
+ },
+ "问题": {
+  "e": "problem"
+ },
+ "想": {
+  "e": "to want"
+ },
+ "主要": {
+  "e": "main(ly)"
+ },
+ "两点": {
+  "e": "two points"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "会": {
+  "e": "will; would"
+ },
+ "落到": {
+  "e": "to land on"
+ },
+ "哪": {
+  "e": "where"
+ },
+ "快速地": {
+  "e": "quickly"
+ },
+ "快速": {
+  "e": "fast"
+ },
+ "跑到": {
+  "e": "to run to"
+ },
+ "那": {
+  "e": "there"
+ },
+ "第二点": {
+  "e": "the second point"
+ },
+ "比较": {
+  "e": "fairly; relatively"
+ },
+ "简单": {
+  "e": "simple"
+ },
+ "底下": {
+  "e": "underneath"
+ },
+ "加": {
+  "e": "to add"
+ },
+ "三个": {
+  "e": "three"
+ },
+ "舵轮": {
+  "e": "steering wheel; swerve wheel"
+ },
+ "移动": {
+  "e": "to move"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "真是": {
+  "e": "really"
+ },
+ "好身手": {
+  "e": "good moves; skilled"
+ },
+ "年前": {
+  "e": "years ago"
+ },
+ "有": {
+  "e": "there was"
+ },
+ "类似": {
+  "e": "similar"
+ },
+ "项目": {
+  "e": "project"
+ },
+ "当时": {
+  "e": "at that time"
+ },
+ "方案": {
+  "e": "solution; plan"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "墙上": {
+  "e": "on the wall"
+ },
+ "相机": {
+  "e": "camera"
+ },
+ "检测": {
+  "e": "to detect"
+ },
+ "位置": {
+  "e": "position"
+ },
+ "但如果": {
+  "e": "but if"
+ },
+ "放在": {
+  "e": "to put in"
+ },
+ "环境": {
+  "e": "environment"
+ },
+ "就只能": {
+  "e": "can only"
+ },
+ "一定": {
+  "e": "certain"
+ },
+ "范围": {
+  "e": "range"
+ },
+ "使用": {
+  "e": "to use"
+ },
+ "放在了": {
+  "e": "put on"
+ },
+ "这样": {
+  "e": "this way"
+ },
+ "想去": {
+  "e": "to want to go"
+ },
+ "哪都": {
+  "e": "anywhere"
+ },
+ "针对": {
+  "e": "aimed at"
+ },
+ "常见": {
+  "e": "common"
+ },
+ "训练": {
+  "e": "to train"
+ },
+ "识别": {
+  "e": "recognition"
+ },
+ "模型": {
+  "e": "model"
+ },
+ "当": {
+  "e": "when"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "训练过": {
+  "e": "trained"
+ },
+ "经过": {
+  "e": "to pass by"
+ },
+ "就会": {
+  "e": "will then"
+ },
+ "工程师": {
+  "e": "engineer"
+ },
+ "反复": {
+  "e": "repeatedly"
+ },
+ "调试": {
+  "e": "debugging; tuning"
+ },
+ "终于": {
+  "e": "finally"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "进了": {
+  "e": "it's in!"
+ },
+ "基础": {
+  "e": "basic"
+ },
+ "功能": {
+  "e": "function"
+ },
+ "解决了": {
+  "e": "solved"
+ },
+ "特种": {
+  "e": "special-purpose"
+ },
+ "装上": {
+  "e": "to attach"
+ },
+ "手": {
+  "e": "hand"
+ },
+ "擦地": {
+  "e": "to mop the floor"
+ },
+ "或者": {
+  "e": "or"
+ },
+ "跟": {
+  "e": "with"
+ },
+ "玩": {
+  "e": "to play"
+ },
+ "石头剪刀布": {
+  "e": "rock-paper-scissors"
+ },
+ "感受": {
+  "e": "to feel"
+ },
+ "无敌": {
+  "e": "invincible"
+ },
+ "寂寞": {
+  "e": "lonely"
+ },
+ "无敌的寂寞": {
+  "e": "the loneliness of being unbeatable"
+ },
+ "而": {
+  "e": "and; while"
+ },
+ "盖子": {
+  "e": "lid"
+ },
+ "行不行": {
+  "e": "can you do it or not?"
+ },
+ "菜": {
+  "e": "bad at it (slang)"
+ },
+ "就多练": {
+  "e": "then practice more"
+ },
+ "菜就多练": {
+  "e": "if you're bad, practice more (meme)"
+ },
+ "说垃圾话": {
+  "e": "to trash-talk"
+ },
+ "能": {
+  "e": "can"
+ },
+ "扔进": {
+  "e": "to throw in"
+ },
+ "磕一个": {
+  "e": "kowtow to you (joke)",
+  "p": "kē yí ge"
+ },
+ "傻儿子": {
+  "e": "silly son (mock insult)"
+ },
+ "最后": {
+  "e": "finally"
+ },
+ "终结": {
+  "e": "terminator; to end"
+ },
+ "搭载": {
+  "e": "to be equipped with"
+ },
+ "软弹": {
+  "e": "foam dart"
+ },
+ "发射器": {
+  "e": "launcher"
+ },
+ "乱扔垃圾": {
+  "e": "to litter"
+ },
+ "遥控": {
+  "e": "to remote-control"
+ },
+ "伸张正义": {
+  "e": "to uphold justice"
+ },
+ "换成": {
+  "e": "to swap for"
+ },
+ "激光笔": {
+  "e": "laser pointer"
+ },
+ "还": {
+  "e": "also"
+ },
+ "逗猫": {
+  "e": "to tease the cat"
+ },
+ "连上": {
+  "e": "to connect to"
+ },
+ "同一个": {
+  "e": "the same"
+ },
+ "带出去": {
+  "e": "to take out"
+ },
+ "逛街": {
+  "e": "to go shopping; stroll"
+ },
+ "没电": {
+  "e": "out of battery"
+ },
+ "怎么办": {
+  "e": "what to do"
+ },
+ "好饿": {
+  "e": "so hungry"
+ },
+ "旋转": {
+  "e": "rotating"
+ },
+ "停桶场": {
+  "e": "bin parking lot"
+ },
+ "磁性": {
+  "e": "magnetic"
+ },
+ "触点": {
+  "e": "contact point"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "一个一个": {
+  "e": "one by one"
+ },
+ "排队": {
+  "e": "to line up"
+ },
+ "吸上去": {
+  "e": "to stick on (magnetically)"
+ },
+ "充电": {
+  "e": "to charge"
+ },
+ "大家": {
+  "e": "everyone"
+ },
+ "自动倒垃圾": {
+  "e": "to auto-empty the trash"
+ },
+ "铁臂": {
+  "e": "iron arm"
+ },
+ "大垃圾桶": {
+  "e": "big trash can"
+ },
+ "只要": {
+  "e": "as long as"
+ },
+ "小垃圾桶": {
+  "e": "little trash can"
+ },
+ "走过去": {
+  "e": "to walk over"
+ },
+ "开个玩笑": {
+  "e": "just kidding"
+ },
+ "其实": {
+  "e": "actually"
+ },
+ "热熔": {
+  "e": "heat-sealing"
+ },
+ "又": {
+  "e": "also; again"
+ },
+ "一套": {
+  "e": "a set of"
+ },
+ "无限": {
+  "e": "infinite"
+ },
+ "换袋": {
+  "e": "bag-changing"
+ },
+ "结构": {
+  "e": "mechanism; structure"
+ },
+ "前": {
+  "e": "in front of"
+ },
+ "大桶": {
+  "e": "big bin"
+ },
+ "伸出": {
+  "e": "to stretch out"
+ },
+ "夹爪": {
+  "e": "gripper claw"
+ },
+ "提起来": {
+  "e": "to lift up"
+ },
+ "桶口": {
+  "e": "bin opening"
+ },
+ "这时": {
+  "e": "at this point"
+ },
+ "热熔丝": {
+  "e": "heat-sealing wire"
+ },
+ "收紧": {
+  "e": "to tighten"
+ },
+ "通电": {
+  "e": "to switch on power"
+ },
+ "装着": {
+  "e": "holding; filled with"
+ },
+ "部分": {
+  "e": "part"
+ },
+ "熔断": {
+  "e": "to melt off"
+ },
+ "掉进": {
+  "e": "to fall into"
+ },
+ "新的": {
+  "e": "new"
+ },
+ "袋子": {
+  "e": "bag"
+ },
+ "则": {
+  "e": "meanwhile; then"
+ },
+ "装回": {
+  "e": "to put back"
+ },
+ "原来": {
+  "e": "original"
+ },
+ "可是": {
+  "e": "but"
+ },
+ "该": {
+  "e": "should"
+ },
+ "找到": {
+  "e": "to find"
+ },
+ "小桶": {
+  "e": "small bin"
+ },
+ "看到这里": {
+  "e": "having watched this far"
+ },
+ "有没有": {
+  "e": "have you or not"
+ },
+ "发现": {
+  "e": "to notice"
+ },
+ "地板": {
+  "e": "floor"
+ },
+ "有些": {
+  "e": "somewhat"
+ },
+ "奇怪": {
+  "e": "strange"
+ },
+ "谁家": {
+  "e": "whose home; who"
+ },
+ "黑": {
+  "e": "black"
+ },
+ "中间": {
+  "e": "middle"
+ },
+ "这条": {
+  "e": "this (strip)"
+ },
+ "棱": {
+  "e": "ridge",
+  "p": "léng"
+ },
+ "又是": {
+  "e": "then is"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "等": {
+  "e": "when; wait until"
+ },
+ "办公室": {
+  "e": "office"
+ },
+ "人都走了": {
+  "e": "everyone's gone"
+ },
+ "灯": {
+  "e": "light"
+ },
+ "关掉": {
+  "e": "to turn off"
+ },
+ "画面": {
+  "e": "scene; picture"
+ },
+ "埋": {
+  "e": "to bury",
+  "p": "mái"
+ },
+ "灯带": {
+  "e": "LED strip"
+ },
+ "放了": {
+  "e": "placed"
+ },
+ "朝下": {
+  "e": "facing down",
+  "p": "cháo xià"
+ },
+ "摄像头": {
+  "e": "camera"
+ },
+ "教会": {
+  "e": "to teach (successfully)",
+  "p": "jiāohuì"
+ },
+ "寻灯": {
+  "e": "to follow lights"
+ },
+ "只需要": {
+  "e": "only need to"
+ },
+ "运动": {
+  "e": "movement"
+ },
+ "编好程": {
+  "e": "to program",
+  "p": "biān hǎo chéng"
+ },
+ "依次": {
+  "e": "in turn"
+ },
+ "引导": {
+  "e": "to guide"
+ },
+ "旁": {
+  "e": "beside"
+ },
+ "上面": {
+  "e": "on top"
+ },
+ "石头": {
+  "e": "stone"
+ },
+ "剪刀": {
+  "e": "scissors"
+ },
+ "布": {
+  "e": "cloth; paper (game)"
+ },
+ "年": {
+  "e": "year"
+ },
+ "二": {
+  "e": "second"
+ },
+ "第": {
+  "e": "(ordinal prefix)"
+ },
+ "上": {
+  "e": "on; up"
+ },
+ "时": {
+  "e": "when; time"
+ },
+ "哈": {
+  "e": "ha"
+ },
+ "们": {
+  "e": "(plural suffix)"
+ },
+ "装": {
+  "e": "to install; to fit"
+ },
+ "到": {
+  "e": "to; to arrive"
+ },
+ "但是": {
+  "e": "but"
+ }
+}

@@ -1,0 +1,315 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { LESSON_BY_ID, ALL_WORDS, WORD_BY_ID, TRACKS, TRACK_BY_ID, lessonsFor, unitsFor, UNIQUE_WORDS } from './data/index'
+import { load, save, STORE_KEY, recordAnswer, gradeCard, addActivity, finishSession, dueWords, liveStreak, studyStats, today, resetProgress, addToReview, addToVideoDeck } from './lib/store'
+import { videoCard } from './components/SmartSubs'
+import { buildLesson, buildTestOut, buildSmart, buildStoryDictation, buildGrammar, FOCUS_MODES, PASS_MARK } from './lib/exercises'
+import { storyVoiceRoles } from './lib/voices'
+import Insights from './components/Insights'
+import Watch from './components/Watch'
+import Review from './components/Review'
+import LogStudy from './components/LogStudy'
+import Theater from './components/Theater'
+import { FeedbackSheet, FeedbackPage } from './components/Feedback'
+import { pushPull, syncEnabled, lastSyncedAt } from './lib/sync'
+import { setRate, setPreferredVoice, speak } from './lib/speech'
+import { setSfx } from './lib/sfx'
+import Home, { trackStatus } from './components/Home'
+import Lesson from './components/Lesson'
+import Words from './components/Words'
+import { flashXp } from './components/Flashcards'
+import Progress from './components/Progress'
+import Settings from './components/Settings'
+import { StoryList, StoryPlayer } from './components/Stories'
+import { PlacementPage, PlacementTest } from './components/Placement'
+import { MobileHeader, MobileTabBar } from './components/MobileNav'
+
+const NAV = [
+  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['words', '字', 'Words'],
+  ['insights', '析', 'Insights'], ['progress', '进', 'Progress'], ['feedback', '记', 'Feedback'], ['settings', '设', 'Settings'],
+]
+
+export default function App() {
+  const [state, setState] = useState(load)
+  const [view, setView] = useState('home')
+  const [session, setSession] = useState(null) // { target, title, exercises, passMark?, accent }
+  const [story, setStory] = useState(null)
+  const [placing, setPlacing] = useState(null) // track id
+  const [logging, setLogging] = useState(null) // preset for the Log study dialog
+  const [toast, setToast] = useState(null) // { xp, label, k }
+  const [noting, setNoting] = useState(false) // feedback sheet open
+  const [sync, setSync] = useState({ status: syncEnabled() ? 'syncing' : 'off', at: lastSyncedAt() })
+
+  useEffect(() => save(state), [state])
+  // Another open Lantern tab saved: adopt its progress instead of overwriting it with this tab's stale copy.
+  useEffect(() => {
+    const h = e => { if (e.key === STORE_KEY && e.newValue) setState(load()) }
+    window.addEventListener('storage', h)
+    return () => window.removeEventListener('storage', h)
+  }, [])
+  // Cloud sync (Neon via /api/state): shortly after any change, when the app comes back to the foreground,
+  // when the network returns, and every couple of minutes while open.
+  const stateRef = useRef(state); stateRef.current = state
+  const syncing = useRef(false), again = useRef(false), synced = useRef(null)
+  async function runSync() {
+    if (!syncEnabled()) return setSync({ status: 'off', at: 0 })
+    if (syncing.current) { again.current = true; return }
+    syncing.current = true
+    setSync(x => ({ ...x, status: 'syncing' }))
+    const r = await pushPull(stateRef.current)
+    if (r.reconcile) setState(cur => (synced.current = r.reconcile(cur)))
+    setSync({ status: r.status, at: lastSyncedAt() })
+    syncing.current = false
+    if (again.current) { again.current = false; runSync() }
+  }
+  useEffect(() => {
+    if (state === synced.current) return
+    const t = setTimeout(runSync, 2500)
+    return () => clearTimeout(t)
+  }, [state])
+  useEffect(() => {
+    runSync()
+    const vis = () => document.visibilityState === 'visible' ? runSync() : synced.current !== stateRef.current && runSync()
+    const iv = setInterval(() => document.visibilityState === 'visible' && runSync(), 120000)
+    document.addEventListener('visibilitychange', vis)
+    window.addEventListener('online', runSync)
+    return () => { clearInterval(iv); document.removeEventListener('visibilitychange', vis); window.removeEventListener('online', runSync) }
+  }, [])
+  useEffect(() => { setRate(state.settings.rate); setSfx(state.settings.sound); setPreferredVoice(state.settings.voice) }, [state.settings.rate, state.settings.sound, state.settings.voice])
+  useEffect(() => {
+    const apply = () => {
+      const dark = state.settings.theme === 'dark' || (state.settings.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    }
+    apply()
+    const mq = matchMedia('(prefers-color-scheme: dark)')
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [state.settings.theme])
+
+  const track = TRACK_BY_ID[state.track] || TRACKS[0]
+  const mode = FOCUS_MODES.find(m => m.id === state.mode) || FOCUS_MODES[0]
+
+  // Linear unlocking *within* a track; tracks are independent of each other.
+  const isUnlocked = id => {
+    const ls = lessonsFor(LESSON_BY_ID[id].track)
+    const i = ls.findIndex(l => l.id === id)
+    return i === 0 || !!state.completed[ls[i - 1].id] || !!state.completed[id]
+  }
+  const trackWordIds = useMemo(() => new Set(ALL_WORDS.filter(w => w.track === track.id).map(w => w.h)), [track.id])
+  const due = dueWords(state, trackWordIds)
+  const seen = Object.keys(state.words).filter(id => trackWordIds.has(id))
+
+  function startLesson(l) {
+    setSession({
+      target: { lessonId: l.id, mode: mode.id, track: l.track }, accent: TRACK_BY_ID[l.track].color,
+      title: `${l.unit.title} · ${l.title} · ${mode.label}`,
+      exercises: buildLesson(l, mode.id),
+    })
+  }
+  // Smart session: analytics pick the words that need work and the exercise that targets each weakness.
+  function startSmart(words, title, trackId = null) {
+    const { exercises } = buildSmart(words, state.words, mode.id, 10)
+    if (!exercises.length) return
+    setSession({
+      target: { mode: mode.id, kind: 'smart', track: trackId }, accent: trackId ? TRACK_BY_ID[trackId].color : '#5b5bd6',
+      title: `${title} · ${mode.label}`, exercises,
+    })
+  }
+  function startPractice() {
+    startSmart(seen.map(id => WORD_BY_ID[id]).filter(Boolean), `${track.title} · Smart review`, track.id)
+  }
+  // Test out of every unfinished unit up to and including `unit`.
+  function startTestOut(unit) {
+    const units = unitsFor(unit.track)
+    const upTo = units.slice(0, units.findIndex(u => u.id === unit.id) + 1)
+    const pending = upTo.filter(u => !lessonsFor(u.track).filter(l => l.unit.id === u.id).every(l => state.completed[l.id]))
+    const lessonIds = pending.flatMap(u => [`${u.id}-1`, `${u.id}-2`, `${u.id}-3`])
+    setSession({
+      target: { testOut: lessonIds, mode: mode.id, track: unit.track }, accent: TRACK_BY_ID[unit.track].color, passMark: PASS_MARK,
+      title: `Test out · ${pending.map(u => u.title).join(', ')}`,
+      exercises: buildTestOut(pending, mode.id),
+    })
+  }
+  // Story dictation: hear each line in the story's own voices and type all of it.
+  function startStoryDictation(st) {
+    setStory(null)
+    setSession({
+      target: { mode: 'transcribe', kind: 'dictation', track: st.track }, accent: TRACK_BY_ID[st.track].color,
+      title: `${st.title} · 听写 Dictation`, exercises: buildStoryDictation(st, storyVoiceRoles(st)),
+    })
+  }
+  // Grammar drill for one grammar point (Words → Grammar).
+  function startGrammar(g) {
+    setSession({
+      target: { mode: 'mixed', kind: 'grammar', track: g.track }, accent: TRACK_BY_ID[g.track].color,
+      title: `语法 · ${g.title}`, exercises: buildGrammar(g),
+    })
+  }
+  // XP for anything that builds your Chinese outside lessons: watching, listening, logged study.
+  // entry.quiet: save without a toast (e.g. periodic watch-time saves); entry.toastXp: total to show.
+  function award(xp, entry) {
+    const { quiet, toastXp, ...rest } = entry
+    if (xp > 0) setState(s => addActivity(s, xp, rest))
+    if (!quiet && (toastXp ?? xp) > 0) setToast({ xp: toastXp ?? xp, label: rest.label, k: Date.now() })
+  }
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 3200); return () => clearTimeout(t) }, [toast])
+  // "+ Review" on a subtitle word: course words get scheduled (due now, ungraded); others go to the "From videos" deck.
+  function addReview(tok, line) {
+    setState(s => (WORD_BY_ID[tok.t] ? addToReview(s, tok.t) : addToVideoDeck(s, videoCard(tok, line))))
+    setToast({ xp: 0, label: `${tok.t} added to Review${WORD_BY_ID[tok.t] ? '' : ' · From videos deck'}`, k: Date.now() })
+  }
+  // A finished flashcard session counts toward XP and the streak.
+  // Flashcard XP arrives every 10 cards (quiet) and once more on close (with a toast of the session total).
+  const flashcardsDone = (xp, { n, ...entry }) =>
+    award(xp, { kind: 'flashcards', label: `Flashcards · ${n} card${n > 1 ? 's' : ''}`, n, ...entry })
+  const done = (target, xp, acc, info) => setState(s => finishSession(s, target, xp, acc, info))
+  const set = patch => setState(s => ({ ...s, ...patch }))
+  const saveNote = n => setState(s => ({ ...s, feedback: [n, ...(s.feedback || []).filter(x => x.id !== n.id)] }))
+  // What was on screen when a note was jotted, so it makes sense later.
+  const where = session ? `Lesson · ${session.title}` : placing ? `Placement · ${TRACK_BY_ID[placing].title}` : story ? `Story · ${story.title}`
+    : (NAV.find(n => n[0] === view)?.[2] ?? view)
+  const notes = (
+    <>
+      <button className={`fb-fab ${session || placing || story ? 'in-session' : ''}`} onClick={() => setNoting(true)} title="Leave a note for later" aria-label="Leave feedback">✎</button>
+      {noting && <FeedbackSheet where={where} onSave={n => { saveNote(n); setToast({ xp: 0, label: 'Note saved', k: Date.now() }) }} onClose={() => setNoting(false)} />}
+      {toast && <div key={toast.k} className="xp-toast">{toast.xp > 0 ? <b>+{toast.xp} XP</b> : <b>✓</b>}<span>{toast.label}</span></div>}
+    </>
+  )
+
+  if (session) {
+    return (<>
+      <Lesson
+        key={session.title + session.exercises[0]?.key}
+        title={session.title} exercises={session.exercises} accent={session.accent} passMark={session.passMark}
+        showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
+        accepted={state.accepted || {}}
+        onAccept={(target, answer) => setState(s => ({ ...s, accepted: { ...s.accepted, [target]: [...new Set([...(s.accepted?.[target] || []), answer])] } }))}
+        onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
+        onQuit={() => setSession(null)}
+        onFinish={(xp, acc, passed, info) => { done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
+      />{notes}</>
+    )
+  }
+  if (placing) {
+    return (<>
+      <PlacementTest
+        trackId={placing} autoplay={state.settings.autoplay}
+        onQuit={() => setPlacing(null)}
+        onDone={r => { setState(s => addActivity({ ...s, placement: { ...s.placement, [placing]: r } }, 20, { kind: 'placement', label: `Placement test · ${TRACK_BY_ID[placing].title}`, track: placing })); setToast({ xp: 20, label: 'Placement test', k: Date.now() }); setPlacing(null); setView('placement') }}
+      />{notes}</>
+    )
+  }
+  if (story) {
+    return (<>
+      <StoryPlayer
+        story={story} showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
+        onQuit={() => setStory(null)}
+        onFinish={(xp, acc) => { done({ storyId: story.id }, xp, acc); setStory(null) }}
+        onDictate={() => startStoryDictation(story)}
+      />{notes}</>
+    )
+  }
+
+  const todayXp = state.dailyXp[today()] ?? 0
+  const goalPct = Math.min(1, todayXp / state.goal)
+  const streak = liveStreak(state)
+  const studied = studyStats(state)
+  const wotd = UNIQUE_WORDS[Math.abs([...today()].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)) % UNIQUE_WORDS.length]
+
+  return (
+    <div className="shell">
+      <aside className="sidebar">
+        <div className="brand"><span className="seal">灯</span><span>Lantern<small>HSK 3–5</small></span></div>
+        <nav>
+          {NAV.map(([id, zh, label]) => (
+            <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>
+              <span className="nav-zh">{zh}</span><span className="nav-label">{label}</span>
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      <div className="main-col">
+      <MobileHeader studied={studied} streak={streak} xp={state.xp} todayXp={todayXp} goal={state.goal} goalPct={goalPct} onLog={() => setLogging({})} />
+      <main className="main" key={view}>
+        {view === 'home' && (
+          <Home state={state} setTrack={t => set({ track: t })} setMode={m => set({ mode: m })}
+            isUnlocked={isUnlocked} dueCount={due.length} seenCount={seen.length}
+            onStart={startLesson} onPractice={startPractice} onTestOut={startTestOut}
+            onPlacement={() => setView('placement')} onPlace={setPlacing} />
+        )}
+        {view === 'placement' && <PlacementPage state={state} onStart={setPlacing} />}
+        {view === 'watch' && <Watch state={state} onAward={award} onLog={setLogging} onAddReview={addReview} />}
+        {view === 'theater' && <Theater state={state} onAddReview={addReview} onDone={(xp, { id, accuracy }) => setState(s => {
+          const prev = s.theater?.[id]
+          const next = finishSession(s, { kind: 'theater', track: 'everyday' }, xp, accuracy)
+          return { ...next, theater: { ...s.theater, [id]: { best: Math.max(prev?.best ?? 0, accuracy), times: (prev?.times ?? 0) + 1 } } }
+        })} />}
+        {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
+        {view === 'words' && <Words state={state} onGrammar={startGrammar} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
+        {view === 'review' && (
+          <Review state={state}
+            onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
+            onGradeCard={(key, g) => setState(s => gradeCard(s, key, g))}
+            onReviewed={flashcardsDone}
+            onSaveDeck={d => setState(s => ({ ...s, decks: [...(s.decks || []).filter(x => x.id !== d.id), { ...d, u: Date.now() }] }))}
+            onDeleteDeck={id => setState(s => ({
+              ...s, decks: (s.decks || []).filter(x => x.id !== id), deletedDecks: [...(s.deletedDecks || []), id],
+              cards: Object.fromEntries(Object.entries(s.cards || {}).filter(([k]) => !k.startsWith(id + ':'))),
+            }))} />
+        )}
+        {view === 'insights' && <Insights state={state} onSmart={(words, title) => startSmart(words, title)} />}
+        {view === 'progress' && <Progress state={state} onPickTrack={t => { set({ track: t }); setView('home') }} />}
+        {view === 'feedback' && <FeedbackPage notes={state.feedback} onNew={() => setNoting(true)} onUpdate={saveNote} />}
+        {view === 'settings' && <Settings state={state} setState={setState} sync={sync} onSync={runSync} onReset={() => setState(resetProgress)} />}
+      </main>
+      </div>
+
+      <aside className="rail">
+        <div className="rail-stats three">
+          <div className={`rail-stat days ${studied.total ? 'lit' : ''}`} title={`${studied.total} days studied in total · ${studied.thisMonth} this month · ${studied.last30} in the last 30 days`}>
+            <span>📅</span><b>{studied.total}</b><small>days studied</small>
+          </div>
+          <div className={`rail-stat ${streak ? 'lit' : ''}`} title={`Day streak · best ${studied.best}`}><span className="flame">🔥</span><b>{streak}</b><small>day streak</small></div>
+          <div className="rail-stat" title="Total XP"><span>✦</span><b>{state.xp}</b><small>total XP</small></div>
+        </div>
+        <div className="card goal-card">
+          <svg viewBox="0 0 44 44" className="ring">
+            <circle cx="22" cy="22" r="18" className="ring-bg" />
+            <circle cx="22" cy="22" r="18" className="ring-fg" style={{ strokeDasharray: `${goalPct * 113} 113` }} />
+          </svg>
+          <div>
+            <b>Daily goal</b>
+            <p className="muted small">{todayXp} / {state.goal} XP{goalPct >= 1 ? ' · done! 🎉' : ''}</p>
+          </div>
+        </div>
+        <button className="btn soft log-btn" onClick={() => setLogging({})} title="Count Chinese you did outside the app">＋ Log study</button>
+        <div className="card">
+          <b className="card-title">Your tracks</b>
+          {TRACKS.map(t => {
+            const s = trackStatus(state, t.id)
+            return (
+              <button key={t.id} className={`rail-track ${t.id === track.id ? 'active' : ''}`} style={{ '--accent': t.color }}
+                onClick={() => { set({ track: t.id }); setView('home') }}>
+                <span className="track-glyph sm">{t.zh}</span>
+                <span className="rt-main"><span>{t.title}</span><span className="tp-bar"><i style={{ width: `${(s.done / s.total) * 100}%` }} /></span></span>
+                <small>{s.level ? `HSK ${s.level}` : '✓'}</small>
+              </button>
+            )
+          })}
+        </div>
+        {wotd && (
+          <button className="card wotd" onClick={() => speak(wotd.h)}>
+            <span className="eyebrow">Word of the day</span>
+            <span className="wotd-zh">{wotd.h}</span>
+            <span className="wotd-py">{wotd.p}</span>
+            <span className="muted small">{wotd.e}</span>
+          </button>
+        )}
+      </aside>
+      <MobileTabBar nav={NAV} view={view} setView={setView} onLog={() => setLogging({})} onNote={() => setNoting(true)} wotd={wotd} />
+      {logging && <LogStudy preset={logging} onLog={award} onClose={() => setLogging(null)} />}
+      {notes}
+    </div>
+  )
+}

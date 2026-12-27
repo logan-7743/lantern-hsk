@@ -1,0 +1,61 @@
+// Placement test: Food & Dining (HSK 2.0 levels 2-5). See docs/PLACEMENT_SPEC.md.
+export default {
+  track: 'food',
+  items: [
+    // ---------- Level 2 ----------
+    { level: 2, skill: 'vocab', type: 'meaning', zh: '羊肉', py: 'yángròu', options: ['lamb', 'beef', 'pork', 'chicken'], answer: 0 },
+    { level: 2, skill: 'vocab', type: 'meaning', zh: '鸡蛋', py: 'jīdàn', options: ['chicken', 'egg', 'bread', 'rice'], answer: 1 },
+    { level: 2, skill: 'vocab', type: 'reverse', en: 'noodles', options: ['米饭', '面包', '面条', '包子'], answer: 2 },
+    { level: 2, skill: 'vocab', type: 'reverse', en: 'milk', options: ['牛肉', '奶茶', '咖啡', '牛奶'], answer: 3 },
+    { level: 2, skill: 'listening', type: 'listen', audio: '服务员，我们要两杯咖啡。', options: ['We would like two coffees', 'We would like two teas', 'We would like one coffee', 'The waiter wants two coffees'], answer: 0 },
+    { level: 2, skill: 'listening', type: 'listen', audio: '我已经吃过早饭了。', options: ["I haven't had breakfast yet", 'I have already had breakfast', 'I am eating breakfast now', 'I will have breakfast later'], answer: 1 },
+    { level: 2, skill: 'listening', type: 'listen', audio: '这个西瓜很便宜，也很好吃。', options: ['This watermelon is expensive but tasty', 'This apple is cheap and tasty', 'This watermelon is cheap and tasty', 'This watermelon is cheap but not tasty'], answer: 2 },
+    { level: 2, skill: 'reading', type: 'reading', zh: '我妻子很喜欢吃鱼，但是我不喜欢。所以我们去饭店的时候，她吃鱼，我吃米饭和菜。', q: 'What does the writer eat at restaurants?', options: ['Fish', 'Lamb and noodles', 'Only fruit', 'Rice and vegetable dishes'], answer: 3 },
+    { level: 2, skill: 'reading', type: 'reading', zh: '今天是哥哥的生日。晚上我们一起去饭店吃饭，哥哥要了很多菜，最后是我给的钱。', q: 'Who paid for the meal?', options: ['The writer', 'The older brother', 'Their parents', 'Nobody, it was free'], answer: 0 },
+    { level: 2, skill: 'grammar', type: 'cloze', zh: '我以前吃＿＿这家饭店的鱼，很好吃。', en: "I have eaten this restaurant's fish before; it's delicious.", options: ['着', '过', '在', '得'], answer: 1 },
+    { level: 2, skill: 'grammar', type: 'cloze', zh: '这家饭店的菜＿＿那家贵。', en: "This restaurant's dishes are more expensive than that one's.", options: ['跟', '从', '比', '对'], answer: 2 },
+    { level: 2, skill: 'grammar', type: 'cloze', zh: '你＿＿喝咖啡了，喝点儿水吧。', en: "Don't drink coffee any more; have some water.", options: ['太', '最', '没', '别'], answer: 3 },
+
+    // ---------- Level 3 ----------
+    { level: 3, skill: 'vocab', type: 'meaning', zh: '菜单', py: 'càidān', options: ['menu', 'dish', 'bill', 'table'], answer: 0 },
+    { level: 3, skill: 'vocab', type: 'meaning', zh: '饱', py: 'bǎo', options: ['hungry', 'full (after eating)', 'thirsty', 'tired'], answer: 1 },
+    { level: 3, skill: 'vocab', type: 'reverse', en: 'chopsticks', options: ['盘子', '杯子', '筷子', '勺子'], answer: 2 },
+    { level: 3, skill: 'vocab', type: 'reverse', en: 'fresh', options: ['鲜花', '新闻', '干净', '新鲜'], answer: 3 },
+    { level: 3, skill: 'listening', type: 'listen', audio: '我饿了，先吃点儿面包吧。', options: ["I'm hungry; let's eat some bread first", "I'm full; I don't want bread", "I'm thirsty; let's drink something first", "I'm hungry; let's eat cake first"], answer: 0 },
+    { level: 3, skill: 'listening', type: 'listen', audio: '这个蛋糕太甜了，我不想吃了。', options: ['This cake is sweet; I want more', "This cake is too sweet; I'll stop eating", "This bread is too sweet; I'll stop eating", "This cake is too salty; I'll stop eating"], answer: 1 },
+    { level: 3, skill: 'listening', type: 'listen', audio: '请把冰箱里的啤酒拿出来。', options: ['Please put the beer in the fridge', 'Please take the juice out of the fridge', 'Please take the beer out of the fridge', 'Please buy some beer for the fridge'], answer: 2 },
+    { level: 3, skill: 'reading', type: 'reading', zh: '小王一般不吃早饭，因为他早上起得很晚。但是今天他很早就起床了，所以他一边看报纸，一边喝牛奶、吃面包。', q: 'Why does Xiao Wang usually skip breakfast?', options: ['He is never hungry', "He doesn't like bread", 'He is on a diet', 'He gets up late'], answer: 3 },
+    { level: 3, skill: 'reading', type: 'reading', zh: '我们要了一条鱼、两个菜和两碗米饭，一共八十五块。我朋友说这家饭店的菜比较便宜，可是我觉得有点儿贵。', q: 'What does the writer think of the prices?', options: ['A bit expensive', 'Fairly cheap', 'Cheaper than other places', 'Better than the food'], answer: 0 },
+    { level: 3, skill: 'grammar', type: 'cloze', zh: '请＿＿这些盘子洗干净。', en: 'Please wash these plates clean.', options: ['被', '把', '给', '让'], answer: 1 },
+    { level: 3, skill: 'grammar', type: 'cloze', zh: '除了苹果以外，我＿＿喜欢吃香蕉。', en: 'Apart from apples, I also like bananas.', options: ['都', '才', '还', '再'], answer: 2 },
+    { level: 3, skill: 'grammar', type: 'cloze', zh: '这家店的饮料好喝＿＿了！', en: "This shop's drinks are extremely good!", options: ['很', '非常', '太', '极'], answer: 3 },
+
+    // ---------- Level 4 ----------
+    { level: 4, skill: 'vocab', type: 'meaning', zh: '尝', py: 'cháng', options: ['to taste', 'to smell', 'to cook', 'to swallow'], answer: 0 },
+    { level: 4, skill: 'vocab', type: 'meaning', zh: '咸', py: 'xián', options: ['sour', 'salty', 'bitter', 'spicy'], answer: 1 },
+    { level: 4, skill: 'vocab', type: 'reverse', en: 'flavour; taste', options: ['知道', '味精', '味道', '道路'], answer: 2 },
+    { level: 4, skill: 'vocab', type: 'reverse', en: 'to give a discount', options: ['打包', '打针', '打扫', '打折'], answer: 3 },
+    { level: 4, skill: 'listening', type: 'listen', audio: '我们排了一个小时的队，才等到座位。', options: ['We queued an hour before getting seats', 'We queued an hour but got no seats', 'We got seats without queuing', 'We waited half an hour for seats'], answer: 0 },
+    { level: 4, skill: 'listening', type: 'listen', audio: '服务员，汤里放的盐太多了，能不能换一碗？', options: ['The soup needs more salt; please add some', 'The soup is too salty; can I swap it', 'The soup has too much sugar; can I swap it', 'The soup is cold; can I get another'], answer: 1 },
+    { level: 4, skill: 'listening', type: 'listen', audio: '我最近在减肥，所以不喝果汁，只喝矿泉水。', options: ["I'm dieting, so I only drink juice", "I'm dieting but still drink juice", "I'm dieting, so I only drink mineral water", "I've stopped dieting and drink juice again"], answer: 2 },
+    { level: 4, skill: 'reading', type: 'reading', zh: '老张请朋友吃饭。他点的菜太多了，最后剩了一半。服务员问他要不要带走，他说不用，因为他觉得把剩下的菜带回家不太礼貌。', q: "Why didn't Lao Zhang take the leftovers home?", options: ['He was too full', 'The waiter said no', 'His friends wanted them', 'He felt it was impolite'], answer: 3 },
+    { level: 4, skill: 'reading', type: 'reading', zh: '这家小吃店的包子很有名，每天早上门口都有很多顾客排队。不过包子十点以前就卖完了，所以想吃的话，你得早点儿去。', q: 'What should you do if you want the buns?', options: ['Go early in the morning', 'Go after ten o’clock', 'Order them by phone', 'Go in the evening'], answer: 0 },
+    { level: 4, skill: 'grammar', type: 'cloze', zh: '＿＿你不吃辣的，那我们就别去四川饭店了。', en: "Since you don't eat spicy food, let's not go to the Sichuan restaurant.", options: ['虽然', '既然', '尽管', '而且'], answer: 1 },
+    { level: 4, skill: 'grammar', type: 'cloze', zh: '这个菜太辣了，＿＿我这么爱吃辣的人都受不了。', en: "This dish is so spicy that even someone like me, who loves spicy food, can't stand it.", options: ['把', '被', '连', '对'], answer: 2 },
+    { level: 4, skill: 'grammar', type: 'cloze', zh: '晚上去吃烤鸭要早点儿去，＿＿就没有座位了。', en: "Go early for roast duck in the evening, otherwise there'll be no seats.", options: ['于是', '而且', '因此', '否则'], answer: 3 },
+
+    // ---------- Level 5 ----------
+    { level: 5, skill: 'vocab', type: 'meaning', zh: '酱油', py: 'jiàngyóu', options: ['soy sauce', 'vinegar', 'cooking oil', 'sesame paste'], answer: 0 },
+    { level: 5, skill: 'vocab', type: 'meaning', zh: '清淡', py: 'qīngdàn', options: ['greasy', 'light, not oily', 'very spicy', 'sweet and sour'], answer: 1 },
+    { level: 5, skill: 'vocab', type: 'reverse', en: 'to stir-fry', options: ['炸', '煮', '炒', '烤'], answer: 2 },
+    { level: 5, skill: 'vocab', type: 'reverse', en: 'vegetables', options: ['菜单', '点菜', '饭菜', '蔬菜'], answer: 3 },
+    { level: 5, skill: 'listening', type: 'listen', audio: '他胃口不好，一顿饭只吃了几口就不吃了。', options: ['He had no appetite and ate only a few bites', 'He was hungry and ate a lot', 'He ate a few bites and asked for more', 'His stomach hurt after a big meal'], answer: 0 },
+    { level: 5, skill: 'listening', type: 'listen', audio: '这道菜要先把土豆切成小块，再放到锅里炒。', options: ['First stir-fry the potatoes, then cut them', 'Cut the potatoes into pieces, then stir-fry them', 'Cut the potatoes into pieces, then boil them', 'Cut the tomatoes into pieces, then stir-fry them'], answer: 1 },
+    { level: 5, skill: 'listening', type: 'listen', audio: '幸亏我们提前预订了位子，不然今天肯定吃不上。', options: ['We booked ahead but still got no table', "We didn't book, so we couldn't eat here", "Luckily we booked, or we'd have no table", 'Luckily there were free tables without booking'], answer: 2 },
+    { level: 5, skill: 'reading', type: 'reading', zh: '很多人觉得油炸食品很香，可是这类食物营养不多，热量却很高。医生建议我们少吃炸的东西，多吃新鲜水果，做菜时也要少放油和盐。', q: 'What does the doctor recommend?', options: ['Avoid fruit and eat more meat', 'Use more oil but less salt', 'Eat fried food only at lunch', 'Eat less fried food and more fruit'], answer: 3 },
+    { level: 5, skill: 'reading', type: 'reading', zh: '小李第一次请朋友来家里吃饭，忙了一下午，做了一桌子菜。没想到朋友们尝了一口就都放下了筷子。原来他把糖当成了盐。', q: 'Why did the friends stop eating?', options: ['He used sugar instead of salt', 'He used salt instead of sugar', 'He cooked the food for too long', 'The ingredients were not fresh'], answer: 0 },
+    { level: 5, skill: 'grammar', type: 'cloze', zh: '＿＿工作再忙，你也应该按时吃饭。', en: "Even if you're busy with work, you should eat on time.", options: ['因为', '即使', '既然', '只有'], answer: 1 },
+    { level: 5, skill: 'grammar', type: 'cloze', zh: '这家店的菜又便宜又好吃，＿＿每天都有这么多人排队。', en: "This restaurant's food is cheap and tasty; no wonder so many people queue every day.", options: ['何况', '万一', '难怪', '假如'], answer: 2 },
+    { level: 5, skill: 'grammar', type: 'cloze', zh: '这个汤＿＿太咸了，根本没法喝。', en: "This soup is simply too salty; it's undrinkable.", options: ['以及', '从而', '何况', '简直'], answer: 3 },
+  ],
+}

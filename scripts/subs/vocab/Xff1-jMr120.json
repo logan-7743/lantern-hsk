@@ -1,0 +1,2318 @@
+{
+ "今天": {
+  "e": "today"
+ },
+ "这一支": {
+  "e": "this (video)"
+ },
+ "影片": {
+  "e": "video"
+ },
+ "久违": {
+  "e": "long-awaited"
+ },
+ "真的": {
+  "e": "really"
+ },
+ "非常": {
+  "e": "very"
+ },
+ "难产": {
+  "e": "slow to come out (\"difficult birth\")"
+ },
+ "一直以来": {
+  "e": "all along"
+ },
+ "拍": {
+  "e": "to film"
+ },
+ "一些": {
+  "e": "some"
+ },
+ "短短的": {
+  "e": "short"
+ },
+ "素材": {
+  "e": "footage"
+ },
+ "可是": {
+  "e": "but"
+ },
+ "每次": {
+  "e": "every time"
+ },
+ "要": {
+  "e": "to be going to; want"
+ },
+ "剪": {
+  "e": "to edit (video); cut"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "发现到": {
+  "e": "to find (that)"
+ },
+ "素材点": {
+  "e": "usable moments"
+ },
+ "不够": {
+  "e": "not enough"
+ },
+ "然后": {
+  "e": "then"
+ },
+ "懒惰": {
+  "e": "lazy"
+ },
+ "拖延症": {
+  "e": "procrastination"
+ },
+ "一直": {
+  "e": "all the time"
+ },
+ "拖": {
+  "e": "to drag out"
+ },
+ "一年": {
+  "e": "a year"
+ },
+ "出": {
+  "e": "to put out"
+ },
+ "大概": {
+  "e": "roughly"
+ },
+ "这样": {
+  "e": "like this"
+ },
+ "节奏": {
+  "e": "rhythm; pace"
+ },
+ "这几天": {
+  "e": "these few days"
+ },
+ "心血来潮": {
+  "e": "on a whim"
+ },
+ "举起": {
+  "e": "to pick up"
+ },
+ "相机": {
+  "e": "camera"
+ },
+ "相信": {
+  "e": "to believe"
+ },
+ "有关注": {
+  "e": "have been following"
+ },
+ "关注": {
+  "e": "to follow"
+ },
+ "好一阵子": {
+  "e": "quite a while"
+ },
+ "观众们": {
+  "e": "viewers"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "一开始": {
+  "e": "at first"
+ },
+ "那时候": {
+  "e": "back then"
+ },
+ "很多": {
+  "e": "a lot of"
+ },
+ "拍着拍着": {
+  "e": "filming and filming"
+ },
+ "不小心": {
+  "e": "accidentally"
+ },
+ "当上": {
+  "e": "to become"
+ },
+ "旅游博主": {
+  "e": "travel blogger"
+ },
+ "是不是": {
+  "e": "isn't it; is it that"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "跟": {
+  "e": "and"
+ },
+ "分享": {
+  "e": "to share"
+ },
+ "偷懒": {
+  "e": "to slack off"
+ },
+ "一去": {
+  "e": "once I go"
+ },
+ "旅游": {
+  "e": "to travel"
+ },
+ "回来": {
+  "e": "to come back"
+ },
+ "吉隆坡": {
+  "e": "Kuala Lumpur",
+  "p": "Jílóngpō"
+ },
+ "需要": {
+  "e": "to need"
+ },
+ "整理": {
+  "e": "to sort out"
+ },
+ "有时候": {
+  "e": "sometimes"
+ },
+ "工作": {
+  "e": "work"
+ },
+ "中间": {
+  "e": "in between"
+ },
+ "业配": {
+  "e": "sponsored content"
+ },
+ "最近": {
+  "e": "lately"
+ },
+ "还蛮": {
+  "e": "pretty; quite"
+ },
+ "蛮": {
+  "e": "pretty; quite",
+  "p": "mán"
+ },
+ "活在当下": {
+  "e": "to live in the moment"
+ },
+ "今年": {
+  "e": "this year"
+ },
+ "去年": {
+  "e": "last year"
+ },
+ "开始": {
+  "e": "to start"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "打网球": {
+  "e": "to play tennis"
+ },
+ "每个星期": {
+  "e": "every week"
+ },
+ "去打": {
+  "e": "go play"
+ },
+ "两到三次": {
+  "e": "two or three times"
+ },
+ "健身": {
+  "e": "to work out"
+ },
+ "只是": {
+  "e": "it's just that"
+ },
+ "拍出来": {
+  "e": "to film (and show)"
+ },
+ "当然": {
+  "e": "of course"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "网友": {
+  "e": "netizens; followers"
+ },
+ "私信": {
+  "e": "to DM"
+ },
+ "讲": {
+  "e": "to say; tell"
+ },
+ "怀念": {
+  "e": "to miss"
+ },
+ "这一次": {
+  "e": "this time"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "顺利": {
+  "e": "smoothly"
+ },
+ "诞生": {
+  "e": "to be born"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "已经": {
+  "e": "already"
+ },
+ "化好": {
+  "e": "done (makeup)"
+ },
+ "妆": {
+  "e": "makeup"
+ },
+ "韩国": {
+  "e": "South Korea"
+ },
+ "战利品": {
+  "e": "haul (\"spoils\")"
+ },
+ "顺便": {
+  "e": "while I'm at it"
+ },
+ "收拾": {
+  "e": "to tidy up"
+ },
+ "一下": {
+  "e": "a bit"
+ },
+ "房间": {
+  "e": "room"
+ },
+ "很乱": {
+  "e": "very messy"
+ },
+ "不要": {
+  "e": "don't"
+ },
+ "虽然": {
+  "e": "although"
+ },
+ "看起来": {
+  "e": "looks"
+ },
+ "精致": {
+  "e": "polished; refined"
+ },
+ "不是": {
+  "e": "not"
+ },
+ "这么": {
+  "e": "so"
+ },
+ "案发现场": {
+  "e": "crime scene"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "一堆": {
+  "e": "a pile"
+ },
+ "去吃": {
+  "e": "go eat"
+ },
+ "晚餐": {
+  "e": "dinner"
+ },
+ "今天晚上": {
+  "e": "tonight"
+ },
+ "这一家": {
+  "e": "this (place)"
+ },
+ "餐厅": {
+  "e": "restaurant"
+ },
+ "应该": {
+  "e": "should; probably"
+ },
+ "最": {
+  "e": "most"
+ },
+ "有氛围": {
+  "e": "atmospheric"
+ },
+ "氛围": {
+  "e": "atmosphere; vibe"
+ },
+ "而且": {
+  "e": "and also"
+ },
+ "热闹": {
+  "e": "lively"
+ },
+ "那一种": {
+  "e": "that kind"
+ },
+ "期待": {
+  "e": "to look forward to"
+ },
+ "打算": {
+  "e": "to plan"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "洗": {
+  "e": "to wash"
+ },
+ "整个": {
+  "e": "whole"
+ },
+ "化妆包": {
+  "e": "makeup bag"
+ },
+ "拿去": {
+  "e": "to take (it)"
+ },
+ "浸": {
+  "e": "to soak"
+ },
+ "里面": {
+  "e": "inside"
+ },
+ "太过": {
+  "e": "too"
+ },
+ "脏": {
+  "e": "dirty"
+ },
+ "全部": {
+  "e": "all"
+ },
+ "倒出来": {
+  "e": "to pour out"
+ },
+ "也是": {
+  "e": "also"
+ },
+ "和": {
+  "e": "with"
+ },
+ "最真实": {
+  "e": "most genuine"
+ },
+ "好的一点": {
+  "e": "good thing"
+ },
+ "可以": {
+  "e": "can"
+ },
+ "拆开来": {
+  "e": "to take apart"
+ },
+ "刷子": {
+  "e": "brush"
+ },
+ "还没有": {
+  "e": "not yet"
+ },
+ "比较": {
+  "e": "rather"
+ },
+ "脏脏的": {
+  "e": "kinda dirty"
+ },
+ "本来": {
+  "e": "originally"
+ },
+ "白色": {
+  "e": "white"
+ },
+ "变的": {
+  "e": "became"
+ },
+ "黄黄": {
+  "e": "yellowish"
+ },
+ "黑黑": {
+  "e": "blackish"
+ },
+ "这样子": {
+  "e": "like this"
+ },
+ "给": {
+  "e": "to give; for"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "来": {
+  "e": "to (do)"
+ },
+ "在": {
+  "e": "at; in"
+ },
+ "买的": {
+  "e": "bought"
+ },
+ "下面": {
+  "e": "below"
+ },
+ "肥皂": {
+  "e": "soap"
+ },
+ "所以": {
+  "e": "so"
+ },
+ "待会": {
+  "e": "in a bit"
+ },
+ "弄湿": {
+  "e": "to wet"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "打圈圈": {
+  "e": "to swirl in circles"
+ },
+ "洗好": {
+  "e": "washed"
+ },
+ "晒": {
+  "e": "to dry in the sun"
+ },
+ "放到": {
+  "e": "to leave until"
+ },
+ "明天": {
+  "e": "tomorrow"
+ },
+ "干了": {
+  "e": "dry"
+ },
+ "尽量": {
+  "e": "as much as possible"
+ },
+ "颜色": {
+  "e": "color"
+ },
+ "还是": {
+  "e": "still"
+ },
+ "没有了": {
+  "e": "all gone"
+ },
+ "吃饱了": {
+  "e": "full"
+ },
+ "这么好吃": {
+  "e": "so tasty"
+ },
+ "小宝贝": {
+  "e": "little baby"
+ },
+ "刚": {
+  "e": "just"
+ },
+ "冲好凉": {
+  "e": "finished showering (Malaysian)"
+ },
+ "冲凉": {
+  "e": "to shower"
+ },
+ "出来": {
+  "e": "to come out"
+ },
+ "回": {
+  "e": "to reply"
+ },
+ "头发": {
+  "e": "hair"
+ },
+ "吹干": {
+  "e": "blow-dry"
+ },
+ "差不多": {
+  "e": "almost"
+ },
+ "半干": {
+  "e": "half-dry"
+ },
+ "状态": {
+  "e": "state"
+ },
+ "学化妆": {
+  "e": "learn makeup"
+ },
+ "刚刚": {
+  "e": "just now"
+ },
+ "体验": {
+  "e": "to experience"
+ },
+ "明星化妆师": {
+  "e": "celebrity makeup artist"
+ },
+ "化妆": {
+  "e": "to do makeup"
+ },
+ "学到了": {
+  "e": "learned"
+ },
+ "技巧": {
+  "e": "technique"
+ },
+ "练习": {
+  "e": "to practice"
+ },
+ "丑": {
+  "e": "ugly"
+ },
+ "保湿": {
+  "e": "to moisturize"
+ },
+ "做好": {
+  "e": "done well"
+ },
+ "那种": {
+  "e": "that kind of"
+ },
+ "透亮": {
+  "e": "glowing"
+ },
+ "皮肤": {
+  "e": "skin"
+ },
+ "自从": {
+  "e": "since"
+ },
+ "努力": {
+  "e": "hard"
+ },
+ "保养": {
+  "e": "skincare"
+ },
+ "韩国人": {
+  "e": "Koreans"
+ },
+ "超级": {
+  "e": "super"
+ },
+ "好": {
+  "e": "good; very"
+ },
+ "羡慕": {
+  "e": "to envy"
+ },
+ "没有用": {
+  "e": "useless"
+ },
+ "不可以": {
+  "e": "can't"
+ },
+ "什么东西": {
+  "e": "everything"
+ },
+ "快": {
+  "e": "quickly"
+ },
+ "随便": {
+  "e": "casually"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "化个妆": {
+  "e": "do my makeup"
+ },
+ "等下": {
+  "e": "in a bit"
+ },
+ "开箱": {
+  "e": "unboxing"
+ },
+ "不会": {
+  "e": "won't"
+ },
+ "上": {
+  "e": "to apply; on"
+ },
+ "粉底液": {
+  "e": "liquid foundation"
+ },
+ "反而": {
+  "e": "instead"
+ },
+ "底妆": {
+  "e": "base makeup"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "先": {
+  "e": "first"
+ },
+ "妆前": {
+  "e": "pre-makeup"
+ },
+ "你看": {
+  "e": "look"
+ },
+ "指甲": {
+  "e": "fingernail"
+ },
+ "丑死了": {
+  "e": "so ugly"
+ },
+ "这种": {
+  "e": "this kind of"
+ },
+ "p人": {
+  "e": "P-type (spontaneous)"
+ },
+ "P人": {
+  "e": "P-type (spontaneous)"
+ },
+ "大P人": {
+  "e": "super P-type"
+ },
+ "步骤": {
+  "e": "steps"
+ },
+ "爽爽": {
+  "e": "freely; whatever"
+ },
+ "画": {
+  "e": "to draw; paint on"
+ },
+ "这边": {
+  "e": "this side"
+ },
+ "那边": {
+  "e": "that side"
+ },
+ "睫毛": {
+  "e": "eyelashes"
+ },
+ "哎": {
+  "e": "oh"
+ },
+ "眼影": {
+  "e": "eyeshadow"
+ },
+ "比较深": {
+  "e": "darker"
+ },
+ "粉棕色": {
+  "e": "pinkish brown"
+ },
+ "好了": {
+  "e": "done"
+ },
+ "颜色比较深": {
+  "e": "darker color"
+ },
+ "眼尾": {
+  "e": "outer corner of eye"
+ },
+ "还有": {
+  "e": "and also"
+ },
+ "眼头": {
+  "e": "inner corner of eye"
+ },
+ "稍微": {
+  "e": "slightly"
+ },
+ "拉长": {
+  "e": "to lengthen"
+ },
+ "看到吗": {
+  "e": "see?"
+ },
+ "好像": {
+  "e": "seems"
+ },
+ "画出来": {
+  "e": "drawn out"
+ },
+ "放大": {
+  "e": "to enlarge"
+ },
+ "眼睛": {
+  "e": "eyes"
+ },
+ "很像": {
+  "e": "really like"
+ },
+ "傻婆": {
+  "e": "crazy woman"
+ },
+ "将": {
+  "e": "like this (Malaysian 酱)",
+  "p": "jiàng"
+ },
+ "算了": {
+  "e": "forget it"
+ },
+ "眉笔": {
+  "e": "eyebrow pencil"
+ },
+ "其实": {
+  "e": "actually"
+ },
+ "这次": {
+  "e": "this time"
+ },
+ "染": {
+  "e": "to dye"
+ },
+ "眉毛": {
+  "e": "eyebrows"
+ },
+ "挺爽": {
+  "e": "feels great"
+ },
+ "想跟": {
+  "e": "want to (tell)"
+ },
+ "免胶睫毛": {
+  "e": "glue-free lashes"
+ },
+ "基本上": {
+  "e": "basically"
+ },
+ "很少": {
+  "e": "rarely"
+ },
+ "美吗": {
+  "e": "pretty?"
+ },
+ "修容膏": {
+  "e": "contour cream"
+ },
+ "好几年": {
+  "e": "several years"
+ },
+ "用不完": {
+  "e": "can't use up"
+ },
+ "那天": {
+  "e": "that day"
+ },
+ "化妆室": {
+  "e": "makeup studio"
+ },
+ "化妆师": {
+  "e": "makeup artist"
+ },
+ "帮": {
+  "e": "to help"
+ },
+ "打底": {
+  "e": "to prime; base"
+ },
+ "这一个": {
+  "e": "this one"
+ },
+ "牌子": {
+  "e": "brand"
+ },
+ "一样": {
+  "e": "the same"
+ },
+ "嘴唇": {
+  "e": "lips"
+ },
+ "上在": {
+  "e": "apply on"
+ },
+ "唇蜜": {
+  "e": "lip gloss"
+ },
+ "奇怪": {
+  "e": "strange"
+ },
+ "再到回来": {
+  "e": "come back again"
+ },
+ "乱": {
+  "e": "messy"
+ },
+ "刚才": {
+  "e": "just now"
+ },
+ "卷好": {
+  "e": "curled"
+ },
+ "卷头发": {
+  "e": "to curl hair"
+ },
+ "剪头发": {
+  "e": "haircut"
+ },
+ "托尼老师": {
+  "e": "\"Tony\" (hairstylist slang)"
+ },
+ "叫我": {
+  "e": "told me"
+ },
+ "帮我": {
+  "e": "for me"
+ },
+ "剪的": {
+  "e": "cut"
+ },
+ "发型": {
+  "e": "hairstyle"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "向内卷": {
+  "e": "curl inward"
+ },
+ "转": {
+  "e": "to turn"
+ },
+ "两个圈": {
+  "e": "two turns"
+ },
+ "放下来": {
+  "e": "to let down"
+ },
+ "往内卷": {
+  "e": "curl inward"
+ },
+ "平平放": {
+  "e": "lay flat"
+ },
+ "电发棒": {
+  "e": "curling iron"
+ },
+ "大圈": {
+  "e": "big curls"
+ },
+ "向外卷": {
+  "e": "curl outward"
+ },
+ "不错": {
+  "e": "not bad"
+ },
+ "失败": {
+  "e": "fail"
+ },
+ "喽": {
+  "e": "(lively particle)",
+  "p": "lou"
+ },
+ "差很远": {
+  "e": "a huge difference"
+ },
+ "粉底": {
+  "e": "foundation"
+ },
+ "来的": {
+  "e": "(is what it is; Malaysian)"
+ },
+ "防晒": {
+  "e": "sunscreen"
+ },
+ "有颜色": {
+  "e": "tinted"
+ },
+ "很自然": {
+  "e": "very natural"
+ },
+ "色号": {
+  "e": "shade number"
+ },
+ "干干净净": {
+  "e": "squeaky clean"
+ },
+ "超干净": {
+  "e": "super clean"
+ },
+ "网上": {
+  "e": "online"
+ },
+ "原因": {
+  "e": "reason"
+ },
+ "第一个": {
+  "e": "first"
+ },
+ "卫生": {
+  "e": "hygiene"
+ },
+ "第二个": {
+  "e": "second"
+ },
+ "上面": {
+  "e": "on (it)"
+ },
+ "残留": {
+  "e": "residue"
+ },
+ "脸上": {
+  "e": "on the face"
+ },
+ "卡粉": {
+  "e": "makeup caking"
+ },
+ "视频": {
+  "e": "video"
+ },
+ "记得": {
+  "e": "remember"
+ },
+ "不然": {
+  "e": "otherwise"
+ },
+ "寄来": {
+  "e": "to mail to"
+ },
+ "我的家": {
+  "e": "my place"
+ },
+ "疗愈": {
+  "e": "therapeutic"
+ },
+ "放在": {
+  "e": "to put in"
+ },
+ "包包": {
+  "e": "bag"
+ },
+ "旅行": {
+  "e": "to travel"
+ },
+ "反": {
+  "e": "flipped"
+ },
+ "看": {
+  "e": "to look"
+ },
+ "拿": {
+  "e": "to hold"
+ },
+ "大部分": {
+  "e": "mostly"
+ },
+ "刷子店": {
+  "e": "brush shop"
+ },
+ "去到": {
+  "e": "to get to"
+ },
+ "可惜": {
+  "e": "a pity"
+ },
+ "不过": {
+  "e": "but"
+ },
+ "没有关系": {
+  "e": "no matter"
+ },
+ "再去": {
+  "e": "go again"
+ },
+ "丑萌": {
+  "e": "ugly-cute"
+ },
+ "化妆品": {
+  "e": "cosmetics"
+ },
+ "常用": {
+  "e": "often use"
+ },
+ "出国": {
+  "e": "to go abroad"
+ },
+ "方便": {
+  "e": "convenient"
+ },
+ "网": {
+  "e": "mesh"
+ },
+ "好用": {
+  "e": "easy to use"
+ },
+ "七七八八": {
+  "e": "mostly (used up)"
+ },
+ "两三年": {
+  "e": "two or three years"
+ },
+ "过期": {
+  "e": "expired"
+ },
+ "必备": {
+  "e": "must-have"
+ },
+ "眼影盘": {
+  "e": "eyeshadow palette"
+ },
+ "赶紧": {
+  "e": "hurry"
+ },
+ "给我": {
+  "e": "(do it) for me!"
+ },
+ "擦": {
+  "e": "to wipe"
+ },
+ "卸妆": {
+  "e": "makeup-removing"
+ },
+ "纸巾": {
+  "e": "tissues"
+ },
+ "一定要带": {
+  "e": "must bring"
+ },
+ "午餐": {
+  "e": "lunch"
+ },
+ "鸡蛋": {
+  "e": "egg"
+ },
+ "新相机": {
+  "e": "new camera"
+ },
+ "换": {
+  "e": "to change"
+ },
+ "新手机": {
+  "e": "new phone"
+ },
+ "合作": {
+  "e": "to collaborate"
+ },
+ "拿到": {
+  "e": "to get"
+ },
+ "最新": {
+  "e": "newest"
+ },
+ "新鲜出炉": {
+  "e": "fresh out of the oven"
+ },
+ "超漂亮": {
+  "e": "super pretty"
+ },
+ "手机": {
+  "e": "phone"
+ },
+ "无敌": {
+  "e": "unbeatable"
+ },
+ "手上": {
+  "e": "in my hand"
+ },
+ "冰川蓝": {
+  "e": "glacier blue"
+ },
+ "比起": {
+  "e": "compared to"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "感觉": {
+  "e": "feeling"
+ },
+ "适合": {
+  "e": "to suit"
+ },
+ "等不及": {
+  "e": "can't wait"
+ },
+ "拍照": {
+  "e": "to take photos"
+ },
+ "效果": {
+  "e": "result"
+ },
+ "一台": {
+  "e": "one (device)"
+ },
+ "才": {
+  "e": "only then"
+ },
+ "怕": {
+  "e": "afraid"
+ },
+ "瞬间": {
+  "e": "instantly"
+ },
+ "美甲": {
+  "e": "manicure"
+ },
+ "这么巧": {
+  "e": "what a coincidence"
+ },
+ "紫蓝": {
+  "e": "purple-blue"
+ },
+ "做美甲": {
+  "e": "get a manicure"
+ },
+ "断掉": {
+  "e": "broke off"
+ },
+ "不懂": {
+  "e": "didn't know how (Malaysian)"
+ },
+ "开": {
+  "e": "to open"
+ },
+ "惨不忍睹": {
+  "e": "too awful to look at"
+ },
+ "手指": {
+  "e": "finger"
+ },
+ "遮住": {
+  "e": "to cover"
+ },
+ "这只": {
+  "e": "this (finger)"
+ },
+ "盐": {
+  "e": "salt"
+ },
+ "橄榄油": {
+  "e": "olive oil"
+ },
+ "喷": {
+  "e": "to spray"
+ },
+ "冷静": {
+  "e": "calm down"
+ },
+ "等一下": {
+  "e": "wait a moment"
+ },
+ "蚂蚁": {
+  "e": "ants"
+ },
+ "快点": {
+  "e": "hurry"
+ },
+ "加油": {
+  "e": "come on!"
+ },
+ "快速": {
+  "e": "quickly"
+ },
+ "约": {
+  "e": "to arrange to meet"
+ },
+ "叫做": {
+  "e": "called"
+ },
+ "开了": {
+  "e": "opened"
+ },
+ "地方": {
+  "e": "place"
+ },
+ "年轻人": {
+  "e": "young people"
+ },
+ "聚集地": {
+  "e": "hangout spot"
+ },
+ "去过": {
+  "e": "have been"
+ },
+ "蛮多次": {
+  "e": "quite a few times"
+ },
+ "想说": {
+  "e": "was thinking"
+ },
+ "有时间": {
+  "e": "have time"
+ },
+ "带你们": {
+  "e": "take you"
+ },
+ "咖啡厅": {
+  "e": "cafe"
+ },
+ "变成": {
+  "e": "to become"
+ },
+ "对面": {
+  "e": "opposite"
+ },
+ "雪糕店": {
+  "e": "ice cream shop"
+ },
+ "雪糕": {
+  "e": "ice cream"
+ },
+ "挺好吃": {
+  "e": "pretty tasty"
+ },
+ "狗狗": {
+  "e": "doggy"
+ },
+ "越开越多": {
+  "e": "more and more opening"
+ },
+ "楼下": {
+  "e": "downstairs"
+ },
+ "训练": {
+  "e": "to train"
+ },
+ "累垮了": {
+  "e": "exhausted"
+ },
+ "有心智": {
+  "e": "motivated"
+ },
+ "一趟": {
+  "e": "a trip"
+ },
+ "尝试": {
+  "e": "to try"
+ },
+ "新妆容": {
+  "e": "new makeup look"
+ },
+ "画来画去": {
+  "e": "painting this and that"
+ },
+ "人的心情": {
+  "e": "one's mood"
+ },
+ "每一天": {
+  "e": "every day"
+ },
+ "服帖": {
+  "e": "smooth; sits well"
+ },
+ "本身": {
+  "e": "itself"
+ },
+ "多余": {
+  "e": "excess"
+ },
+ "到了": {
+  "e": "arrived"
+ },
+ "走上去": {
+  "e": "to walk up"
+ },
+ "户外": {
+  "e": "outdoors"
+ },
+ "宠物": {
+  "e": "pets"
+ },
+ "早上": {
+  "e": "morning"
+ },
+ "没开": {
+  "e": "not open"
+ },
+ "小斜坡": {
+  "e": "small slope"
+ },
+ "没记错": {
+  "e": "if I remember right"
+ },
+ "拉面店": {
+  "e": "ramen shop"
+ },
+ "很喜欢吃": {
+  "e": "really love eating"
+ },
+ "卖": {
+  "e": "to sell"
+ },
+ "进口": {
+  "e": "imported"
+ },
+ "零食": {
+  "e": "snacks"
+ },
+ "忘了": {
+  "e": "forgot"
+ },
+ "几张": {
+  "e": "a few"
+ },
+ "照片": {
+  "e": "photos"
+ },
+ "好几个": {
+  "e": "several"
+ },
+ "中餐": {
+  "e": "Chinese food"
+ },
+ "我的朋友": {
+  "e": "my friend"
+ },
+ "娘惹餐": {
+  "e": "Nyonya food"
+ },
+ "走上来": {
+  "e": "to walk up here"
+ },
+ "最爱": {
+  "e": "favorite"
+ },
+ "美甲店": {
+  "e": "nail salon"
+ },
+ "做过": {
+  "e": "have done"
+ },
+ "终于": {
+  "e": "finally"
+ },
+ "最高点": {
+  "e": "highest point"
+ },
+ "不知道": {
+  "e": "don't know"
+ },
+ "整个人": {
+  "e": "my whole look"
+ },
+ "邋遢": {
+  "e": "sloppy"
+ },
+ "呈现": {
+  "e": "to present"
+ },
+ "松弛": {
+  "e": "relaxed"
+ },
+ "松弛不了": {
+  "e": "can't pull off relaxed"
+ },
+ "变得": {
+  "e": "to become"
+ },
+ "很火": {
+  "e": "very popular"
+ },
+ "火": {
+  "e": "popular; trendy"
+ },
+ "听说": {
+  "e": "heard that"
+ },
+ "氛围感": {
+  "e": "vibe"
+ },
+ "食物": {
+  "e": "food"
+ },
+ "日系": {
+  "e": "Japanese-style"
+ },
+ "西餐": {
+  "e": "Western food"
+ },
+ "约会": {
+  "e": "to go on a date"
+ },
+ "第一次": {
+  "e": "first time"
+ },
+ "尴尬": {
+  "e": "awkward"
+ },
+ "吵": {
+  "e": "noisy"
+ },
+ "聊天": {
+  "e": "to chat"
+ },
+ "浪漫": {
+  "e": "romantic"
+ },
+ "小氛围": {
+  "e": "little atmosphere"
+ },
+ "价位": {
+  "e": "price range"
+ },
+ "偏": {
+  "e": "leaning; somewhat"
+ },
+ "中高": {
+  "e": "mid-to-high"
+ },
+ "性价比": {
+  "e": "value for money"
+ },
+ "做": {
+  "e": "to make"
+ },
+ "抹茶": {
+  "e": "matcha"
+ },
+ "拿铁": {
+  "e": "latte"
+ },
+ "京都": {
+  "e": "Kyoto"
+ },
+ "抹茶粉": {
+  "e": "matcha powder"
+ },
+ "紧张": {
+  "e": "nervous"
+ },
+ "怎么办": {
+  "e": "what to do"
+ },
+ "演习": {
+  "e": "to rehearse"
+ },
+ "量": {
+  "e": "to measure",
+  "p": "liáng"
+ },
+ "下去": {
+  "e": "in (into it)"
+ },
+ "克": {
+  "e": "gram"
+ },
+ "过后": {
+  "e": "afterwards"
+ },
+ "加": {
+  "e": "to add"
+ },
+ "水": {
+  "e": "water"
+ },
+ "温水": {
+  "e": "warm water"
+ },
+ "度": {
+  "e": "degrees"
+ },
+ "这样多": {
+  "e": "this much"
+ },
+ "从旁边": {
+  "e": "from the side"
+ },
+ "跌下去": {
+  "e": "to fall out"
+ },
+ "手抖": {
+  "e": "shaky hands"
+ },
+ "过筛": {
+  "e": "to sift"
+ },
+ "手酸": {
+  "e": "sore arm"
+ },
+ "刮出": {
+  "e": "to whisk up"
+ },
+ "大泡泡": {
+  "e": "big bubbles"
+ },
+ "有了": {
+  "e": "got it"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "酸": {
+  "e": "sore"
+ },
+ "下次": {
+  "e": "next time"
+ },
+ "穿": {
+  "e": "to wear"
+ },
+ "衣服": {
+  "e": "clothes"
+ },
+ "泡": {
+  "e": "(to whisk / brew tea)"
+ },
+ "有感觉": {
+  "e": "have the vibe"
+ },
+ "臭泡泡": {
+  "e": "stinky bubbles"
+ },
+ "走远一点": {
+  "e": "go further away"
+ },
+ "验证": {
+  "e": "to check"
+ },
+ "成果": {
+  "e": "result"
+ },
+ "时刻": {
+  "e": "moment"
+ },
+ "沉下去": {
+  "e": "to sink"
+ },
+ "不要紧": {
+  "e": "no worries"
+ },
+ "反正": {
+  "e": "anyway"
+ },
+ "搅": {
+  "e": "to stir"
+ },
+ "喝": {
+  "e": "to drink"
+ },
+ "渐层": {
+  "e": "gradient layers"
+ },
+ "起吃饭": {
+  "e": "eat together"
+ },
+ "喝天然酒": {
+  "e": "drink natural wine"
+ },
+ "小吃": {
+  "e": "snacks"
+ },
+ "酒鬼": {
+  "e": "drunkard (joking)"
+ },
+ "姐将": {
+  "e": "sis, look (Malaysian)"
+ },
+ "三张": {
+  "e": "three"
+ },
+ "椅子": {
+  "e": "chair"
+ },
+ "罢了": {
+  "e": "that's all"
+ },
+ "那一个": {
+  "e": "that one"
+ },
+ "不好带来": {
+  "e": "better not bring"
+ },
+ "真的是哦": {
+  "e": "you really..."
+ },
+ "两张": {
+  "e": "two"
+ },
+ "总共": {
+  "e": "in total"
+ },
+ "一个人": {
+  "e": "one person"
+ },
+ "站着": {
+  "e": "to stand"
+ },
+ "难看": {
+  "e": "ugly"
+ },
+ "姐姐": {
+  "e": "big sister"
+ },
+ "没有的坐": {
+  "e": "nothing to sit on"
+ },
+ "难看到": {
+  "e": "so ugly that"
+ },
+ "不敢": {
+  "e": "dare not"
+ },
+ "几美": {
+  "e": "how pretty (Cantonese 几)"
+ },
+ "美哦": {
+  "e": "so pretty"
+ },
+ "进去": {
+  "e": "to go in"
+ },
+ "选": {
+  "e": "to choose"
+ },
+ "走进去": {
+  "e": "to walk in"
+ },
+ "不需要": {
+  "e": "don't need"
+ },
+ "走太远": {
+  "e": "walk too far"
+ },
+ "多久": {
+  "e": "how long"
+ },
+ "好笑": {
+  "e": "funny"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "开档": {
+  "e": "to set up a stall"
+ },
+ "档": {
+  "e": "stall",
+  "p": "dàng"
+ },
+ "太多": {
+  "e": "too many"
+ },
+ "那里": {
+  "e": "there"
+ },
+ "你过来": {
+  "e": "you come over"
+ },
+ "今天没有人": {
+  "e": "nobody's here today"
+ },
+ "开什么档": {
+  "e": "what stall are you opening"
+ },
+ "小心": {
+  "e": "careful"
+ },
+ "老鼠": {
+  "e": "rats"
+ },
+ "爽哦": {
+  "e": "nice!"
+ },
+ "小亭子": {
+  "e": "small pavilion"
+ },
+ "建议": {
+  "e": "to suggest"
+ },
+ "带": {
+  "e": "to bring"
+ },
+ "四个人": {
+  "e": "four people"
+ },
+ "挺多": {
+  "e": "quite a lot"
+ },
+ "走进来": {
+  "e": "to walk in"
+ },
+ "美丽": {
+  "e": "beautiful"
+ },
+ "位置": {
+  "e": "spot"
+ },
+ "一段距离": {
+  "e": "some distance"
+ },
+ "走到": {
+  "e": "to walk to"
+ },
+ "后面": {
+  "e": "further back"
+ },
+ "比较美": {
+  "e": "prettier"
+ },
+ "前面": {
+  "e": "in front"
+ },
+ "太斜": {
+  "e": "too sloped"
+ },
+ "太小": {
+  "e": "too small"
+ },
+ "空间": {
+  "e": "space"
+ },
+ "桌子": {
+  "e": "table"
+ },
+ "很斜": {
+  "e": "very sloped"
+ },
+ "危险": {
+  "e": "dangerous"
+ },
+ "准备": {
+  "e": "to get ready"
+ },
+ "气泡水": {
+  "e": "sparkling water"
+ },
+ "还要": {
+  "e": "still want to"
+ },
+ "摆摊": {
+  "e": "to set up a stall"
+ },
+ "卖你们": {
+  "e": "sell to you"
+ },
+ "带团": {
+  "e": "to lead a group"
+ },
+ "蘑菇": {
+  "e": "mushrooms"
+ },
+ "菇": {
+  "e": "mushroom"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "全部都是": {
+  "e": "all of them"
+ },
+ "将美的": {
+  "e": "so pretty (Malaysian)"
+ },
+ "将可爱的": {
+  "e": "so cute (Malaysian)"
+ },
+ "很小": {
+  "e": "very small"
+ },
+ "粒": {
+  "e": "small grain; piece"
+ },
+ "网红": {
+  "e": "internet celebrity"
+ },
+ "教": {
+  "e": "to teach"
+ },
+ "怎样": {
+  "e": "how"
+ },
+ "水蛭": {
+  "e": "leeches"
+ },
+ "煮": {
+  "e": "to cook"
+ },
+ "转钱": {
+  "e": "to transfer money"
+ },
+ "又不要": {
+  "e": "doesn't want it either"
+ },
+ "要肉": {
+  "e": "wants meat"
+ },
+ "没有肉": {
+  "e": "no meat"
+ },
+ "香肠": {
+  "e": "sausage"
+ },
+ "煎": {
+  "e": "to pan-fry"
+ },
+ "一条": {
+  "e": "one"
+ },
+ "咯": {
+  "e": "(particle)",
+  "p": "lo"
+ },
+ "下雨了": {
+  "e": "it's raining"
+ },
+ "哎哟": {
+  "e": "oh dear"
+ },
+ "怎样办": {
+  "e": "what else to do"
+ },
+ "谢谢你": {
+  "e": "thank you"
+ },
+ "赶时间": {
+  "e": "in a hurry"
+ },
+ "突然间": {
+  "e": "suddenly"
+ },
+ "收东西": {
+  "e": "pack up"
+ },
+ "避雨": {
+  "e": "take shelter from rain"
+ },
+ "一粒": {
+  "e": "one (egg)"
+ },
+ "再": {
+  "e": "again; more"
+ },
+ "三条": {
+  "e": "three"
+ },
+ "够吗": {
+  "e": "enough?"
+ },
+ "狗": {
+  "e": "dog"
+ },
+ "加餐": {
+  "e": "extra helping"
+ },
+ "很烧": {
+  "e": "very hot (Malaysian)"
+ },
+ "河水": {
+  "e": "river water"
+ },
+ "坐着": {
+  "e": "sitting"
+ },
+ "等你": {
+  "e": "waiting for you"
+ },
+ "染好": {
+  "e": "dyed"
+ },
+ "健康": {
+  "e": "healthy"
+ },
+ "人在": {
+  "e": "I'm at"
+ },
+ "弟弟": {
+  "e": "younger brother"
+ },
+ "煮东西": {
+  "e": "cook something"
+ },
+ "买材料": {
+  "e": "buy ingredients"
+ },
+ "带着": {
+  "e": "bringing"
+ },
+ "小推车": {
+  "e": "little trolley"
+ },
+ "哈喽": {
+  "e": "hello"
+ },
+ "回到家": {
+  "e": "got home"
+ },
+ "年轻了": {
+  "e": "younger"
+ },
+ "冷棕色": {
+  "e": "cool brown"
+ },
+ "牛排": {
+  "e": "steak"
+ },
+ "海鲜": {
+  "e": "seafood"
+ },
+ "刺身": {
+  "e": "sashimi"
+ },
+ "最贵": {
+  "e": "most expensive"
+ },
+ "很贵": {
+  "e": "very expensive"
+ },
+ "很重": {
+  "e": "very strong"
+ },
+ "味道": {
+  "e": "flavor"
+ },
+ "寿司": {
+  "e": "sushi"
+ },
+ "米醋": {
+  "e": "rice vinegar"
+ },
+ "奶油果": {
+  "e": "avocado (Malaysian)"
+ },
+ "两片": {
+  "e": "two pieces"
+ },
+ "一片": {
+  "e": "one piece"
+ },
+ "普通": {
+  "e": "regular"
+ },
+ "问了": {
+  "e": "asked"
+ },
+ "像": {
+  "e": "like"
+ },
+ "这样重": {
+  "e": "this strong"
+ },
+ "独立包装": {
+  "e": "individually wrapped"
+ },
+ "不好意思": {
+  "e": "sorry"
+ },
+ "脸": {
+  "e": "face"
+ },
+ "有一点": {
+  "e": "a bit"
+ },
+ "红": {
+  "e": "red"
+ },
+ "偷偷": {
+  "e": "secretly"
+ },
+ "跑下去": {
+  "e": "ran down"
+ },
+ "第一点": {
+  "e": "first"
+ },
+ "冷水": {
+  "e": "cold water"
+ },
+ "放盐": {
+  "e": "add salt"
+ },
+ "分钟": {
+  "e": "minutes"
+ },
+ "熟不熟": {
+  "e": "done or not"
+ },
+ "叉子": {
+  "e": "fork"
+ },
+ "插进去": {
+  "e": "to poke in"
+ },
+ "拿出来": {
+  "e": "to pull out"
+ },
+ "软": {
+  "e": "soft"
+ },
+ "主角": {
+  "e": "star; lead"
+ },
+ "他们家": {
+  "e": "their (shop)"
+ },
+ "这一间": {
+  "e": "this shop"
+ },
+ "另外一间": {
+  "e": "another one"
+ },
+ "这两间": {
+  "e": "these two"
+ },
+ "买到": {
+  "e": "to get"
+ },
+ "最新鲜": {
+  "e": "freshest"
+ },
+ "星期二": {
+  "e": "Tuesday"
+ },
+ "或者": {
+  "e": "or"
+ },
+ "星期五": {
+  "e": "Friday"
+ },
+ "很好": {
+  "e": "very nice"
+ },
+ "冰": {
+  "e": "ice"
+ },
+ "甜虾": {
+  "e": "sweet shrimp"
+ },
+ "就这样": {
+  "e": "that's it"
+ },
+ "剥": {
+  "e": "to peel"
+ },
+ "皮": {
+  "e": "skin"
+ },
+ "很难": {
+  "e": "hard to"
+ },
+ "太过大": {
+  "e": "too big"
+ },
+ "最后": {
+  "e": "finally"
+ },
+ "你一直换": {
+  "e": "you keep changing"
+ },
+ "哪里": {
+  "e": "how could"
+ },
+ "煎的熟": {
+  "e": "be cooked through"
+ },
+ "百里香": {
+  "e": "thyme"
+ },
+ "你切这边": {
+  "e": "cut here"
+ },
+ "彭厨": {
+  "e": "Chef Pang (joking nickname)",
+  "p": "Péng chú"
+ },
+ "小肥仔": {
+  "e": "little chubby"
+ },
+ "手": {
+  "e": "paw; hand"
+ },
+ "肥": {
+  "e": "chubby"
+ },
+ "回去": {
+  "e": "go back"
+ },
+ "进来": {
+  "e": "come in"
+ },
+ "妈咪": {
+  "e": "mommy"
+ },
+ "驾车": {
+  "e": "to drive"
+ },
+ "跑过来": {
+  "e": "to run over"
+ },
+ "打扰": {
+  "e": "to bother"
+ },
+ "开车": {
+  "e": "to drive"
+ },
+ "去这边": {
+  "e": "go here"
+ },
+ "听话": {
+  "e": "be good"
+ },
+ "听到": {
+  "e": "to hear"
+ },
+ "表情": {
+  "e": "expression"
+ },
+ "兴奋": {
+  "e": "excited"
+ },
+ "到": {
+  "e": "(so much that)"
+ },
+ "开心到": {
+  "e": "so happy that"
+ },
+ "鼻子": {
+  "e": "nose"
+ },
+ "不是你的": {
+  "e": "not yours"
+ },
+ "靠着": {
+  "e": "leaning on"
+ },
+ "牛肉": {
+  "e": "beef"
+ },
+ "火锅": {
+  "e": "hot pot"
+ },
+ "猪肉": {
+  "e": "pork"
+ },
+ "推荐": {
+  "e": "to recommend"
+ },
+ "自助式": {
+  "e": "self-service"
+ },
+ "蔬菜": {
+  "e": "vegetables"
+ },
+ "新鲜": {
+  "e": "fresh"
+ },
+ "任拿": {
+  "e": "take as much as you like"
+ },
+ "牛肉饺子": {
+  "e": "beef dumplings"
+ },
+ "刚推出": {
+  "e": "just launched"
+ },
+ "新品": {
+  "e": "new item"
+ },
+ "超爽": {
+  "e": "super satisfying"
+ },
+ "肉": {
+  "e": "meat"
+ },
+ "沾": {
+  "e": "to dip"
+ },
+ "蛋黄": {
+  "e": "egg yolk"
+ },
+ "婷婷": {
+  "e": "Tingting (name)",
+  "p": "Tíngting"
+ },
+ "婚礼": {
+  "e": "wedding"
+ },
+ "浓": {
+  "e": "heavy (makeup)"
+ },
+ "又没有哦": {
+  "e": "or maybe not"
+ },
+ "总之": {
+  "e": "anyway"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "一点": {
+  "e": "a little"
+ },
+ "点": {
+  "e": "a bit; point"
+ },
+ "网球": {
+  "e": "tennis"
+ },
+ "从": {
+  "e": "from"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "些": {
+  "e": "some"
+ },
+ "那些": {
+  "e": "those"
+ },
+ "漂亮": {
+  "e": "pretty"
+ },
+ "等": {
+  "e": "to wait; when"
+ },
+ "吃饭": {
+  "e": "to eat"
+ },
+ "叫": {
+  "e": "to be called; to tell"
+ },
+ "几": {
+  "e": "a few"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "记错": {
+  "e": "to misremember"
+ },
+ "没有": {
+  "e": "not have; not"
+ },
+ "算是": {
+  "e": "counts as; sort of"
+ },
+ "但": {
+  "e": "but"
+ },
+ "比": {
+  "e": "than"
+ },
+ "打": {
+  "e": "to play"
+ },
+ "很好笑": {
+  "e": "so funny"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "条": {
+  "e": "(measure word: long things)"
+ },
+ "姐": {
+  "e": "sis"
+ },
+ "化": {
+  "e": "to do (makeup)"
+ }
+}

@@ -1,0 +1,483 @@
+{
+ "请进": {
+  "e": "come in, please"
+ },
+ "请": {
+  "e": "please; to invite"
+ },
+ "进": {
+  "e": "to enter"
+ },
+ "进来": {
+  "e": "to come in"
+ },
+ "叫": {
+  "e": "to be called; to call"
+ },
+ "来自": {
+  "e": "to come from"
+ },
+ "名": {
+  "e": "(measure word for people)"
+ },
+ "一名": {
+  "e": "a (person)"
+ },
+ "室内设计师": {
+  "e": "interior designer"
+ },
+ "室内设计": {
+  "e": "interior design"
+ },
+ "设计师": {
+  "e": "designer"
+ },
+ "设计": {
+  "e": "to design; design"
+ },
+ "房子": {
+  "e": "house; flat"
+ },
+ "三年前": {
+  "e": "three years ago"
+ },
+ "年前": {
+  "e": "years ago"
+ },
+ "年": {
+  "e": "year"
+ },
+ "搬进来": {
+  "e": "to move in"
+ },
+ "搬": {
+  "e": "to move (house)"
+ },
+ "搬来": {
+  "e": "to move here"
+ },
+ "当时": {
+  "e": "at that time"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "的时候": {
+  "e": "when; at the time"
+ },
+ "窗": {
+  "e": "window"
+ },
+ "采光": {
+  "e": "natural light"
+ },
+ "建": {
+  "e": "to build"
+ },
+ "属于": {
+  "e": "to belong to"
+ },
+ "派系": {
+  "e": "school; faction"
+ },
+ "框架式": {
+  "e": "frame-style"
+ },
+ "理念": {
+  "e": "concept; philosophy"
+ },
+ "世界": {
+  "e": "world"
+ },
+ "全世界": {
+  "e": "the whole world"
+ },
+ "先锋派": {
+  "e": "avant-garde"
+ },
+ "建筑": {
+  "e": "architecture; building"
+ },
+ "难得": {
+  "e": "rare; hard to come by"
+ },
+ "一下子": {
+  "e": "all at once; suddenly"
+ },
+ "租下来": {
+  "e": "to rent (it)"
+ },
+ "下来": {
+  "e": "down; (result: secured)"
+ },
+ "刚": {
+  "e": "just (now)"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "破": {
+  "e": "broken; run-down"
+ },
+ "大概": {
+  "e": "roughly; about"
+ },
+ "一个人": {
+  "e": "alone; by oneself"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "花": {
+  "e": "to spend"
+ },
+ "月": {
+  "e": "month"
+ },
+ "个月": {
+  "e": "month(s)"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "施工": {
+  "e": "construction work"
+ },
+ "万": {
+  "e": "ten thousand"
+ },
+ "改造": {
+  "e": "to renovate"
+ },
+ "金额": {
+  "e": "sum of money"
+ },
+ "相当于": {
+  "e": "equivalent to"
+ },
+ "每月": {
+  "e": "every month"
+ },
+ "租金": {
+  "e": "rent"
+ },
+ "倍": {
+  "e": "times (multiple)"
+ },
+ "左右": {
+  "e": "about; or so"
+ },
+ "门洞": {
+  "e": "doorway"
+ },
+ "扩大": {
+  "e": "to enlarge"
+ },
+ "双开门": {
+  "e": "double doors"
+ },
+ "仪式感": {
+  "e": "sense of ceremony"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "整体": {
+  "e": "whole; overall"
+ },
+ "空间": {
+  "e": "space"
+ },
+ "更": {
+  "e": "more; even more"
+ },
+ "通透": {
+  "e": "airy and open"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "木地板": {
+  "e": "wooden floor"
+ },
+ "重新": {
+  "e": "again; anew"
+ },
+ "绿色": {
+  "e": "green"
+ },
+ "墙板": {
+  "e": "wall panels"
+ },
+ "复古": {
+  "e": "retro; vintage"
+ },
+ "风格": {
+  "e": "style"
+ },
+ "老房子": {
+  "e": "old house"
+ },
+ "年代感": {
+  "e": "sense of a past era"
+ },
+ "家具": {
+  "e": "furniture"
+ },
+ "木制": {
+  "e": "wooden"
+ },
+ "跟": {
+  "e": "with; and"
+ },
+ "气质": {
+  "e": "character; vibe"
+ },
+ "符合": {
+  "e": "to fit; to match"
+ },
+ "一半": {
+  "e": "half"
+ },
+ "待": {
+  "e": "to stay"
+ },
+ "里边": {
+  "e": "inside"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "步行": {
+  "e": "to walk; on foot"
+ },
+ "分钟": {
+  "e": "minute"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "到": {
+  "e": "to arrive; to reach"
+ },
+ "街区": {
+  "e": "neighbourhood; blocks"
+ },
+ "丰富": {
+  "e": "rich; varied"
+ },
+ "酒吧": {
+  "e": "bar"
+ },
+ "饭店": {
+  "e": "restaurant"
+ },
+ "旁边": {
+  "e": "beside; next to"
+ },
+ "原来": {
+  "e": "originally"
+ },
+ "教堂": {
+  "e": "church"
+ },
+ "曾": {
+  "e": "once; formerly"
+ },
+ "意大利": {
+  "e": "Italy"
+ },
+ "学习": {
+  "e": "to study"
+ },
+ "上海": {
+  "e": "Shanghai"
+ },
+ "构成": {
+  "e": "composition; make-up"
+ },
+ "砖头": {
+  "e": "brick"
+ },
+ "水泥": {
+  "e": "cement"
+ },
+ "租房": {
+  "e": "to rent a place"
+ },
+ "划算": {
+  "e": "worth it; good value"
+ },
+ "买房子": {
+  "e": "to buy a house"
+ },
+ "笔": {
+  "e": "(measure word for sums of money)"
+ },
+ "钱": {
+  "e": "money"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "投资": {
+  "e": "to invest"
+ },
+ "获得": {
+  "e": "to gain; to get"
+ },
+ "方明锐": {
+  "e": "Fang Mingrui (name)",
+  "p": "Fāng Míngruì"
+ },
+ "沈阳": {
+  "e": "Shenyang (city)"
+ },
+ "复兴公园": {
+  "e": "Fuxing Park (Shanghai)"
+ },
+ "柯布西耶": {
+  "e": "Le Corbusier"
+ },
+ "思南书局": {
+  "e": "Sinan Books (bookshop)"
+ },
+ "租房子": {
+  "e": "to rent a home"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "在意大利": {
+  "e": "in Italy"
+ },
+ "后": {
+  "e": "after; behind"
+ },
+ "分": {
+  "e": "to divide; distinguish"
+ },
+ "空": {
+  "e": "empty"
+ },
+ "当": {
+  "e": "to be; to act as"
+ },
+ "近": {
+  "e": "close"
+ },
+ "头": {
+  "e": "head"
+ },
+ "得": {
+  "e": "(complement particle: -ly; so that)",
+  "p": "de"
+ },
+ "间": {
+  "e": "(measure word for rooms)"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "三": {
+  "e": "three"
+ },
+ "一下": {
+  "e": "a bit; once"
+ },
+ "地": {
+  "e": "ground; place"
+ },
+ "在意": {
+  "e": "to care about"
+ },
+ "行": {
+  "e": "OK; capable",
+  "p": "xíng"
+ },
+ "比": {
+  "e": "than; compared with"
+ },
+ "年代": {
+  "e": "decade"
+ },
+ "上": {
+  "e": "on; above; up"
+ },
+ "可": {
+  "e": "but; really"
+ },
+ "些": {
+  "e": "some"
+ },
+ "投": {
+  "e": "to invest"
+ },
+ "选": {
+  "e": "to choose"
+ },
+ "下": {
+  "e": "under; down; next"
+ },
+ "新": {
+  "e": "new"
+ },
+ "以": {
+  "e": "with; by means of"
+ },
+ "见": {
+  "e": "to see"
+ },
+ "成": {
+  "e": "to become; into"
+ },
+ "边": {
+  "e": "side"
+ },
+ "每": {
+  "e": "every; each"
+ },
+ "通": {
+  "e": "through; to connect"
+ },
+ "老": {
+  "e": "old; long-time"
+ },
+ "教": {
+  "e": "to teach",
+  "p": "jiāo"
+ },
+ "右": {
+  "e": "right"
+ },
+ "左": {
+  "e": "left"
+ },
+ "学": {
+  "e": "to learn"
+ },
+ "开": {
+  "e": "to drive; to open"
+ },
+ "水": {
+  "e": "water"
+ },
+ "街": {
+  "e": "street"
+ },
+ "店": {
+  "e": "shop"
+ },
+ "墙": {
+  "e": "wall"
+ },
+ "整": {
+  "e": "whole; entire"
+ },
+ "气": {
+  "e": "breath; air"
+ }
+}

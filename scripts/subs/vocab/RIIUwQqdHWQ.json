@@ -1,0 +1,3057 @@
+{
+ "请": {
+  "e": "please; to invite"
+ },
+ "进": {
+  "e": "to enter"
+ },
+ "叫": {
+  "e": "to be called; to call"
+ },
+ "名": {
+  "e": "(measure word for people)"
+ },
+ "房子": {
+  "e": "house; flat"
+ },
+ "年前": {
+  "e": "years ago"
+ },
+ "年": {
+  "e": "year"
+ },
+ "当时": {
+  "e": "at that time"
+ },
+ "时候": {
+  "e": "time; when"
+ },
+ "的时候": {
+  "e": "when; at the time"
+ },
+ "建": {
+  "e": "to build"
+ },
+ "属于": {
+  "e": "to belong to"
+ },
+ "世界": {
+  "e": "world"
+ },
+ "建筑": {
+  "e": "architecture; building"
+ },
+ "刚": {
+  "e": "just (now)"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "大概": {
+  "e": "roughly; about"
+ },
+ "一个人": {
+  "e": "alone; by oneself"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "花": {
+  "e": "to spend"
+ },
+ "月": {
+  "e": "month"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "万": {
+  "e": "ten thousand"
+ },
+ "左右": {
+  "e": "about; or so"
+ },
+ "仪式感": {
+  "e": "sense of ceremony"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "整体": {
+  "e": "whole; overall"
+ },
+ "空间": {
+  "e": "space"
+ },
+ "更": {
+  "e": "more; even more"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "跟": {
+  "e": "with; and"
+ },
+ "待": {
+  "e": "to stay"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "到": {
+  "e": "to arrive; to reach"
+ },
+ "曾": {
+  "e": "once; formerly"
+ },
+ "学习": {
+  "e": "to study"
+ },
+ "笔": {
+  "e": "(measure word for sums of money)"
+ },
+ "钱": {
+  "e": "money"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "高": {
+  "e": "tall; high"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "要": {
+  "e": "to want; to need; will"
+ },
+ "拍": {
+  "e": "to film; to shoot"
+ },
+ "陨石": {
+  "e": "meteorite"
+ },
+ "合成": {
+  "e": "to composite"
+ },
+ "陨石坠落": {
+  "e": "meteorite falling"
+ },
+ "坠落": {
+  "e": "to fall; crash"
+ },
+ "全景图": {
+  "e": "panorama"
+ },
+ "图": {
+  "e": "picture; image"
+ },
+ "采集": {
+  "e": "to collect; capture"
+ },
+ "空间视频": {
+  "e": "spatial video"
+ },
+ "意义": {
+  "e": "meaning; point"
+ },
+ "有意义": {
+  "e": "meaningful"
+ },
+ "老辈子": {
+  "e": "old-timers"
+ },
+ "90后": {
+  "e": "post-90s generation"
+ },
+ "后": {
+  "e": "after; behind"
+ },
+ "健身器材": {
+  "e": "fitness equipment"
+ },
+ "花样": {
+  "e": "tricks; variety"
+ },
+ "物理课": {
+  "e": "physics class"
+ },
+ "动能": {
+  "e": "kinetic energy"
+ },
+ "守恒": {
+  "e": "conserved"
+ },
+ "碰到": {
+  "e": "to touch; to hit"
+ },
+ "推": {
+  "e": "to push"
+ },
+ "腹肌": {
+  "e": "abs"
+ },
+ "考验": {
+  "e": "to test"
+ },
+ "核心": {
+  "e": "core"
+ },
+ "肚子": {
+  "e": "belly"
+ },
+ "痛": {
+  "e": "painful"
+ },
+ "抖": {
+  "e": "to shake"
+ },
+ "引擎": {
+  "e": "engine"
+ },
+ "震动": {
+  "e": "to vibrate"
+ },
+ "蓝": {
+  "e": "blue"
+ },
+ "灰蒙蒙": {
+  "e": "grey and hazy"
+ },
+ "雾霾": {
+  "e": "smog"
+ },
+ "霾": {
+  "e": "haze"
+ },
+ "变漂亮": {
+  "e": "to become prettier"
+ },
+ "漂亮": {
+  "e": "pretty"
+ },
+ "香樟树": {
+  "e": "camphor tree"
+ },
+ "二楼": {
+  "e": "second floor"
+ },
+ "走吧": {
+  "e": "let's go"
+ },
+ "坐上": {
+  "e": "to get in (a car)"
+ },
+ "出租": {
+  "e": "to rent out"
+ },
+ "没法": {
+  "e": "no way to"
+ },
+ "进去": {
+  "e": "to go in"
+ },
+ "走来走去": {
+  "e": "to walk back and forth"
+ },
+ "再次": {
+  "e": "again"
+ },
+ "物是人非": {
+  "e": "things remain, people change"
+ },
+ "场景": {
+  "e": "scene"
+ },
+ "饭菜": {
+  "e": "food; meals"
+ },
+ "味": {
+  "e": "smell; flavour"
+ },
+ "游泳池": {
+  "e": "swimming pool"
+ },
+ "消毒水": {
+  "e": "disinfectant"
+ },
+ "理想": {
+  "e": "Li Auto (car brand); ideal"
+ },
+ "曾经": {
+  "e": "once; formerly"
+ },
+ "辆": {
+  "e": "(measure word: vehicles)"
+ },
+ "舒服": {
+  "e": "comfortable"
+ },
+ "纯电": {
+  "e": "fully electric"
+ },
+ "省力": {
+  "e": "effortless"
+ },
+ "语音助手": {
+  "e": "voice assistant"
+ },
+ "有点东西": {
+  "e": "is actually good"
+ },
+ "模糊": {
+  "e": "vague"
+ },
+ "指令": {
+  "e": "command"
+ },
+ "执行": {
+  "e": "to execute"
+ },
+ "左岸花园": {
+  "e": "Left Bank Garden (estate)"
+ },
+ "NB": {
+  "e": "awesome (slang)"
+ },
+ "三亚": {
+  "e": "Sanya (beach city)"
+ },
+ "豪华": {
+  "e": "luxurious"
+ },
+ "上下学": {
+  "e": "going to and from school"
+ },
+ "接送": {
+  "e": "to drop off and pick up"
+ },
+ "富哥": {
+  "e": "rich kid (slang)"
+ },
+ "一平": {
+  "e": "one square metre"
+ },
+ "平": {
+  "e": "flat"
+ },
+ "动漫": {
+  "e": "anime"
+ },
+ "地下室": {
+  "e": "basement"
+ },
+ "准备": {
+  "e": "to prepare"
+ },
+ "拖鞋": {
+  "e": "slippers"
+ },
+ "洁癖": {
+  "e": "neat freak"
+ },
+ "定期": {
+  "e": "regularly"
+ },
+ "卫生": {
+  "e": "cleaning"
+ },
+ "多少": {
+  "e": "how many"
+ },
+ "两百": {
+  "e": "two hundred"
+ },
+ "百": {
+  "e": "hundred"
+ },
+ "国家地理": {
+  "e": "National Geographic"
+ },
+ "屁股": {
+  "e": "bottom; butt"
+ },
+ "发誓": {
+  "e": "to swear"
+ },
+ "正版": {
+  "e": "genuine; licensed"
+ },
+ "郭静": {
+  "e": "Claire Kuo (singer)"
+ },
+ "陈绮贞": {
+  "e": "Cheer Chen (singer)"
+ },
+ "周杰伦": {
+  "e": "Jay Chou"
+ },
+ "跨时代": {
+  "e": "\"Exceptional Era\" (album)"
+ },
+ "方大同": {
+  "e": "Khalil Fong"
+ },
+ "林宥嘉": {
+  "e": "Yoga Lin"
+ },
+ "电脑": {
+  "e": "computer"
+ },
+ "迈出去": {
+  "e": "to step out"
+ },
+ "秒钟": {
+  "e": "second"
+ },
+ "一秒钟": {
+  "e": "one second"
+ },
+ "模拟": {
+  "e": "to act out; simulate"
+ },
+ "关门": {
+  "e": "to close the door"
+ },
+ "砰": {
+  "e": "bang!"
+ },
+ "出门": {
+  "e": "to go out"
+ },
+ "鼠标": {
+  "e": "mouse"
+ },
+ "键盘": {
+  "e": "keyboard"
+ },
+ "蓝牙": {
+  "e": "Bluetooth"
+ },
+ "没电": {
+  "e": "out of battery"
+ },
+ "正常": {
+  "e": "normal"
+ },
+ "变": {
+  "e": "to change"
+ },
+ "中": {
+  "e": "in; among; middle"
+ },
+ "声": {
+  "e": "sound"
+ },
+ "试": {
+  "e": "to try"
+ },
+ "烂": {
+  "e": "terrible; rotten"
+ },
+ "分": {
+  "e": "to divide; distinguish"
+ },
+ "科": {
+  "e": "subject"
+ },
+ "学军中学": {
+  "e": "Xuejun High School"
+ },
+ "学军": {
+  "e": "Xuejun (school)"
+ },
+ "中学": {
+  "e": "secondary school"
+ },
+ "差": {
+  "e": "poor; bad"
+ },
+ "个人总结": {
+  "e": "self-assessment"
+ },
+ "记住": {
+  "e": "to remember"
+ },
+ "可爱": {
+  "e": "cute"
+ },
+ "小胖": {
+  "e": "chubby"
+ },
+ "男生": {
+  "e": "boy"
+ },
+ "小胖男生": {
+  "e": "chubby little boy"
+ },
+ "与": {
+  "e": "with"
+ },
+ "融洽": {
+  "e": "harmonious"
+ },
+ "贪吃": {
+  "e": "greedy (for food)"
+ },
+ "努一努力": {
+  "e": "make a little effort"
+ },
+ "高一": {
+  "e": "10th grade"
+ },
+ "班主任": {
+  "e": "homeroom teacher"
+ },
+ "操心": {
+  "e": "to worry about"
+ },
+ "数一数二": {
+  "e": "one of the very best"
+ },
+ "又懒又贪吃": {
+  "e": "lazy and greedy"
+ },
+ "这什么情况": {
+  "e": "what's going on here?"
+ },
+ "架空层": {
+  "e": "open ground floor"
+ },
+ "空": {
+  "e": "empty"
+ },
+ "改成": {
+  "e": "to convert into"
+ },
+ "自习教室": {
+  "e": "study hall"
+ },
+ "自习": {
+  "e": "self-study"
+ },
+ "高端": {
+  "e": "high-end"
+ },
+ "平时": {
+  "e": "usually"
+ },
+ "下午": {
+  "e": "afternoon"
+ },
+ "食堂": {
+  "e": "canteen"
+ },
+ "改建": {
+  "e": "to rebuild"
+ },
+ "吃饭": {
+  "e": "to eat; have a meal"
+ },
+ "潮": {
+  "e": "trendy; cool"
+ },
+ "手册": {
+  "e": "handbook; report book"
+ },
+ "评语": {
+  "e": "teacher's comments"
+ },
+ "朱老师": {
+  "e": "Teacher Zhu"
+ },
+ "认不出来": {
+  "e": "can't recognise"
+ },
+ "情商": {
+  "e": "EQ"
+ },
+ "智商": {
+  "e": "IQ"
+ },
+ "处得": {
+  "e": "to get along",
+  "p": "chǔ de"
+ },
+ "谈": {
+  "e": "to talk about"
+ },
+ "不谈": {
+  "e": "leaving aside"
+ },
+ "抛开": {
+  "e": "to set aside"
+ },
+ "粉丝": {
+  "e": "fans; followers"
+ },
+ "啦": {
+  "e": "(particle)"
+ },
+ "全网": {
+  "e": "across the internet"
+ },
+ "互联网小丑": {
+  "e": "internet clown"
+ },
+ "名声": {
+  "e": "reputation"
+ },
+ "部分": {
+  "e": "part"
+ },
+ "假如": {
+  "e": "if"
+ },
+ "哪里": {
+  "e": "where"
+ },
+ "讲课": {
+  "e": "to teach a class"
+ },
+ "偷吃": {
+  "e": "to sneak food"
+ },
+ "基本操作": {
+  "e": "standard move"
+ },
+ "读书": {
+  "e": "to study"
+ },
+ "不太读书": {
+  "e": "not very studious"
+ },
+ "听话": {
+  "e": "obedient"
+ },
+ "一挂": {
+  "e": "type; kind"
+ },
+ "阳奉阴违": {
+  "e": "to comply outwardly only"
+ },
+ "母校": {
+  "e": "alma mater"
+ },
+ "板报": {
+  "e": "blackboard poster"
+ },
+ "不怎么样": {
+  "e": "not much good"
+ },
+ "念书": {
+  "e": "to study"
+ },
+ "并且": {
+  "e": "and also"
+ },
+ "愿意": {
+  "e": "willing"
+ },
+ "付出": {
+  "e": "to put in (effort)"
+ },
+ "之行": {
+  "e": "trip (to)"
+ },
+ "想起": {
+  "e": "to recall"
+ },
+ "往事": {
+  "e": "the past"
+ },
+ "过去": {
+  "e": "the past"
+ },
+ "借此": {
+  "e": "to take this chance"
+ },
+ "跨越时空": {
+  "e": "across time and space"
+ },
+ "不仅": {
+  "e": "not only"
+ },
+ "所谓": {
+  "e": "so-called"
+ },
+ "样子": {
+  "e": "appearance"
+ },
+ "闭园": {
+  "e": "park closing"
+ },
+ "良渚遗址公园": {
+  "e": "Liangzhu Archaeological Park"
+ },
+ "良渚": {
+  "e": "Liangzhu (Neolithic site)"
+ },
+ "遗址": {
+  "e": "ruins; site"
+ },
+ "毕竟": {
+  "e": "after all"
+ },
+ "好玩": {
+  "e": "fun"
+ },
+ "鹿": {
+  "e": "deer"
+ },
+ "梅花鹿": {
+  "e": "sika deer"
+ },
+ "非常之": {
+  "e": "extremely"
+ },
+ "根本": {
+  "e": "at all"
+ },
+ "瑞幸": {
+  "e": "Ruixing (deer's name, like Luckin)"
+ },
+ "臭臭": {
+  "e": "smelly"
+ },
+ "养": {
+  "e": "to raise; to keep"
+ },
+ "驯": {
+  "e": "to tame"
+ },
+ "鞠躬": {
+  "e": "to bow"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "可怜": {
+  "e": "pitiful"
+ },
+ "超可怜": {
+  "e": "so pitiful"
+ },
+ "白眼": {
+  "e": "blind eye"
+ },
+ "眼睛": {
+  "e": "eyes"
+ },
+ "熊孩子": {
+  "e": "brat"
+ },
+ "戳瞎": {
+  "e": "to poke blind"
+ },
+ "去年": {
+  "e": "last year"
+ },
+ "前年": {
+  "e": "the year before last"
+ },
+ "大前年": {
+  "e": "three years ago"
+ },
+ "亲人": {
+  "e": "friendly to people"
+ },
+ "交互": {
+  "e": "interaction"
+ },
+ "距离": {
+  "e": "distance"
+ },
+ "够": {
+  "e": "enough"
+ },
+ "当": {
+  "e": "to be; to act as"
+ },
+ "临安": {
+  "e": "Lin'an (district)"
+ },
+ "桐庐": {
+  "e": "Tonglu (county)"
+ },
+ "合适": {
+  "e": "suitable"
+ },
+ "草地": {
+  "e": "lawn"
+ },
+ "坐下": {
+  "e": "to sit down"
+ },
+ "良渚古城": {
+  "e": "Liangzhu ancient city"
+ },
+ "华夏文明": {
+  "e": "Chinese civilisation"
+ },
+ "功不可没": {
+  "e": "deserves credit"
+ },
+ "长什么样子": {
+  "e": "what (they) look like"
+ },
+ "光头": {
+  "e": "bald head"
+ },
+ "轻松": {
+  "e": "relaxing"
+ },
+ "深沉": {
+  "e": "deep"
+ },
+ "吐槽": {
+  "e": "to complain; roast"
+ },
+ "从来没有": {
+  "e": "never"
+ },
+ "一辈子": {
+  "e": "a lifetime"
+ },
+ "乡村": {
+  "e": "countryside"
+ },
+ "距离感": {
+  "e": "sense of space"
+ },
+ "近": {
+  "e": "close"
+ },
+ "嘈杂": {
+  "e": "noisy"
+ },
+ "便利性": {
+  "e": "convenience"
+ },
+ "美感": {
+  "e": "beauty"
+ },
+ "审美": {
+  "e": "aesthetics"
+ },
+ "旅居": {
+  "e": "to live while travelling"
+ },
+ "民宿": {
+  "e": "guesthouse; B&B"
+ },
+ "皮毛": {
+  "e": "surface; superficial bit"
+ },
+ "感谢": {
+  "e": "to thank"
+ },
+ "一大圈": {
+  "e": "a big loop"
+ },
+ "坐起来": {
+  "e": "to sit in; ride"
+ },
+ "舒适": {
+  "e": "comfortable"
+ },
+ "彩电": {
+  "e": "colour TV"
+ },
+ "大沙发": {
+  "e": "big sofa"
+ },
+ "沙发": {
+  "e": "sofa"
+ },
+ "容纳": {
+  "e": "to hold; accommodate"
+ },
+ "站起来": {
+  "e": "to stand up"
+ },
+ "头": {
+  "e": "head"
+ },
+ "晕": {
+  "e": "dizzy"
+ },
+ "躺": {
+  "e": "to lie down"
+ },
+ "按摩": {
+  "e": "massage"
+ },
+ "睡一觉": {
+  "e": "to have a sleep"
+ },
+ "舒舒服服": {
+  "e": "nice and comfy"
+ },
+ "这里面": {
+  "e": "in here"
+ },
+ "后面": {
+  "e": "behind; later"
+ },
+ "班": {
+  "e": "class"
+ },
+ "言": {
+  "e": "words"
+ },
+ "句": {
+  "e": "(measure word: sentences)"
+ },
+ "眼里": {
+  "e": "in one's eyes"
+ },
+ "超": {
+  "e": "super"
+ },
+ "爱": {
+  "e": "to love"
+ },
+ "心中": {
+  "e": "in one's heart"
+ },
+ "摸": {
+  "e": "to touch"
+ },
+ "你看到": {
+  "e": "you see"
+ },
+ "全景图像": {
+  "e": "panoramic image"
+ },
+ "长": {
+  "e": "long",
+  "p": "cháng"
+ },
+ "怎么还": {
+  "e": "how to repay",
+  "p": "zěnme huán"
+ },
+ "我得": {
+  "e": "I have to",
+  "p": "wǒ děi"
+ },
+ "必须得": {
+  "e": "must",
+  "p": "bìxū děi"
+ },
+ "得有": {
+  "e": "must be (at least)",
+  "p": "děi yǒu"
+ },
+ "还是得": {
+  "e": "still have to",
+  "p": "háishi děi"
+ },
+ "你得": {
+  "e": "you have to",
+  "p": "nǐ děi"
+ },
+ "得": {
+  "e": "(complement particle: -ly; so that)",
+  "p": "de"
+ },
+ "间": {
+  "e": "(measure word for rooms)"
+ },
+ "花园": {
+  "e": "garden"
+ },
+ "外": {
+  "e": "outside"
+ },
+ "喝": {
+  "e": "to drink"
+ },
+ "茶": {
+  "e": "tea"
+ },
+ "一种": {
+  "e": "a kind of"
+ },
+ "生活": {
+  "e": "life; to live"
+ },
+ "来说": {
+  "e": "for (someone)"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "住": {
+  "e": "to live (somewhere)"
+ },
+ "离": {
+  "e": "away from"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "两": {
+  "e": "two"
+ },
+ "孩子": {
+  "e": "child; kid"
+ },
+ "上课": {
+  "e": "to be in class"
+ },
+ "坐": {
+  "e": "to sit"
+ },
+ "过来": {
+  "e": "to come over"
+ },
+ "几": {
+  "e": "a few; how many"
+ },
+ "小时": {
+  "e": "hour"
+ },
+ "三": {
+  "e": "three"
+ },
+ "中式": {
+  "e": "Chinese-style"
+ },
+ "第": {
+  "e": "(ordinal prefix)"
+ },
+ "各": {
+  "e": "each"
+ },
+ "留": {
+  "e": "to keep; to leave"
+ },
+ "每年": {
+  "e": "every year"
+ },
+ "夏天": {
+  "e": "summer"
+ },
+ "一次": {
+  "e": "once"
+ },
+ "次": {
+  "e": "time(s)"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "还是": {
+  "e": "or; still"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "上下": {
+  "e": "up and down"
+ },
+ "从": {
+  "e": "from"
+ },
+ "儿子": {
+  "e": "son"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "一下": {
+  "e": "a bit; once"
+ },
+ "地": {
+  "e": "ground; place"
+ },
+ "的话": {
+  "e": "as for; if"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "一定": {
+  "e": "certain; definitely"
+ },
+ "热爱": {
+  "e": "love; passion"
+ },
+ "本": {
+  "e": "this"
+ },
+ "一条": {
+  "e": "Yitiao (media company)"
+ },
+ "不得": {
+  "e": "must not"
+ },
+ "没有": {
+  "e": "not have; didn't"
+ },
+ "想过": {
+  "e": "to have thought about"
+ },
+ "想": {
+  "e": "to think; to want"
+ },
+ "国家": {
+  "e": "country"
+ },
+ "政府": {
+  "e": "government"
+ },
+ "问题": {
+  "e": "problem; question"
+ },
+ "但": {
+  "e": "but"
+ },
+ "一样": {
+  "e": "the same"
+ },
+ "不一样": {
+  "e": "different"
+ },
+ "期": {
+  "e": "issue; episode; period"
+ },
+ "聊": {
+  "e": "to chat; to talk about"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "而": {
+  "e": "and; while; but"
+ },
+ "到底": {
+  "e": "after all; exactly"
+ },
+ "比如": {
+  "e": "for example"
+ },
+ "情况": {
+  "e": "situation"
+ },
+ "点": {
+  "e": "a bit; point"
+ },
+ "对吧": {
+  "e": "right?"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "似乎": {
+  "e": "seemingly"
+ },
+ "行": {
+  "e": "OK; capable",
+  "p": "xíng"
+ },
+ "政治": {
+  "e": "politics"
+ },
+ "开始": {
+  "e": "to begin"
+ },
+ "同时": {
+  "e": "at the same time"
+ },
+ "怕": {
+  "e": "to fear"
+ },
+ "帮": {
+  "e": "to help"
+ },
+ "作用": {
+  "e": "effect; role"
+ },
+ "导致": {
+  "e": "to lead to"
+ },
+ "少": {
+  "e": "few; little"
+ },
+ "比": {
+  "e": "than; compared with"
+ },
+ "后来": {
+  "e": "later"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "即便": {
+  "e": "even if"
+ },
+ "是不是": {
+  "e": "isn't it; whether"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "等等": {
+  "e": "and so on"
+ },
+ "虽然": {
+  "e": "although"
+ },
+ "成立": {
+  "e": "to hold true"
+ },
+ "真正": {
+  "e": "truly"
+ },
+ "大多数": {
+  "e": "the majority"
+ },
+ "条": {
+  "e": "(measure word: paths, etc.)"
+ },
+ "上": {
+  "e": "on; above; up"
+ },
+ "打": {
+  "e": "to hit; to play"
+ },
+ "一场": {
+  "e": "a (round of)"
+ },
+ "场": {
+  "e": "(measure word: events)"
+ },
+ "可": {
+  "e": "but; really"
+ },
+ "四": {
+  "e": "four"
+ },
+ "怎么回事": {
+  "e": "what's going on"
+ },
+ "互联网": {
+  "e": "internet"
+ },
+ "认为": {
+  "e": "to think; to believe"
+ },
+ "确实": {
+  "e": "indeed"
+ },
+ "不用": {
+  "e": "no need to"
+ },
+ "完美": {
+  "e": "perfect"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "信": {
+  "e": "to believe"
+ },
+ "感觉": {
+  "e": "to feel; feeling"
+ },
+ "或者": {
+  "e": "or"
+ },
+ "明显": {
+  "e": "obvious"
+ },
+ "已经": {
+  "e": "already"
+ },
+ "回": {
+  "e": "time(s)"
+ },
+ "拿": {
+  "e": "to hold"
+ },
+ "些": {
+  "e": "some"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "肯定": {
+  "e": "definitely"
+ },
+ "视频": {
+  "e": "video"
+ },
+ "事": {
+  "e": "matter; thing"
+ },
+ "个体": {
+  "e": "individual"
+ },
+ "作为": {
+  "e": "as"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "熟悉": {
+  "e": "familiar"
+ },
+ "块": {
+  "e": "piece; yuan (colloquial)"
+ },
+ "变成": {
+  "e": "to become"
+ },
+ "所有": {
+  "e": "all"
+ },
+ "对我来说": {
+  "e": "for me"
+ },
+ "一部分": {
+  "e": "a part"
+ },
+ "整个": {
+  "e": "whole; entire"
+ },
+ "不可能": {
+  "e": "impossible"
+ },
+ "主要": {
+  "e": "main"
+ },
+ "计算": {
+  "e": "to calculate"
+ },
+ "早在": {
+  "e": "as early as"
+ },
+ "出来": {
+  "e": "out (come out)"
+ },
+ "出": {
+  "e": "out; to go out"
+ },
+ "路": {
+  "e": "road; path"
+ },
+ "并": {
+  "e": "(emphatic: actually not)"
+ },
+ "只不过": {
+  "e": "it's just that"
+ },
+ "那么": {
+  "e": "so; that"
+ },
+ "能力": {
+  "e": "ability"
+ },
+ "走": {
+  "e": "to walk; to go"
+ },
+ "保留": {
+  "e": "to keep; retain"
+ },
+ "哪": {
+  "e": "where; which"
+ },
+ "像": {
+  "e": "like; such as"
+ },
+ "黄金": {
+  "e": "gold"
+ },
+ "该": {
+  "e": "should"
+ },
+ "选": {
+  "e": "to choose"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "设置": {
+  "e": "to set up"
+ },
+ "计算器": {
+  "e": "calculator"
+ },
+ "感兴趣": {
+  "e": "interested"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "条件": {
+  "e": "condition"
+ },
+ "现有": {
+  "e": "existing"
+ },
+ "意识到": {
+  "e": "to realise"
+ },
+ "起来": {
+  "e": "(to rise; start)"
+ },
+ "以后": {
+  "e": "later; in future"
+ },
+ "具体": {
+  "e": "specifically"
+ },
+ "直到": {
+  "e": "until"
+ },
+ "看起来": {
+  "e": "looks like"
+ },
+ "总": {
+  "e": "always"
+ },
+ "下": {
+  "e": "under; down; next"
+ },
+ "股": {
+  "e": "share; stock"
+ },
+ "搞": {
+  "e": "to do; to make"
+ },
+ "掉": {
+  "e": "(result: away; off)"
+ },
+ "新": {
+  "e": "new"
+ },
+ "这样": {
+  "e": "like this"
+ },
+ "完": {
+  "e": "to finish"
+ },
+ "以": {
+  "e": "with; by means of"
+ },
+ "段": {
+  "e": "section; period"
+ },
+ "减": {
+  "e": "to reduce"
+ },
+ "们": {
+  "e": "(plural suffix)"
+ },
+ "度": {
+  "e": "degree; measure"
+ },
+ "骂": {
+  "e": "to scold; to curse"
+ },
+ "不敢": {
+  "e": "daren't"
+ },
+ "敢": {
+  "e": "to dare"
+ },
+ "动": {
+  "e": "to move; to touch"
+ },
+ "目前": {
+  "e": "currently"
+ },
+ "除了": {
+  "e": "apart from"
+ },
+ "五": {
+  "e": "five"
+ },
+ "圈": {
+  "e": "to corral; to rope in"
+ },
+ "注意": {
+  "e": "to pay attention"
+ },
+ "久": {
+  "e": "long (time)"
+ },
+ "找": {
+  "e": "to look for"
+ },
+ "弱": {
+  "e": "weak"
+ },
+ "各种": {
+  "e": "all kinds of"
+ },
+ "经常": {
+  "e": "often"
+ },
+ "概念": {
+  "e": "concept"
+ },
+ "一套": {
+  "e": "a set"
+ },
+ "名字": {
+  "e": "name"
+ },
+ "叫做": {
+  "e": "to be called"
+ },
+ "总结": {
+  "e": "to sum up"
+ },
+ "介绍": {
+  "e": "to introduce"
+ },
+ "基本": {
+  "e": "basic"
+ },
+ "中国": {
+  "e": "China"
+ },
+ "反着": {
+  "e": "the opposite"
+ },
+ "没事": {
+  "e": "nothing wrong"
+ },
+ "最后": {
+  "e": "finally"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "刷": {
+  "e": "to scroll; to check"
+ },
+ "身上": {
+  "e": "on one's body"
+ },
+ "怎么样": {
+  "e": "how about it?"
+ },
+ "说实话": {
+  "e": "to be honest"
+ },
+ "本来": {
+  "e": "originally"
+ },
+ "实在": {
+  "e": "really"
+ },
+ "再见": {
+  "e": "goodbye"
+ },
+ "见": {
+  "e": "to see"
+ },
+ "成": {
+  "e": "to become; into"
+ },
+ "边": {
+  "e": "side"
+ },
+ "每": {
+  "e": "every; each"
+ },
+ "落": {
+  "e": "to fall; to land"
+ },
+ "通": {
+  "e": "through; to connect"
+ },
+ "反正": {
+  "e": "anyway"
+ },
+ "没想到": {
+  "e": "didn't expect"
+ },
+ "同事们": {
+  "e": "colleagues"
+ },
+ "西湖": {
+  "e": "West Lake"
+ },
+ "早餐": {
+  "e": "breakfast"
+ },
+ "师傅": {
+  "e": "master; driver/boatman"
+ },
+ "这边": {
+  "e": "here; this side"
+ },
+ "划船": {
+  "e": "to row a boat"
+ },
+ "棒": {
+  "e": "great"
+ },
+ "体验": {
+  "e": "experience"
+ },
+ "老杭州": {
+  "e": "Hangzhou native"
+ },
+ "老": {
+  "e": "old; long-time"
+ },
+ "嗯": {
+  "e": "mm; yeah"
+ },
+ "从来": {
+  "e": "ever; always"
+ },
+ "从来没": {
+  "e": "never"
+ },
+ "一趟": {
+  "e": "a trip"
+ },
+ "趟": {
+  "e": "(measure word: trips)"
+ },
+ "总算": {
+  "e": "at last"
+ },
+ "家乡": {
+  "e": "hometown"
+ },
+ "李四维": {
+  "e": "Li Siwei (name)",
+  "p": "Lǐ Sìwéi"
+ },
+ "留下": {
+  "e": "to leave behind"
+ },
+ "各种各样": {
+  "e": "all sorts of"
+ },
+ "痕迹": {
+  "e": "traces"
+ },
+ "好奇": {
+  "e": "curious"
+ },
+ "练成": {
+  "e": "to train into"
+ },
+ "故居": {
+  "e": "former residence"
+ },
+ "老巢": {
+  "e": "old den; home turf"
+ },
+ "高中": {
+  "e": "high school"
+ },
+ "小学": {
+  "e": "primary school"
+ },
+ "小时候": {
+  "e": "in childhood"
+ },
+ "道路": {
+  "e": "road"
+ },
+ "就此": {
+  "e": "from here; thus"
+ },
+ "如今": {
+  "e": "nowadays"
+ },
+ "提到": {
+  "e": "to mention"
+ },
+ "直播": {
+  "e": "livestreaming"
+ },
+ "没错": {
+  "e": "that's right"
+ },
+ "快速": {
+  "e": "rapid"
+ },
+ "标签": {
+  "e": "label; tag"
+ },
+ "心里": {
+  "e": "in one's heart"
+ },
+ "始终": {
+  "e": "always"
+ },
+ "一座": {
+  "e": "a (city etc.)"
+ },
+ "座": {
+  "e": "(measure word: cities, mountains)"
+ },
+ "悠久": {
+  "e": "long-standing"
+ },
+ "数不清": {
+  "e": "countless"
+ },
+ "风景": {
+  "e": "scenery"
+ },
+ "无数": {
+  "e": "countless"
+ },
+ "游客": {
+  "e": "tourist"
+ },
+ "也许": {
+  "e": "perhaps"
+ },
+ "自带": {
+  "e": "to come with"
+ },
+ "滤镜": {
+  "e": "filter"
+ },
+ "江南": {
+  "e": "Jiangnan (south of Yangtze)"
+ },
+ "诠释": {
+  "e": "interpretation; embodiment"
+ },
+ "秋天": {
+  "e": "autumn"
+ },
+ "旅程": {
+  "e": "journey"
+ },
+ "杭州人": {
+  "e": "Hangzhou person"
+ },
+ "苏堤": {
+  "e": "Su Causeway"
+ },
+ "苏东坡": {
+  "e": "Su Dongpo (poet)"
+ },
+ "修": {
+  "e": "to fix"
+ },
+ "白堤": {
+  "e": "Bai Causeway"
+ },
+ "白居易": {
+  "e": "Bai Juyi (poet)"
+ },
+ "柳浪闻莺": {
+  "e": "Orioles Singing in the Willows"
+ },
+ "玩": {
+  "e": "to play; to have fun"
+ },
+ "出现": {
+  "e": "to appear"
+ },
+ "说得上来": {
+  "e": "to be able to name"
+ },
+ "景点": {
+  "e": "scenic spot"
+ },
+ "随口一说": {
+  "e": "to say offhand"
+ },
+ "十大景点": {
+  "e": "ten top sights"
+ },
+ "花港观鱼": {
+  "e": "Viewing Fish at Flower Harbour"
+ },
+ "弄": {
+  "e": "to do; to make"
+ },
+ "断桥残雪": {
+  "e": "Lingering Snow on Broken Bridge"
+ },
+ "断桥": {
+  "e": "Broken Bridge"
+ },
+ "桥": {
+  "e": "bridge"
+ },
+ "断": {
+  "e": "broken; to break"
+ },
+ "雪": {
+  "e": "snow"
+ },
+ "断掉": {
+  "e": "to break off"
+ },
+ "打住": {
+  "e": "stop (there)"
+ },
+ "快说": {
+  "e": "tell us"
+ },
+ "茫茫大雪": {
+  "e": "vast heavy snow"
+ },
+ "晴天": {
+  "e": "sunny day"
+ },
+ "朝": {
+  "e": "toward; facing",
+  "p": "cháo"
+ },
+ "朝南": {
+  "e": "facing south"
+ },
+ "化雪": {
+  "e": "snow melts"
+ },
+ "宝石山": {
+  "e": "Baoshi Hill"
+ },
+ "朝下": {
+  "e": "downwards"
+ },
+ "两头": {
+  "e": "both ends"
+ },
+ "好似": {
+  "e": "as if"
+ },
+ "一块钱": {
+  "e": "one yuan"
+ },
+ "三潭印月": {
+  "e": "Three Pools Mirroring the Moon"
+ },
+ "还可以": {
+  "e": "not bad"
+ },
+ "好看": {
+  "e": "good-looking"
+ },
+ "你还别说": {
+  "e": "you know what"
+ },
+ "光影": {
+  "e": "light and shadow"
+ },
+ "质感": {
+  "e": "texture; quality"
+ },
+ "天晴": {
+  "e": "clear weather"
+ },
+ "对手": {
+  "e": "rival"
+ },
+ "波光粼粼": {
+  "e": "sparkling water"
+ },
+ "雷峰塔": {
+  "e": "Leifeng Pagoda"
+ },
+ "老外": {
+  "e": "foreigner"
+ },
+ "松弛": {
+  "e": "relaxed"
+ },
+ "推荐": {
+  "e": "to recommend"
+ },
+ "六七点钟": {
+  "e": "six or seven o'clock"
+ },
+ "逛逛": {
+  "e": "to stroll around"
+ },
+ "湖边": {
+  "e": "lakeside"
+ },
+ "阳光": {
+  "e": "sunlight"
+ },
+ "照亮": {
+  "e": "to light up"
+ },
+ "湖面": {
+  "e": "lake surface"
+ },
+ "完全": {
+  "e": "completely"
+ },
+ "人文古迹": {
+  "e": "historic sites"
+ },
+ "灵隐寺": {
+  "e": "Lingyin Temple"
+ },
+ "岳王庙": {
+  "e": "Yue Fei Temple"
+ },
+ "探索": {
+  "e": "to explore"
+ },
+ "相对": {
+  "e": "relatively"
+ },
+ "小众": {
+  "e": "niche"
+ },
+ "篆刻": {
+  "e": "seal carving"
+ },
+ "书法": {
+  "e": "calligraphy"
+ },
+ "画作": {
+  "e": "painting"
+ },
+ "见过": {
+  "e": "have seen"
+ },
+ "印章": {
+  "e": "seal; stamp"
+ },
+ "刻刀": {
+  "e": "carving knife"
+ },
+ "一方": {
+  "e": "a (seal stone)"
+ },
+ "印石": {
+  "e": "seal stone"
+ },
+ "一群": {
+  "e": "a group of"
+ },
+ "金石": {
+  "e": "epigraphy (metal & stone)"
+ },
+ "文人": {
+  "e": "literati"
+ },
+ "西泠印社": {
+  "e": "Xiling Seal Engravers' Society"
+ },
+ "独特": {
+  "e": "unique"
+ },
+ "依然": {
+  "e": "still"
+ },
+ "古建筑": {
+  "e": "ancient buildings"
+ },
+ "石刻": {
+  "e": "stone carvings"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "雅致": {
+  "e": "refined; elegant"
+ },
+ "鲁迅": {
+  "e": "Lu Xun (writer)"
+ },
+ "周树人": {
+  "e": "Zhou Shuren (Lu Xun's real name)"
+ },
+ "高罗佩": {
+  "e": "Robert van Gulik"
+ },
+ "作品": {
+  "e": "work (of art)"
+ },
+ "狄仁杰探案传奇": {
+  "e": "Judge Dee mysteries"
+ },
+ "狄仁杰": {
+  "e": "Di Renjie (Judge Dee)"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "大唐狄公案": {
+  "e": "Celebrated Cases of Judge Dee"
+ },
+ "英文版": {
+  "e": "English edition"
+ },
+ "荷兰人": {
+  "e": "Dutch person"
+ },
+ "英文": {
+  "e": "English"
+ },
+ "章回体小说": {
+  "e": "chaptered novel"
+ },
+ "中文": {
+  "e": "Chinese"
+ },
+ "文人墨客": {
+  "e": "men of letters"
+ },
+ "趣事": {
+  "e": "anecdote"
+ },
+ "老师": {
+  "e": "teacher"
+ },
+ "教": {
+  "e": "to teach",
+  "p": "jiāo"
+ },
+ "刻": {
+  "e": "to carve"
+ },
+ "功能性": {
+  "e": "functional"
+ },
+ "起到": {
+  "e": "to serve as"
+ },
+ "凭信": {
+  "e": "proof; credential"
+ },
+ "文字": {
+  "e": "writing; script"
+ },
+ "外国": {
+  "e": "foreign country"
+ },
+ "镜像": {
+  "e": "mirror image"
+ },
+ "首先": {
+  "e": "first"
+ },
+ "毛笔": {
+  "e": "writing brush"
+ },
+ "坏了": {
+  "e": "uh-oh"
+ },
+ "双钩": {
+  "e": "double-hook (grip)"
+ },
+ "五指执笔法": {
+  "e": "five-finger brush grip"
+ },
+ "手": {
+  "e": "hand"
+ },
+ "顶住": {
+  "e": "to brace against"
+ },
+ "侧面": {
+  "e": "side"
+ },
+ "线": {
+  "e": "line"
+ },
+ "刀法": {
+  "e": "knife technique"
+ },
+ "冲刀": {
+  "e": "push stroke"
+ },
+ "右": {
+  "e": "right"
+ },
+ "往": {
+  "e": "toward"
+ },
+ "左": {
+  "e": "left"
+ },
+ "切刀": {
+  "e": "cutting stroke"
+ },
+ "石头": {
+  "e": "stone"
+ },
+ "硬": {
+  "e": "hard"
+ },
+ "追求": {
+  "e": "to pursue"
+ },
+ "斑驳": {
+  "e": "mottled"
+ },
+ "效果": {
+  "e": "effect"
+ },
+ "什么样": {
+  "e": "what kind of"
+ },
+ "样": {
+  "e": "appearance; kind"
+ },
+ "心里面": {
+  "e": "in one's heart"
+ },
+ "化": {
+  "e": "to melt"
+ },
+ "探案": {
+  "e": "detective cases"
+ },
+ "传奇": {
+  "e": "legend"
+ },
+ "最早": {
+  "e": "earliest; at first"
+ },
+ "学": {
+  "e": "to learn"
+ },
+ "立起来": {
+  "e": "to stand upright"
+ },
+ "凿": {
+  "e": "to chisel"
+ },
+ "费劲": {
+  "e": "laborious"
+ },
+ "对称": {
+  "e": "symmetrical"
+ },
+ "古菲": {
+  "e": "Gu Fei (teacher's name)"
+ },
+ "动手": {
+  "e": "to do it oneself"
+ },
+ "一块": {
+  "e": "a piece"
+ },
+ "俩": {
+  "e": "the two of us"
+ },
+ "料": {
+  "e": "material; the stuff (to be)"
+ },
+ "不得不说": {
+  "e": "have to say"
+ },
+ "亲手": {
+  "e": "with one's own hands"
+ },
+ "不错": {
+  "e": "not bad; pretty good"
+ },
+ "千百年来": {
+  "e": "for centuries"
+ },
+ "为": {
+  "e": "for"
+ },
+ "诗句": {
+  "e": "lines of poetry"
+ },
+ "乘": {
+  "e": "to ride"
+ },
+ "一叶扁舟": {
+  "e": "a small boat"
+ },
+ "体会": {
+  "e": "to appreciate; sense"
+ },
+ "几分": {
+  "e": "somewhat"
+ },
+ "笔下": {
+  "e": "in their writing"
+ },
+ "意境": {
+  "e": "mood; artistic conception"
+ },
+ "两岸": {
+  "e": "both banks"
+ },
+ "缓缓": {
+  "e": "slowly"
+ },
+ "展开": {
+  "e": "to unfold"
+ },
+ "欣赏": {
+  "e": "to admire"
+ },
+ "眼前": {
+  "e": "before one's eyes"
+ },
+ "画卷": {
+  "e": "scroll painting"
+ },
+ "不知不觉": {
+  "e": "without realising"
+ },
+ "眼中": {
+  "e": "in one's eyes"
+ },
+ "车": {
+  "e": "car; vehicle"
+ },
+ "变化": {
+  "e": "change"
+ },
+ "强大": {
+  "e": "powerful"
+ },
+ "芯片": {
+  "e": "chip"
+ },
+ "冒出来": {
+  "e": "to pop up"
+ },
+ "助手": {
+  "e": "assistant"
+ },
+ "任何": {
+  "e": "any"
+ },
+ "不大信": {
+  "e": "don't really believe"
+ },
+ "至少": {
+  "e": "at least"
+ },
+ "手动挡": {
+  "e": "manual transmission"
+ },
+ "自动挡": {
+  "e": "automatic transmission"
+ },
+ "智能化": {
+  "e": "smart; intelligent"
+ },
+ "体现": {
+  "e": "embodiment"
+ },
+ "全部": {
+  "e": "all"
+ },
+ "用电": {
+  "e": "to use electricity"
+ },
+ "开": {
+  "e": "to drive; to open"
+ },
+ "开车": {
+  "e": "to drive"
+ },
+ "自己在这开": {
+  "e": "drives itself"
+ },
+ "观潮": {
+  "e": "to watch the tidal bore"
+ },
+ "可惜": {
+  "e": "a pity"
+ },
+ "潮水": {
+  "e": "tide"
+ },
+ "口误": {
+  "e": "slip of the tongue"
+ },
+ "固定": {
+  "e": "fixed"
+ },
+ "形成": {
+  "e": "to form"
+ },
+ "PDD提现": {
+  "e": "Pinduoduo cash-out (endless wait)"
+ },
+ "提现": {
+  "e": "to withdraw cash"
+ },
+ "等": {
+  "e": "to wait"
+ },
+ "马上": {
+  "e": "right away"
+ },
+ "秋游": {
+  "e": "autumn outing"
+ },
+ "网上": {
+  "e": "online"
+ },
+ "边上": {
+  "e": "edge"
+ },
+ "冲": {
+  "e": "to wash; to rush"
+ },
+ "一脸": {
+  "e": "all over one's face"
+ },
+ "侥幸心理": {
+  "e": "wishful thinking"
+ },
+ "干": {
+  "e": "to do",
+  "p": "gàn"
+ },
+ "加上": {
+  "e": "plus"
+ },
+ "防水": {
+  "e": "waterproof"
+ },
+ "远": {
+  "e": "far"
+ },
+ "不远": {
+  "e": "not far"
+ },
+ "哎呦": {
+  "e": "oh my"
+ },
+ "自信": {
+  "e": "confident"
+ },
+ "练出": {
+  "e": "to master (by practice)"
+ },
+ "飞无人机": {
+  "e": "to fly drones"
+ },
+ "无人机": {
+  "e": "drone"
+ },
+ "本领": {
+  "e": "skill"
+ },
+ "总共": {
+  "e": "in total"
+ },
+ "炸": {
+  "e": "to crash; to blow up"
+ },
+ "五六十万": {
+  "e": "five or six hundred thousand"
+ },
+ "在乎": {
+  "e": "to care"
+ },
+ "损毁": {
+  "e": "damage"
+ },
+ "企业": {
+  "e": "company; business"
+ },
+ "正常损耗": {
+  "e": "normal wear and tear"
+ },
+ "撞": {
+  "e": "to crash; collide"
+ },
+ "帅": {
+  "e": "cool; handsome"
+ },
+ "通常": {
+  "e": "usually"
+ },
+ "农历": {
+  "e": "lunar calendar"
+ },
+ "十五": {
+  "e": "the 15th"
+ },
+ "前后": {
+  "e": "around"
+ },
+ "涌潮": {
+  "e": "tidal surge"
+ },
+ "八月": {
+  "e": "August; 8th month"
+ },
+ "时节": {
+  "e": "season; time"
+ },
+ "下游": {
+  "e": "downstream"
+ },
+ "海宁": {
+  "e": "Haining (city)"
+ },
+ "一带": {
+  "e": "area"
+ },
+ "更加": {
+  "e": "even more"
+ },
+ "壮观": {
+  "e": "spectacular"
+ },
+ "讲不完": {
+  "e": "can't cover it all"
+ },
+ "踪迹": {
+  "e": "traces"
+ },
+ "吃的": {
+  "e": "food"
+ },
+ "食物": {
+  "e": "food"
+ },
+ "必吃榜": {
+  "e": "must-eat list"
+ },
+ "吴山烤禽": {
+  "e": "Wushan Roast Poultry"
+ },
+ "南方大包": {
+  "e": "Nanfang Dabao (bun shop)"
+ },
+ "美食荒漠": {
+  "e": "food desert"
+ },
+ "身后": {
+  "e": "behind"
+ },
+ "位": {
+  "e": "(polite measure word for people)"
+ },
+ "不止": {
+  "e": "more than"
+ },
+ "岁": {
+  "e": "years old"
+ },
+ "身体": {
+  "e": "health; body"
+ },
+ "杭州话": {
+  "e": "Hangzhou dialect"
+ },
+ "木老老好": {
+  "e": "very very good (Hangzhou dialect)"
+ },
+ "维维": {
+  "e": "Weiwei (nickname)"
+ },
+ "幺是": {
+  "e": "(dialect filler)"
+ },
+ "从小": {
+  "e": "since childhood"
+ },
+ "长大": {
+  "e": "to grow up",
+  "p": "zhǎng dà"
+ },
+ "鸡": {
+  "e": "chicken"
+ },
+ "请我吃": {
+  "e": "to treat me"
+ },
+ "吃鸡": {
+  "e": "to eat chicken"
+ },
+ "限量": {
+  "e": "limited quantity"
+ },
+ "有零有整": {
+  "e": "exact to the cent"
+ },
+ "烤鸡": {
+  "e": "roast chicken"
+ },
+ "地道": {
+  "e": "authentic"
+ },
+ "超香": {
+  "e": "super fragrant"
+ },
+ "朵朵": {
+  "e": "Duoduo (nickname)"
+ },
+ "闻": {
+  "e": "to smell"
+ },
+ "替": {
+  "e": "for; on behalf of"
+ },
+ "助动车": {
+  "e": "moped"
+ },
+ "各位": {
+  "e": "everyone"
+ },
+ "肯德基": {
+  "e": "KFC"
+ },
+ "之一": {
+  "e": "one of"
+ },
+ "西湖醋鱼": {
+  "e": "West Lake vinegar fish"
+ },
+ "讲真": {
+  "e": "honestly"
+ },
+ "排位": {
+  "e": "ranking"
+ },
+ "绝对": {
+  "e": "absolutely"
+ },
+ "试试": {
+  "e": "to try"
+ },
+ "汁": {
+  "e": "juice"
+ },
+ "忍不住": {
+  "e": "can't help it"
+ },
+ "尝尝": {
+  "e": "to taste"
+ },
+ "鸡腿": {
+  "e": "chicken leg"
+ },
+ "哦哟": {
+  "e": "oh wow"
+ },
+ "脱骨": {
+  "e": "falls off the bone"
+ },
+ "蹲": {
+  "e": "to squat"
+ },
+ "地上": {
+  "e": "on the ground"
+ },
+ "水": {
+  "e": "water"
+ },
+ "呦": {
+  "e": "oh!"
+ },
+ "限不限量": {
+  "e": "is it limited?"
+ },
+ "限": {
+  "e": "limit"
+ },
+ "美食": {
+  "e": "good food"
+ },
+ "梦里": {
+  "e": "in a dream"
+ },
+ "画面": {
+  "e": "scene; image"
+ },
+ "街": {
+  "e": "street"
+ },
+ "花上": {
+  "e": "to spend (time)"
+ },
+ "期待": {
+  "e": "to look forward to"
+ },
+ "事情": {
+  "e": "matter; thing"
+ },
+ "越来越": {
+  "e": "more and more"
+ },
+ "反而": {
+  "e": "instead"
+ },
+ "记错": {
+  "e": "to misremember"
+ },
+ "不妨": {
+  "e": "might as well"
+ },
+ "平平无奇": {
+  "e": "nothing special"
+ },
+ "之上": {
+  "e": "on; upon"
+ },
+ "十几年": {
+  "e": "over ten years"
+ },
+ "学校": {
+  "e": "school"
+ },
+ "逃课": {
+  "e": "to skip class"
+ },
+ "学生": {
+  "e": "student"
+ },
+ "好学生": {
+  "e": "good student"
+ },
+ "考": {
+  "e": "to take an exam; to score"
+ },
+ "年级第一": {
+  "e": "top of the year"
+ },
+ "好几次": {
+  "e": "several times"
+ },
+ "真的假的": {
+  "e": "really?"
+ },
+ "胡诌": {
+  "e": "to make stuff up"
+ },
+ "嗷": {
+  "e": "(interjection)"
+ },
+ "转一圈": {
+  "e": "to walk around"
+ },
+ "转": {
+  "e": "to turn; to spin"
+ },
+ "几乎": {
+  "e": "almost"
+ },
+ "小区": {
+  "e": "housing estate"
+ },
+ "底下": {
+  "e": "underneath"
+ },
+ "标配": {
+  "e": "standard features"
+ },
+ "海王星辰": {
+  "e": "Nepstar (pharmacy chain)"
+ },
+ "我爱我家": {
+  "e": "5i5j (estate agency)"
+ },
+ "永琪": {
+  "e": "Yongqi (hair salon chain)"
+ },
+ "理发店": {
+  "e": "barber's; hair salon"
+ },
+ "说法": {
+  "e": "reputation; story"
+ },
+ "存在": {
+  "e": "to exist"
+ },
+ "1818黄金眼": {
+  "e": "\"1818 Golden Eye\" (TV consumer show)"
+ },
+ "调解": {
+  "e": "mediation"
+ },
+ "店": {
+  "e": "shop"
+ },
+ "男的": {
+  "e": "men"
+ },
+ "女的": {
+  "e": "women"
+ },
+ "老的少的": {
+  "e": "old or young"
+ },
+ "几千块钱": {
+  "e": "a few thousand yuan"
+ },
+ "当下": {
+  "e": "at the moment"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "不得劲": {
+  "e": "uncomfortable; regretful"
+ },
+ "维权": {
+  "e": "to defend one's rights"
+ },
+ "抱": {
+  "e": "to hug"
+ },
+ "放学": {
+  "e": "to finish school"
+ },
+ "挂": {
+  "e": "to hang"
+ },
+ "单手": {
+  "e": "one-handed"
+ },
+ "酷": {
+  "e": "cool"
+ },
+ "莫名其妙": {
+  "e": "baffling; inexplicable"
+ },
+ "行为": {
+  "e": "behaviour"
+ },
+ "当年": {
+  "e": "back then"
+ },
+ "同一套": {
+  "e": "the same set"
+ },
+ "位置": {
+  "e": "position; spot"
+ },
+ "小学生": {
+  "e": "primary pupil"
+ },
+ "交出来": {
+  "e": "to hand over"
+ },
+ "陀螺": {
+  "e": "spinning top"
+ },
+ "金属": {
+  "e": "metal"
+ },
+ "抽": {
+  "e": "to whip"
+ },
+ "飞出去": {
+  "e": "to fly off"
+ },
+ "接": {
+  "e": "to catch"
+ },
+ "下一秒钟": {
+  "e": "the next second"
+ },
+ "割烂": {
+  "e": "to slash open"
+ },
+ "指甲": {
+  "e": "fingernail"
+ },
+ "飞了": {
+  "e": "flew off"
+ },
+ "血": {
+  "e": "blood"
+ },
+ "飙": {
+  "e": "to gush"
+ },
+ "爸妈": {
+  "e": "mum and dad"
+ },
+ "同学": {
+  "e": "classmate"
+ },
+ "面前": {
+  "e": "in front of"
+ },
+ "露怯": {
+  "e": "to show weakness"
+ },
+ "上学": {
+  "e": "to go to school"
+ },
+ "超级": {
+  "e": "super"
+ },
+ "感知": {
+  "e": "perception"
+ },
+ "减弱": {
+  "e": "to weaken"
+ },
+ "光是": {
+  "e": "just; merely"
+ },
+ "下课": {
+  "e": "class ends"
+ },
+ "度日如年": {
+  "e": "each day feels like a year"
+ },
+ "一口气": {
+  "e": "one breath"
+ },
+ "憋": {
+  "e": "to hold (breath)"
+ },
+ "憋气": {
+  "e": "to hold one's breath"
+ },
+ "四分半钟": {
+  "e": "four and a half minutes"
+ },
+ "能够": {
+  "e": "to be able to"
+ },
+ "练": {
+  "e": "to practise"
+ },
+ "数": {
+  "e": "to count",
+  "p": "shǔ"
+ },
+ "口": {
+  "e": "(measure word: breaths, mouthfuls)"
+ },
+ "强": {
+  "e": "strong"
+ },
+ "正好": {
+  "e": "just right"
+ },
+ "要么": {
+  "e": "either"
+ },
+ "橡皮": {
+  "e": "eraser"
+ },
+ "凌迟": {
+  "e": "death by a thousand cuts"
+ },
+ "一块块": {
+  "e": "piece by piece"
+ },
+ "切掉": {
+  "e": "to cut off"
+ },
+ "斩掉": {
+  "e": "to chop off"
+ },
+ "修正带": {
+  "e": "correction tape"
+ },
+ "拆": {
+  "e": "to take apart"
+ },
+ "装回去": {
+  "e": "to put back"
+ },
+ "班里面": {
+  "e": "in the class"
+ },
+ "坏掉": {
+  "e": "to break"
+ },
+ "牌子": {
+  "e": "brand"
+ },
+ "型号": {
+  "e": "model"
+ },
+ "卡西欧": {
+  "e": "Casio"
+ },
+ "爆机": {
+  "e": "to crash (a device)"
+ },
+ "刷爆": {
+  "e": "to crash; max out"
+ },
+ "弹幕": {
+  "e": "bullet comments"
+ },
+ "评论区": {
+  "e": "comments section"
+ },
+ "挤满": {
+  "e": "packed"
+ },
+ "研究": {
+  "e": "to research"
+ },
+ "成果": {
+  "e": "results"
+ },
+ "正在": {
+  "e": "in the middle of"
+ },
+ "多大": {
+  "e": "how old"
+ },
+ "童年": {
+  "e": "childhood"
+ },
+ "差不多": {
+  "e": "about the same"
+ },
+ "校门口": {
+  "e": "school gate"
+ },
+ "一包": {
+  "e": "a pack"
+ },
+ "干脆面": {
+  "e": "crunchy instant noodles"
+ },
+ "辣条": {
+  "e": "spicy gluten strips"
+ },
+ "晚饭": {
+  "e": "dinner"
+ },
+ "挨骂": {
+  "e": "to get told off"
+ },
+ "短": {
+  "e": "short"
+ },
+ "恨不得": {
+  "e": "to wish one could"
+ },
+ "磨蹭": {
+  "e": "to dawdle"
+ },
+ "栋": {
+  "e": "(measure word: buildings)"
+ },
+ "一年级": {
+  "e": "first grade"
+ },
+ "初三": {
+  "e": "9th grade"
+ },
+ "楼层": {
+  "e": "floor number"
+ },
+ "号": {
+  "e": "number"
+ },
+ "隐私": {
+  "e": "privacy"
+ },
+ "左转": {
+  "e": "to turn left"
+ },
+ "绕": {
+  "e": "to go around"
+ },
+ "楼道": {
+  "e": "stairwell"
+ },
+ "楼上": {
+  "e": "upstairs"
+ },
+ "菜": {
+  "e": "dish; vegetables"
+ },
+ "香味": {
+  "e": "fragrance"
+ },
+ "上班": {
+  "e": "to go to work"
+ },
+ "迟": {
+  "e": "late"
+ },
+ "五点钟": {
+  "e": "five o'clock"
+ },
+ "炒菜": {
+  "e": "stir-frying"
+ },
+ "棉被": {
+  "e": "quilt"
+ },
+ "展示": {
+  "e": "to show"
+ },
+ "影像技术": {
+  "e": "imaging technology"
+ },
+ "拍摄": {
+  "e": "to shoot (film)"
+ },
+ "全景": {
+  "e": "panoramic"
+ },
+ "图像": {
+  "e": "image"
+ },
+ "空间图": {
+  "e": "spatial image"
+ },
+ "片": {
+  "e": "area; patch"
+ },
+ "翻": {
+  "e": "to climb over"
+ },
+ "墙": {
+  "e": "wall"
+ },
+ "逃": {
+  "e": "to skip; to escape"
+ },
+ "课": {
+  "e": "class; lesson"
+ },
+ "黄金眼": {
+  "e": "Golden Eye (TV consumer show)"
+ },
+ "整": {
+  "e": "whole; entire"
+ },
+ "求是": {
+  "e": "Qiushi (school name)"
+ },
+ "竞舟": {
+  "e": "Jingzhou (school name)"
+ },
+ "气": {
+  "e": "breath; air"
+ },
+ "六": {
+  "e": "six"
+ },
+ "爸": {
+  "e": "dad"
+ },
+ "记": {
+  "e": "to remember"
+ },
+ "记不记得": {
+  "e": "do you remember?"
+ }
+}

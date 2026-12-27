@@ -1,0 +1,1502 @@
+{
+ "为了": {
+  "e": "in order to"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "但": {
+  "e": "but"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "到": {
+  "e": "to arrive; to; until"
+ },
+ "找": {
+  "e": "to look for"
+ },
+ "像": {
+  "e": "like; to resemble"
+ },
+ "所有": {
+  "e": "all"
+ },
+ "问题": {
+  "e": "problem; question"
+ },
+ "终极": {
+  "e": "ultimate"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "不一样": {
+  "e": "different"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "当": {
+  "e": "to be; to act as",
+  "p": "dāng"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "拆": {
+  "e": "to take apart; to remove"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "就算": {
+  "e": "even if"
+ },
+ "时候": {
+  "e": "time; moment"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "稳稳地": {
+  "e": "steadily",
+  "p": "wěnwěn de"
+ },
+ "系统": {
+  "e": "system"
+ },
+ "感觉": {
+  "e": "to feel; feeling"
+ },
+ "帮助": {
+  "e": "to help"
+ },
+ "感谢": {
+  "e": "thanks; to thank"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "哪": {
+  "e": "which; where"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "最后": {
+  "e": "finally; lastly"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "排": {
+  "e": "row; to line up"
+ },
+ "实现": {
+  "e": "to achieve"
+ },
+ "每": {
+  "e": "each; every"
+ },
+ "每个": {
+  "e": "each; every"
+ },
+ "上": {
+  "e": "on; up; above"
+ },
+ "后": {
+  "e": "after; behind"
+ },
+ "工作": {
+  "e": "work; to work"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "点": {
+  "e": "a bit; to order; o'clock"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "下": {
+  "e": "under; down; next"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "好看": {
+  "e": "good-looking; nice"
+ },
+ "很多": {
+  "e": "many; a lot"
+ },
+ "没有": {
+  "e": "not have; there isn't"
+ },
+ "还是": {
+  "e": "still; or"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "但是": {
+  "e": "but; however"
+ },
+ "那么": {
+  "e": "so; then"
+ },
+ "找到": {
+  "e": "to find"
+ },
+ "各种": {
+  "e": "all kinds of"
+ },
+ "体验": {
+  "e": "experience"
+ },
+ "经历": {
+  "e": "experience"
+ },
+ "这种": {
+  "e": "this kind of"
+ },
+ "用来": {
+  "e": "to be used for"
+ },
+ "跟": {
+  "e": "with; to"
+ },
+ "绝": {
+  "e": "amazing; the best"
+ },
+ "叫": {
+  "e": "to be called"
+ },
+ "舒服": {
+  "e": "comfortable"
+ },
+ "不错": {
+  "e": "not bad; pretty good"
+ },
+ "困": {
+  "e": "sleepy"
+ },
+ "懂": {
+  "e": "to understand"
+ },
+ "马上": {
+  "e": "right away"
+ },
+ "最重要": {
+  "e": "most important"
+ },
+ "往": {
+  "e": "toward"
+ },
+ "哪里": {
+  "e": "where"
+ },
+ "看着": {
+  "e": "looks; looking"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "正在": {
+  "e": "in the middle of"
+ },
+ "而": {
+  "e": "and; whereas"
+ },
+ "已经": {
+  "e": "already"
+ },
+ "完全": {
+  "e": "completely"
+ },
+ "心里": {
+  "e": "in one's heart"
+ },
+ "想到": {
+  "e": "to think of"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "家庭": {
+  "e": "family"
+ },
+ "开始": {
+  "e": "to start"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "请": {
+  "e": "please; to invite"
+ },
+ "加": {
+  "e": "to add"
+ },
+ "时": {
+  "e": "when; time"
+ },
+ "两": {
+  "e": "two"
+ },
+ "三": {
+  "e": "three"
+ },
+ "走": {
+  "e": "to go; to walk"
+ },
+ "已": {
+  "e": "already"
+ },
+ "帮": {
+  "e": "to help"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "主要": {
+  "e": "mainly"
+ },
+ "一样": {
+  "e": "the same; like"
+ },
+ "目标": {
+  "e": "goal"
+ },
+ "确实": {
+  "e": "indeed; really"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "清晰": {
+  "e": "clear; distinct"
+ },
+ "长": {
+  "e": "to grow; to gain",
+  "p": "zhǎng"
+ },
+ "不是": {
+  "e": "no; isn't"
+ },
+ "一定要": {
+  "e": "must"
+ },
+ "完整": {
+  "e": "complete; full"
+ },
+ "情况": {
+  "e": "situation"
+ },
+ "身体": {
+  "e": "body"
+ },
+ "太高": {
+  "e": "too high"
+ },
+ "建议": {
+  "e": "to suggest"
+ },
+ "肯定": {
+  "e": "definitely"
+ },
+ "好的": {
+  "e": "OK"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "大学": {
+  "e": "university"
+ },
+ "标准": {
+  "e": "standard"
+ },
+ "刚": {
+  "e": "just"
+ },
+ "长得": {
+  "e": "looks (appearance)",
+  "p": "zhǎng de"
+ },
+ "问问": {
+  "e": "to ask"
+ },
+ "差": {
+  "e": "short of; lacking",
+  "p": "chà"
+ },
+ "远": {
+  "e": "far"
+ },
+ "来说": {
+  "e": "to talk about; in terms of"
+ },
+ "累": {
+  "e": "tired"
+ },
+ "动": {
+  "e": "to move"
+ },
+ "事情": {
+  "e": "thing; matter"
+ },
+ "生活": {
+  "e": "life"
+ },
+ "困难": {
+  "e": "difficulty"
+ },
+ "更": {
+  "e": "more; even more"
+ },
+ "从": {
+  "e": "from"
+ },
+ "高": {
+  "e": "high; tall"
+ },
+ "总": {
+  "e": "total; overall"
+ },
+ "中": {
+  "e": "in; middle"
+ },
+ "比": {
+  "e": "than; compared to"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "完": {
+  "e": "to finish; done"
+ },
+ "有点": {
+  "e": "a bit; somewhat"
+ },
+ "可": {
+  "e": "but"
+ },
+ "第一次": {
+  "e": "first time"
+ },
+ "是指": {
+  "e": "refers to"
+ },
+ "小学": {
+  "e": "primary school"
+ },
+ "程度": {
+  "e": "degree; extent"
+ },
+ "鲜": {
+  "e": "fresh; savory"
+ },
+ "几个": {
+  "e": "a few"
+ },
+ "不能": {
+  "e": "cannot"
+ },
+ "面": {
+  "e": "noodles; flour"
+ },
+ "锅": {
+  "e": "pot; wok"
+ },
+ "一份": {
+  "e": "a portion"
+ },
+ "俩": {
+  "e": "two (colloquial)"
+ },
+ "大事": {
+  "e": "big deal"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "上海": {
+  "e": "Shanghai"
+ },
+ "一个人": {
+  "e": "one person; alone"
+ },
+ "友好": {
+  "e": "friendly"
+ },
+ "起来": {
+  "e": "(up; together)"
+ },
+ "到了": {
+  "e": "arrived at"
+ },
+ "变得": {
+  "e": "to become"
+ },
+ "变": {
+  "e": "to turn into"
+ },
+ "不一定": {
+  "e": "not necessarily"
+ },
+ "一定": {
+  "e": "surely"
+ },
+ "暖": {
+  "e": "warm"
+ },
+ "算": {
+  "e": "to count as"
+ },
+ "选": {
+  "e": "to choose"
+ },
+ "出现": {
+  "e": "to appear"
+ },
+ "非": {
+  "e": "must insist on"
+ },
+ "它们": {
+  "e": "they (things)"
+ },
+ "活着": {
+  "e": "to be alive"
+ },
+ "太多": {
+  "e": "too many"
+ },
+ "分": {
+  "e": "to divide into"
+ },
+ "要": {
+  "e": "to want; should"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "一种": {
+  "e": "a kind of"
+ },
+ "准备": {
+  "e": "to get ready"
+ },
+ "一家": {
+  "e": "a (shop)"
+ },
+ "区": {
+  "e": "area; district"
+ },
+ "想象": {
+  "e": "to imagine"
+ },
+ "一点点": {
+  "e": "a tiny bit"
+ },
+ "网上": {
+  "e": "online"
+ },
+ "看起来": {
+  "e": "looks"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "幸运": {
+  "e": "lucky"
+ },
+ "好像是": {
+  "e": "seems to be"
+ },
+ "嗯": {
+  "e": "mm"
+ },
+ "总结": {
+  "e": "in summary"
+ },
+ "身边": {
+  "e": "around (one)"
+ },
+ "中文": {
+  "e": "Chinese"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "不舒服": {
+  "e": "unwell"
+ },
+ "火锅": {
+  "e": "hotpot"
+ },
+ "追": {
+  "e": "to chase"
+ },
+ "戴": {
+  "e": "to wear"
+ },
+ "中国": {
+  "e": "China"
+ },
+ "出来": {
+  "e": "to come out"
+ },
+ "半": {
+  "e": "half"
+ },
+ "由": {
+  "e": "by"
+ },
+ "那种": {
+  "e": "that kind of"
+ },
+ "到你": {
+  "e": "your turn"
+ },
+ "男朋友": {
+  "e": "boyfriend"
+ },
+ "喜": {
+  "e": "joy; happiness"
+ },
+ "难": {
+  "e": "difficult"
+ },
+ "留言": {
+  "e": "comments"
+ },
+ "颜色": {
+  "e": "color"
+ },
+ "学到": {
+  "e": "to learn"
+ },
+ "未来": {
+  "e": "future"
+ },
+ "容易": {
+  "e": "easy"
+ },
+ "件": {
+  "e": "(measure word: clothes)"
+ },
+ "分享": {
+  "e": "to share"
+ },
+ "昨天": {
+  "e": "yesterday"
+ },
+ "深": {
+  "e": "deep"
+ },
+ "平": {
+  "e": "flat"
+ },
+ "不同": {
+  "e": "different"
+ },
+ "杯": {
+  "e": "cup"
+ },
+ "后面": {
+  "e": "back; behind"
+ },
+ "灰色": {
+  "e": "grey"
+ },
+ "老师": {
+  "e": "teacher"
+ },
+ "开": {
+  "e": "to open"
+ },
+ "同": {
+  "e": "same"
+ },
+ "学": {
+  "e": "to learn"
+ },
+ "新": {
+  "e": "new"
+ },
+ "水": {
+  "e": "water"
+ },
+ "一件": {
+  "e": "one (matter)"
+ },
+ "大家好": {
+  "e": "hello, everyone"
+ },
+ "收听": {
+  "e": "to listen (to a broadcast)"
+ },
+ "新一期": {
+  "e": "new episode"
+ },
+ "每天中文": {
+  "e": "Everyday Chinese (show)"
+ },
+ "李明": {
+  "e": "Li Ming (name)",
+  "p": "Lǐ Míng"
+ },
+ "王雨": {
+  "e": "Wang Yu (name)",
+  "p": "Wáng Yǔ"
+ },
+ "很高兴": {
+  "e": "very glad"
+ },
+ "高兴": {
+  "e": "glad; happy"
+ },
+ "事": {
+  "e": "thing; matter"
+ },
+ "是啊": {
+  "e": "yes, indeed"
+ },
+ "新朋友": {
+  "e": "new friends"
+ },
+ "其中": {
+  "e": "among them"
+ },
+ "女孩": {
+  "e": "girl"
+ },
+ "我们俩": {
+  "e": "the two of us"
+ },
+ "聊得": {
+  "e": "chat (in a way that…)",
+  "p": "liáo de"
+ },
+ "很久": {
+  "e": "a long time"
+ },
+ "说上一句": {
+  "e": "to say one line"
+ },
+ "很棒": {
+  "e": "great"
+ },
+ "聊得来": {
+  "e": "to get along (in talk)",
+  "p": "liáo de lái"
+ },
+ "另一件": {
+  "e": "another (matter)"
+ },
+ "有时候": {
+  "e": "sometimes"
+ },
+ "聊不到一起去": {
+  "e": "can't connect in conversation"
+ },
+ "说东": {
+  "e": "to say east"
+ },
+ "想西": {
+  "e": "to think west"
+ },
+ "两个人": {
+  "e": "two people"
+ },
+ "世界": {
+  "e": "world"
+ },
+ "笑": {
+  "e": "laughs"
+ },
+ "中国人": {
+  "e": "Chinese people"
+ },
+ "经常": {
+  "e": "often"
+ },
+ "词": {
+  "e": "word"
+ },
+ "解释": {
+  "e": "to explain"
+ },
+ "现象": {
+  "e": "phenomenon"
+ },
+ "三观": {
+  "e": "\"three views\" (worldview & values)"
+ },
+ "听过": {
+  "e": "have heard"
+ },
+ "流行": {
+  "e": "popular"
+ },
+ "三观不合": {
+  "e": "incompatible values"
+ },
+ "做朋友": {
+  "e": "to be friends"
+ },
+ "或者": {
+  "e": "or"
+ },
+ "一致": {
+  "e": "consistent; matching"
+ },
+ "不太": {
+  "e": "not very"
+ },
+ "到底": {
+  "e": "exactly; after all"
+ },
+ "听起来": {
+  "e": "sounds"
+ },
+ "严肃": {
+  "e": "serious"
+ },
+ "近": {
+  "e": "close"
+ },
+ "聊一聊": {
+  "e": "to have a chat"
+ },
+ "早就": {
+  "e": "long ago"
+ },
+ "弄明白": {
+  "e": "to figure out"
+ },
+ "听众": {
+  "e": "listener"
+ },
+ "朋友们": {
+  "e": "friends"
+ },
+ "是不是": {
+  "e": "is it that…"
+ },
+ "好奇": {
+  "e": "curious"
+ },
+ "学习": {
+  "e": "studies"
+ },
+ "基本": {
+  "e": "basic"
+ },
+ "变简单": {
+  "e": "to simplify"
+ },
+ "三个": {
+  "e": "three"
+ },
+ "简称": {
+  "e": "abbreviation"
+ },
+ "分别": {
+  "e": "respectively"
+ },
+ "世界观": {
+  "e": "worldview"
+ },
+ "价值观": {
+  "e": "values"
+ },
+ "人生观": {
+  "e": "outlook on life"
+ },
+ "光": {
+  "e": "just; only"
+ },
+ "名字": {
+  "e": "name"
+ },
+ "难懂": {
+  "e": "hard to understand"
+ },
+ "说得": {
+  "e": "say (in a way that…)",
+  "p": "shuō de"
+ },
+ "比喻": {
+  "e": "metaphor"
+ },
+ "想象成": {
+  "e": "to imagine as"
+ },
+ "戴着": {
+  "e": "wearing"
+ },
+ "一副": {
+  "e": "a pair of"
+ },
+ "眼镜": {
+  "e": "glasses"
+ },
+ "通过": {
+  "e": "through"
+ },
+ "副": {
+  "e": "(measure word: pair)"
+ },
+ "判断": {
+  "e": "to judge"
+ },
+ "做出": {
+  "e": "to make"
+ },
+ "这么一说": {
+  "e": "put that way"
+ },
+ "就是说": {
+  "e": "that is to say"
+ },
+ "方式": {
+  "e": "way; manner"
+ },
+ "正确": {
+  "e": "correct"
+ },
+ "拆开": {
+  "e": "to take apart"
+ },
+ "部分": {
+  "e": "part"
+ },
+ "准备好": {
+  "e": "ready"
+ },
+ "做笔记": {
+  "e": "to take notes"
+ },
+ "第一个": {
+  "e": "the first"
+ },
+ "简单来说": {
+  "e": "simply put"
+ },
+ "认为": {
+  "e": "to think; to believe"
+ },
+ "怎样": {
+  "e": "what kind; how"
+ },
+ "圆": {
+  "e": "round"
+ },
+ "事实": {
+  "e": "fact"
+ },
+ "关注": {
+  "e": "to focus on"
+ },
+ "态度": {
+  "e": "attitude"
+ },
+ "比如说": {
+  "e": "for example"
+ },
+ "充满": {
+  "e": "full of"
+ },
+ "想起": {
+  "e": "to recall"
+ },
+ "例子": {
+  "e": "example"
+ },
+ "桌子": {
+  "e": "table"
+ },
+ "杯子": {
+  "e": "cup"
+ },
+ "半杯水": {
+  "e": "half a glass of water"
+ },
+ "有的人": {
+  "e": "some people"
+ },
+ "唉": {
+  "e": "sigh"
+ },
+ "剩下": {
+  "e": "remaining"
+ },
+ "只剩": {
+  "e": "only … left"
+ },
+ "准确": {
+  "e": "accurate"
+ },
+ "典型": {
+  "e": "typical"
+ },
+ "体现": {
+  "e": "expression; reflection"
+ },
+ "通常": {
+  "e": "usually"
+ },
+ "乐观": {
+  "e": "optimistic"
+ },
+ "积极": {
+  "e": "positive"
+ },
+ "一面": {
+  "e": "side"
+ },
+ "悲观": {
+  "e": "pessimistic"
+ },
+ "消极": {
+  "e": "negative"
+ },
+ "角度": {
+  "e": "angle; perspective"
+ },
+ "学习的机会": {
+  "e": "learning opportunity"
+ },
+ "做不好": {
+  "e": "can't do well"
+ },
+ "大部分": {
+  "e": "most"
+ },
+ "绝对": {
+  "e": "absolute(ly)"
+ },
+ "两者之间": {
+  "e": "in between the two"
+ },
+ "基础": {
+  "e": "foundation"
+ },
+ "黄色": {
+  "e": "yellow"
+ },
+ "温暖": {
+  "e": "warm"
+ },
+ "大部分时候": {
+  "e": "most of the time"
+ },
+ "变好": {
+  "e": "to get better"
+ },
+ "善良": {
+  "e": "kind-hearted"
+ },
+ "现实主义者": {
+  "e": "realist"
+ },
+ "既": {
+  "e": "both"
+ },
+ "做准备": {
+  "e": "to prepare"
+ },
+ "有好有坏": {
+  "e": "both good and bad"
+ },
+ "复杂性": {
+  "e": "complexity"
+ },
+ "看来": {
+  "e": "in (one's) view"
+ },
+ "人和人之间": {
+  "e": "between people"
+ },
+ "没错": {
+  "e": "that's right"
+ },
+ "常": {
+  "e": "often"
+ },
+ "提到": {
+  "e": "to mention"
+ },
+ "猜": {
+  "e": "to guess"
+ },
+ "价值": {
+  "e": "value"
+ },
+ "学得": {
+  "e": "learn (how…)",
+  "p": "xué de"
+ },
+ "天平": {
+  "e": "scales (balance)"
+ },
+ "衡量": {
+  "e": "to weigh; to measure"
+ },
+ "事物": {
+  "e": "things"
+ },
+ "重要性": {
+  "e": "importance"
+ },
+ "金钱": {
+  "e": "money"
+ },
+ "友谊": {
+  "e": "friendship"
+ },
+ "快乐": {
+  "e": "happiness"
+ },
+ "排在后面": {
+  "e": "to rank lower"
+ },
+ "话题": {
+  "e": "topic"
+ },
+ "有意思": {
+  "e": "interesting"
+ },
+ "大学同学": {
+  "e": "university classmate"
+ },
+ "小月": {
+  "e": "Xiao Yue (name)",
+  "p": "Xiǎo Yuè"
+ },
+ "发": {
+  "e": "to send; to issue"
+ },
+ "工作邀请": {
+  "e": "job offer"
+ },
+ "回到": {
+  "e": "to return to"
+ },
+ "家乡": {
+  "e": "hometown"
+ },
+ "一所": {
+  "e": "a (school)"
+ },
+ "当老师": {
+  "e": "to be a teacher"
+ },
+ "当时": {
+  "e": "at that time"
+ },
+ "赚": {
+  "e": "to earn"
+ },
+ "忙": {
+  "e": "busy"
+ },
+ "父母": {
+  "e": "parents"
+ },
+ "孩子们": {
+  "e": "children"
+ },
+ "成长": {
+  "e": "to grow up"
+ },
+ "买不到": {
+  "e": "can't buy"
+ },
+ "意义": {
+  "e": "meaning"
+ },
+ "高工资": {
+  "e": "high salary"
+ },
+ "内心": {
+  "e": "inner heart"
+ },
+ "满足感": {
+  "e": "sense of fulfillment"
+ },
+ "事业": {
+  "e": "career"
+ },
+ "对错": {
+  "e": "right and wrong"
+ },
+ "交朋友": {
+  "e": "to make friends"
+ },
+ "一步": {
+  "e": "a step"
+ },
+ "说到": {
+  "e": "speaking of"
+ },
+ "差太多": {
+  "e": "too different"
+ },
+ "感受": {
+  "e": "feelings"
+ },
+ "困惑": {
+  "e": "confused"
+ },
+ "感到": {
+  "e": "to feel"
+ },
+ "对对对": {
+  "e": "yes, yes, exactly"
+ },
+ "怎么办": {
+  "e": "what to do"
+ },
+ "尊重": {
+  "e": "respect"
+ },
+ "想法": {
+  "e": "idea; thinking"
+ },
+ "试着": {
+  "e": "to try to"
+ },
+ "也许": {
+  "e": "perhaps"
+ },
+ "其次": {
+  "e": "second; next"
+ },
+ "求同存异": {
+  "e": "seek common ground, accept differences"
+ },
+ "共同": {
+  "e": "common; shared"
+ },
+ "认同": {
+  "e": "to identify with"
+ },
+ "电影": {
+  "e": "movie"
+ },
+ "成为": {
+  "e": "to become"
+ },
+ "记住": {
+  "e": "to remember"
+ },
+ "看重": {
+  "e": "to value"
+ },
+ "人与人之间": {
+  "e": "between people"
+ },
+ "撒谎": {
+  "e": "to lie"
+ },
+ "明确": {
+  "e": "clear; explicit"
+ },
+ "义气": {
+  "e": "loyalty"
+ },
+ "个人自由": {
+  "e": "personal freedom"
+ },
+ "指导": {
+  "e": "to guide"
+ },
+ "行为": {
+  "e": "behavior"
+ },
+ "好了": {
+  "e": "OK; alright"
+ },
+ "人生": {
+  "e": "life"
+ },
+ "顾名思义": {
+  "e": "as the name suggests"
+ },
+ "什么样": {
+  "e": "what kind of"
+ },
+ "天哪": {
+  "e": "oh my god"
+ },
+ "深刻": {
+  "e": "profound"
+ },
+ "从来没有": {
+  "e": "have never"
+ },
+ "想过": {
+  "e": "have thought about"
+ },
+ "行动": {
+  "e": "actions"
+ },
+ "说出来": {
+  "e": "to say out loud"
+ },
+ "尝试": {
+  "e": "to try"
+ },
+ "一成不变": {
+  "e": "unchanging"
+ },
+ "开开心心": {
+  "e": "happy"
+ },
+ "丰富多彩": {
+  "e": "rich and colorful"
+ },
+ "追求": {
+  "e": "to pursue"
+ },
+ "地位": {
+  "e": "status"
+ },
+ "只要": {
+  "e": "as long as"
+ },
+ "过得去": {
+  "e": "getting by"
+ },
+ "精神上": {
+  "e": "mentally; spiritually"
+ },
+ "满足": {
+  "e": "satisfied"
+ },
+ "常见": {
+  "e": "common"
+ },
+ "成就": {
+  "e": "achievement"
+ },
+ "一番": {
+  "e": "a (great deal of)"
+ },
+ "大事业": {
+  "e": "great career"
+ },
+ "带来": {
+  "e": "to bring"
+ },
+ "佩服": {
+  "e": "to admire"
+ },
+ "活得": {
+  "e": "live (in a way that…)",
+  "p": "huó de"
+ },
+ "平平淡淡": {
+  "e": "plain and simple"
+ },
+ "刺激": {
+  "e": "excitement"
+ },
+ "伟大": {
+  "e": "great"
+ },
+ "和睦": {
+  "e": "harmonious"
+ },
+ "稳定": {
+  "e": "stable"
+ },
+ "安安稳稳": {
+  "e": "safe and steady"
+ },
+ "一生": {
+  "e": "a lifetime"
+ },
+ "生活方式": {
+  "e": "lifestyle"
+ },
+ "人生目标": {
+  "e": "life goal"
+ },
+ "安稳": {
+  "e": "stability"
+ },
+ "冒险": {
+  "e": "adventure"
+ },
+ "规划": {
+  "e": "to plan"
+ },
+ "常说": {
+  "e": "often say"
+ },
+ "道不同": {
+  "e": "different paths"
+ },
+ "不相为谋": {
+  "e": "can't make plans together"
+ },
+ "道": {
+  "e": "path; way"
+ },
+ "很大程度上": {
+  "e": "to a large extent"
+ },
+ "指": {
+  "e": "to refer to"
+ },
+ "看待": {
+  "e": "to view; to regard"
+ },
+ "方面": {
+  "e": "aspect"
+ },
+ "相似": {
+  "e": "similar"
+ },
+ "合得来": {
+  "e": "to get along"
+ },
+ "差异": {
+  "e": "difference"
+ },
+ "适应": {
+  "e": "to adapt"
+ },
+ "对方": {
+  "e": "the other person"
+ },
+ "一下子": {
+  "e": "all at once"
+ },
+ "不再": {
+  "e": "no longer"
+ },
+ "遥远": {
+  "e": "distant"
+ },
+ "概念": {
+  "e": "concept"
+ },
+ "息息相关": {
+  "e": "closely linked"
+ },
+ "更好": {
+  "e": "better"
+ },
+ "回顾": {
+  "e": "to review"
+ },
+ "指的是": {
+  "e": "refers to"
+ },
+ "度过": {
+  "e": "to spend (time)"
+ },
+ "平淡": {
+  "e": "plain; ordinary"
+ },
+ "恋爱": {
+  "e": "romance"
+ },
+ "相处": {
+  "e": "to get along"
+ },
+ "给出": {
+  "e": "to give"
+ },
+ "关键": {
+  "e": "key"
+ },
+ "亲爱的": {
+  "e": "dear"
+ },
+ "家人": {
+  "e": "family"
+ },
+ "梦想": {
+  "e": "dream"
+ },
+ "评论区": {
+  "e": "comment section"
+ },
+ "期待": {
+  "e": "to look forward to"
+ },
+ "到这里": {
+  "e": "ends here"
+ },
+ "下期再见": {
+  "e": "see you next episode"
+ },
+ "再见": {
+  "e": "goodbye"
+ },
+ "为": {
+  "e": "for"
+ },
+ "第二个": {
+  "e": "the second"
+ },
+ "比如": {
+  "e": "for example"
+ },
+ "钱": {
+  "e": "money"
+ },
+ "聊": {
+  "e": "to chat"
+ },
+ "棒": {
+  "e": "great"
+ },
+ "你看待": {
+  "e": "you view"
+ },
+ "总结得": {
+  "e": "summed up",
+  "p": "zǒngjié de"
+ },
+ "只剩下": {
+  "e": "only … left"
+ },
+ "还有的人": {
+  "e": "still others"
+ },
+ "聊完": {
+  "e": "to finish chatting"
+ },
+ "哪个": {
+  "e": "which one"
+ },
+ "才是真": {
+  "e": "is what's real"
+ },
+ "地": {
+  "e": "(adverb particle: -ly)",
+  "p": "de"
+ }
+}
