@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { TRACKS, TRACK_BY_ID, WORD_BY_ID, STORIES, SPEAKERS } from '../data/index'
-import { speak } from '../lib/speech'
+import { speak, speakAsync, stop } from '../lib/speech'
 import { storyVoiceRoles } from '../lib/voices'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
@@ -91,11 +91,33 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onD
   const [roles] = useState(() => storyVoiceRoles(story))
   const side = name => (speakers.indexOf(name) % 2 === 0 ? 'left' : 'right')
 
+  // Auto: the story plays itself. Each line is read, then the next one appears and scrolls into view;
+  // it waits at a question until you answer, and stops if you tap a word or press pause.
+  const [auto, setAuto] = useState(false)
+  useEffect(() => () => stop(), []) // leaving the story stops the audio
+  const lastShown = useRef(0)
   useEffect(() => {
-    if (autoplay && current?.zh) speak(current.zh, 0.9, roles[current.s])
+    const isNew = lastShown.current !== shown
+    lastShown.current = shown
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [shown])
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [answers])
+    if (auto) {
+      if (!current?.zh) return
+      let live = true
+      const began = Date.now()
+      const dwell = [...current.zh].length * 170 // if the audio can't play, still leave time to read the line
+      speakAsync(current.zh, 0.9, roles[current.s]).then(ok => {
+        if (ok) setTimeout(() => live && setShown(n => (n === shown && n < items.length ? n + 1 : n)), Math.max(350, dwell - (Date.now() - began)))
+      })
+      return () => { live = false }
+    }
+    if (isNew && autoplay && current?.zh) speak(current.zh, 0.9, roles[current.s])
+  }, [shown, auto])
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (!auto || !current?.q || answers[shown - 1] == null) return
+    const t = setTimeout(() => setShown(n => (n === shown && n < items.length ? n + 1 : n)), 1400)
+    return () => clearTimeout(t)
+  }, [answers, auto])
 
   const [qEn, setQEn] = useState({}) // questions switched to English, by item index
 
@@ -131,6 +153,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onD
         <button className="icon-btn" onClick={onQuit} title="Quit (Esc)">✕</button>
         <div className="bar"><div style={{ width: `${(shown / items.length) * 100}%` }}><span className="bar-shine" /></div></div>
         <div className="story-toggles">
+          <button className={`chip small ${auto ? 'active' : ''}`} onClick={() => { if (auto) stop(); setAuto(a => !a) }} title="Play the whole story hands-free: each line is read, then the next one scrolls in">{auto ? '⏸ Auto' : '▶ Auto'}</button>
           <button className={`chip small ${py ? 'active' : ''}`} onClick={() => setPy(v => !v)}>拼音</button>
           <button className={`chip small ${showEn ? 'active' : ''}`} onClick={() => setShowEn(v => !v)}>EN</button>
           {onDictate && <button className="chip small" onClick={onDictate} title="Hear each line and type it">听写 Dictate</button>}

@@ -14,6 +14,8 @@ node scripts/validate.mjs   # check content files (pinyin is cross-checked with 
 - **Test out**: any locked unit has a "Test out" button. Score 80% or more to skip ahead within that track.
 - **Focus modes**: Mixed, Vocab, Listening, Speaking (mic scoring in Chrome), Writing (pinyin + characters via IME).
 - **36 stories** (6 per track): dialogues with audio, pinyin/English toggles, tap-to-gloss words and comprehension questions.
+- **Texting simulator** (Texting page): you are dropped into a situation (ask your boss for a day off on WeChat, deal with a courier by text, email a client) and write your side in Chinese. An AI plays the other person, then grades you on handling the situation, vocabulary, grammar and register (did the tone fit the person and the channel). Situations live in `src/data/scenarios.js`; the server side is `api/chat.js`, which needs the hosted copy (Vercel AI Gateway).
+- **In lessons**: replay and "I don't know" sit beside Check, and every question has a small Easy / Right / Hard rating. Ratings shape later lessons (easy words skip the teaching card, hard ones come back) and are listed in the Insights "Copy analytics" report.
 - **Guides**: a grammar/usage tip per unit, shown at the start of Learn I and from the unit's 📖 button.
 - Spaced-repetition review per track, XP, streak, daily goal, progress page, light/dark themes, sound effects.
 

@@ -25,8 +25,9 @@ export const FOCUS_MODES = [
 
 const INTRO = { mixed: 'meaning', vocab: 'meaning', listening: 'listen', speaking: 'speak', writing: 'write', transcribe: 'listen' }
 const POOL = {
-  // Mostly recall (typing) rather than recognition (multiple choice): 2 of 5 are choices.
-  mixed: ['write', 'listen', 'dictation', 'reverse', 'write'],
+  // Mostly recall (typing) rather than recognition (multiple choice). "Type what you hear" (dictation) leads:
+  // 3 of 7, and with a lesson's usual 5 words that is 2 dictations, 2 writes and one choice.
+  mixed: ['dictation', 'write', 'dictation', 'listen', 'write', 'dictation', 'reverse'],
   vocab: ['reverse', 'tones', 'meaning'],
   listening: ['dictation', 'listen'],
   speaking: ['speak'],
@@ -70,8 +71,8 @@ const transcribeEx = ([zh, en]) => ({ type: 'transcribe', text: zh.join(''), en 
 function sentenceEx([zh, en], mode, variant = 0) {
   if (mode === 'speaking') return { type: 'speak', text: zh.join(''), en }
   if (mode === 'transcribe') return transcribeEx([zh, en])
-  // Mixed and listening alternate tile-building with full dictation.
-  if ((mode === 'mixed' || mode === 'listening') && variant % 2 === 1) return transcribeEx([zh, en])
+  // Mixed and listening: two full dictations for every tile-building sentence.
+  if ((mode === 'mixed' || mode === 'listening') && variant % 3 !== 1) return transcribeEx([zh, en])
   if (mode === 'writing' && variant % 2 === 1) return { type: 'write', target: zh.join(''), en }
   const others = UNITS.flatMap(u => u.sentences).flatMap(s => s[0]).filter(t => !zh.includes(t))
   const extra = sample([...new Set(others)], Math.min(3, Math.max(2, Math.floor(zh.length / 2))))
@@ -80,27 +81,32 @@ function sentenceEx([zh, en], mode, variant = 0) {
 
 const keyed = ex => ex.map(e => ({ ...e, key: uid() }))
 
-export function buildLesson(lesson, mode = 'mixed') {
+// ratings: the learner's own "too easy / too hard" marks ({ [word or sentence]: { r } }). Easy words skip the
+// teaching card and warm-up question; hard ones get one more look at the end.
+const rated = (ratings, w) => ratings?.[w.h]?.r
+export function buildLesson(lesson, mode = 'mixed', ratings = {}) {
   const ws = lesson.words
   const pool = POOL[mode]
   let ex = []
   if (lesson.kind === 'learn') {
     if (lesson.tip) ex.push({ type: 'tip', tip: lesson.tip, unitTitle: lesson.unit.title })
-    ws.forEach(w => ex.push({ type: 'teach', word: w }, wordEx(INTRO[mode], w)))
+    ws.forEach(w => rated(ratings, w) !== 'easy' && ex.push({ type: 'teach', word: w }, wordEx(INTRO[mode], w)))
     if (HAS_MATCH[mode]) ex.push({ type: 'match', words: sample(ws, 5) })
     shuffle(ws).forEach((w, i) => ex.push(wordEx(pool[i % pool.length], w)))
+    ws.filter(w => rated(ratings, w) === 'hard').forEach(w => ex.push({ ...wordEx(pickOne(pool), w), why: '◎ you marked this one hard' }))
     const related = lesson.unit.sentences.filter(s => s[0].some(t => ws.some(w => w.h === t)))
-    related.slice(0, mode === 'transcribe' ? 4 : 2).forEach((s, i) => ex.push(sentenceEx(s, mode, i)))
+    related.slice(0, mode === 'transcribe' ? 4 : mode === 'mixed' ? 3 : 2).forEach((s, i) => ex.push(sentenceEx(s, mode, i)))
   } else {
-    ex = reviewSet(ws, 10, mode)
+    ex = reviewSet(ws, 10, mode, ratings)
     lesson.unit.sentences.forEach((s, i) => ex.push(sentenceEx(s, mode, i)))
   }
   return keyed(ex)
 }
 
-function reviewSet(words, n, mode) {
+function reviewSet(words, n, mode, ratings = {}) {
   const pool = POOL[mode]
-  const picked = sample(words, n)
+  // Words marked "too easy" only fill the gaps; the rest are drawn first.
+  const picked = [...sample(words.filter(w => rated(ratings, w) !== 'easy'), n), ...sample(words.filter(w => rated(ratings, w) === 'easy'), n)].slice(0, n)
   const ex = picked.map(w => wordEx(pool[Math.floor(Math.random() * pool.length)], w))
   if (HAS_MATCH[mode] && picked.length >= 4) ex.splice(Math.floor(ex.length / 2), 0, { type: 'match', words: sample(picked, 5) })
   return ex
@@ -126,7 +132,7 @@ export function buildGrammar(g) {
   const sents = (withPattern.length >= 2 ? withPattern : g.unit.sentences).slice(0, 5)
   const ex = [{ type: 'tip', tip: g.tip, unitTitle: g.unit.title }]
   sents.forEach(([zh, en], i) => ex.push(
-    i % 3 === 0 ? sentenceEx([zh, en], 'mixed', 0) : i % 3 === 1 ? transcribeEx([zh, en]) : { type: 'write', target: zh.join(''), en }))
+    i % 3 === 0 ? sentenceEx([zh, en], 'mixed', 1) : i % 3 === 1 ? transcribeEx([zh, en]) : { type: 'write', target: zh.join(''), en }))
   g.tip.examples.forEach(([zh, py, en]) => ex.push({ type: 'transcribe', text: zh, en, py }))
   return keyed(ex)
 }
@@ -165,12 +171,13 @@ function whyText(m) {
 }
 
 // words: candidate word objects; wordStats: state.words. Returns { exercises, picked }.
-export function buildSmart(words, wordStats, mode = 'mixed', n = 10) {
+export function buildSmart(words, wordStats, mode = 'mixed', n = 10, ratings = {}) {
   const now = Date.now()
   const ranked = words
     .map(w => ({ w, m: metrics(wordStats[w.h], now) }))
     .filter(x => x.m)
-    .sort((a, b) => priority(b.m) - priority(a.m))
+    .map(x => ({ ...x, p: priority(x.m) + (rated(ratings, x.w) === 'hard' ? 25 : rated(ratings, x.w) === 'easy' ? -40 : 0) }))
+    .sort((a, b) => b.p - a.p)
     .slice(0, n)
   const ex = []
   for (const { w, m } of ranked) {

@@ -47,6 +47,12 @@ export function recordAnswer(s, id, correct, meta = {}) {
   return { ...s, words: { ...s.words, [id]: w } }
 }
 
+// The learner's own verdict on a word or sentence: 'easy' | 'ok' | 'hard' (null clears it). Lessons and Smart
+// review read these (see lib/exercises.js), and the Insights report lists them so content can be re-levelled.
+export function rateItem(s, item, r, meta = {}, now = Date.now()) {
+  return { ...s, ratings: { ...s.ratings, [item]: { r, t: now, ...meta } } }
+}
+
 // "+ Review" from smart subtitles: schedule a course word as a new card, due now, without grading it.
 // A word that already has a schedule is left alone.
 export function addToReview(s, id, now = Date.now()) {

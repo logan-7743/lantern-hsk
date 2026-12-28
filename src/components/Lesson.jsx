@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { speak } from '../lib/speech'
 import { stripTones } from '../lib/pinyin'
 import { shuffle } from '../lib/util'
@@ -29,7 +29,23 @@ const canCheck = (ex, sel) =>
 
 const UNGRADED = new Set(['teach', 'tip'])
 
-export default function Lesson({ title, exercises, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit }) {
+// What an exercise plays aloud as its question (null when the question is read, not heard).
+// The footer keeps a replay button for these, so the audio stays in reach when the phone keyboard covers the big one.
+function audioOf(ex) {
+  if (ex.type === 'transcribe') return { text: ex.text, voice: ex.voice, rate: 0.9 }
+  if (ex.type === 'sentence') return ex.audio ? { text: ex.zh.join('') } : null
+  if (ex.type === 'choice') return ex.mode === 'listen' ? { text: ex.word.h } : null
+  if (ex.type === 'write' || ex.type === 'type') return ex.audio ? { text: ex.word.h } : null
+  return null
+}
+const GIVE_UP = new Set(['choice', 'type', 'write', 'transcribe', 'sentence'])
+// What a "too easy / too hard" rating is attached to: the word, or the sentence.
+export const itemOf = ex => ex.word?.h || ex.text || ex.target || ex.zh?.join('') || null
+const RATES = [['easy', 'Easy', 'Too easy for me'], ['ok', 'Right', 'Just right'], ['hard', 'Hard', 'Too hard for me']]
+// Keeps the keyboard up (and the text field focused) when a footer button is tapped on a phone.
+const keepFocus = e => e.preventDefault()
+
+export default function Lesson({ title, exercises, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit, ratings = {}, onRate }) {
   const [judging, setJudging] = useState(false)
   const [queue, setQueue] = useState(exercises)
   const [i, setI] = useState(0)
@@ -108,6 +124,16 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
     record(r.correct, r.answer, r.diff ? { diff: r.diff } : {})
   }
 
+  // "I don't know": counts as a miss, shows the answer, and the item comes back at the end like any other miss.
+  function giveUp() {
+    if (result || judging || !GIVE_UP.has(ex.type)) return
+    const r = grade(ex, ex.type === 'sentence' ? [] : ex.type === 'choice' ? -1 : '', accepted)
+    record(false, r.answer, { gaveUp: true })
+  }
+  const audio = audioOf(ex || {})
+  const replay = slow => audio && speak(audio.text, slow ? 0.6 : audio.rate, audio.voice)
+  const item = ex ? itemOf(ex) : null
+
   const accuracy = stats.graded ? (stats.graded - stats.wrong) / stats.graded : 1
   const passed = passMark ? accuracy >= passMark : true
   const xp = passed ? 10 + Math.round(10 * accuracy) : 5
@@ -185,7 +211,17 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
         <div className="bar"><div style={{ width: `${progress * 100}%` }}><span className="bar-shine" /></div></div>
         <div className={`combo ${combo >= 2 ? 'on' : ''}`} title="Answers in a row">🔥 {combo}</div>
       </header>
-      <div className="lesson-title">{title}</div>
+      <div className="lesson-title">
+        <span>{title}</span>
+        {item && onRate && (
+          <span className="rate" role="group" aria-label="How hard is this one for you?">
+            {RATES.map(([id, label, tip]) => (
+              <button key={id} className={ratings[item]?.r === id ? `on ${id}` : ''} title={tip} aria-pressed={ratings[item]?.r === id}
+                onMouseDown={keepFocus} onClick={() => { onRate(item, ratings[item]?.r === id ? null : id, ex); sfx.tap() }}>{label}</button>
+            ))}
+          </span>
+        )}
+      </div>
       {comboFlash && <div className="combo-flash" key={comboFlash}>{comboFlash} in a row!</div>}
 
       <main className="lesson-body" key={ex.key}>
@@ -214,8 +250,16 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
           <div className="feedback">{result && <Feedback ex={ex} result={result} />}</div>
           {UNGRADED.has(ex.type) || result
             ? <button className="btn primary" onClick={next}>Continue</button>
-            : ex.type !== 'match' && ex.type !== 'speak' &&
-              <button className="btn primary" disabled={!canCheck(ex, sel) || judging} onClick={check}>{judging ? 'Checking…' : 'Check'}</button>}
+            : ex.type !== 'match' && ex.type !== 'speak' && <>
+              <div className="foot-tools">
+                {audio && <>
+                  <button className="foot-tool" onMouseDown={keepFocus} onClick={() => replay(false)} title="Play it again" aria-label="Play again">🔊</button>
+                  <button className="foot-tool" onMouseDown={keepFocus} onClick={() => replay(true)} title="Play it slowly" aria-label="Play slowly">🐢</button>
+                </>}
+                <button className="foot-tool text" disabled={judging} onMouseDown={keepFocus} onClick={giveUp} title="Show the answer; it comes back later">I don’t know</button>
+              </div>
+              <button className="btn primary" disabled={!canCheck(ex, sel) || judging} onClick={check}>{judging ? 'Checking with AI…' : 'Check'}</button>
+            </>}
         </div>
       </footer>
     </div>
@@ -258,7 +302,7 @@ function Feedback({ ex, result }) {
   if (result.match) return <><b className="fb-title"><span className="fb-icon">!</span>Matched, with a slip</b><span className="fb-detail">Those words will come back in review.</span></>
   if (result.diff) return <TranscribeFeedback ex={ex} d={result.diff} />
   if (ex.type === 'speak') return <><b className="fb-title"><span className="fb-icon">✕</span>Keep practising</b><span className="fb-detail">{result.answer ? `Heard “${result.answer}” · ` : ''}Target: {ex.text}</span></>
-  return <><b className="fb-title"><span className="fb-icon">✕</span>Correct answer:</b>{result.aiDown && <span className="fb-detail">Couldn’t reach the AI checker, so only the stored answer counts this time.</span>}<span className="fb-answer">{result.answer}</span>{(w || ex.en) && <span className="fb-detail">{w ? `${w.p} · ${w.e}` : ex.en}</span>}</>
+  return <><b className="fb-title"><span className="fb-icon">✕</span>{result.gaveUp ? 'Here it is:' : 'Correct answer:'}</b>{result.aiDown && <span className="fb-detail">Couldn’t reach the AI checker, so only the stored answer counts this time.</span>}<span className="fb-answer">{result.answer}</span>{(w || ex.en) && <span className="fb-detail">{w ? `${w.p} · ${w.e}` : ex.en}</span>}</>
 }
 
 function Hanzi({ word, showPinyin, size = 'xl' }) {
@@ -488,19 +532,38 @@ function Speak({ ex, showPinyin, locked, onGrade, onSkip }) {
 
 function Sentence({ ex, sel, setSel, locked }) {
   const used = new Set(sel)
+  // Tiles fly between the bank and the answer line (FLIP: note where the tile was, let React move it,
+  // then animate from the old spot to the new one).
+  const bankEls = useRef({}), lineEls = useRef({}), flight = useRef(null)
+  const from = (el, ti, to) => { if (el) flight.current = { ti, to, rect: el.getBoundingClientRect() } }
+  useLayoutEffect(() => {
+    const f = flight.current
+    flight.current = null
+    if (!f || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = (f.to === 'line' ? lineEls : bankEls).current[f.ti]
+    if (!el?.animate) return
+    const r = el.getBoundingClientRect()
+    const dx = f.rect.left - r.left, dy = f.rect.top - r.top
+    el.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(1.06)`, zIndex: 5 },
+      { transform: `translate(${dx * 0.35}px, ${dy * 0.35 - 10}px) scale(1.1)`, zIndex: 5, offset: 0.55 },
+      { transform: 'none', zIndex: 5 },
+    ], { duration: 280, easing: 'cubic-bezier(.2, .8, .2, 1)' })
+  }, [sel])
   return (
     <div className="exercise">
       <h3>{ex.audio ? 'Build what you hear' : 'Translate this sentence'}</h3>
       {ex.audio ? <SpeakerButtons text={ex.zh.join('')} /> : <div className="prompt-en">“{ex.en}”</div>}
       <div className="answer-line">
         {sel.map((ti, n) => (
-          <button key={ti} className="tile in" disabled={locked} onClick={() => { setSel(sel.filter((_, k) => k !== n)); sfx.tap() }}>{ex.bank[ti]}</button>
+          <button key={ti} ref={el => { lineEls.current[ti] = el }} className="tile" disabled={locked}
+            onClick={e => { from(e.currentTarget, ti, 'bank'); setSel(sel.filter((_, k) => k !== n)); sfx.tap() }}>{ex.bank[ti]}</button>
         ))}
       </div>
       <div className="bank">
         {ex.bank.map((t, ti) => (
-          <button key={ti} className={`tile ${used.has(ti) ? 'used' : ''}`} disabled={locked || used.has(ti)}
-            onClick={() => { setSel([...sel, ti]); speak(t, 1.1) }}>{t}</button>
+          <button key={ti} ref={el => { bankEls.current[ti] = el }} className={`tile ${used.has(ti) ? 'used' : ''}`} disabled={locked || used.has(ti)}
+            onClick={e => { from(e.currentTarget, ti, 'line'); setSel([...sel, ti]); speak(t, 1.1) }}>{t}</button>
         ))}
       </div>
     </div>

@@ -79,6 +79,8 @@ export function mergeState(server, local, base) {
     // Answers the AI judge accepted, per reference sentence: union.
     accepted: Object.fromEntries([...new Set([...Object.keys(server.accepted || {}), ...Object.keys(local.accepted || {})])]
       .map(k => [k, [...new Set([...(server.accepted?.[k] || []), ...(local.accepted?.[k] || [])])]])),
+    ratings: mergeMap(server.ratings, local.ratings, (a, b) => ((b?.t ?? 0) >= (a?.t ?? 0) ? b : a)),
+    chats: mergeList(server.chats, local.chats, c => c.id, (a, b) => ((b?.t ?? 0) >= (a?.t ?? 0) ? b : a)).sort((x, y) => x.t - y.t).slice(-60),
     feedback: mergeList(server.feedback, local.feedback, f => f.id, newerU).sort((x, y) => y.t - x.t),
   }
 }

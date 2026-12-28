@@ -381,7 +381,21 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 /* ============ lesson ============ */
 .lesson { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
 .lesson-top { display: flex; align-items: center; gap: 16px; max-width: 980px; width: 100%; margin: 0 auto; padding: 22px 24px 6px; }
-.lesson-title { text-align: center; font-size: .78rem; color: var(--muted); font-weight: 600; }
+.lesson-title { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: .78rem; color: var(--muted); font-weight: 600; max-width: 980px; width: 100%; margin: 0 auto; padding: 0 24px; }
+.lesson-title > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Too easy / just right / too hard: small, out of the way, on every question. */
+.rate { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.rate button { border: 0; background: none; padding: 4px 10px; font-size: .7rem; font-weight: 700; color: var(--muted); line-height: 1.2; }
+.rate button + button { border-left: 1px solid var(--line); }
+.rate button.on { color: #fff; }
+.rate button.on.easy { background: var(--jade); }
+.rate button.on.ok { background: var(--ink-2); }
+.rate button.on.hard { background: var(--red); }
+/* Replay + "I don't know", beside Check (so they sit above the phone keyboard too). */
+.foot-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.foot-tool { display: grid; place-items: center; min-width: 46px; height: 46px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 3px 0 var(--line-2); font-size: 1.15rem; transition: transform .12s var(--ease); }
+.foot-tool:active { transform: translateY(3px); box-shadow: none; }
+.foot-tool.text { font-size: .82rem; font-weight: 700; color: var(--muted); padding: 0 14px; }
 .bar { flex: 1; height: 16px; background: var(--line); border-radius: 99px; overflow: hidden; }
 .bar > div { position: relative; height: 100%; min-width: 16px; background: linear-gradient(90deg, var(--jade), #37c995); border-radius: 99px; transition: width .5s var(--spring); overflow: hidden; }
 .bar > div::before { content: ''; position: absolute; left: 8px; right: 8px; top: 4px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .35); }
@@ -839,7 +853,10 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
 
   /* lesson */
   .lesson-top { padding: calc(10px + env(safe-area-inset-top)) 62px 4px max(8px, env(safe-area-inset-left)); gap: 10px; }
-  .lesson-title { padding: 0 16px; }
+  .lesson-title { padding: 0 12px; gap: 8px; justify-content: space-between; flex-wrap: nowrap; }
+  .rate button { padding: 6px 10px; }
+  .foot-tool { height: 52px; }
+  .foot-tool.text { padding: 0 10px; }
   .lesson-body { padding: 14px 16px calc(150px + env(safe-area-inset-bottom)); }
   .exercise h3 { font-size: 1.3rem; margin: 4px 0 16px; }
   .zh-in::placeholder { font-size: 1rem; font-family: var(--sans); }

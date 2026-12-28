@@ -96,6 +96,17 @@ export function analyticsReport(state, wordsById) {
     const list = by(f)
     lines.push('', `${FLAG_INFO[f].label} (${list.length}):`, ...list.slice(0, 25).map(r => '  ' + fmt(r)))
   }
+  // The learner's own "too easy / too hard" marks, for re-levelling content.
+  const marks = Object.entries(state.ratings || {}).filter(([, v]) => v?.r)
+  for (const [r, label] of [['easy', 'Marked too easy'], ['hard', 'Marked too hard'], ['ok', 'Marked just right']]) {
+    const list = marks.filter(([, v]) => v.r === r)
+    if (list.length) lines.push('', `${label} (${list.length}):`, '  ' + list.slice(-60).map(([k, v]) => (v.unit ? `${k} [${v.unit}]` : k)).join(' · '))
+  }
+  const chats = (state.chats || []).slice(-8)
+  if (chats.length) {
+    lines.push('', 'Recent texting simulations:')
+    for (const c of chats) lines.push(`  ${new Date(c.t).toLocaleDateString('en-CA')} ${c.title} (${c.channel}): ${c.overall}/100 · task ${c.scores?.task} · vocab ${c.scores?.vocab} · grammar ${c.scores?.grammar} · register ${c.scores?.register}`)
+  }
   const recent = (state.sessions || []).slice(-15)
   if (recent.length) {
     lines.push('', 'Recent sessions:')

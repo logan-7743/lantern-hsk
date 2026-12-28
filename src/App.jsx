@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LESSON_BY_ID, ALL_WORDS, WORD_BY_ID, TRACKS, TRACK_BY_ID, lessonsFor, unitsFor, UNIQUE_WORDS } from './data/index'
-import { load, save, STORE_KEY, recordAnswer, gradeCard, addActivity, finishSession, dueWords, liveStreak, studyStats, today, resetProgress, addToReview, addToVideoDeck } from './lib/store'
+import { load, save, STORE_KEY, recordAnswer, rateItem, gradeCard, addActivity, finishSession, dueWords, liveStreak, studyStats, today, resetProgress, addToReview, addToVideoDeck } from './lib/store'
 import { videoCard } from './components/SmartSubs'
 import { buildLesson, buildTestOut, buildSmart, buildStoryDictation, buildGrammar, FOCUS_MODES, PASS_MARK } from './lib/exercises'
 import { storyVoiceRoles } from './lib/voices'
@@ -22,9 +22,10 @@ import Settings from './components/Settings'
 import { StoryList, StoryPlayer } from './components/Stories'
 import { PlacementPage, PlacementTest } from './components/Placement'
 import { MobileHeader, MobileTabBar } from './components/MobileNav'
+import { ChatList, ChatSession, chatXp } from './components/Chat'
 
 const NAV = [
-  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['words', '字', 'Words'],
+  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['words', '字', 'Words'],
   ['insights', '析', 'Insights'], ['progress', '进', 'Progress'], ['feedback', '记', 'Feedback'], ['settings', '设', 'Settings'],
 ]
 
@@ -33,6 +34,7 @@ export default function App() {
   const [view, setView] = useState('home')
   const [session, setSession] = useState(null) // { target, title, exercises, passMark?, accent }
   const [story, setStory] = useState(null)
+  const [chat, setChat] = useState(null) // texting simulator: the situation being played
   const [placing, setPlacing] = useState(null) // track id
   const [logging, setLogging] = useState(null) // preset for the Log study dialog
   const [toast, setToast] = useState(null) // { xp, label, k }
@@ -103,12 +105,12 @@ export default function App() {
     setSession({
       target: { lessonId: l.id, mode: mode.id, track: l.track }, accent: TRACK_BY_ID[l.track].color,
       title: `${l.unit.title} · ${l.title} · ${mode.label}`,
-      exercises: buildLesson(l, mode.id),
+      exercises: buildLesson(l, mode.id, state.ratings),
     })
   }
   // Smart session: analytics pick the words that need work and the exercise that targets each weakness.
   function startSmart(words, title, trackId = null) {
-    const { exercises } = buildSmart(words, state.words, mode.id, 10)
+    const { exercises } = buildSmart(words, state.words, mode.id, 10, state.ratings)
     if (!exercises.length) return
     setSession({
       target: { mode: mode.id, kind: 'smart', track: trackId }, accent: trackId ? TRACK_BY_ID[trackId].color : '#5b5bd6',
@@ -166,11 +168,11 @@ export default function App() {
   const set = patch => setState(s => ({ ...s, ...patch }))
   const saveNote = n => setState(s => ({ ...s, feedback: [n, ...(s.feedback || []).filter(x => x.id !== n.id)] }))
   // What was on screen when a note was jotted, so it makes sense later.
-  const where = session ? `Lesson · ${session.title}` : placing ? `Placement · ${TRACK_BY_ID[placing].title}` : story ? `Story · ${story.title}`
+  const where = session ? `Lesson · ${session.title}` : placing ? `Placement · ${TRACK_BY_ID[placing].title}` : story ? `Story · ${story.title}` : chat ? `Texting · ${chat.title}`
     : (NAV.find(n => n[0] === view)?.[2] ?? view)
   const notes = (
     <>
-      <button className={`fb-fab ${session || placing || story ? 'in-session' : ''}`} onClick={() => setNoting(true)} title="Leave a note for later" aria-label="Leave feedback">✎</button>
+      <button className={`fb-fab ${session || placing || story || chat ? 'in-session' : ''}`} onClick={() => setNoting(true)} title="Leave a note for later" aria-label="Leave feedback">✎</button>
       {noting && <FeedbackSheet where={where} onSave={n => { saveNote(n); setToast({ xp: 0, label: 'Note saved', k: Date.now() }) }} onClose={() => setNoting(false)} />}
       {toast && <div key={toast.k} className="xp-toast">{toast.xp > 0 ? <b>+{toast.xp} XP</b> : <b>✓</b>}<span>{toast.label}</span></div>}
     </>
@@ -185,6 +187,7 @@ export default function App() {
         accepted={state.accepted || {}}
         onAccept={(target, answer) => setState(s => ({ ...s, accepted: { ...s.accepted, [target]: [...new Set([...(s.accepted?.[target] || []), answer])] } }))}
         onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
+        ratings={state.ratings} onRate={(item, r, ex) => setState(s => rateItem(s, item, r, { k: ex.type, unit: ex.word?.unit || session.title.split(' · ')[0] }))}
         onQuit={() => setSession(null)}
         onFinish={(xp, acc, passed, info) => { done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
       />{notes}</>
@@ -196,6 +199,19 @@ export default function App() {
         trackId={placing} autoplay={state.settings.autoplay}
         onQuit={() => setPlacing(null)}
         onDone={r => { setState(s => addActivity({ ...s, placement: { ...s.placement, [placing]: r } }, 20, { kind: 'placement', label: `Placement test · ${TRACK_BY_ID[placing].title}`, track: placing })); setToast({ xp: 20, label: 'Placement test', k: Date.now() }); setPlacing(null); setView('placement') }}
+      />{notes}</>
+    )
+  }
+  if (chat) {
+    return (<>
+      <ChatSession
+        key={chat.id} scenario={chat}
+        onQuit={() => setChat(null)}
+        // Graded: keep the scores (Texting page, Insights report) and count it toward XP and the streak.
+        onDone={r => {
+          setState(s => addActivity({ ...s, chats: [...(s.chats || []), r].slice(-60) }, chatXp(r.overall), { kind: 'chat', label: `Texting · ${r.title}`, track: chat.track, acc: r.overall / 100, n: r.n, dur: r.dur }))
+          setToast({ xp: chatXp(r.overall), label: 'Texting simulation', k: Date.now() })
+        }}
       />{notes}</>
     )
   }
@@ -246,6 +262,7 @@ export default function App() {
           return { ...next, theater: { ...s.theater, [id]: { best: Math.max(prev?.best ?? 0, accuracy), times: (prev?.times ?? 0) + 1 } } }
         })} />}
         {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
+        {view === 'chat' && <ChatList state={state} onOpen={setChat} />}
         {view === 'words' && <Words state={state} onGrammar={startGrammar} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
         {view === 'review' && (
           <Review state={state}
