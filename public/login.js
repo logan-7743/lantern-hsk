@@ -10,7 +10,8 @@ const SUB = { in: '欢迎回来 · Welcome back', new: '开始吧 · Create your
 function show(msg = '') {
   $('sub').textContent = SUB[mode]
   go.textContent = LABEL[mode]; go.disabled = false
-  $('who').textContent = mode === 'in' ? 'Email or username' : 'Email'
+  // An owner who signs in with a username (LANTERN_USER, no Google) can still type it here.
+  $('who').textContent = cfg.google ? 'Email' : 'Email or username'
   f.username.type = mode === 'in' ? 'text' : 'email'
   $('userRow').hidden = mode === 'reset'; f.username.required = mode !== 'reset'
   $('passRow').hidden = mode === 'forgot'; f.password.required = mode !== 'forgot'
