@@ -126,7 +126,8 @@ export function ChatList({ state, onOpen }) {
 }
 
 // ---------- one conversation ----------
-export function ChatSession({ scenario: sc, onQuit, onDone }) {
+// onNext (first conversation only): what to do after the grade, 'lesson' | 'placement' | 'home'.
+export function ChatSession({ scenario: sc, onQuit, onDone, onNext }) {
   const email = sc.channel === 'email'
   const [messages, setMessages] = useState(() => (sc.opener ? [{ from: 'them', text: sc.opener[0], en: sc.opener[1] }] : []))
   const [draft, setDraft] = useState('')
@@ -140,7 +141,7 @@ export function ChatSession({ scenario: sc, onQuit, onDone }) {
   const [report, setReport] = useState(null)
   const threadRef = useRef(), inputRef = useRef(), startedAt = useRef(Date.now())
   const mine = messages.filter(m => m.from === 'me').length
-  const payload = { scenario: { ...sc, opener: undefined } }
+  const payload = { scenario: { ...sc, opener: undefined, starters: undefined } }
 
   useEffect(() => { threadRef.current?.scrollTo({ top: 1e9, behavior: 'smooth' }) }, [messages, busy, hint, wrapped])
   // Phones: size the screen to what is left above the keyboard, so the composer is never covered.
@@ -161,7 +162,7 @@ export function ChatSession({ scenario: sc, onQuit, onDone }) {
     try {
       const r = await ask('reply', { ...payload, messages: next })
       setMessages(m => [...m, { from: 'them', text: r.reply, en: r.en }])
-      if (r.done) setWrapped(true)
+      if (r.done || (sc.short && mine >= 2)) setWrapped(true) // “mine” does not count this message yet
     } catch (e) { setError(e.message) } finally { setBusy(null) }
   }
   async function retryReply() {
@@ -169,7 +170,7 @@ export function ChatSession({ scenario: sc, onQuit, onDone }) {
     try {
       const r = await ask('reply', { ...payload, messages })
       setMessages(m => [...m, { from: 'them', text: r.reply, en: r.en }])
-      if (r.done) setWrapped(true)
+      if (r.done || (sc.short && mine >= 3)) setWrapped(true)
     } catch (e) { setError(e.message) } finally { setBusy(null) }
   }
   async function getHint() {
@@ -201,7 +202,7 @@ export function ChatSession({ scenario: sc, onQuit, onDone }) {
     </header>
   )
 
-  if (report) return <div className={`chat-session ${sc.channel}`}>{head}<Report sc={sc} g={report} messages={messages} onQuit={onQuit} /></div>
+  if (report) return <div className={`chat-session ${sc.channel}`}>{head}<Report sc={sc} g={report} messages={messages} onQuit={onQuit} onNext={onNext} /></div>
 
   return (
     <div className={`chat-session ${sc.channel}`}>
@@ -238,8 +239,17 @@ export function ChatSession({ scenario: sc, onQuit, onDone }) {
             </div>
           </div>
         ))}
+        {sc.short && !mine && !busy && (
+          <div className="chat-starters">
+            {sc.starters && <small className="muted">Write your own reply, or tap one to start:</small>}
+            {sc.starters?.map(([zh, py, en]) => (
+              <button key={zh} onClick={() => { setDraft(zh); inputRef.current?.focus() }}><b>{zh}</b><span>{py}</span><small>{en}</small></button>
+            ))}
+            <small className="muted">No Chinese keyboard? Pinyin works too. Stuck? Tap 💡 below.</small>
+          </div>
+        )}
         {busy === 'reply' && <div className="chat-row them">{!email && <span className="chat-avatar sm">{[...sc.who][0]}</span>}<div className="chat-bubble typing"><i /><i /><i /></div></div>}
-        {wrapped && <div className="chat-note">The conversation has wrapped up. Get your grade, or keep going if you have more to say.</div>}
+        {wrapped && <div className="chat-note">{sc.short ? 'Nicely done. Tap “Finish & grade” to see how you did.' : 'The conversation has wrapped up. Get your grade, or keep going if you have more to say.'}</div>}
         {error && <div className="chat-note bad">{error} {waitingForReply && <button className="link-btn" onClick={retryReply}>Try again</button>}</div>}
         {hint && (
           <div className="chat-hint">
@@ -272,7 +282,7 @@ export function ChatSession({ scenario: sc, onQuit, onDone }) {
   )
 }
 
-function Report({ sc, g, messages, onQuit }) {
+function Report({ sc, g, messages, onQuit, onNext }) {
   const [showThread, setShowThread] = useState(false)
   return (
     <div className="chat-thread chat-report">
@@ -317,7 +327,20 @@ function Report({ sc, g, messages, onQuit }) {
       {showThread && messages.map((m, k) => (
         <div key={k} className={`chat-row ${m.from}`}><div className="chat-bubble-wrap"><div className="chat-bubble"><span className="chat-text">{m.text}</span>{m.en && <span className="chat-en">{m.en}</span>}</div></div></div>
       ))}
-      <button className="btn primary wide" onClick={onQuit}>Done</button>
+      {onNext ? (
+        <div className="panel chat-next">
+          <b>That’s how Lantern works: use your Chinese, then see what to fix.</b>
+          {sc.after === 'placement' ? <>
+            <p>Next, a 5-minute test finds your level, so lessons start in the right place.</p>
+            <button className="btn primary wide" onClick={() => onNext('placement')}>Find my level →</button>
+            <button className="btn soft wide" onClick={() => onNext('lesson')}>Skip the test and start a lesson</button>
+          </> : <>
+            <p>Next, a short lesson with everyday words. It takes about 5 minutes.</p>
+            <button className="btn primary wide" onClick={() => onNext('lesson')}>Start my first lesson →</button>
+          </>}
+          <button className="link-btn" onClick={() => onNext('home')}>Look around on my own</button>
+        </div>
+      ) : <button className="btn primary wide" onClick={onQuit}>Done</button>}
     </div>
   )
 }

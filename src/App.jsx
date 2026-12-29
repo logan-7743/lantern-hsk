@@ -24,6 +24,7 @@ import { StoryList, StoryPlayer } from './components/Stories'
 import { PlacementPage, PlacementTest } from './components/Placement'
 import { MobileHeader, MobileTabBar } from './components/MobileNav'
 import { ChatList, ChatSession, chatXp } from './components/Chat'
+import Welcome, { Opening, isNew } from './components/Welcome'
 
 const NAV = [
   ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['words', '字', 'Words'],
@@ -40,6 +41,8 @@ export default function App() {
   const [logging, setLogging] = useState(null) // preset for the Log study dialog
   const [toast, setToast] = useState(null) // { xp, label, k }
   const [noting, setNoting] = useState(false) // feedback sheet open
+  const [checked, setChecked] = useState(!syncEnabled()) // the first sync has finished, so an empty copy really is a new account
+  const [reached, setReached] = useState(false) // …and it reached the cloud
   const [sync, setSync] = useState({ status: syncEnabled() ? 'syncing' : 'off', at: lastSyncedAt() })
 
   useEffect(() => save(state), [state])
@@ -61,6 +64,7 @@ export default function App() {
     const r = await pushPull(stateRef.current)
     if (r.reconcile) setState(cur => (synced.current = r.reconcile(cur)))
     setSync({ status: r.status, at: lastSyncedAt() })
+    setChecked(true); if (r.status === 'ok') setReached(true)
     syncing.current = false
     if (again.current) { again.current = false; runSync() }
   }
@@ -166,6 +170,12 @@ export default function App() {
   const flashcardsDone = (xp, { n, ...entry }) =>
     award(xp, { kind: 'flashcards', label: `Flashcards · ${n} card${n > 1 ? 's' : ''}`, n, ...entry })
   const done = (target, xp, acc, info) => setState(s => finishSession(s, target, xp, acc, info))
+  function afterFirstChat(next) {
+    setChat(null)
+    const lesson = trackStatus(state, state.track).next
+    if (next === 'placement') setPlacing(state.track)
+    else if (next === 'lesson' && lesson) startLesson(lesson)
+  }
   const set = patch => setState(s => ({ ...s, ...patch }))
   const saveNote = n => setState(s => ({ ...s, feedback: [n, ...(s.feedback || []).filter(x => x.id !== n.id)] }))
   // What was on screen when a note was jotted, so it makes sense later.
@@ -209,6 +219,7 @@ export default function App() {
       <ChatSession
         key={chat.id} scenario={chat}
         onQuit={() => setChat(null)}
+        onNext={chat.short ? afterFirstChat : undefined}
         // Graded: keep the scores (Texting page, Insights report) and count it toward XP and the streak.
         onDone={r => {
           setState(s => addActivity({ ...s, chats: [...(s.chats || []), r].slice(-60) }, chatXp(r.overall), { kind: 'chat', label: `Texting · ${r.title}`, track: chat.track, acc: r.overall / 100, n: r.n, dur: r.dur }))
@@ -226,6 +237,13 @@ export default function App() {
         onDictate={() => startStoryDictation(story)}
       />{notes}</>
     )
+  }
+
+  // A brand-new account starts with a short text conversation instead of an empty dashboard.
+  if (isNew(state) && !checked) return <Opening />
+  if (isNew(state) && (reached || !syncEnabled())) {
+    const seen = pick => set({ welcome: { pick, t: Date.now() } })
+    return <Welcome onPick={f => { seen(f.pick); setChat({ ...f.chat, after: f.after }) }} onSkip={() => seen('skip')} />
   }
 
   const todayXp = state.dailyXp[today()] ?? 0

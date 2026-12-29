@@ -201,6 +201,8 @@ export default async function handler(req, res) {
       if (!sure) { await slow(); return json(res, 401, { error: u?.pass ? 'Wrong password' : 'Type your account email to confirm' }) }
       await sql`delete from resets where user_id = ${id}`
       await sql`delete from lantern_state where id = ${id}`
+      await sql`delete from active_days where user_id = ${id}`
+      await sql`delete from milestones where user_id = ${id}`
       await forgetUsage(id)
       await sql`delete from users where id = ${id}`
       res.setHeader('set-cookie', cookie('', 0))

@@ -29,6 +29,10 @@ export const ensureSchema = () => (ready ||= Promise.all([
   // The owner has no users row, so "sign out everywhere" notes its valid_from here.
   sql`create table if not exists owner_session (id text primary key, valid_from timestamptz not null)`,
   sql`create table if not exists resets (token_hash text primary key, user_id text not null, expires timestamptz not null)`,
+  // Who comes back: one row per account per day it was opened (UTC), and the first time each milestone was reached.
+  // Read by scripts/stats.mjs; deleted with the account. The owner is not counted.
+  sql`create table if not exists active_days (user_id text not null, day date not null, studied boolean not null default false, primary key (user_id, day))`,
+  sql`create table if not exists milestones (user_id text not null, name text not null, at timestamptz not null default now(), primary key (user_id, name))`,
 ]))
 
 // Who is asking: the account id from the session cookie, or the owner for the bearer sync key (LANTERN_KEY, used by
@@ -43,15 +47,23 @@ export async function authorized(req) {
   }
   if (s) {
     // One query checks the account still exists, that this session is not older than its last password reset,
-    // and notes the day it was last active (for retention counts).
-    const [u] = await sql`update users set last_seen = current_date
-      where id = ${s.id} and (valid_from is null or valid_from <= to_timestamp(${s.iat})) returning id`
+    // and notes that it was active today (for retention counts).
+    const [u] = await sql`with u as (update users set last_seen = current_date
+      where id = ${s.id} and (valid_from is null or valid_from <= to_timestamp(${s.iat})) returning id),
+      d as (insert into active_days (user_id, day) select id, current_date from u on conflict do nothing)
+      select id from u`
     return u ? s.id : null
   }
   const want = process.env.LANTERN_KEY
   const got = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
   return want && got && timingSafeEqual(h(want), h(got)) ? OWNER : null
 }
+
+// Counting must never break the request it is attached to, and never outlives a deleted account.
+const count = async (id, query) => { if (id !== OWNER) try { await query() } catch (e) { console.error('not counted', e?.message) } }
+export const milestone = (id, name) => count(id, () => sql`insert into milestones (user_id, name) select id, ${name} from users where id = ${id} on conflict do nothing`)
+export const studiedToday = id => count(id, () => sql`insert into active_days (user_id, day, studied) select id, current_date, true from users where id = ${id}
+  on conflict (user_id, day) do update set studied = true`)
 
 // True when a browser sent this from another website. Such requests may not sign anyone in or change anything.
 // (Scripts send no Origin; localhost dev goes through a proxy and is authorized by the sync key, not by a cookie.)

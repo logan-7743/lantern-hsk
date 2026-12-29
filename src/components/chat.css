@@ -145,3 +145,25 @@
   .chat-overall { width: 76px; height: 76px; }
   .chat-overall b { font-size: 1.5rem; }
 }
+
+/* ---- first conversation (components/Welcome.jsx) ---- */
+.chat-starters { display: flex; flex-direction: column; gap: 8px; align-items: stretch; align-self: flex-end; width: min(100%, 420px); }
+.chat-starters button { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 14px; border-radius: 14px; border: 1px dashed var(--accent); background: var(--card); }
+.chat-starters button:hover { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.chat-starters button b { font-family: var(--zh); font-size: 1.08rem; font-weight: 600; }
+.chat-starters button span { font-size: .84rem; color: var(--ink-2); }
+.chat-starters button small { color: var(--muted); }
+.chat-next { display: flex; flex-direction: column; gap: 10px; }
+.chat-next p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+.chat-next .link-btn { align-self: center; font-size: .88rem; padding: 6px; }
+
+.welcome { min-height: 100dvh; display: grid; place-items: center; padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); }
+.welcome-in { width: min(100%, 460px); display: flex; flex-direction: column; gap: 14px; animation: rise .4s var(--ease) both; }
+.welcome h1 { margin: 6px 0 0; font-size: 1.7rem; line-height: 1.2; letter-spacing: -.02em; }
+.welcome p { margin: 0 0 6px; color: var(--ink-2); }
+.welcome-pick { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform .15s var(--ease), border-color .15s; }
+.welcome-pick:hover { transform: translateY(-2px); border-color: var(--accent); }
+.welcome-pick .chat-avatar { width: 46px; height: 46px; }
+.welcome-pick span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.welcome-pick small { color: var(--muted); }
+.welcome .link-btn { align-self: center; padding: 8px; font-size: .9rem; }

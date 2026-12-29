@@ -16,7 +16,7 @@ import { EXAMPLES, TONE } from './texting.mjs'
 import { COMMAS } from './commas.mjs'
 import { guides } from './guides.mjs'
 
-export const SITE = (process.env.SITE_URL || 'https://lantern-hsk.vercel.app').replace(/\/$/, '')
+export const SITE = (process.env.SITE_URL || 'https://lanternhsk.com').replace(/\/$/, '')
 const REPO = 'https://github.com/logan-7743/lantern-hsk'
 const here = dirname(fileURLToPath(import.meta.url))
 const TRACKS = [everyday, food, travel, business, social, culture]

@@ -155,4 +155,4 @@ export function liveStreak(s) {
   return s.lastDay === t || s.lastDay === addDays(t, -1) ? s.streak : 0
 }
 
-export const resetProgress = s => ({ ...defaultState, settings: s.settings, track: s.track, mode: s.mode, placement: s.placement, decks: s.decks || [] })
+export const resetProgress = s => ({ ...defaultState, settings: s.settings, track: s.track, mode: s.mode, placement: s.placement, decks: s.decks || [], welcome: s.welcome || { pick: 'reset', t: Date.now() } })

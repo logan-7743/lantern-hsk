@@ -9,5 +9,5 @@ const publicPages = {
 // Local dev talks to the hosted API (Neon) so this copy can sync too, using the bearer sync key.
 export default defineConfig({
   plugins: [react(), publicPages],
-  server: { proxy: { '/api': { target: 'https://lantern-hsk.vercel.app', changeOrigin: true, secure: true } } },
+  server: { proxy: { '/api': { target: 'https://lanternhsk.com', changeOrigin: true, secure: true } } },
 })

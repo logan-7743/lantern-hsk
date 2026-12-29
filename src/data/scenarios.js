@@ -176,3 +176,40 @@ export const SCENARIOS = [
 ]
 
 export const SCENARIO_BY_ID = Object.fromEntries(SCENARIOS.map(s => [s.id, s]))
+
+// The first conversation, straight after signing up (components/Welcome.jsx). `short` asks the server for a quick,
+// friendly exchange that closes after about three messages, and `starters` are replies the learner can tap to begin with.
+export const FIRST_CHATS = [
+  {
+    pick: 'new', zh: '初', label: 'I know some basics', hint: 'You get replies to tap and send', after: 'lesson',
+    chat: {
+      id: 'first-dinner', short: true, track: 'everyday', channel: 'wechat', register: 'casual', level: 2,
+      title: 'Dinner this weekend?', who: '小雨', role: 'a friendly new friend', me: 'her friend, who is learning Chinese',
+      brief: 'Your friend wants to have dinner with you this weekend.',
+      goals: ['Say yes to dinner', 'Say what you want to eat'],
+      opener: ['你好！这个周末一起吃饭吗？', 'Hi! Shall we have dinner together this weekend?'],
+      starters: [['好啊！我想吃面条。', 'Hǎo a! Wǒ xiǎng chī miàntiáo.', 'Sure! I want to eat noodles.'], ['可以，星期六怎么样？', 'Kěyǐ, xīngqīliù zěnmeyàng?', 'OK, how about Saturday?']],
+    },
+  },
+  {
+    pick: 'chat', zh: '中', label: 'I can hold a simple chat', hint: 'Around HSK 3', after: 'placement',
+    chat: {
+      id: 'first-hotpot', short: true, track: 'social', channel: 'wechat', register: 'casual', level: 3,
+      title: 'Hotpot on Saturday', who: '小雨', role: 'a good friend', me: 'her friend',
+      brief: 'Your friend is organising hotpot. You want to go, but you are busy until 8 pm.',
+      goals: ['Say yes, but explain you will be late', 'Ask what you should bring'],
+      opener: ['周六晚上有空吗？我们几个想去吃火锅🍲', 'Are you free Saturday night? A few of us want to go for hotpot.'],
+      starters: [['有空！不过我八点才下班，可以晚点到吗？', 'Yǒu kòng! Búguò wǒ bā diǎn cái xiàbān, kěyǐ wǎn diǎn dào ma?', 'I’m free! But I only finish work at 8. Can I come a bit later?']],
+    },
+  },
+  {
+    pick: 'strong', zh: '高', label: 'I’m comfortable texting', hint: 'HSK 4 and up', after: 'placement',
+    chat: {
+      id: 'first-boss', short: true, track: 'business', channel: 'wechat', register: 'formal', level: 4,
+      title: 'Your boss needs you on Friday', who: '王总', role: 'your department manager, busy and a bit strict', me: 'an employee on her team',
+      brief: 'Your manager wants you in a meeting on Friday afternoon, but you have a family matter and need that afternoon off. Mind your tone.',
+      goals: ['Explain politely why you cannot make it', 'Offer another way to cover the meeting'],
+      opener: ['周五下午两点有个客户会议，你也来参加一下。', 'There’s a client meeting at 2 on Friday afternoon. Please join us.'],
+    },
+  },
+]

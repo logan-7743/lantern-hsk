@@ -1,5 +1,5 @@
 import { generateText, Output, jsonSchema } from 'ai'
-import { authorized, crossSite, json, readBody } from './_lib.js'
+import { authorized, crossSite, json, milestone, readBody } from './_lib.js'
 import { limit } from './_ratelimit.js'
 import { reserve, settle, settleFailed } from './_budget.js'
 
@@ -33,7 +33,7 @@ function cleanScenario(raw) {
     channel: Object.hasOwn(CHANNELS, s.channel) ? s.channel : 'wechat',
     register: Object.hasOwn(REGISTERS, s.register) ? s.register : 'polite',
     title: str(s.title, 80), who: str(s.who, 30), role: str(s.role, 160), me: str(s.me, 160),
-    brief: str(s.brief, 600), subject: str(s.subject, 80), level: [3, 4, 5, 6].includes(+s.level) ? +s.level : 4,
+    brief: str(s.brief, 600), subject: str(s.subject, 80), level: [2, 3, 4, 5, 6].includes(+s.level) ? +s.level : 4, short: s.short === true,
     goals: (Array.isArray(s.goals) ? s.goals : []).slice(0, 5).map(g => str(g, 160)).filter(Boolean),
   }
 }
@@ -111,10 +111,11 @@ ${describe(s)}
 
 How to play it:
 - Stay in character as ${s.who}. Write only what ${s.who} would send, in simplified Chinese, in the style of the channel.
-- Be a real person with your own constraints, not a pushover: answer what was asked, ask what you would naturally ask, and at some point raise one small realistic complication (a time that doesn't work, a missing detail, a condition) so the learner has to negotiate.
-- Never do the learner's job for them, never correct or comment on their Chinese, and never switch to English. If a message is confusing or rude for this relationship, react the way this person really would (puzzled, a little cold).
+${s.short ? `- This is the learner's very first conversation in the app. Be warm (as far as the character allows), keep every message to one or two short sentences, ask one simple question at a time that gives them an easy chance to reach their goals, and raise no complications.`
+    : `- Be a real person with your own constraints, not a pushover: answer what was asked, ask what you would naturally ask, and at some point raise one small realistic complication (a time that doesn't work, a missing detail, a condition) so the learner has to negotiate.`}
+- Never do the learner's job for them, never correct or comment on their Chinese, and never switch to English. If the learner types pinyin instead of characters, read it as the Chinese it spells and carry on normally. If a message is confusing or rude for this relationship, react the way this person really would (puzzled, a little cold).
 - Use natural language a native speaker would use; keep it within reach of an HSK ${s.level} learner, with at most one or two harder words per message.
-- ${s.channel === 'email' ? 'Email: one complete email per turn. Wrap things up within two or three exchanges.' : 'Keep each turn to one to three short messages\' worth of text. Aim to wrap up within about six to eight learner messages.'}
+- ${s.channel === 'email' ? 'Email: one complete email per turn. Wrap things up within two or three exchanges.' : s.short ? 'Close the conversation naturally in your reply to the learner\'s third message at the latest: no new question, a short friendly goodbye, done = true.' : 'Keep each turn to one to three short messages\' worth of text. Aim to wrap up within about six to eight learner messages.'}
 - Set done to true only when the matter is settled and the conversation has closed naturally.`,
   hint: s => `You are a Mandarin tutor helping a learner (about HSK ${s.level}) who is stuck in a texting simulation.
 
@@ -130,7 +131,8 @@ Grading:
 - task: were the goals actually achieved in the conversation, and did they respond sensibly to complications?
 - vocab and grammar: be honest. A learner who writes correct but simple Chinese scores in the 70s–80s; errors that change meaning cost more than small slips.
 - register: this matters as much as grammar, so check every learner message for it and put each slip in corrections. Flag 你 / 你好 to someone who needs 您 / 您好, missing titles or greetings, slang or emoji to a boss or client, stiff textbook phrasing to a friend or partner, and email without a proper opening and closing.
-- If the learner wrote very little, or wrote in English, score low and say so plainly.
+- Pinyin in place of characters is fine (they may have no Chinese keyboard): grade the Chinese it spells and give corrections in characters.
+- ${s.short ? 'This was their first, deliberately short conversation (up to three messages). Do not mark it down for being short or simple; if they wrote in English, score low and say so kindly. Give at most three corrections.' : 'If the learner wrote very little, or wrote in English, score low and say so plainly.'}
 - overall is your holistic mark, not an average.
 Write all notes in English with the Chinese quoted. Simplified Chinese only.`,
   scenario: () => `You design role-play situations for a Mandarin texting simulator used by an adult learner at about HSK 4–5 who lives an ordinary modern life (work, friends, dating, travel, renting, deliveries, the gym, services, family).
@@ -175,6 +177,8 @@ export default async function handler(req, res) {
       prompt,
     })
     await settle(hold, usage)
+    if (action === 'reply') await milestone(uid, 'message')
+    if (action === 'grade') await milestone(uid, 'grade')
     return json(res, 200, output)
   } catch (e) {
     await settleFailed(hold, e)

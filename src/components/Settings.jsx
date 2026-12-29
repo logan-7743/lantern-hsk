@@ -67,7 +67,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
         )}
         </>) : (
           <Row title="Cloud sync" desc={syncKey()
-            ? `Syncing with lantern-hsk.vercel.app. Last synced ${ago(sync.at)}.`
+            ? `Syncing with lanternhsk.com. Last synced ${ago(sync.at)}.`
             : 'Local dev: paste the sync key (LANTERN_KEY in .env.local) to sync this copy with the hosted app.'}>
             {syncKey() ? (
               <div className="voice-pick">

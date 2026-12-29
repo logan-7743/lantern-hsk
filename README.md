@@ -2,7 +2,7 @@
 
 **An app that tells you your Chinese is correct, and that your boss would still be annoyed.** You text a boss, a landlord or a courier in Chinese; an AI plays the other person, then grades your vocabulary, your grammar and whether your tone fit.
 
-**Use it free: [lantern-hsk.vercel.app](https://lantern-hsk.vercel.app)** · [36 short stories with pinyin](https://lantern-hsk.vercel.app/learn/stories/) · [HSK 3–5 vocabulary by topic](https://lantern-hsk.vercel.app/learn/) · [How to text in Chinese](https://lantern-hsk.vercel.app/learn/texting-in-chinese/)
+**Use it free: [lanternhsk.com](https://lanternhsk.com)** · [36 short stories with pinyin](https://lanternhsk.com/learn/stories/) · [HSK 3–5 vocabulary by topic](https://lanternhsk.com/learn/) · [How to text in Chinese](https://lanternhsk.com/learn/texting-in-chinese/)
 
 Lantern is for learners stuck between HSK 3 and HSK 5: independent topic tracks, lessons that make you recall and type, stories with dictation, spaced review and level-sorted videos.
 
@@ -23,6 +23,8 @@ node scripts/validate.mjs   # check content files (pinyin is cross-checked with 
 - **Focus modes**: Mixed, Vocab, Listening, Speaking (mic scoring in Chrome), Writing (pinyin + characters via IME).
 - **36 stories** (6 per track): dialogues with audio, pinyin/English toggles, tap-to-gloss words and comprehension questions.
 - **Texting simulator** (Texting page): you are dropped into a situation (ask your boss for a day off on WeChat, deal with a courier by text, email a client) and write your side in Chinese. An AI plays the other person, then grades you on handling the situation, vocabulary, grammar and register (did the tone fit the person and the channel). Situations live in `src/data/scenarios.js`; the server side is `api/chat.js`, which needs the hosted copy (Vercel AI Gateway).
+- **First five minutes** (`src/components/Welcome.jsx`): a new account skips the dashboard. One question about level, then a short text conversation with a grade at the end, then a placement test or first lesson. The conversations are `FIRST_CHATS` in `src/data/scenarios.js`. Pinyin is accepted, for people without a Chinese keyboard.
+- **Does it bring people back?** `node --env-file=.env.local scripts/stats.mjs` prints totals from the app's own database: how many new accounts got to a grade, and how many came back the next day, after a week and after a month. No third-party analytics.
 - **In lessons**: replay and "I don't know" sit beside Check, and every question has a small Easy / Right / Hard rating. Ratings shape later lessons (easy words skip the teaching card, hard ones come back) and are listed in the Insights "Copy analytics" report.
 - **Look up anything**: tap any Chinese character in ordinary text, or press and hold one on a button, tile or card, for the word it belongs to: pinyin, meaning, each character on its own, ▶ and **+ Review**. Course words are scheduled for review; any other word goes to a "Saved words" flashcard deck. The pop-up is `src/components/Lookup.jsx`; it reads the text under your finger, so new screens need no extra code.
 - **Guides**: a grammar/usage tip per unit, shown at the start of Learn I and from the unit's 📖 button.

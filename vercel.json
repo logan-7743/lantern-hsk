@@ -6,6 +6,36 @@
   "regions": [
     "cle1"
   ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lanternhsk.com"
+        }
+      ],
+      "destination": "https://lanternhsk.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/|sw\\.js).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "lantern-hsk.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lantern_session"
+        }
+      ],
+      "destination": "https://lanternhsk.com/:path",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|audio/|icons/|learn/).*)",

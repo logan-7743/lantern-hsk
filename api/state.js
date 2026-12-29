@@ -1,4 +1,4 @@
-import { sql, ensureSchema, authorized, crossSite, json, readBody } from './_lib.js'
+import { sql, ensureSchema, authorized, crossSite, json, milestone, readBody, studiedToday } from './_lib.js'
 import { mergeState } from '../src/lib/merge.js'
 import { limit, clientIp } from './_ratelimit.js'
 import { OWNER, cookie, readCookie } from './_session.js'
@@ -39,6 +39,10 @@ export default async function handler(req, res) {
                     where id = ${ID} and version = ${row.version} returning version, updated_at`
         : await sql`insert into lantern_state (id, data) values (${ID}, ${text}::jsonb)
                     on conflict (id) do nothing returning version, updated_at`
+      if (out.length && (merged.xp || 0) > (row?.data.xp || 0)) {
+        await studiedToday(ID)
+        if (Object.keys(merged.completed || {}).length && !Object.keys(row?.data.completed || {}).length) await milestone(ID, 'lesson')
+      }
       if (out.length) return json(res, 200, { data: merged, version: out[0].version, updatedAt: out[0].updated_at, user: ID })
     }
     return json(res, 409, { error: 'Busy, try again' })
