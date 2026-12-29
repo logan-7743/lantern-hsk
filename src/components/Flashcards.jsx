@@ -171,7 +171,7 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
           <div className="fc-stage">
             <button className="fc-side prev" onClick={() => move(-1)} disabled={i === 0} aria-label="Previous">‹</button>
             <div key={i + it.key} className={`fc-card-wrap dir-${dir > 0 ? 'next' : 'prev'}`}>
-              <div className={`fc-card ${flipped ? 'flipped' : ''}`} onClick={flip}>
+              <div className={`fc-card ${flipped ? 'flipped' : ''}`} role="button" onClick={flip}>
                 {face('front')}
                 {face('back')}
               </div>

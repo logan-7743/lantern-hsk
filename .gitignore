@@ -9,6 +9,7 @@ dist
 # Not in the repo: large video, transcripts of other people's videos, third-party 3D models, scratch files
 public/watch/
 public/subs/
+public/dict/
 public/audition/
 public/voices.html
 *.vrm

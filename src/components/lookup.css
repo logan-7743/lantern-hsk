@@ -1,0 +1,43 @@
+/* ---------- Tap-to-look-up pop-up (Lookup.jsx) ---------- */
+.zl-pop {
+  position: fixed; z-index: 4000; width: max-content; min-width: 210px; max-width: min(330px, calc(100vw - 16px));
+  max-height: min(70vh, 460px); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 16px; text-align: left;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  animation: zl-in .18s var(--ease) both; -webkit-tap-highlight-color: transparent;
+}
+@keyframes zl-in { from { opacity: 0; transform: translateY(5px) scale(.97); } }
+.zl-pop.below { animation-name: zl-in-below; }
+@keyframes zl-in-below { from { opacity: 0; transform: translateY(-5px) scale(.97); } }
+.zl-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: none; background: none; color: var(--muted); border-radius: 9px; cursor: pointer; font-size: .85rem; }
+.zl-x:hover { background: rgba(127, 127, 127, .15); }
+.zl-head { display: flex; align-items: baseline; gap: 10px; padding-right: 28px; flex-wrap: wrap; }
+.zl-zh { font-family: var(--zh); font-size: 1.9rem; line-height: 1.15; }
+.zl-py { color: var(--accent); font-weight: 700; font-size: 1rem; }
+.zl-en { font-size: .95rem; line-height: 1.4; }
+.zl-dim { color: var(--muted); font-style: italic; }
+.zl-alt { font-size: .82rem; line-height: 1.35; color: var(--muted); }
+.zl-alt b { color: var(--ink); font-weight: 650; margin-right: 3px; }
+.zl-tags { display: flex; }
+.zl-tag { font-size: .7rem; font-weight: 750; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.zl-parts { display: flex; flex-direction: column; gap: 2px; margin: 2px -6px 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.zl-part {
+  display: grid; grid-template-columns: 1.6em auto 1fr; align-items: baseline; gap: 8px; padding: 5px 6px; border: none; border-radius: 9px;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.zl-part:hover { background: rgba(127, 127, 127, .12); }
+.zl-part-zh { font-family: var(--zh); font-size: 1.15rem; }
+.zl-part-py { color: var(--accent); font-weight: 650; font-size: .82rem; }
+.zl-part-en { font-size: .82rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.zl-back { align-self: flex-start; border: none; background: none; padding: 2px 0; color: var(--accent); font: inherit; font-family: var(--zh), var(--sans); font-size: .88rem; font-weight: 650; cursor: pointer; }
+.zl-btns { display: flex; gap: 6px; margin-top: 2px; }
+.zl-btn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 11px;
+  border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.zl-btn.add { background: var(--accent); border-color: transparent; color: #fff; }
+.zl-btn.add:disabled { opacity: .45; cursor: default; }
+.zl-btn.done { cursor: default; color: var(--jade); border-color: color-mix(in srgb, var(--jade) 40%, transparent); background: color-mix(in srgb, var(--jade) 10%, transparent); }
+
+/* Press-and-hold on a button looks a word up, so the system's own long-press menu and text selection stay out of the way. */
+button, [role="button"] { -webkit-touch-callout: none; }

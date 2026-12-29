@@ -224,10 +224,10 @@ export function ChatSession({ scenario: sc, onQuit, onDone }) {
             {m.from === 'them' && !email && <span className="chat-avatar sm">{[...sc.who][0]}</span>}
             <div className="chat-bubble-wrap">
               {email && <small className="chat-from">{m.from === 'me' ? '我' : sc.who}</small>}
-              <button className="chat-bubble" disabled={m.from === 'me'} onClick={() => setOpen(o => ({ ...o, [k]: !o[k] }))} title={m.from === 'them' ? 'Tap for English' : undefined}>
+              <div className="chat-bubble">
                 <span className="chat-text">{m.text}</span>
                 {m.from === 'them' && open[k] && <span className="chat-en">{m.en}</span>}
-              </button>
+              </div>
               {m.from === 'them' && (
                 <span className="chat-msg-tools">
                   <button onClick={() => speak(m.text)} aria-label="Hear it">🔊</button>

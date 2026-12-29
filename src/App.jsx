@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LESSON_BY_ID, ALL_WORDS, WORD_BY_ID, TRACKS, TRACK_BY_ID, lessonsFor, unitsFor, UNIQUE_WORDS } from './data/index'
 import { load, save, STORE_KEY, recordAnswer, rateItem, gradeCard, addActivity, finishSession, dueWords, liveStreak, studyStats, today, resetProgress, addToReview, addToVideoDeck } from './lib/store'
-import { videoCard } from './components/SmartSubs'
+import { videoCard, inReview } from './components/SmartSubs'
+import Lookup from './components/Lookup'
 import { buildLesson, buildTestOut, buildSmart, buildStoryDictation, buildGrammar, FOCUS_MODES, PASS_MARK } from './lib/exercises'
 import { storyVoiceRoles } from './lib/voices'
 import Insights from './components/Insights'
@@ -155,10 +156,10 @@ export default function App() {
     if (!quiet && (toastXp ?? xp) > 0) setToast({ xp: toastXp ?? xp, label: rest.label, k: Date.now() })
   }
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 3200); return () => clearTimeout(t) }, [toast])
-  // "+ Review" on a subtitle word: course words get scheduled (due now, ungraded); others go to the "From videos" deck.
+  // "+ Review" on a looked-up or subtitle word: course words get scheduled (due now, ungraded); others go to the "Saved words" deck.
   function addReview(tok, line) {
     setState(s => (WORD_BY_ID[tok.t] ? addToReview(s, tok.t) : addToVideoDeck(s, videoCard(tok, line))))
-    setToast({ xp: 0, label: `${tok.t} added to Review${WORD_BY_ID[tok.t] ? '' : ' · From videos deck'}`, k: Date.now() })
+    setToast({ xp: 0, label: `${tok.t} added to Review${WORD_BY_ID[tok.t] ? '' : ' · Saved words deck'}`, k: Date.now() })
   }
   // A finished flashcard session counts toward XP and the streak.
   // Flashcard XP arrives every 10 cards (quiet) and once more on close (with a toast of the session total).
@@ -174,6 +175,7 @@ export default function App() {
     <>
       <button className={`fb-fab ${session || placing || story || chat ? 'in-session' : ''}`} onClick={() => setNoting(true)} title="Leave a note for later" aria-label="Leave feedback">✎</button>
       {noting && <FeedbackSheet where={where} onSave={n => { saveNote(n); setToast({ xp: 0, label: 'Note saved', k: Date.now() }) }} onClose={() => setNoting(false)} />}
+      <Lookup inReview={t => inReview(state, t)} onAdd={addReview} />
       {toast && <div key={toast.k} className="xp-toast">{toast.xp > 0 ? <b>+{toast.xp} XP</b> : <b>✓</b>}<span>{toast.label}</span></div>}
     </>
   )

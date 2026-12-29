@@ -59,7 +59,8 @@ export function addToReview(s, id, now = Date.now()) {
   if (s.words[id]) return s
   return { ...s, words: { ...s.words, [id]: { dueAt: now, due: today(), reps: 0, lapses: 0, right: 0, wrong: 0, added: now } } }
 }
-// Words outside the course go to a custom deck, "From videos" (created on first use). card: { id, front, back, note? }
+// Words outside the course (looked up anywhere in the app, or tapped in subtitles) go to a custom deck, "Saved words",
+// created on first use. It began as "From videos", hence the ids. card: { id, front, back, note? }
 export const VIDEO_DECK = 'from-videos'
 export const videoDeckId = s => ((s.deletedDecks || []).includes(VIDEO_DECK) ? (s.decks || []).find(d => d.fromVideos)?.id : VIDEO_DECK)
 export function addToVideoDeck(s, card, now = Date.now()) {
@@ -69,8 +70,8 @@ export function addToVideoDeck(s, card, now = Date.now()) {
   const deck = decks.find(d => d.id === id)
   if (deck?.cards.some(c => c.id === card.id)) return s
   const next = deck
-    ? { ...deck, cards: [...deck.cards, card], u: now }
-    : { id, name: 'From videos', emoji: '🎬', color: '#e04f3c', fromVideos: true, cards: [card], created: now, u: now }
+    ? { ...deck, name: deck.name === 'From videos' ? 'Saved words' : deck.name, emoji: deck.name === 'From videos' ? '🔖' : deck.emoji, cards: [...deck.cards, card], u: now }
+    : { id, name: 'Saved words', emoji: '🔖', color: '#e04f3c', fromVideos: true, cards: [card], created: now, u: now }
   return { ...s, decks: [...decks.filter(d => d.id !== id), next] }
 }
 export const inVideoDeck = (s, cardId) => {

@@ -16,6 +16,7 @@ node scripts/validate.mjs   # check content files (pinyin is cross-checked with 
 - **36 stories** (6 per track): dialogues with audio, pinyin/English toggles, tap-to-gloss words and comprehension questions.
 - **Texting simulator** (Texting page): you are dropped into a situation (ask your boss for a day off on WeChat, deal with a courier by text, email a client) and write your side in Chinese. An AI plays the other person, then grades you on handling the situation, vocabulary, grammar and register (did the tone fit the person and the channel). Situations live in `src/data/scenarios.js`; the server side is `api/chat.js`, which needs the hosted copy (Vercel AI Gateway).
 - **In lessons**: replay and "I don't know" sit beside Check, and every question has a small Easy / Right / Hard rating. Ratings shape later lessons (easy words skip the teaching card, hard ones come back) and are listed in the Insights "Copy analytics" report.
+- **Look up anything**: tap any Chinese character in ordinary text, or press and hold one on a button, tile or card, for the word it belongs to: pinyin, meaning, each character on its own, ▶ and **+ Review**. Course words are scheduled for review; any other word goes to a "Saved words" flashcard deck. The pop-up is `src/components/Lookup.jsx`; it reads the text under your finger, so new screens need no extra code.
 - **Guides**: a grammar/usage tip per unit, shown at the start of Learn I and from the unit's 📖 button.
 - Spaced-repetition review per track, XP, streak, daily goal, progress page, light/dark themes, sound effects.
 
@@ -26,6 +27,7 @@ Progress is stored in the browser's localStorage (`lantern-hsk-v2`).
 
 ## Not included in this repo
 - `public/subs/`: caption files for the Watch & Listen videos. They are transcripts of other creators' videos, so they are kept out; `scripts/import-captions.mjs` and `scripts/build-subs.mjs` rebuild them.
+- `public/dict/`: the look-up dictionary, a trimmed copy of [CC-CEDICT](https://cc-cedict.org) (CC BY-SA 4.0). Rebuild it with the two commands at the top of `scripts/build-dict.mjs`. Without it, look-up still works for course words.
 - `public/theater3d/models/*.vrm`: the two sample character models. Sources and licences are in `public/theater3d/models/CREDITS.txt`.
 - `public/watch/`: a large video file served by the hosted copy.
 - `.env.local`: keys for text-to-speech, the database and sign-in. See `.env.local.example`.
