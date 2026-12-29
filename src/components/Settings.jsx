@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { syncKey, setSyncKey, hosted, signOut } from '../lib/sync'
+import { syncKey, setSyncKey, hosted, signOut, whoAmI, deleteAccount } from '../lib/sync'
 import { chineseVoices, studioClipCount, manifestReady, speak } from '../lib/speech'
 
 function Seg({ value, options, onChange }) {
@@ -24,6 +24,15 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
   const [confirm, setConfirm] = useState(false)
   const [voices, setVoices] = useState(chineseVoices())
   const [clips, setClips] = useState(studioClipCount())
+  const [me, setMe] = useState(null)       // { email, owner } for the signed-in account
+  const [del, setDel] = useState(null)     // deleting the account: { pw, err, busy }
+  useEffect(() => { if (hosted()) whoAmI().then(setMe) }, [])
+  async function removeAccount(e) {
+    e.preventDefault()
+    setDel(d => ({ ...d, busy: true, err: '' }))
+    const err = await deleteAccount(del.pw)
+    if (err) setDel(d => ({ ...d, busy: false, err }))
+  }
   useEffect(() => {
     manifestReady.then(() => setClips(studioClipCount()))
     const t = setTimeout(() => setVoices(chineseVoices()), 400)
@@ -35,15 +44,26 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
     <div className="settings page">
       <div className="page-head"><h1>Settings</h1></div>
       <section className="panel settings-list">
-        {hosted() ? (
-          <Row title="Account & sync" desc={`Signed in. Progress, decks and notes sync between your devices. Last synced ${ago(sync.at)}.`}>
+        {hosted() ? (<>
+          <Row title="Account & sync" desc={`Signed in${me?.email ? ` as ${me.email}` : ''}. Progress, decks and notes sync between your devices. Last synced ${ago(sync.at)}.`}>
             <div className="voice-pick">
               <span className={`pill-status ${sync.status === 'ok' ? 'on' : ''}`}>{SYNC_LABEL[sync.status] ?? sync.status}</span>
               <button className="btn soft small" onClick={onSync}>Sync now</button>
-              <button className="btn soft small" onClick={() => confirm('Sign out on this device? Your progress is saved in the cloud.') && signOut()}>Sign out</button>
+              <button className="btn soft small" onClick={() => window.confirm('Sign out on this device? Your progress is saved in the cloud.') && signOut()}>Sign out</button>
+              {me && !me.owner && !del && <button className="btn soft small" onClick={() => setDel({ pw: '' })}>Delete account</button>}
             </div>
           </Row>
-        ) : (
+        {del && (
+          <Row title="Delete your account" desc="This removes your account and all of its progress, decks and notes for good. It cannot be undone.">
+            <form className="voice-pick" onSubmit={removeAccount}>
+              <input type="password" autoComplete="current-password" placeholder="Your password" value={del.pw} onChange={e => setDel({ ...del, pw: e.target.value })} />
+              <button className="btn danger small" disabled={!del.pw || del.busy}>{del.busy ? 'Deleting…' : 'Delete for good'}</button>
+              <button type="button" className="btn soft small" onClick={() => setDel(null)}>Cancel</button>
+              {del.err && <small className="muted">{del.err}</small>}
+            </form>
+          </Row>
+        )}
+        </>) : (
           <Row title="Cloud sync" desc={syncKey()
             ? `Syncing with lantern-hsk.vercel.app. Last synced ${ago(sync.at)}.`
             : 'Local dev: paste the sync key (LANTERN_KEY in .env.local) to sync this copy with the hosted app.'}>
@@ -51,7 +71,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
               <div className="voice-pick">
                 <span className={`pill-status ${sync.status === 'ok' ? 'on' : ''}`}>{SYNC_LABEL[sync.status] ?? sync.status}</span>
                 <button className="btn soft small" onClick={onSync}>Sync now</button>
-                <button className="btn soft small" onClick={() => { if (confirm('Stop syncing this copy? Progress stays here.')) { setSyncKey(null); onSync() } }}>Unlink</button>
+                <button className="btn soft small" onClick={() => { if (window.confirm('Stop syncing this copy? Progress stays here.')) { setSyncKey(null); onSync() } }}>Unlink</button>
               </div>
             ) : (
               <div className="voice-pick">

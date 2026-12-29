@@ -30,6 +30,9 @@
     button { margin-top: 6px; font: inherit; font-weight: 750; padding: 14px; border: 0; border-radius: 14px; color: #fff; background: var(--accent); box-shadow: 0 4px 0 #b53a2a; cursor: pointer; transition: transform .15s, filter .2s; }
     button:active { transform: translateY(2px); box-shadow: 0 2px 0 #b53a2a; }
     button:disabled { filter: grayscale(.4) opacity(.7); }
+    .alt { margin: 0; text-align: center; color: var(--muted); font-size: .88rem; }
+    .alt a { color: var(--accent); font-weight: 650; text-decoration: none; }
+    [hidden] { display: none !important; }
     .err { min-height: 1.3em; margin: 0; text-align: center; color: var(--red); font-size: .88rem; }
   </style>
 </head>
@@ -37,29 +40,52 @@
   <form id="f" autocomplete="on">
     <div class="seal">灯</div>
     <h1>Lantern</h1>
-    <p class="sub">欢迎回来 · Welcome back</p>
-    <label>Username <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
+    <p class="sub" id="sub">欢迎回来 · Welcome back</p>
+    <label><span id="who">Email or username</span> <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
     <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+    <label id="codeRow" hidden>Invite code <input name="code" autocapitalize="none" autocorrect="off" spellcheck="false" /></label>
     <button id="go">Sign in</button>
     <p class="err" id="err" role="alert"></p>
+    <p class="alt" id="alt" hidden><span id="altText">New here?</span> <a href="#" id="swap">Create an account</a></p>
   </form>
   <script>
     const f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err')
+    const $ = id => document.getElementById(id)
+    let creating = false, signup = 'closed'
+    // Sign in, or create an account when sign-up is open (the server says: 'open', 'code' for invite-only, or 'closed').
+    function show() {
+      $('who').textContent = creating ? 'Email' : 'Email or username'
+      $('sub').textContent = creating ? '开始吧 · Create your account' : '欢迎回来 · Welcome back'
+      go.textContent = creating ? 'Create account' : 'Sign in'
+      f.password.autocomplete = creating ? 'new-password' : 'current-password'
+      f.password.minLength = creating ? 8 : 0
+      f.username.type = creating ? 'email' : 'text'
+      $('codeRow').hidden = !(creating && signup === 'code')
+      $('alt').hidden = signup === 'closed'
+      $('altText').textContent = creating ? 'Already have an account?' : 'New here?'
+      $('swap').textContent = creating ? 'Sign in' : 'Create an account'
+      err.textContent = ''
+    }
+    $('swap').addEventListener('click', e => { e.preventDefault(); creating = !creating; show(); f.username.focus() })
+    fetch('/api/login').then(r => r.json()).then(j => { signup = j.signup || 'closed'; creating = signup !== 'closed' && location.hash === '#new'; show() }).catch(() => {})
     f.username.focus()
     f.addEventListener('submit', async e => {
       e.preventDefault()
-      go.disabled = true; go.textContent = 'Signing in…'; err.textContent = ''
+      go.disabled = true; go.textContent = creating ? 'Creating…' : 'Signing in…'; err.textContent = ''
       try {
-        const res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ username: f.username.value, password: f.password.value }) })
+        const body = creating
+          ? { action: 'signup', email: f.username.value, password: f.password.value, code: f.code.value }
+          : { username: f.username.value, password: f.password.value }
+        const res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
         if (res.ok) {
           const next = new URLSearchParams(location.search).get('next')
           location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/')
           return
         }
-        err.textContent = res.status === 401 ? 'Wrong username or password.' : 'Something went wrong. Try again.'
+        const msg = (await res.json().catch(() => ({}))).error
+        err.textContent = res.status === 429 ? 'Too many tries. Wait a few minutes.' : res.status === 401 ? 'Wrong email or password.' : msg || 'Something went wrong. Try again.'
       } catch { err.textContent = 'No connection. Try again when you are online.' }
-      go.disabled = false; go.textContent = 'Sign in'
+      go.disabled = false; go.textContent = creating ? 'Create account' : 'Sign in'
     })
   </script>
 </body>

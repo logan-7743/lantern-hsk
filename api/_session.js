@@ -10,18 +10,25 @@ async function hmac(secret, msg) {
 }
 const same = (a, b) => { if (a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0 }
 
-export async function makeToken(user, secret, now = Date.now()) {
-  const body = `${user}.${Math.floor(now / 1000) + MAX_AGE}`
+// The owner's account id. Its progress is the original single-user row, and the bearer sync key acts as this account.
+export const OWNER = 'me'
+
+// Token: u1.<account id>.<expiry>.<signature>. Account ids are made by the server and contain no dots.
+export async function makeToken(id, secret, now = Date.now()) {
+  const body = `u1.${id}.${Math.floor(now / 1000) + MAX_AGE}`
   return `${body}.${await hmac(secret, body)}`
 }
+// Returns the account id the token was issued to, or null.
 export async function verifyToken(token, secret) {
   if (!token || !secret) return null
   const i = token.lastIndexOf('.')
   if (i < 0) return null
   const body = token.slice(0, i), sig = token.slice(i + 1)
   if (!same(sig, await hmac(secret, body))) return null
-  const [user, exp] = body.split('.')
-  return +exp * 1000 > Date.now() ? user : null
+  const parts = body.split('.')
+  // Cookies issued before accounts existed are "<username>.<expiry>": those all belong to the owner.
+  const [id, exp] = parts.length === 3 && parts[0] === 'u1' ? [parts[1], parts[2]] : [OWNER, parts[parts.length - 1]]
+  return +exp * 1000 > Date.now() ? id : null
 }
 export function readCookie(header, name = COOKIE) {
   const m = (header || '').match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))

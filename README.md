@@ -25,6 +25,17 @@ Content lives in `src/data/tracks/*.js`. The format is in [docs/CONTENT_SPEC.md]
 To add a track, create a file and import it in `src/data/index.js`.
 Progress is stored in the browser's localStorage (`lantern-hsk-v2`).
 
+## Hosting a copy with accounts
+Run locally, the app needs no sign-in and keeps progress in the browser. Deployed (Vercel + a Postgres database), every page sits behind a sign-in and each account has its own progress, synced between devices.
+
+- `DATABASE_URL`: Postgres connection string. The tables are created on first use.
+- `SESSION_SECRET`: a long random string that signs the sign-in cookie.
+- `LANTERN_USER` and `LANTERN_PASS_HASH` (`salt:hash`, scrypt): the owner's sign-in. The owner's progress is the row `me`.
+- `LANTERN_KEY`: a bearer key that acts as the owner, for scripts and for syncing a localhost copy.
+- `SIGNUP`: who may create an account. Unset or `closed` = nobody, `open` = anyone, any other value = an invite code people must type on the sign-in page.
+
+Other people sign up with an email and a password (stored as a scrypt hash) and can delete their account, with all its progress, from Settings. There is no password reset by email yet. The code is `api/login.js`, `api/_session.js` and `api/state.js`.
+
 ## Not included in this repo
 - `public/subs/`: caption files for the Watch & Listen videos. They are transcripts of other creators' videos, so they are kept out; `scripts/import-captions.mjs` and `scripts/build-subs.mjs` rebuild them.
 - `public/dict/`: the look-up dictionary, a trimmed copy of [CC-CEDICT](https://cc-cedict.org) (CC BY-SA 4.0). Rebuild it with the two commands at the top of `scripts/build-dict.mjs`. Without it, look-up still works for course words.
