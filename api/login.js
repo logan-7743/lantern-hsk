@@ -9,7 +9,8 @@ import { spent } from './_budget.js'
 //                                            sign-up is open, and this month's AI spending in dollars
 //   POST { username, password }           -> signs in (the owner by LANTERN_USER, everyone else by email)
 //   POST { action: 'signup', email, password, code? } -> creates an account and signs in
-//   POST { action: 'google', credential, code? }      -> signs in with a Google ID token (creates the account if allowed)
+//   POST { action: 'google', access_token | credential, code? } -> signs in with Google (creates the account if allowed);
+//                                            the Google account named by OWNER_EMAIL is the owner
 //   POST { action: 'forgot', email }      -> emails a link to choose a new password (always answers ok)
 //   POST { action: 'reset', token, password }         -> sets the new password and signs in
 //   POST { action: 'delete', password | confirm }     -> deletes the signed-in account and its progress
@@ -37,6 +38,16 @@ const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(Strin
 // ---- Sign in with Google. The page gets an ID token from Google's button; it is a JWT signed by Google, checked
 // here against Google's public keys. Only the client id is needed (GOOGLE_CLIENT_ID, not a secret).
 let gKeys, gKeysAt = 0
+// Our own button uses Google's pop-up, which returns an access token. Google's tokeninfo endpoint says who it belongs
+// to and which app it was issued for; it only counts if that app is this one.
+async function googleAccess(accessToken) {
+  if (!accessToken || !process.env.GOOGLE_CLIENT_ID) return null
+  const r = await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(String(accessToken)))
+  if (!r.ok) return null
+  const t = await r.json()
+  const good = t.aud === process.env.GOOGLE_CLIENT_ID && +t.expires_in > 0 && String(t.email_verified) === 'true' && typeof t.email === 'string'
+  return good ? t : null
+}
 async function googleClaims(credential) {
   const [h, p, s] = String(credential || '').split('.')
   if (!h || !p || !s || !process.env.GOOGLE_CLIENT_ID) return null
@@ -86,7 +97,7 @@ export default async function handler(req, res) {
       const how = { signup: signupMode(), google: process.env.GOOGLE_CLIENT_ID || null, reset: canMail() }
       if (!id) return json(res, 200, { user: null, ...how })
       const ai = await spent(id).then(s => ({ used: s.used, cap: s.cap }), () => null)
-      if (id === OWNER) return json(res, 200, { user: id, email: process.env.LANTERN_USER || 'owner', owner: true, ...how, ai })
+      if (id === OWNER) return json(res, 200, { user: id, email: process.env.OWNER_EMAIL || process.env.LANTERN_USER || 'owner', owner: true, ...how, ai })
       const [u] = await sql`select email, pass <> '' as has_pass from users where id = ${id}`
       return json(res, 200, { user: id, email: u?.email, owner: false, hasPassword: !!u?.has_pass, ...how, ai })
     }
@@ -113,9 +124,11 @@ export default async function handler(req, res) {
 
     if (body.action === 'google') {
       if (!(await limit(req, res, [[`login:ip:${ip}`, 10, 900], ['login:all', 300, 3600]]))) return
-      const g = await googleClaims(body.credential)
+      const g = body.access_token ? await googleAccess(body.access_token) : await googleClaims(body.credential)
       if (!g) return json(res, 401, { error: 'Google sign-in did not work. Try again.' })
       const email = g.email.trim().toLowerCase()
+      // The owner signs in with Google too: OWNER_EMAIL names the Google account that opens the owner's progress.
+      if (process.env.OWNER_EMAIL && email === process.env.OWNER_EMAIL.trim().toLowerCase()) return signIn(res, OWNER)
       await ensureSchema()
       const [u] = await sql`select id, google from users where email = ${email}`
       if (u) {
@@ -185,6 +198,7 @@ export default async function handler(req, res) {
     const name = String(body.username ?? body.email ?? '').trim().toLowerCase()
     const owner = (process.env.LANTERN_USER || '').toLowerCase()
     if (owner && name === owner) {
+      // Optional: with no LANTERN_PASS_HASH set, the owner signs in with Google only (OWNER_EMAIL).
       if (checkPass(password, process.env.LANTERN_PASS_HASH)) return signIn(res, OWNER)
     } else {
       await ensureSchema()

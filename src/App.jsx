@@ -245,7 +245,11 @@ export default function App() {
             </button>
           ))}
         </nav>
-        {hosted() && <button className="side-signout" onClick={askSignOut}>Sign out</button>}
+        {hosted() && (
+          <nav className="side-foot">
+            <button onClick={askSignOut}><span className="nav-zh">出</span><span className="nav-label">Sign out</span></button>
+          </nav>
+        )}
       </aside>
 
       <div className="main-col">

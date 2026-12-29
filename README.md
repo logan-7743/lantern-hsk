@@ -34,7 +34,8 @@ Run locally, the app needs no sign-in and keeps progress in the browser. Deploye
 - `LANTERN_KEY`: a bearer key that acts as the owner, for scripts and for syncing a localhost copy.
 - `SIGNUP`: who may create an account. Unset or `closed` = nobody, `open` = anyone, any other value = an invite code people must type on the sign-in page.
 
-- `GOOGLE_CLIENT_ID`: turns on "Continue with Google". It is the web client id from Google Cloud (Google Auth Platform, Clients), with your site listed under Authorized JavaScript origins. No client secret is used: the page gets an ID token from Google's button and the server checks its signature against Google's public keys.
+- `GOOGLE_CLIENT_ID`: turns on "Continue with Google". It is the web client id from Google Cloud (Google Auth Platform, Clients), with your site listed under Authorized JavaScript origins. No client secret is used: the button opens Google's pop-up, and the server asks Google who the returned token belongs to and which app it was issued for.
+- `OWNER_EMAIL`: the Google account that signs in as the owner. With it set, `LANTERN_PASS_HASH` can be removed so the owner uses Google only.
 - `RESEND_API_KEY` (and `MAIL_FROM` once a sending domain is verified): turns on "Forgot your password?". The emailed link works once, for an hour, and a reset signs out every older session.
 - `AI_CAP_USER`, `AI_CAP_ALL`, `AI_CAP_OWNER`: monthly AI spending caps in dollars (defaults 2, 10 and 10). Each AI call is priced from its token counts (`api/_budget.js`); an account that reaches its cap, or everyone once the shared cap is reached, gets a plain message and the rest of the app keeps working. Settings shows what you have used.
 

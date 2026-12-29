@@ -78,7 +78,7 @@ export function MobileTabBar({ nav, view, setView, onLog, onNote, wotd }) {
                 </button>
               ))}
             </div>
-            {hosted() && <button className="m-signout" onClick={askSignOut}>Sign out</button>}
+            {hosted() && <button className="btn soft m-signout" onClick={askSignOut}><span className="nav-zh">出</span> Sign out</button>}
             {wotd && (
               <button className="m-wotd" onClick={() => speak(wotd.h)}>
                 <span className="eyebrow">Word of the day</span>
