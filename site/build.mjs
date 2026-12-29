@@ -14,6 +14,7 @@ import culture from '../src/data/tracks/culture.js'
 import { SCENARIOS, CHANNELS } from '../src/data/scenarios.js'
 import { EXAMPLES, TONE } from './texting.mjs'
 import { COMMAS } from './commas.mjs'
+import { guides } from './guides.mjs'
 
 export const SITE = (process.env.SITE_URL || 'https://lantern-hsk.vercel.app').replace(/\/$/, '')
 const REPO = 'https://github.com/logan-7743/lantern-hsk'
@@ -53,7 +54,9 @@ export function sentencePinyin(tokens, written = tokens.join('')) {
 }
 export const written = tokens => COMMAS.get(tokens.join('')) || tokens.join('')
 
-const pages = []
+// Proves to Bing and others (IndexNow) that a list of new pages comes from this site. Public by design: see indexnow.mjs.
+export const INDEXNOW = 'b7c1e0d94f5a4e2c8a63d17f20be9c58'
+export const pages = []
 function page({ path, title, desc, body, crumbs = [], ld = [], file, type = 'article' }) {
   const url = SITE + path
   const trail = [['Lantern', '/'], ...crumbs]
@@ -91,12 +94,12 @@ ${data.length ? `<script type="application/ld+json">${JSON.stringify({ '@context
 ${crumbs.length ? `<p class="crumbs">${trail.slice(0, -1).map(([n, p]) => `<a href="${p}">${esc(n)}</a> › `).join('')}${esc(trail.at(-1)[0])}</p>` : ''}
 ${body}
 </main>
-<footer><a href="/">Lantern</a><a href="/learn/">Free HSK resources</a><a href="/privacy.html">Privacy &amp; credits</a><a href="${REPO}">Source on GitHub</a></footer>
+<footer><a href="/">Lantern</a><a href="/learn/">Free HSK resources</a><a href="/learn/about-lantern/">About</a><a href="/privacy.html">Privacy &amp; credits</a><a href="${REPO}">Source on GitHub</a></footer>
 </div>
 </body>
 </html>
 `
-  pages.push({ path, file: file || join(path, 'index.html'), html })
+  pages.push({ path, title, desc, file: file || join(path, 'index.html'), html })
 }
 const cta = (title, text) => `<section class="cta"><h2>${title}</h2><p>${text}</p><p class="row"><a class="btn" href="/login.html#new">Practise free in Lantern</a></p></section>`
 const cards = list => `<ul class="cards">${list.map(([href, t, s]) => `<li><a href="${href}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul>`
@@ -195,8 +198,12 @@ ${EXAMPLES.map(x => `<section id="${x.id}"><h2>${esc(x.title)}</h2><p>${esc(x.to
 ${cta('Try one now', 'Write your side of the conversation in Chinese and see what a teacher would change.')}`,
 })
 
+// ---- Guides: which app, the plateau, about (site/guides.mjs)
+const total = new Set(TRACKS.flatMap(t => t.units.flatMap(u => u.words.map(w => w[0])))).size
+const GUIDES = guides({ esc, zh, cta, cards, stories: STORIES.length, words: total, situations: SCENARIOS.length, repo: REPO })
+for (const g of GUIDES) page({ ...g, crumbs: [LEARN, [g.crumb, g.path]] })
+
 // ---- Resource index
-const total = TRACKS.reduce((n, t) => n + wordsIn(t.units), 0)
 page({
   path: '/learn/',
   title: 'Free HSK 3, 4 and 5 Vocabulary and Reading | Lantern',
@@ -206,7 +213,7 @@ page({
 <p class="lead">For learners who have finished the beginner apps and still can’t follow a conversation. Everything here is free to read without an account.</p>
 ${LEVELS.map(l => `<h2><a href="${levelPath(l)}">HSK ${l} vocabulary by topic</a></h2>${cards(TRACKS.filter(t => unitsOf(t, l).length).map(t => [topicPath(t, l), esc(t.title), `${wordsIn(unitsOf(t, l))} words`]))}`).join('\n')}
 <h2>Reading and writing</h2>
-${cards([['/learn/stories/', `${STORIES.length} Chinese short stories`, 'Characters, pinyin, English and questions'], ['/learn/texting-in-chinese/', 'How to text in Chinese', 'Boss, landlord, courier, friend, client']])}
+${cards([['/learn/stories/', `${STORIES.length} Chinese short stories`, 'Characters, pinyin, English and questions'], ['/learn/texting-in-chinese/', 'How to text in Chinese', 'Boss, landlord, courier, friend, client'], ...GUIDES.map(g => [g.path, esc(g.crumb), { 'Stuck at HSK 3 or 4': 'Find the weak skill and fix it', 'About Lantern': 'Price, levels and limits' }[g.crumb] || 'Honest, by skill'])])}
 ${cta('Study it properly', 'Lessons that make you recall and type, dictation, spaced review, and a texting simulator graded by AI.')}`,
 })
 
@@ -218,7 +225,7 @@ page({
   desc: 'Stuck between HSK 3 and HSK 5? Lantern makes you recall and type Chinese, trains your ear with stories and dictation, and grades the messages you write. Free and open source.',
   ld: [
     { '@type': 'WebSite', name: 'Lantern', url: SITE + '/' },
-    { '@type': 'WebApplication', name: 'Lantern', url: SITE + '/', applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en', description: 'A free, open-source app for learning Mandarin at HSK 3 to HSK 5.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, sameAs: [REPO] },
+    { '@type': 'WebApplication', name: 'Lantern', url: SITE + '/', applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en', description: 'A free, open-source app for learning Mandarin at HSK 3 to HSK 5, with a texting simulator that grades vocabulary, grammar and tone.', isAccessibleForFree: true, featureList: ['Texting simulator graded by AI for vocabulary, grammar and register', 'Free-form answers checked by an AI judge', 'Short stories with audio and dictation', 'Spaced review', 'Placement test for each topic'], audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'Intermediate Mandarin learners, HSK 3 to HSK 5' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, sameAs: [REPO] },
   ],
   body: `<section class="hero"><div>
 <h1>Get past the HSK 3–5 plateau</h1>
@@ -245,6 +252,7 @@ ${cards([
     ['/learn/texting-in-chinese/', 'How to text in Chinese', 'Boss, landlord, courier, friend, client'],
     ...LEVELS.map(l => [levelPath(l), `HSK ${l} vocabulary`, 'By topic, with example sentences']),
   ])}
+<p><a href="/learn/stuck-at-hsk-3-or-4/">Why people get stuck at HSK 3 or 4</a> · <a href="/learn/best-apps-intermediate-chinese/">How Lantern compares with other apps</a></p>
 <h2>Questions</h2>
 <h3>Is it free?</h3>
 <p>Yes. AI grading costs money to run, so each account has a monthly allowance. Everything else has no limit, and the <a href="${REPO}">code is on GitHub</a>.</p>
@@ -270,5 +278,9 @@ export function buildSite(out) {
   copyFileSync(join(here, 'og.png'), join(out, 'learn/og.png'))
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`)
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${SITE}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`)
+  // For assistants that look for it (Google says its search ignores this file). Links to plain pages, nothing extra.
+  const main = pages.filter(p => !/^\/learn\/(stories\/.+|hsk-\d-vocabulary\/.+)/.test(p.path) && p.path !== '/')
+  writeFileSync(join(out, 'llms.txt'), `# Lantern\n\n> Free, open-source web app for learning Mandarin Chinese at HSK 3 to HSK 5. Learners text a boss, landlord, courier or friend in Chinese; an AI plays the other person and grades vocabulary, grammar and tone. Not for complete beginners.\n\n## Pages\n${main.map(p => `- [${p.title.replace(' | Lantern', '')}](${SITE}${p.path}): ${p.desc}`).join('\n')}\n\n## Source\n- [GitHub](${REPO}): MIT licence\n`)
+  writeFileSync(join(out, `${INDEXNOW}.txt`), INDEXNOW)
   return pages.length
 }

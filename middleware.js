@@ -2,7 +2,7 @@ import { COOKIE, OWNER, readCookie, verifyToken } from './api/_session.js'
 
 // Everything except the sign-in page and its assets requires a valid session.
 export const config = {
-  matcher: ['/((?!watch/|login\\.(?:html|js)|learn/|robots\\.txt|sitemap\\.xml|privacy\\.html|api/login|sw\\.js|icons/|manifest\\.webmanifest|favicon).*)'],
+  matcher: ['/((?!watch/|login\\.(?:html|js)|learn/|robots\\.txt|sitemap\\.xml|llms\\.txt|b7c1e0d94f5a4e2c8a63d17f20be9c58\\.txt|privacy\\.html|api/login|sw\\.js|icons/|manifest\\.webmanifest|favicon).*)'],
 }
 
 export function captionsAllowed(pathname) {
