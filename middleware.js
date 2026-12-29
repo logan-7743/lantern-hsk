@@ -2,7 +2,7 @@ import { COOKIE, OWNER, readCookie, verifyToken } from './api/_session.js'
 
 // Everything except the sign-in page and its assets requires a valid session.
 export const config = {
-  matcher: ['/((?!watch/|login\\.(?:html|js)|privacy\\.html|api/login|sw\\.js|icons/|manifest\\.webmanifest|favicon).*)'],
+  matcher: ['/((?!watch/|login\\.(?:html|js)|learn/|robots\\.txt|sitemap\\.xml|privacy\\.html|api/login|sw\\.js|icons/|manifest\\.webmanifest|favicon).*)'],
 }
 
 export function captionsAllowed(pathname) {
@@ -28,6 +28,8 @@ export default async function middleware(request) {
     if (request.headers.get('authorization')) return
     return new Response(JSON.stringify({ error: 'Sign in required' }), { status: 401, headers: { 'content-type': 'application/json' } })
   }
+  // The front door: visitors who are not signed in get the public home page (built by site/build.mjs) at /.
+  if (url.pathname === '/') return new Response(null, { headers: { 'x-middleware-rewrite': new URL('/welcome.html', url).toString() } })
   const next = url.pathname + url.search
   return Response.redirect(new URL(`/login.html${next && next !== '/' ? `?next=${encodeURIComponent(next)}` : ''}`, url), 302)
 }

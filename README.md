@@ -1,6 +1,14 @@
-# Lantern · HSK 3–4
+# Lantern · HSK 3–5
 
-A local web app for learning Mandarin at HSK 3–4, built around **independent tracks** you choose yourself.
+**An app that tells you your Chinese is correct, and that your boss would still be annoyed.** You text a boss, a landlord or a courier in Chinese; an AI plays the other person, then grades your vocabulary, your grammar and whether your tone fit.
+
+**Use it free: [lantern-hsk.vercel.app](https://lantern-hsk.vercel.app)** · [36 short stories with pinyin](https://lantern-hsk.vercel.app/learn/stories/) · [HSK 3–5 vocabulary by topic](https://lantern-hsk.vercel.app/learn/) · [How to text in Chinese](https://lantern-hsk.vercel.app/learn/texting-in-chinese/)
+
+Lantern is for learners stuck between HSK 3 and HSK 5: independent topic tracks, lessons that make you recall and type, stories with dictation, spaced review and level-sorted videos.
+
+![A message to a boss with correct grammar and the wrong tone, and a better version](site/og.png)
+
+## Run it yourself
 
 ```bash
 npm install
@@ -10,7 +18,7 @@ node scripts/validate.mjs   # check content files (pinyin is cross-checked with 
 
 ## What's in it
 - **6 tracks**: Everyday Life, Food & Dining, Travel & Transport, Business & Work, Social Life, Study & Culture.
-  Each has 8 units (4 × HSK 3, then 4 × HSK 4) and its own progress, so tracks level up independently.
+  Each has 8 units (most run from HSK 3 to HSK 4; Everyday Life runs from HSK 4 to HSK 5) and its own progress, so tracks level up independently.
 - **Test out**: any locked unit has a "Test out" button. Score 80% or more to skip ahead within that track.
 - **Focus modes**: Mixed, Vocab, Listening, Speaking (mic scoring in Chrome), Writing (pinyin + characters via IME).
 - **36 stories** (6 per track): dialogues with audio, pinyin/English toggles, tap-to-gloss words and comprehension questions.
@@ -25,8 +33,11 @@ Content lives in `src/data/tracks/*.js`. The format is in [docs/CONTENT_SPEC.md]
 To add a track, create a file and import it in `src/data/index.js`.
 Progress is stored in the browser's localStorage (`lantern-hsk-v2`).
 
+## Public pages and search
+`vite build` also writes plain HTML pages that anyone, and any search engine, can read without an account: the home page shown at `/` to visitors who are not signed in, everything under `/learn/`, `robots.txt` and `sitemap.xml`. They are generated from the course content by `site/build.mjs`, so a new unit or story gets its page on the next build. Set `SITE_URL` when building for another domain; it is used for canonical links and the sitemap. Practice sentences are stored without punctuation, so a new one that needs a comma goes in `site/commas.mjs`.
+
 ## Hosting a copy with accounts
-Run locally, the app needs no sign-in and keeps progress in the browser. Deployed (Vercel + a Postgres database), every page sits behind a sign-in and each account has its own progress, synced between devices.
+Run locally, the app needs no sign-in and keeps progress in the browser. Deployed (Vercel + a Postgres database), the app sits behind a sign-in and each account has its own progress, synced between devices.
 
 - `DATABASE_URL`: Postgres connection string. The tables are created on first use.
 - `SESSION_SECRET`: a long random string that signs the sign-in cookie.

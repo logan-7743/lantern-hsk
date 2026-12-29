@@ -8,7 +8,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|audio/|icons/).*)",
+      "source": "/((?!api/|assets/|audio/|icons/|learn/).*)",
       "destination": "/index.html"
     }
   ],
