@@ -245,3 +245,7 @@
 
 /* anime (pre-rendered video) card */
 .th-poster-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* The anime series row above the short episodes */
+.th-series-h { font-size: 18px; margin: 22px 0 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.th-series a.th-card { text-decoration: none; color: inherit; }

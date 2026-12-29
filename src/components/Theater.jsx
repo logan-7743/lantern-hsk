@@ -65,6 +65,9 @@ const fallbackCues = (ep, castBy) => {
     tokens: segment(b.zh).map(x => (x.w ? { t: x.w.h, p: x.w.p, e: x.w.e, hsk: x.w.level } : { t: x.t })) }))
 }
 
+// The anime series: full episodes hosted as plain pages under /watch/ (videos are not in the repo).
+const SERIES = [[1, '听懂了', 'Totally Got It', '9:20'], [2, '八千八', '8,888', '5:17'], [3, '星期五', 'Friday', '6:01'], [4, '没人要', 'Nobody Wants Us', '8:09']]
+
 export default function Theater({ state, onExit, onDone, onAddReview }) {
   const [ep, setEp] = useState(null)
   const [mode, setMode] = useState('2d') // 2d | 3d | anime | quiz (questions after the 3D / anime version)
@@ -100,6 +103,24 @@ export default function Theater({ state, onExit, onDone, onAddReview }) {
           <p className="muted">Short animated episodes with voices, subtitles and tap-to-gloss. Watch, then answer a few questions.</p>
         </div>
       </div>
+      <h2 className="th-series-h">玉米地来的老外 <span className="muted small">The Foreigner from the Cornfield · the series</span></h2>
+      <div className="th-grid th-series">
+        {SERIES.map(([n, zh, en, len]) => (
+          <a key={n} className="th-card th-card-anime" href={`/watch/ep0${n}.html`}>
+            <div className="th-poster">
+              <img className="th-poster-img" src={`/watch/ep0${n}.jpg`} alt="" loading="lazy" />
+              <span className="th-poster-play">▶</span>
+              <span className="th-poster-3d">TV-14</span>
+            </div>
+            <div className="th-card-meta">
+              <span className="th-card-zh">第{n}集《{zh}》</span>
+              <b>Episode {n}: {en}</b>
+              <span className="muted small">{len} · Chinese, pinyin and English captions</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <h2 className="th-series-h">Short episodes <span className="muted small">with questions</span></h2>
       <div className="th-grid">
         {cards.map(([e, m], k) => {
           const track = TRACK_BY_ID[e.track]
