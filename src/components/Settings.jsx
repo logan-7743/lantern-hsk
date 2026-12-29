@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { syncKey, setSyncKey, hosted, askSignOut, whoAmI, deleteAccount } from '../lib/sync'
+import { syncKey, setSyncKey, hosted, askSignOut, askSignOutEverywhere, whoAmI, deleteAccount } from '../lib/sync'
 import { chineseVoices, studioClipCount, manifestReady, speak } from '../lib/speech'
 
 function Seg({ value, options, onChange }) {
@@ -45,11 +45,12 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
       <div className="page-head"><h1>Settings</h1></div>
       <section className="panel settings-list">
         {hosted() ? (<>
-          <Row title="Account & sync" desc={`Signed in${me?.email ? ` as ${me.email}` : ''}. Progress, decks and notes sync between your devices. Last synced ${ago(sync.at)}.${me?.ai ? ` AI grading used this month: $${me.ai.used.toFixed(2)} of $${me.ai.cap.toFixed(2)}.` : ''}`}>
-            <div className="voice-pick">
+          <Row title="Account & sync" desc={`Signed in${me?.email ? ` as ${me.email}` : ''}. Progress, decks and notes sync between your devices. Last synced ${ago(sync.at)}.${me?.ai ? ` AI grading used this month: $${me.ai.used.toFixed(2)} of $${me.ai.cap.toFixed(2)}${me.ai.firstDay ? ' (first-day limit)' : ''}.` : ''}`}>
+            <div className="voice-pick account-row">
               <span className={`pill-status ${sync.status === 'ok' ? 'on' : ''}`}>{SYNC_LABEL[sync.status] ?? sync.status}</span>
               <button className="btn soft small" onClick={onSync}>Sync now</button>
               <button className="btn soft small" onClick={askSignOut}>Sign out</button>
+              <button className="btn soft small" onClick={askSignOutEverywhere}>Sign out everywhere</button>
               {me && !me.owner && !del && <button className="btn soft small" onClick={() => setDel({ pw: '' })}>Delete account</button>}
               <a className="btn soft small" href="/privacy.html" target="_blank" rel="noreferrer">Privacy & credits</a>
             </div>

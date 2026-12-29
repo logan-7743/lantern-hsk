@@ -24,6 +24,13 @@ export async function signOut() {
   location.href = '/login.html'
 }
 export const askSignOut = () => { if (window.confirm('Sign out on this device? Your progress is saved in the cloud.')) signOut() }
+// Ends every session of this account. Other devices go to the sign-in page the next time they sync.
+export async function askSignOutEverywhere() {
+  if (!window.confirm('Sign out on every device, including this one? Your progress is saved in the cloud.')) return
+  const res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'signout-all' }) }).catch(() => null)
+  if (res?.ok || res?.status === 401) location.href = '/login.html'
+  else window.alert('That did not work, so your devices are still signed in. Check your connection and try again.')
+}
 // { user, email, owner, signup } for the signed-in account, or null when offline.
 export const whoAmI = () => fetch('/api/login').then(r => (r.ok ? r.json() : null)).catch(() => null)
 // Deletes the account and its cloud progress, then this browser's copy. Returns an error message, or nothing on success.

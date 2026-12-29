@@ -1,6 +1,6 @@
 import { createHash, createPublicKey, randomBytes, scryptSync, timingSafeEqual, verify as verifySig } from 'node:crypto'
-import { sql, ensureSchema, authorized, crossSite, json, readBody } from './_lib.js'
-import { COOKIE, MAX_AGE, OWNER, makeToken } from './_session.js'
+import { sql, ensureSchema, authorized, crossSite, endSessions, json, readBody } from './_lib.js'
+import { cookie, MAX_AGE, OWNER, makeToken, readCookie } from './_session.js'
 import { limit, clientIp } from './_ratelimit.js'
 import { spent, forgetUsage } from './_budget.js'
 
@@ -15,11 +15,11 @@ import { spent, forgetUsage } from './_budget.js'
 //   POST { action: 'reset', token, password }         -> sets the new password and signs in
 //   POST { action: 'delete', password | confirm }     -> deletes the signed-in account and its progress
 //                                            (an account with no password types its email as `confirm`)
+//   POST { action: 'signout-all' }        -> ends every session of the signed-in account, this one included
 //   DELETE                                -> signs out
 //
 // SIGNUP (env) decides who may create an account: unset or 'closed' = nobody, 'open' = anyone,
 // anything else = an invite code the person must type.
-const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`
 const signupMode = () => { const m = (process.env.SIGNUP || 'closed').trim(); return m === 'open' || m === 'closed' ? m : 'code' }
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,200}\.[^\s@]{2,}$/
 
@@ -97,8 +97,9 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const id = await authorized(req)
       const how = { signup: signupMode(), google: process.env.GOOGLE_CLIENT_ID || null, reset: canMail() }
+      if (!id && readCookie(req.headers.cookie)) res.setHeader('set-cookie', cookie('', 0)) // an ended session: drop it, so the pages close too
       if (!id) return json(res, 200, { user: null, ...how })
-      const ai = await spent(id).then(s => ({ used: s.used, cap: s.cap }), () => null)
+      const ai = await spent(id).then(s => ({ used: s.used, cap: s.cap, firstDay: s.firstDay }), () => null)
       if (id === OWNER) return json(res, 200, { user: id, email: process.env.OWNER_EMAIL || process.env.LANTERN_USER || 'owner', owner: true, ...how, ai })
       const [u] = await sql`select email, pass <> '' as has_pass from users where id = ${id}`
       return json(res, 200, { user: id, email: u?.email, owner: false, hasPassword: !!u?.has_pass, ...how, ai })
@@ -178,6 +179,15 @@ export default async function handler(req, res) {
       await sql`update users set pass = ${hashPass(password)}, valid_from = now() where id = ${r.user_id}`
       await new Promise(done => setTimeout(done, 1100)) // the new session must be issued after valid_from (whole seconds)
       return signIn(res, r.user_id)
+    }
+
+    if (body.action === 'signout-all') {
+      const id = await authorized(req)
+      if (!id) return json(res, 401, { error: 'Sign in required' })
+      await endSessions(id)
+      await new Promise(done => setTimeout(done, 1100)) // signing straight back in must count as later (whole seconds)
+      res.setHeader('set-cookie', cookie('', 0))
+      return json(res, 200, { ok: true })
     }
 
     if (body.action === 'delete') {

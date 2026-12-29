@@ -999,3 +999,9 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
 .sidebar nav.side-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
 .m-signout { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .m-signout .nav-zh { font-family: var(--zh); opacity: .7; }
+
+/* Settings, account row: several buttons, so they sit in a line under the text and wrap as whole buttons. */
+.set-row:has(.account-row) { flex-direction: column; align-items: flex-start; gap: 12px; }
+.account-row { flex-wrap: wrap; }
+.account-row > * { white-space: nowrap; flex: none; }
+.account-row a.btn { text-decoration: none; }

@@ -1,7 +1,7 @@
 import { sql, ensureSchema, authorized, crossSite, json, readBody } from './_lib.js'
 import { mergeState } from '../src/lib/merge.js'
 import { limit, clientIp } from './_ratelimit.js'
-import { OWNER } from './_session.js'
+import { OWNER, cookie, readCookie } from './_session.js'
 
 const MAX = 3_000_000 // characters of progress per account (a heavy user is around 100,000)
 
@@ -14,6 +14,7 @@ export default async function handler(req, res) {
   if (!(await limit(req, res, [[`state:ip:${clientIp(req)}`, 240, 600]]))) return
   if (crossSite(req)) return json(res, 403, { error: 'Wrong site' })
   const ID = await authorized(req)
+  if (!ID && readCookie(req.headers.cookie)) res.setHeader('set-cookie', cookie('', 0)) // an ended session: drop it, so the pages close too
   if (!ID) return json(res, 401, { error: 'Wrong or missing sync key' })
   try {
     await ensureSchema()

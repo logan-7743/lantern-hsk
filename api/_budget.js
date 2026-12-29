@@ -1,15 +1,17 @@
-import { sql } from './_lib.js'
+import { sql, ensureSchema } from './_lib.js'
 import { OWNER } from './_session.js'
 
 // AI spending caps, per calendar month (UTC), in US dollars. Every AI call is priced from its token counts and
-// added to the caller's row in ai_usage; a call that could
-// go past a cap is refused. The most a call could cost is set aside before it runs and corrected afterwards, so many
-// calls at once cannot slip past a cap together.
+// added to the caller's row in ai_usage; a call that could go
+// past a cap is refused. The most a call could cost is set aside before it runs and corrected afterwards, so many calls
+// at once cannot slip past a cap together.
 //   AI_CAP_USER   each account                              default $2
+//   AI_CAP_NEW    an account in its first 24 hours          default $0.25 (so a batch of throwaway accounts cannot
+//                 use up the shared budget in one go)
 //   AI_CAP_ALL    all accounts together, owner not counted  default $10
 //   AI_CAP_OWNER  the owner's own allowance                 default $10
 const num = (v, d) => (Number.isFinite(+v) && v !== undefined && v !== '' ? +v : d)
-export const CAPS = () => ({ user: num(process.env.AI_CAP_USER, 2), all: num(process.env.AI_CAP_ALL, 10), owner: num(process.env.AI_CAP_OWNER, 10) })
+export const CAPS = () => ({ user: num(process.env.AI_CAP_USER, 2), fresh: num(process.env.AI_CAP_NEW, 0.25), all: num(process.env.AI_CAP_ALL, 10), owner: num(process.env.AI_CAP_OWNER, 10) })
 
 // List prices in dollars per million tokens [input, output]. AI_PRICE="in,out" overrides for a model not listed.
 // An unknown model is priced high on purpose, so a forgotten entry stops spending early instead of late.
@@ -32,13 +34,15 @@ const usd = micro => Number(micro) / 1e6
 
 // What this account and everyone else have spent this month.
 export async function spent(uid) {
-  await ensure()
+  await Promise.all([ensure(), ensureSchema()])
   const [r] = await sql`select
+    coalesce((select created_at > now() - interval '24 hours' from users where id = ${uid}), false) as fresh,
     coalesce(sum(micro) filter (where user_id = ${uid}), 0) as mine,
     coalesce(sum(micro) filter (where user_id <> ${OWNER}), 0) as others
     from ai_usage where month = ${month()}`
   const caps = CAPS()
-  return { used: usd(r.mine), cap: uid === OWNER ? caps.owner : caps.user, others: usd(r.others), capAll: caps.all }
+  const firstDay = uid !== OWNER && r.fresh && caps.fresh < caps.user
+  return { used: usd(r.mine), firstDay, cap: uid === OWNER ? caps.owner : firstDay ? caps.fresh : caps.user, others: usd(r.others), capAll: caps.all }
 }
 
 const add = (uid, m, micro, calls) => sql`insert into ai_usage (user_id, month, micro, calls) values (${uid}, ${m}, ${micro}, ${calls})
@@ -52,7 +56,8 @@ export async function reserve(uid, model, chars, maxOut) {
   await ensure()
   await add(uid, hold.month, hold.micro, 1)
   const s = await spent(uid)
-  const over = s.used > s.cap ? `You have used this month's AI allowance ($${s.cap.toFixed(2)}). It resets on the 1st. Everything that doesn't need the AI still works.`
+  const over = s.used > s.cap && s.firstDay ? `New accounts get $${s.cap.toFixed(2)} of AI on their first day, and you have used it. You get the full monthly allowance ($${CAPS().user.toFixed(2)}) 24 hours after signing up. Everything that doesn't need the AI still works.`
+    : s.used > s.cap ? `You have used this month's AI allowance ($${s.cap.toFixed(2)}). It resets on the 1st. Everything that doesn't need the AI still works.`
     : uid !== OWNER && s.others > s.capAll ? 'Lantern has reached its AI budget for this month, so AI grading is paused until the 1st. Everything else still works.'
       : null
   if (!over) return { hold }

@@ -1,5 +1,6 @@
 // Signed session cookie, verifiable in both the edge middleware and Node functions (Web Crypto).
 export const COOKIE = 'lantern_session'
+export const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`
 export const MAX_AGE = 60 * 60 * 24 * 365 // stay signed in on the phone for a year
 
 const enc = new TextEncoder()

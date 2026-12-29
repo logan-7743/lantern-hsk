@@ -23,9 +23,11 @@ export const ensureSchema = () => (ready ||= Promise.all([
   )`,
 ])).then(() => Promise.all([
   // pass is '' for an account that only signs in with Google. Sessions issued before valid_from are refused
-  // (set when a password is reset, so a stolen or stale session stops working).
+  // (set when a password is reset or by "sign out everywhere", so a stolen or stale session stops working).
   sql`alter table users add column if not exists valid_from timestamptz`,
   sql`alter table users add column if not exists google boolean not null default false`,
+  // The owner has no users row, so "sign out everywhere" notes its valid_from here.
+  sql`create table if not exists owner_session (id text primary key, valid_from timestamptz not null)`,
   sql`create table if not exists resets (token_hash text primary key, user_id text not null, expires timestamptz not null)`,
 ]))
 
@@ -34,9 +36,12 @@ export const ensureSchema = () => (ready ||= Promise.all([
 const h = v => createHash('sha256').update(String(v)).digest()
 export async function authorized(req) {
   const s = await verifySession(readCookie(req.headers.cookie), process.env.SESSION_SECRET)
-  if (s?.id === OWNER) return OWNER
+  if (s) await ensureSchema()
+  if (s?.id === OWNER) {
+    const [old] = await sql`select 1 from owner_session where id = ${OWNER} and valid_from > to_timestamp(${s.iat})`
+    return old ? null : OWNER
+  }
   if (s) {
-    await ensureSchema()
     // One query checks the account still exists, that this session is not older than its last password reset,
     // and notes the day it was last active (for retention counts).
     const [u] = await sql`update users set last_seen = current_date
@@ -54,6 +59,13 @@ export function crossSite(req) {
   const origin = req.headers.origin
   if (!origin || /^Bearer\s/i.test(req.headers.authorization || '')) return false
   try { return new URL(origin).host !== req.headers.host } catch { return true }
+}
+
+// Every session of this account issued before now stops working, on every device.
+export async function endSessions(id) {
+  await ensureSchema()
+  if (id === OWNER) await sql`insert into owner_session (id, valid_from) values (${OWNER}, now()) on conflict (id) do update set valid_from = now()`
+  else await sql`update users set valid_from = now() where id = ${id}`
 }
 
 export function json(res, status, body) {
