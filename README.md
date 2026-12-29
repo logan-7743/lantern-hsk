@@ -31,3 +31,7 @@ Progress is stored in the browser's localStorage (`lantern-hsk-v2`).
 - `public/theater3d/models/*.vrm`: the two sample character models. Sources and licences are in `public/theater3d/models/CREDITS.txt`.
 - `public/watch/`: a large video file served by the hosted copy.
 - `.env.local`: keys for text-to-speech, the database and sign-in. See `.env.local.example`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party data and models keep their own licences (CC-CEDICT is CC BY-SA 4.0; see `public/theater3d/models/CREDITS.txt`).
