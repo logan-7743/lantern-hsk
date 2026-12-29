@@ -2,7 +2,14 @@ import { COOKIE, OWNER, readCookie, verifyToken } from './api/_session.js'
 
 // Everything except the sign-in page and its assets requires a valid session.
 export const config = {
-  matcher: ['/((?!watch/|login\\.html|privacy\\.html|api/login|sw\\.js|icons/|manifest\\.webmanifest|favicon).*)'],
+  matcher: ['/((?!watch/|login\\.(?:html|js)|privacy\\.html|api/login|sw\\.js|icons/|manifest\\.webmanifest|favicon).*)'],
+}
+
+export function captionsAllowed(pathname) {
+  let path = pathname
+  try { for (let i = 0; i < 5 && path.includes('%'); i++) path = decodeURIComponent(path) } catch { return false }
+  if (path.includes('%')) return false
+  return !/(^|[/\\])subs([/\\]|$)/i.test(path) || /^\/subs\/(index|ep-[\w-]+)\.json$/.test(path)
 }
 
 export default async function middleware(request) {
@@ -11,8 +18,9 @@ export default async function middleware(request) {
   if (user) {
     // Caption files for other creators' videos (public/subs/<video id>.json) are the owner's private study copies.
     // Everyone else gets the videos as plain embeds; only the app's own episodes (ep-*) have subtitles for all.
-    const m = url.pathname.match(/^\/subs\/(.+)\.json$/)
-    if (m && user !== OWNER && m[1] !== 'index' && !m[1].startsWith('ep-')) return new Response('{"error":"not available"}', { status: 404, headers: { 'content-type': 'application/json' } })
+    // The address is decoded first and only the exact allowed names pass: the static server also accepts spellings such
+    // as /%73ubs/x.json or /subs/x.json/, so a pattern for what to block would miss some.
+    if (user !== OWNER && !captionsAllowed(url.pathname)) return new Response('{"error":"not available"}', { status: 404, headers: { 'content-type': 'application/json' } })
     return // continue to the app
   }
   // Scripts on the Mac (and localhost dev) may still use the bearer sync key for the API.

@@ -1,8 +1,8 @@
 import { createHash, createPublicKey, randomBytes, scryptSync, timingSafeEqual, verify as verifySig } from 'node:crypto'
-import { sql, ensureSchema, authorized, json, readBody } from './_lib.js'
+import { sql, ensureSchema, authorized, crossSite, json, readBody } from './_lib.js'
 import { COOKIE, MAX_AGE, OWNER, makeToken } from './_session.js'
 import { limit, clientIp } from './_ratelimit.js'
-import { spent } from './_budget.js'
+import { spent, forgetUsage } from './_budget.js'
 
 // Accounts. Everything about signing in lives in this one function:
 //   GET                                   -> { user, email, owner, signup, ai: { used, cap } }   who is signed in, whether
@@ -38,7 +38,7 @@ const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(Strin
 // ---- Sign in with Google. The page gets an ID token from Google's button; it is a JWT signed by Google, checked
 // here against Google's public keys. Only the client id is needed (GOOGLE_CLIENT_ID, not a secret).
 let gKeys, gKeysAt = 0
-// Our own button uses Google's pop-up, which returns an access token. Google's tokeninfo endpoint says who it belongs
+// Our own button sends the page to Google, which returns an access token. Google's tokeninfo endpoint says who it belongs
 // to and which app it was issued for; it only counts if that app is this one.
 async function googleAccess(accessToken) {
   if (!accessToken || !process.env.GOOGLE_CLIENT_ID) return null
@@ -91,6 +91,8 @@ async function signIn(res, id, extra = {}) {
 
 export default async function handler(req, res) {
   try {
+    // Another website must not be able to sign a visitor in to an account of its choosing, or out.
+    if (req.method !== 'GET' && crossSite(req)) return json(res, 403, { error: 'Wrong site' })
     if (req.method === 'DELETE') { res.setHeader('set-cookie', cookie('', 0)); return json(res, 200, { ok: true }) }
     if (req.method === 'GET') {
       const id = await authorized(req)
@@ -123,7 +125,7 @@ export default async function handler(req, res) {
     }
 
     if (body.action === 'google') {
-      if (!(await limit(req, res, [[`login:ip:${ip}`, 10, 900], ['login:all', 300, 3600]]))) return
+      if (!(await limit(req, res, [[`login:ip:${ip}`, 10, 900]]))) return // nothing to guess here, so no shared limit that password guessing could use up
       const g = body.access_token ? await googleAccess(body.access_token) : await googleClaims(body.credential)
       if (!g) return json(res, 401, { error: 'Google sign-in did not work. Try again.' })
       const email = g.email.trim().toLowerCase()
@@ -159,7 +161,8 @@ export default async function handler(req, res) {
         const token = randomBytes(32).toString('base64url')
         await sql`delete from resets where user_id = ${u.id} or expires < now()`
         await sql`insert into resets (token_hash, user_id, expires) values (${sha(token)}, ${u.id}, now() + interval '1 hour')`
-        const host = req.headers['x-forwarded-host'] || req.headers.host
+        // The site's own address, never one taken from the request, so the link cannot be pointed somewhere else.
+        const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || req.headers.host
         await sendReset(email, `https://${host}/login.html#reset=${token}`)
       }
       return json(res, 200, { ok: true })
@@ -188,14 +191,15 @@ export default async function handler(req, res) {
       if (!sure) { await slow(); return json(res, 401, { error: u?.pass ? 'Wrong password' : 'Type your account email to confirm' }) }
       await sql`delete from resets where user_id = ${id}`
       await sql`delete from lantern_state where id = ${id}`
+      await forgetUsage(id)
       await sql`delete from users where id = ${id}`
       res.setHeader('set-cookie', cookie('', 0))
       return json(res, 200, { ok: true, deleted: true })
     }
 
-    // Brute-force guard: 10 tries per IP per 15 minutes, 300 per hour from everyone combined.
-    if (!(await limit(req, res, [[`login:ip:${ip}`, 10, 900], ['login:all', 300, 3600]]))) return
+    // Brute-force guard: 10 tries per IP per 15 minutes, 30 per account per hour, 300 per hour from everyone combined.
     const name = String(body.username ?? body.email ?? '').trim().toLowerCase()
+    if (!(await limit(req, res, [[`login:ip:${ip}`, 10, 900], [`login:to:${sha(name).slice(0, 24)}`, 30, 3600], ['login:all', 300, 3600]]))) return
     const owner = (process.env.LANTERN_USER || '').toLowerCase()
     if (owner && name === owner) {
       // Optional: with no LANTERN_PASS_HASH set, the owner signs in with Google only (OWNER_EMAIL).

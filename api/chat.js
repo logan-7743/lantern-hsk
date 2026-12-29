@@ -1,7 +1,7 @@
 import { generateText, Output, jsonSchema } from 'ai'
-import { authorized, json, readBody } from './_lib.js'
+import { authorized, crossSite, json, readBody } from './_lib.js'
 import { limit } from './_ratelimit.js'
-import { overBudget, charge } from './_budget.js'
+import { reserve, settle, settleFailed } from './_budget.js'
 
 // Texting simulator: the model plays the other person in a situation (boss on WeChat, a courier by text, a client
 // by email…), then grades the learner's side of the conversation. Four actions on one endpoint:
@@ -11,6 +11,8 @@ import { overBudget, charge } from './_budget.js'
 //   scenario -> invent a new situation                     { title, who, role, me, brief, goals, opener, … }
 // Runs through Vercel AI Gateway like the judge (see judge.js for the model note).
 const MODEL = process.env.CHAT_MODEL || process.env.JUDGE_MODEL || 'google/gemini-2.5-flash'
+const MAX_OUT = { reply: 4000, hint: 4000, scenario: 4000, grade: 8000 } // output tokens, the model's own thinking included
+const MAX_TALK = 12000 // characters of conversation sent to the model (the oldest messages drop off first)
 
 const CHANNELS = {
   wechat: 'WeChat (微信). Messages are short, often split across a few lines, with natural particles (呀、啦、哈、嗯嗯) and the occasional emoji when the relationship allows it.',
@@ -25,10 +27,11 @@ const REGISTERS = {
 }
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
-function cleanScenario(s = {}) {
+function cleanScenario(raw) {
+  const s = raw && typeof raw === 'object' ? raw : {}
   return {
-    channel: CHANNELS[s.channel] ? s.channel : 'wechat',
-    register: REGISTERS[s.register] ? s.register : 'polite',
+    channel: Object.hasOwn(CHANNELS, s.channel) ? s.channel : 'wechat',
+    register: Object.hasOwn(REGISTERS, s.register) ? s.register : 'polite',
     title: str(s.title, 80), who: str(s.who, 30), role: str(s.role, 160), me: str(s.me, 160),
     brief: str(s.brief, 600), subject: str(s.subject, 80), level: [3, 4, 5, 6].includes(+s.level) ? +s.level : 4,
     goals: (Array.isArray(s.goals) ? s.goals : []).slice(0, 5).map(g => str(g, 160)).filter(Boolean),
@@ -138,17 +141,17 @@ Invent one fresh, specific, believable situation with a little friction in it (s
 export default async function handler(req, res) {
   const uid = await authorized(req)
   if (!uid) return json(res, 401, { error: 'Sign in required' })
+  if (crossSite(req)) return json(res, 403, { error: 'Wrong site' })
   if (req.method !== 'POST') return json(res, 405, { error: 'POST' })
   // Cost guards: a conversation is roughly ten calls. 240 per hour per account, then the monthly dollar caps (_budget.js).
   if (!(await limit(req, res, [[`chat:u:${uid}`, 240, 3600]]))) return
-  const over = await overBudget(uid)
-  if (over) return json(res, 402, { error: 'ai-cap', message: over })
   const body = await readBody(req).catch(() => ({}))
   const action = body.action
-  if (!SCHEMAS[action]) return json(res, 400, { error: 'action must be reply, hint, grade or scenario' })
+  if (!Object.hasOwn(SCHEMAS, action)) return json(res, 400, { error: 'action must be reply, hint, grade or scenario' })
   const s = cleanScenario(body.scenario)
   const messages = (Array.isArray(body.messages) ? body.messages : []).slice(-40)
     .map(m => ({ from: m?.from === 'me' ? 'me' : 'them', text: str(m?.text, 1500) })).filter(m => m.text)
+  while (messages.reduce((n, m) => n + m.text.length, 0) > MAX_TALK) messages.shift()
   if (action !== 'scenario' && (!s.who || !s.brief || !s.goals.length)) return json(res, 400, { error: 'scenario required' })
   if (action === 'grade' && !messages.some(m => m.from === 'me')) return json(res, 400, { error: 'nothing to grade yet' })
 
@@ -158,18 +161,23 @@ export default async function handler(req, res) {
       action === 'reply' ? (messages.length ? `Write ${s.who}'s next message.` : `${s.who} starts the conversation. Write the first message.`)
         : action === 'hint' ? 'Suggest the learner\'s next message.'
           : 'Grade the learner.'}`
+  const system = SYSTEMS[action](s)
+  const { hold, over } = await reserve(uid, MODEL, system.length + prompt.length, MAX_OUT[action])
+  if (over) return json(res, 402, { error: 'ai-cap', message: over })
   try {
     const { output, usage } = await generateText({
       model: MODEL,
       maxRetries: 1,
+      maxOutputTokens: MAX_OUT[action],
       output: Output.object({ schema: SCHEMAS[action] }),
       temperature: action === 'grade' ? 0 : action === 'scenario' ? 1 : 0.7,
-      system: SYSTEMS[action](s),
+      system,
       prompt,
     })
-    await charge(uid, MODEL, usage)
+    await settle(hold, usage)
     return json(res, 200, output)
   } catch (e) {
+    await settleFailed(hold, e)
     console.error('chat failed', action, e?.message)
     // The gateway's free tier allows only a few requests a minute per model. Tell the app to wait and try again
     // (it keeps showing "typing…" meanwhile) instead of failing the conversation.

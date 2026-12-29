@@ -9,6 +9,7 @@ const AT = 'lantern-sync-at'
 const USER = 'lantern-user' // the account this browser's local copy belongs to
 
 export function captureKeyFromUrl() {
+  if (hosted()) return // the hosted site uses the sign-in cookie; a link must not be able to change how it syncs
   const m = location.hash.match(/[#&]k=([^&]+)/)
   if (!m) return
   localStorage.setItem(KEY, decodeURIComponent(m[1]))

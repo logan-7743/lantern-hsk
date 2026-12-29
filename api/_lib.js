@@ -48,6 +48,14 @@ export async function authorized(req) {
   return want && got && timingSafeEqual(h(want), h(got)) ? OWNER : null
 }
 
+// True when a browser sent this from another website. Such requests may not sign anyone in or change anything.
+// (Scripts send no Origin; localhost dev goes through a proxy and is authorized by the sync key, not by a cookie.)
+export function crossSite(req) {
+  const origin = req.headers.origin
+  if (!origin || /^Bearer\s/i.test(req.headers.authorization || '')) return false
+  try { return new URL(origin).host !== req.headers.host } catch { return true }
+}
+
 export function json(res, status, body) {
   res.statusCode = status
   res.setHeader('content-type', 'application/json')

@@ -39,7 +39,9 @@ Run locally, the app needs no sign-in and keeps progress in the browser. Deploye
 - `RESEND_API_KEY` (and `MAIL_FROM` once a sending domain is verified): turns on "Forgot your password?". The emailed link works once, for an hour, and a reset signs out every older session.
 - `AI_CAP_USER`, `AI_CAP_ALL`, `AI_CAP_OWNER`: monthly AI spending caps in dollars (defaults 2, 10 and 10). Each AI call is priced from its token counts (`api/_budget.js`); an account that reaches its cap, or everyone once the shared cap is reached, gets a plain message and the rest of the app keeps working. Settings shows what you have used.
 
-Other people sign up with Google or with an email and a password (stored as a scrypt hash) and can delete their account, with all its progress, from Settings. `public/privacy.html` is the privacy page and credits, open without signing in. On a hosted copy the caption files for other creators' videos are served to the owner only; everyone else gets the plain embedded videos. The code is `api/login.js`, `api/_session.js`, `api/_budget.js` and `api/state.js`.
+Other people sign up with Google or with an email and a password (stored as a scrypt hash) and can delete their account, with all its progress, from Settings. `public/privacy.html` is the privacy page and credits, open without signing in. On a hosted copy the caption files for other creators' videos are served to the owner only; everyone else gets the plain embedded videos.
+
+Safety notes for a hosted copy: every AI call sets aside its largest possible cost before it runs, so the caps hold even with many calls at once; requests from other websites cannot sign anyone in or change data; network addresses are only stored as keyed hashes for rate limiting; and `vercel.json` sends a Content-Security-Policy, so a new outside script, frame or API has to be added there. The code is `api/login.js`, `api/_session.js`, `api/_budget.js` and `api/state.js`.
 
 ## Not included in this repo
 - `public/subs/`: caption files for the Watch & Listen videos. They are transcripts of other creators' videos, so they are kept out; `scripts/import-captions.mjs` and `scripts/build-subs.mjs` rebuild them.

@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto'
 import { sql } from './_lib.js'
 
 // Fixed-window rate limits kept in Postgres, so they hold across every serverless instance.
@@ -5,12 +6,15 @@ let ready
 const ensure = () => (ready ||= sql`create table if not exists rate_limits (
   key text primary key, window_start timestamptz not null, count integer not null)`)
 
-export const clientIp = req =>
-  String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown').split(',')[0].trim()
+// The caller's network address as a keyed hash: enough to count requests, and the address itself is never stored.
+export const clientIp = req => createHmac('sha256', process.env.SESSION_SECRET || 'dev')
+  .update(String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown').split(',')[0].trim()).digest('hex').slice(0, 24)
 
 // Counts this request against `key`; returns { ok, retryAfter } (seconds until the window resets).
 export async function hit(key, limit, windowSec) {
   await ensure()
+  // Now and then, drop counters whose window (a day at most) is long over.
+  if (Math.random() < 0.05) await sql`delete from rate_limits where window_start < now() - interval '2 days'`
   const [r] = await sql`
     insert into rate_limits (key, window_start, count) values (${key}, now(), 1)
     on conflict (key) do update set

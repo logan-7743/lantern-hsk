@@ -2,7 +2,9 @@ import { sql } from './_lib.js'
 import { OWNER } from './_session.js'
 
 // AI spending caps, per calendar month (UTC), in US dollars. Every AI call is priced from its token counts and
-// added to the caller's row in ai_usage; a call is refused once a cap is reached.
+// added to the caller's row in ai_usage; a call that could
+// go past a cap is refused. The most a call could cost is set aside before it runs and corrected afterwards, so many
+// calls at once cannot slip past a cap together.
 //   AI_CAP_USER   each account                              default $2
 //   AI_CAP_ALL    all accounts together, owner not counted  default $10
 //   AI_CAP_OWNER  the owner's own allowance                 default $10
@@ -39,24 +41,45 @@ export async function spent(uid) {
   return { used: usd(r.mine), cap: uid === OWNER ? caps.owner : caps.user, others: usd(r.others), capAll: caps.all }
 }
 
-// null when the call may go ahead, otherwise the message to show the learner.
-export async function overBudget(uid) {
+const add = (uid, m, micro, calls) => sql`insert into ai_usage (user_id, month, micro, calls) values (${uid}, ${m}, ${micro}, ${calls})
+  on conflict (user_id, month) do update set micro = greatest(0, ai_usage.micro + ${micro}), calls = greatest(0, ai_usage.calls + ${calls})`
+
+// Set aside the most this call could cost: `chars` of prompt (a Chinese character can be more than one token, plus the
+// schema) and `maxOut` output tokens. Returns { hold } to pass to settle(), or { over: message } when a cap is in the way.
+export async function reserve(uid, model, chars, maxOut) {
+  const [pin, pout] = price(model)
+  const hold = { uid, model, month: month(), micro: Math.ceil((chars * 1.5 + 2000) * pin + maxOut * pout) }
+  await ensure()
+  await add(uid, hold.month, hold.micro, 1)
   const s = await spent(uid)
-  if (s.used >= s.cap) return `You have used this month's AI allowance ($${s.cap.toFixed(2)}). It resets on the 1st. Everything that doesn't need the AI still works.`
-  if (uid !== OWNER && s.others >= s.capAll) return 'Lantern has reached its AI budget for this month, so AI grading is paused until the 1st. Everything else still works.'
-  return null
+  const over = s.used > s.cap ? `You have used this month's AI allowance ($${s.cap.toFixed(2)}). It resets on the 1st. Everything that doesn't need the AI still works.`
+    : uid !== OWNER && s.others > s.capAll ? 'Lantern has reached its AI budget for this month, so AI grading is paused until the 1st. Everything else still works.'
+      : null
+  if (!over) return { hold }
+  await add(uid, hold.month, -hold.micro, -1)
+  return { over }
 }
 
-// Add one finished call to the account's month. usage: { inputTokens, outputTokens } from the AI SDK.
-export async function charge(uid, model, usage) {
-  const [pin, pout] = price(model)
+// Replace what was set aside with what the call cost. usage: { inputTokens, outputTokens } from the AI SDK.
+export async function settle(hold, usage) {
+  const [pin, pout] = price(hold.model)
   // No token counts back from the provider: charge a typical call (2,000 in, 400 out) so nothing is free.
   const tin = usage?.inputTokens ?? 2000, tout = usage?.outputTokens ?? Math.max(400, (usage?.totalTokens ?? 0) - tin)
   const micro = Math.max(1, Math.ceil(tin * pin + tout * pout)) // $/M tokens × tokens = millionths of a dollar
-  try {
-    await ensure()
-    await sql`insert into ai_usage (user_id, month, micro, calls) values (${uid}, ${month()}, ${micro}, 1)
-      on conflict (user_id, month) do update set micro = ai_usage.micro + excluded.micro, calls = ai_usage.calls + 1`
-  } catch (e) { console.error('ai usage not recorded', e?.message) }
-  return micro
+  try { await add(hold.uid, hold.month, micro - hold.micro, 0) } catch (e) { console.error('ai usage not corrected', e?.message) }
+}
+
+const busy = e => e?.statusCode === 429 || /rate limit/i.test(String(e?.message))
+// A failed call: free if the provider turned it away, otherwise charged (an answer that came back malformed still cost money).
+export async function settleFailed(hold, e) {
+  if (!busy(e)) return settle(hold, e?.usage)
+  try { await add(hold.uid, hold.month, -hold.micro, -1) } catch (x) { console.error('ai usage not corrected', x?.message) }
+}
+
+// A deleted account's spending still counts toward the shared total, without saying whose it was.
+export async function forgetUsage(uid) {
+  await ensure()
+  await sql`with gone as (delete from ai_usage where user_id = ${uid} returning month, micro, calls)
+    insert into ai_usage (user_id, month, micro, calls) select 'deleted', month, micro, calls from gone
+    on conflict (user_id, month) do update set micro = ai_usage.micro + excluded.micro, calls = ai_usage.calls + excluded.calls`
 }
