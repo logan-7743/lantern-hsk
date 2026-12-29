@@ -28,6 +28,7 @@ async function ask(action, payload, tries = 5) {
     if (wait <= 60 && tries > 1) { await sleep(wait * 1000); return ask(action, payload, tries - 1) }
     throw new Error('That’s a lot of messages. Give it a few minutes.')
   }
+  if (res.status === 402) throw new Error((await res.json().catch(() => ({}))).message || 'This month’s AI allowance is used up.')
   if (res.status === 401) throw new Error('Signed out. Reload the page and sign in again.')
   if (!res.ok) throw new Error('Couldn’t reach the AI. Check your connection and try again.')
   return res.json()

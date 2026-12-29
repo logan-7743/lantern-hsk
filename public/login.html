@@ -33,6 +33,9 @@
     .alt { margin: 0; text-align: center; color: var(--muted); font-size: .88rem; }
     .alt a { color: var(--accent); font-weight: 650; text-decoration: none; }
     [hidden] { display: none !important; }
+    .err.ok { color: var(--muted); }
+    .or { margin: 0 0 8px; text-align: center; color: var(--muted); font-size: .8rem; }
+    #gbtn { display: flex; justify-content: center; min-height: 44px; }
     .err { min-height: 1.3em; margin: 0; text-align: center; color: var(--red); font-size: .88rem; }
   </style>
 </head>
@@ -41,51 +44,90 @@
     <div class="seal">灯</div>
     <h1>Lantern</h1>
     <p class="sub" id="sub">欢迎回来 · Welcome back</p>
-    <label><span id="who">Email or username</span> <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
-    <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+    <label id="userRow"><span id="who">Email or username</span> <input name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
+    <label id="passRow"><span id="passLabel">Password</span> <input name="password" type="password" autocomplete="current-password" required /></label>
     <label id="codeRow" hidden>Invite code <input name="code" autocapitalize="none" autocorrect="off" spellcheck="false" /></label>
     <button id="go">Sign in</button>
     <p class="err" id="err" role="alert"></p>
+    <div id="gwrap" hidden><p class="or">or</p><div id="gbtn"></div></div>
+    <p class="alt" id="forgotRow" hidden><a href="#" id="forgot">Forgot your password?</a></p>
     <p class="alt" id="alt" hidden><span id="altText">New here?</span> <a href="#" id="swap">Create an account</a></p>
   </form>
   <script>
     const f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err')
     const $ = id => document.getElementById(id)
-    let creating = false, signup = 'closed'
-    // Sign in, or create an account when sign-up is open (the server says: 'open', 'code' for invite-only, or 'closed').
-    function show() {
-      $('who').textContent = creating ? 'Email' : 'Email or username'
-      $('sub').textContent = creating ? '开始吧 · Create your account' : '欢迎回来 · Welcome back'
-      go.textContent = creating ? 'Create account' : 'Sign in'
-      f.password.autocomplete = creating ? 'new-password' : 'current-password'
-      f.password.minLength = creating ? 8 : 0
-      f.username.type = creating ? 'email' : 'text'
-      $('codeRow').hidden = !(creating && signup === 'code')
-      $('alt').hidden = signup === 'closed'
-      $('altText').textContent = creating ? 'Already have an account?' : 'New here?'
-      $('swap').textContent = creating ? 'Sign in' : 'Create an account'
-      err.textContent = ''
+    // mode: 'in' sign in · 'new' create an account · 'forgot' ask for a reset email · 'reset' choose a new password
+    // (arrived from the emailed link, which carries #reset=<token>).
+    const resetToken = (location.hash.match(/^#reset=([\w-]+)/) || [])[1]
+    let mode = resetToken ? 'reset' : 'in', cfg = { signup: 'closed', google: null, reset: false }
+    const LABEL = { in: 'Sign in', new: 'Create account', forgot: 'Email me a link', reset: 'Save new password' }
+    const SUB = { in: '欢迎回来 · Welcome back', new: '开始吧 · Create your account', forgot: 'We will email you a link to choose a new password.', reset: 'Choose a new password.' }
+    function show(msg = '') {
+      $('sub').textContent = SUB[mode]
+      go.textContent = LABEL[mode]; go.disabled = false
+      $('who').textContent = mode === 'in' ? 'Email or username' : 'Email'
+      f.username.type = mode === 'in' ? 'text' : 'email'
+      $('userRow').hidden = mode === 'reset'; f.username.required = mode !== 'reset'
+      $('passRow').hidden = mode === 'forgot'; f.password.required = mode !== 'forgot'
+      $('passLabel').textContent = mode === 'reset' ? 'New password' : 'Password'
+      f.password.autocomplete = mode === 'in' ? 'current-password' : 'new-password'
+      f.password.minLength = mode === 'in' ? 0 : 8
+      $('codeRow').hidden = !(mode === 'new' && cfg.signup === 'code')
+      $('gwrap').hidden = !(cfg.google && window.google && (mode === 'in' || mode === 'new'))
+      $('forgotRow').hidden = !(cfg.reset && mode === 'in')
+      $('alt').hidden = mode === 'in' ? cfg.signup === 'closed' : false
+      $('altText').textContent = mode === 'in' ? 'New here?' : mode === 'new' ? 'Already have an account?' : ''
+      $('swap').textContent = mode === 'in' ? 'Create an account' : mode === 'new' ? 'Sign in' : 'Back to sign in'
+      err.textContent = msg; err.classList.remove('ok')
     }
-    $('swap').addEventListener('click', e => { e.preventDefault(); creating = !creating; show(); f.username.focus() })
-    fetch('/api/login').then(r => r.json()).then(j => { signup = j.signup || 'closed'; creating = signup !== 'closed' && location.hash === '#new'; show() }).catch(() => {})
-    f.username.focus()
+    const enter = () => {
+      const next = new URLSearchParams(location.search).get('next')
+      location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/')
+    }
+    const post = body => fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    const problem = async res => res.status === 429 ? 'Too many tries. Wait a few minutes.' : (await res.json().catch(() => ({}))).error || 'Something went wrong. Try again.'
+
+    $('swap').addEventListener('click', e => { e.preventDefault(); mode = mode === 'in' ? 'new' : 'in'; if (resetToken) history.replaceState(null, '', location.pathname + location.search); show(); f.username.focus() })
+    $('forgot').addEventListener('click', e => { e.preventDefault(); mode = 'forgot'; show(); f.username.focus() })
+
+    // Google's button hands back an ID token, which the server checks before signing in.
+    async function onGoogle(r) {
+      err.textContent = ''
+      try {
+        const res = await post({ action: 'google', credential: r.credential, code: f.code.value })
+        if (res.ok) return enter()
+        const body = await res.clone().json().catch(() => ({}))
+        if (body.needCode) { mode = 'new'; show(body.error); f.code.focus(); return }
+        err.textContent = await problem(res)
+      } catch { err.textContent = 'No connection. Try again when you are online.' }
+    }
+    function googleButton() {
+      if (!cfg.google || !window.google) return
+      google.accounts.id.initialize({ client_id: cfg.google, callback: onGoogle })
+      google.accounts.id.renderButton($('gbtn'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: 300 })
+      show(err.textContent)
+    }
+    fetch('/api/login').then(r => r.json()).then(j => {
+      cfg = j
+      if (mode === 'in' && cfg.signup !== 'closed' && location.hash === '#new') mode = 'new'
+      show()
+      if (cfg.google) { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = googleButton; document.head.append(sc) }
+    }).catch(() => {})
+    show(); (mode === 'reset' ? f.password : f.username).focus()
+
     f.addEventListener('submit', async e => {
       e.preventDefault()
-      go.disabled = true; go.textContent = creating ? 'Creating…' : 'Signing in…'; err.textContent = ''
+      go.disabled = true; go.textContent = 'One moment…'; err.textContent = ''
       try {
-        const body = creating
-          ? { action: 'signup', email: f.username.value, password: f.password.value, code: f.code.value }
-          : { username: f.username.value, password: f.password.value }
-        const res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-        if (res.ok) {
-          const next = new URLSearchParams(location.search).get('next')
-          location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/')
-          return
-        }
-        const msg = (await res.json().catch(() => ({}))).error
-        err.textContent = res.status === 429 ? 'Too many tries. Wait a few minutes.' : res.status === 401 ? 'Wrong email or password.' : msg || 'Something went wrong. Try again.'
-      } catch { err.textContent = 'No connection. Try again when you are online.' }
-      go.disabled = false; go.textContent = creating ? 'Create account' : 'Sign in'
+        const res = await post(
+          mode === 'new' ? { action: 'signup', email: f.username.value, password: f.password.value, code: f.code.value }
+            : mode === 'forgot' ? { action: 'forgot', email: f.username.value }
+              : mode === 'reset' ? { action: 'reset', token: resetToken, password: f.password.value }
+                : { username: f.username.value, password: f.password.value })
+        if (res.ok && mode === 'forgot') { mode = 'in'; show('If that address has an account, a link is on its way.'); err.classList.add('ok'); return }
+        if (res.ok) return enter()
+        show(res.status === 401 ? 'Wrong email or password.' : await problem(res))
+      } catch { show('No connection. Try again when you are online.') }
     })
   </script>
 </body>

@@ -25,9 +25,9 @@ export async function signOut() {
 // { user, email, owner, signup } for the signed-in account, or null when offline.
 export const whoAmI = () => fetch('/api/login').then(r => (r.ok ? r.json() : null)).catch(() => null)
 // Deletes the account and its cloud progress, then this browser's copy. Returns an error message, or nothing on success.
-export async function deleteAccount(password) {
+export async function deleteAccount(typed, byEmail) {
   let res
-  try { res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'delete', password }) }) }
+  try { res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'delete', ...(byEmail ? { confirm: typed } : { password: typed }) }) }) }
   catch { return 'No connection. Try again when you are online.' }
   if (!res.ok) return (await res.json().catch(() => ({}))).error || 'Something went wrong.'
   forgetLocal()

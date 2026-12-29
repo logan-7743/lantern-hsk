@@ -19,7 +19,9 @@ export async function makeToken(id, secret, now = Date.now()) {
   return `${body}.${await hmac(secret, body)}`
 }
 // Returns the account id the token was issued to, or null.
-export async function verifyToken(token, secret) {
+export const verifyToken = async (token, secret) => (await verifySession(token, secret))?.id ?? null
+// { id, iat } (iat = when it was issued, in seconds), or null. Accounts can refuse tokens issued before a password change.
+export async function verifySession(token, secret) {
   if (!token || !secret) return null
   const i = token.lastIndexOf('.')
   if (i < 0) return null
@@ -28,7 +30,7 @@ export async function verifyToken(token, secret) {
   const parts = body.split('.')
   // Cookies issued before accounts existed are "<username>.<expiry>": those all belong to the owner.
   const [id, exp] = parts.length === 3 && parts[0] === 'u1' ? [parts[1], parts[2]] : [OWNER, parts[parts.length - 1]]
-  return +exp * 1000 > Date.now() ? id : null
+  return +exp * 1000 > Date.now() ? { id, iat: +exp - MAX_AGE } : null
 }
 export function readCookie(header, name = COOKIE) {
   const m = (header || '').match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))

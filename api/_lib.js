@@ -1,6 +1,6 @@
 import { neon } from '@neondatabase/serverless'
 import { timingSafeEqual, createHash } from 'node:crypto'
-import { OWNER, readCookie, verifyToken } from './_session.js'
+import { OWNER, readCookie, verifySession } from './_session.js'
 
 export const sql = neon(process.env.DATABASE_URL)
 
@@ -21,19 +21,27 @@ export const ensureSchema = () => (ready ||= Promise.all([
     created_at timestamptz not null default now(),
     last_seen date
   )`,
+])).then(() => Promise.all([
+  // pass is '' for an account that only signs in with Google. Sessions issued before valid_from are refused
+  // (set when a password is reset, so a stolen or stale session stops working).
+  sql`alter table users add column if not exists valid_from timestamptz`,
+  sql`alter table users add column if not exists google boolean not null default false`,
+  sql`create table if not exists resets (token_hash text primary key, user_id text not null, expires timestamptz not null)`,
 ]))
 
 // Who is asking: the account id from the session cookie, or the owner for the bearer sync key (LANTERN_KEY, used by
 // scripts and localhost). null when not signed in, or when the account has since been deleted.
 const h = v => createHash('sha256').update(String(v)).digest()
 export async function authorized(req) {
-  const id = await verifyToken(readCookie(req.headers.cookie), process.env.SESSION_SECRET)
-  if (id === OWNER) return OWNER
-  if (id) {
+  const s = await verifySession(readCookie(req.headers.cookie), process.env.SESSION_SECRET)
+  if (s?.id === OWNER) return OWNER
+  if (s) {
     await ensureSchema()
-    // One query checks the account still exists and notes the day it was last active (for retention counts).
-    const [u] = await sql`update users set last_seen = current_date where id = ${id} returning id`
-    return u ? id : null
+    // One query checks the account still exists, that this session is not older than its last password reset,
+    // and notes the day it was last active (for retention counts).
+    const [u] = await sql`update users set last_seen = current_date
+      where id = ${s.id} and (valid_from is null or valid_from <= to_timestamp(${s.iat})) returning id`
+    return u ? s.id : null
   }
   const want = process.env.LANTERN_KEY
   const got = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')

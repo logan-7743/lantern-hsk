@@ -30,7 +30,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
   async function removeAccount(e) {
     e.preventDefault()
     setDel(d => ({ ...d, busy: true, err: '' }))
-    const err = await deleteAccount(del.pw)
+    const err = await deleteAccount(del.pw, me?.hasPassword === false)
     if (err) setDel(d => ({ ...d, busy: false, err }))
   }
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
       <div className="page-head"><h1>Settings</h1></div>
       <section className="panel settings-list">
         {hosted() ? (<>
-          <Row title="Account & sync" desc={`Signed in${me?.email ? ` as ${me.email}` : ''}. Progress, decks and notes sync between your devices. Last synced ${ago(sync.at)}.`}>
+          <Row title="Account & sync" desc={`Signed in${me?.email ? ` as ${me.email}` : ''}. Progress, decks and notes sync between your devices. Last synced ${ago(sync.at)}.${me?.ai ? ` AI grading used this month: $${me.ai.used.toFixed(2)} of $${me.ai.cap.toFixed(2)}.` : ''}`}>
             <div className="voice-pick">
               <span className={`pill-status ${sync.status === 'ok' ? 'on' : ''}`}>{SYNC_LABEL[sync.status] ?? sync.status}</span>
               <button className="btn soft small" onClick={onSync}>Sync now</button>
@@ -56,7 +56,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
         {del && (
           <Row title="Delete your account" desc="This removes your account and all of its progress, decks and notes for good. It cannot be undone.">
             <form className="voice-pick" onSubmit={removeAccount}>
-              <input type="password" autoComplete="current-password" placeholder="Your password" value={del.pw} onChange={e => setDel({ ...del, pw: e.target.value })} />
+              <input type={me?.hasPassword === false ? 'email' : 'password'} autoComplete={me?.hasPassword === false ? 'email' : 'current-password'} placeholder={me?.hasPassword === false ? 'Type your account email' : 'Your password'} value={del.pw} onChange={e => setDel({ ...del, pw: e.target.value })} />
               <button className="btn danger small" disabled={!del.pw || del.busy}>{del.busy ? 'Deleting…' : 'Delete for good'}</button>
               <button type="button" className="btn soft small" onClick={() => setDel(null)}>Cancel</button>
               {del.err && <small className="muted">{del.err}</small>}

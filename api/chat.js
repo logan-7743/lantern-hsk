@@ -1,6 +1,7 @@
 import { generateText, Output, jsonSchema } from 'ai'
 import { authorized, json, readBody } from './_lib.js'
-import { limit, clientIp } from './_ratelimit.js'
+import { limit } from './_ratelimit.js'
+import { overBudget, charge } from './_budget.js'
 
 // Texting simulator: the model plays the other person in a situation (boss on WeChat, a courier by text, a client
 // by email…), then grades the learner's side of the conversation. Four actions on one endpoint:
@@ -135,10 +136,13 @@ Invent one fresh, specific, believable situation with a little friction in it (s
 }
 
 export default async function handler(req, res) {
-  if (!(await authorized(req))) return json(res, 401, { error: 'Sign in required' })
+  const uid = await authorized(req)
+  if (!uid) return json(res, 401, { error: 'Sign in required' })
   if (req.method !== 'POST') return json(res, 405, { error: 'POST' })
-  // Cost guard: a conversation is roughly ten calls. 240 per hour per device, 800 per day in total.
-  if (!(await limit(req, res, [[`chat:ip:${clientIp(req)}`, 240, 3600], ['chat:all', 800, 86400]]))) return
+  // Cost guards: a conversation is roughly ten calls. 240 per hour per account, then the monthly dollar caps (_budget.js).
+  if (!(await limit(req, res, [[`chat:u:${uid}`, 240, 3600]]))) return
+  const over = await overBudget(uid)
+  if (over) return json(res, 402, { error: 'ai-cap', message: over })
   const body = await readBody(req).catch(() => ({}))
   const action = body.action
   if (!SCHEMAS[action]) return json(res, 400, { error: 'action must be reply, hint, grade or scenario' })
@@ -155,7 +159,7 @@ export default async function handler(req, res) {
         : action === 'hint' ? 'Suggest the learner\'s next message.'
           : 'Grade the learner.'}`
   try {
-    const { output } = await generateText({
+    const { output, usage } = await generateText({
       model: MODEL,
       maxRetries: 1,
       output: Output.object({ schema: SCHEMAS[action] }),
@@ -163,6 +167,7 @@ export default async function handler(req, res) {
       system: SYSTEMS[action](s),
       prompt,
     })
+    await charge(uid, MODEL, usage)
     return json(res, 200, output)
   } catch (e) {
     console.error('chat failed', action, e?.message)
