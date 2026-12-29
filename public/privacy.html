@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <title>Privacy and credits · Lantern</title>
+  <style>
+    :root { --bg: #f6f4ef; --card: #fff; --ink: #1d1b19; --muted: #6f6a62; --line: #e7e2d8; --accent: #c8341f; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121212; --card: #1c1b1a; --ink: #f2efe9; --muted: #a39d93; --line: #2e2c29; --accent: #f0654d; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 22px 60px; }
+    .top { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .seal { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; transform: rotate(-5deg); background: linear-gradient(135deg, #f0654d, #c8341f); color: #fff; font: 600 1.25rem "PingFang SC", "Songti SC", serif; }
+    .top a { color: var(--ink); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+    h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+    h2 { font-size: 1.08rem; margin: 30px 0 6px; }
+    p, li { color: var(--ink); }
+    .muted { color: var(--muted); font-size: .92rem; }
+    ul { padding-left: 20px; margin: 6px 0; }
+    li { margin: 4px 0; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top"><span class="seal">灯</span><a href="/">Lantern</a></div>
+
+    <h1>Privacy</h1>
+    <p class="muted">Last updated 29 December 2026. Lantern is a free, open-source app for learning Mandarin, run by one person as a personal project.</p>
+
+    <h2>What Lantern stores</h2>
+    <ul>
+      <li><b>Your account:</b> your email address and, if you chose a password, a scrambled (hashed) version of it. The password itself is never stored. If you sign in with Google, Lantern receives your email address from Google and nothing else.</li>
+      <li><b>Your study progress:</b> which lessons and words you have done, your review schedule, XP and streak, flashcard decks you make, texting-practice conversations and their grades, your settings, and any notes you leave with the Feedback button.</li>
+      <li><b>Usage counters:</b> the day you were last active, how many AI checks you have used this month, and short-lived counters that stop abuse (for example too many sign-in attempts from one network address).</li>
+    </ul>
+    <p>Progress is also kept in your browser so the app works offline, and it syncs to your account so your devices match.</p>
+
+    <h2>What is sent to other services</h2>
+    <ul>
+      <li><b>AI grading and the texting simulator:</b> the sentences you write in those exercises are sent to an AI model (Google Gemini, through the Vercel AI Gateway) to be graded or answered. Your email address is not sent with them. Don't put personal details in practice messages.</li>
+      <li><b>Speaking exercises:</b> these use your browser's built-in speech recognition. In Chrome and Safari that means the browser maker processes the audio; Lantern never receives or stores your voice.</li>
+      <li><b>Videos:</b> Watch &amp; Listen plays videos from YouTube and Bilibili in their own players, which set their own cookies under their own policies.</li>
+      <li><b>Password reset:</b> if you ask for a reset link, your email address is passed to an email delivery service (Resend) to send it.</li>
+      <li><b>Hosting:</b> the app runs on Vercel and the database is on Neon, in the United States.</li>
+    </ul>
+
+    <h2>What Lantern does not do</h2>
+    <ul>
+      <li>No advertising, no tracking pixels, no third-party analytics.</li>
+      <li>Your data is not sold or shared with anyone beyond the services listed above.</li>
+      <li>The only cookie Lantern sets is the one that keeps you signed in.</li>
+    </ul>
+
+    <h2>Deleting your data</h2>
+    <p>Settings → Account &amp; sync → <b>Delete account</b> removes your account and all of its progress from the database straight away. It cannot be undone. Signing out only removes access on that device.</p>
+
+    <h2>Limits on AI use</h2>
+    <p>AI grading costs money to run, so each account has a monthly allowance and the app as a whole has a monthly budget. When either is used up, AI grading pauses until the 1st of the next month; everything else keeps working.</p>
+
+    <h2>Children</h2>
+    <p>Lantern is made for adults and is not directed at children under 13.</p>
+
+    <h2>Questions and changes</h2>
+    <p>For questions, or to ask for a copy of your data, open an issue at <a href="https://github.com/logan-7743/lantern-hsk/issues">github.com/logan-7743/lantern-hsk</a>. If this page changes in a way that matters, the date at the top changes with it.</p>
+
+    <hr />
+
+    <h1>Credits</h1>
+    <ul>
+      <li><b>Dictionary:</b> the tap-to-look-up dictionary is a trimmed copy of <a href="https://cc-cedict.org">CC-CEDICT</a>, © MDBG, used under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> licence. The trimming script is in the repository.</li>
+      <li><b>3D characters:</b> the Theater characters are sample models by pixiv Inc. (the VRM Constraint Twist sample under the VRM Public License 1.0, and a VRoid official sample model under its conditions of use).</li>
+      <li><b>Voices:</b> lesson and episode audio is synthesized speech (Azure Neural TTS).</li>
+      <li><b>Videos:</b> every Watch &amp; Listen video belongs to its creator and plays from the creator's own upload.</li>
+      <li><b>Code:</b> Lantern is open source under the MIT licence: <a href="https://github.com/logan-7743/lantern-hsk">github.com/logan-7743/lantern-hsk</a>.</li>
+    </ul>
+  </main>
+</body>
+</html>

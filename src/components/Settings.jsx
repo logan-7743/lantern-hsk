@@ -51,6 +51,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
               <button className="btn soft small" onClick={onSync}>Sync now</button>
               <button className="btn soft small" onClick={askSignOut}>Sign out</button>
               {me && !me.owner && !del && <button className="btn soft small" onClick={() => setDel({ pw: '' })}>Delete account</button>}
+              <a className="btn soft small" href="/privacy.html" target="_blank" rel="noreferrer">Privacy & credits</a>
             </div>
           </Row>
         {del && (

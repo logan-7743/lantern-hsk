@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Lantern" />
-  <meta name="robots" content="noindex" />
+  <meta name="description" content="Lantern: a free, open-source app for getting past the HSK 3–5 plateau in Mandarin, with recall-first lessons, stories with dictation and an AI-graded texting simulator." />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -34,6 +34,9 @@
     .alt a { color: var(--accent); font-weight: 650; text-decoration: none; }
     [hidden] { display: none !important; }
     .err.ok { color: var(--muted); }
+    .pitch { margin: 6px 0 0; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .foot { margin: 0; text-align: center; font-size: .8rem; color: var(--muted); }
+    .foot a { color: var(--muted); }
     #gwrap { display: flex; flex-direction: column; gap: 14px; }
     .or { margin: 0; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .78rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
     .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -63,6 +66,8 @@
     </div>
     <p class="alt" id="forgotRow" hidden><a href="#" id="forgot">Forgot your password?</a></p>
     <p class="alt" id="alt" hidden><span id="altText">New here?</span> <a href="#" id="swap">Create an account</a></p>
+    <p class="pitch">A free, open-source app for getting past the HSK 3–5 plateau in Mandarin: lessons that make you recall and type, stories with dictation, and a texting simulator graded by AI.</p>
+    <p class="foot"><a href="/privacy.html">Privacy &amp; credits</a> · <a href="https://github.com/logan-7743/lantern-hsk">GitHub</a></p>
   </form>
   <script>
     const f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err')
@@ -101,38 +106,42 @@
     $('swap').addEventListener('click', e => { e.preventDefault(); mode = mode === 'in' ? 'new' : 'in'; if (resetToken) history.replaceState(null, '', location.pathname + location.search); show(); f.username.focus() })
     $('forgot').addEventListener('click', e => { e.preventDefault(); mode = 'forgot'; show(); f.username.focus() })
 
-    // Our own "Continue with Google" button opens Google's pop-up; the token it returns is checked by the server.
-    let gClient = null, gWaiting = false
-    async function onGoogle(r) {
-      $('gbtn').disabled = false
-      if (!r || !r.access_token) { err.textContent = r && r.error === 'access_denied' ? '' : 'Google sign-in was cancelled.'; return }
-      $('gbtn').disabled = true; err.textContent = ''
+    // "Continue with Google" sends the whole page to Google and back (no pop-up and no Google script, so ad blockers
+    // and pop-up blockers cannot get in the way). Google returns to this page with a token in the address, after the #;
+    // the server then asks Google whose token it is.
+    const GOOGLE_STATE = 'lantern-google-state'
+    const back = new URLSearchParams(location.hash.slice(1))
+    const fromGoogle = back.get('access_token') || back.get('error') ? { token: back.get('access_token'), state: back.get('state'), error: back.get('error') } : null
+    if (fromGoogle) history.replaceState(null, '', location.pathname + location.search) // keep the token out of the address bar and history
+    $('gbtn').addEventListener('click', () => {
+      const state = crypto.randomUUID()
+      sessionStorage.setItem(GOOGLE_STATE, JSON.stringify({ state, code: f.code.value, next: new URLSearchParams(location.search).get('next') }))
+      $('gbtn').disabled = true
+      location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+        client_id: cfg.google, redirect_uri: location.origin + '/login.html', response_type: 'token', scope: 'openid email', prompt: 'select_account', state,
+      }))
+    })
+    async function finishGoogle() {
+      let saved = {}
+      try { saved = JSON.parse(sessionStorage.getItem(GOOGLE_STATE)) || {} } catch {}
+      sessionStorage.removeItem(GOOGLE_STATE)
+      if (fromGoogle.error || !fromGoogle.token) return show(fromGoogle.error === 'access_denied' ? '' : 'Google sign-in did not finish. Try again.')
+      if (!saved.state || saved.state !== fromGoogle.state) return show('Google sign-in did not finish. Try again.')
+      $('gbtn').disabled = true; err.textContent = 'Signing in with Google…'; err.classList.add('ok')
       try {
-        const res = await post({ action: 'google', access_token: r.access_token, code: f.code.value })
-        if (res.ok) return enter()
+        const res = await post({ action: 'google', access_token: fromGoogle.token, code: saved.code || '' })
+        if (res.ok) return location.replace(saved.next && saved.next.startsWith('/') && !saved.next.startsWith('//') ? saved.next : '/')
         const body = await res.clone().json().catch(() => ({}))
         $('gbtn').disabled = false
         if (body.needCode) { mode = 'new'; show(body.error); f.code.focus(); return }
-        err.textContent = await problem(res)
-      } catch { $('gbtn').disabled = false; err.textContent = 'No connection. Try again when you are online.' }
+        show(await problem(res))
+      } catch { $('gbtn').disabled = false; show('No connection. Try again when you are online.') }
     }
-    function googleReady() {
-      gClient = google.accounts.oauth2.initTokenClient({
-        client_id: cfg.google, scope: 'openid email', prompt: 'select_account', callback: onGoogle,
-        error_callback: e => { $('gbtn').disabled = false; err.textContent = e && e.type === 'popup_failed_to_open' ? 'Your browser blocked the Google window. Allow pop-ups for this site and try again.' : e && e.type === 'popup_closed' ? '' : 'Google sign-in did not work. Try again.' },
-      })
-      if (gWaiting) { gWaiting = false; gClient.requestAccessToken() }
-    }
-    $('gbtn').addEventListener('click', () => {
-      err.textContent = ''
-      if (gClient) return gClient.requestAccessToken()
-      gWaiting = true; err.textContent = 'Loading Google…' // the script is still on its way; open as soon as it lands
-    })
     fetch('/api/login').then(r => r.json()).then(j => {
       cfg = j
       if (mode === 'in' && cfg.signup !== 'closed' && location.hash === '#new') mode = 'new'
       show()
-      if (cfg.google) { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = googleReady; sc.onerror = () => { $('gwrap').hidden = true }; document.head.append(sc) }
+      if (fromGoogle) finishGoogle()
     }).catch(() => {})
     show(); (mode === 'reset' ? f.password : f.username).focus()
 
