@@ -22,6 +22,7 @@ export async function signOut() {
   await fetch('/api/login', { method: 'DELETE' }).catch(() => {})
   location.href = '/login.html'
 }
+export const askSignOut = () => { if (window.confirm('Sign out on this device? Your progress is saved in the cloud.')) signOut() }
 // { user, email, owner, signup } for the signed-in account, or null when offline.
 export const whoAmI = () => fetch('/api/login').then(r => (r.ok ? r.json() : null)).catch(() => null)
 // Deletes the account and its cloud progress, then this browser's copy. Returns an error message, or nothing on success.

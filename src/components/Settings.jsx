@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { syncKey, setSyncKey, hosted, signOut, whoAmI, deleteAccount } from '../lib/sync'
+import { syncKey, setSyncKey, hosted, askSignOut, whoAmI, deleteAccount } from '../lib/sync'
 import { chineseVoices, studioClipCount, manifestReady, speak } from '../lib/speech'
 
 function Seg({ value, options, onChange }) {
@@ -49,7 +49,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
             <div className="voice-pick">
               <span className={`pill-status ${sync.status === 'ok' ? 'on' : ''}`}>{SYNC_LABEL[sync.status] ?? sync.status}</span>
               <button className="btn soft small" onClick={onSync}>Sync now</button>
-              <button className="btn soft small" onClick={() => window.confirm('Sign out on this device? Your progress is saved in the cloud.') && signOut()}>Sign out</button>
+              <button className="btn soft small" onClick={askSignOut}>Sign out</button>
               {me && !me.owner && !del && <button className="btn soft small" onClick={() => setDel({ pw: '' })}>Delete account</button>}
             </div>
           </Row>

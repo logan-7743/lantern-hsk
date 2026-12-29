@@ -11,7 +11,7 @@ import Review from './components/Review'
 import LogStudy from './components/LogStudy'
 import Theater from './components/Theater'
 import { FeedbackSheet, FeedbackPage } from './components/Feedback'
-import { pushPull, syncEnabled, lastSyncedAt } from './lib/sync'
+import { pushPull, syncEnabled, lastSyncedAt, hosted, askSignOut } from './lib/sync'
 import { setRate, setPreferredVoice, speak } from './lib/speech'
 import { setSfx } from './lib/sfx'
 import Home, { trackStatus } from './components/Home'
@@ -245,6 +245,7 @@ export default function App() {
             </button>
           ))}
         </nav>
+        {hosted() && <button className="side-signout" onClick={askSignOut}>Sign out</button>}
       </aside>
 
       <div className="main-col">

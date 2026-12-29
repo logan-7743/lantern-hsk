@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { speak } from '../lib/speech'
+import { hosted, askSignOut } from '../lib/sync'
 import '../mobile.css'
 
 // Phone/tablet chrome. The desktop sidebar and right rail are hidden by CSS below their breakpoints;
@@ -77,6 +78,7 @@ export function MobileTabBar({ nav, view, setView, onLog, onNote, wotd }) {
                 </button>
               ))}
             </div>
+            {hosted() && <button className="m-signout" onClick={askSignOut}>Sign out</button>}
             {wotd && (
               <button className="m-wotd" onClick={() => speak(wotd.h)}>
                 <span className="eyebrow">Word of the day</span>

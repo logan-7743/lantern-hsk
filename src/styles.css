@@ -994,3 +994,8 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
 .story-q-zh { font-family: var(--zh); font-size: 1.2rem; cursor: pointer; }
 .opt-bi { display: flex; flex-direction: column; gap: 2px; }
 .opt-zh-line { font-family: var(--zh); font-size: 1.05rem; }
+
+/* Sign out, reachable without opening Settings */
+.side-signout { margin-top: auto; align-self: flex-start; background: none; border: 0; padding: 8px 12px; border-radius: 10px; color: var(--muted); font: inherit; font-size: .88rem; cursor: pointer; }
+.side-signout:hover { background: var(--bg-2); color: var(--ink); }
+.m-signout { width: 100%; min-height: 46px; background: none; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); font: inherit; font-weight: 650; cursor: pointer; }
