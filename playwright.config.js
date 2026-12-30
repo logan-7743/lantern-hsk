@@ -10,6 +10,6 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   timeout: 30_000,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
-  use: { channel: process.env.CI ? undefined : process.env.PW_CHANNEL || 'chrome', baseURL: `http://127.0.0.1:${PORT}`, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, trace: 'retain-on-failure', serviceWorkers: 'block' },
+  use: { launchOptions: { args: ['--mute-audio'] }, channel: process.env.CI ? undefined : process.env.PW_CHANNEL || 'chrome', baseURL: `http://127.0.0.1:${PORT}`, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, trace: 'retain-on-failure', serviceWorkers: 'block' },
   webServer: { command: `npm run preview -- --port ${PORT} --strictPort --host 127.0.0.1`, url: `http://127.0.0.1:${PORT}`, reuseExistingServer: false },
 })
