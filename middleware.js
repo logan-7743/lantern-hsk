@@ -12,9 +12,19 @@ export function captionsAllowed(pathname) {
   return !/(^|[/\\])subs([/\\]|$)/i.test(path) || /^\/subs\/(index|ep-[\w-]+)\.json$/.test(path)
 }
 
+// The owner's dashboard. Decoded first for the same reason as captionsAllowed; anything undecodable counts as private.
+export function isStudio(pathname) {
+  let path = pathname
+  try { for (let i = 0; i < 5 && path.includes('%'); i++) path = decodeURIComponent(path) } catch { return true }
+  return path.includes('%') || /^[/\\]+(api[/\\]+)?studio([/\\.]|$)/i.test(path)
+}
+const notFound = () => new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } })
+
 export default async function middleware(request) {
   const user = await verifyToken(readCookie(request.headers.get('cookie'), COOKIE), process.env.SESSION_SECRET)
   const url = new URL(request.url)
+  // Private to the owner, and to everyone else it does not exist. Uploads carry their own key, checked in api/studio.js.
+  if (isStudio(url.pathname) && user !== OWNER) return url.pathname === '/api/studio' && request.headers.get('authorization') ? undefined : notFound()
   if (user) {
     // Caption files for other creators' videos (public/subs/<video id>.json) are the owner's private study copies.
     // Everyone else gets the videos as plain embeds; only the app's own episodes (ep-*) have subtitles for all.

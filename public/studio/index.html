@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/studio/style.css">
+</head>
+<body class="viz-root" data-src="/api/studio">
+<header class="top">
+  <h1>Creator dashboard</h1>
+  <nav id="tabs" aria-label="Pages">
+    <a href="#overview">Overview</a><a href="#schedule">Schedule</a><a href="#posts">Posts</a><a href="#site">Site &amp; GitHub</a>
+  </nav>
+  <div class="refresh"><span id="built" class="muted">Loading…</span></div>
+</header>
+<main>
+  <div class="page" id="page-overview"></div>
+  <div class="page" id="page-schedule" hidden>
+    <h2>Schedule</h2>
+    <div class="filters" id="status-filters"></div>
+    <div id="calendar"></div>
+    <details class="card"><summary>Everything with a date, as a list</summary><div class="tablewrap" id="schedule-list"></div></details>
+  </div>
+  <div class="page" id="page-posts" hidden>
+    <h2>Posts</h2>
+    <p class="lede">Numbers from the last time each post was checked. Green is the gain since the check before. Click a post for its history.</p>
+    <div class="filters" id="post-filters"></div>
+    <div class="card tablewrap" id="post-table"></div>
+  </div>
+  <div class="page" id="page-site" hidden>
+    <h2>Links page</h2><div id="links-body"></div>
+    <h2>GitHub</h2><div id="github-body"></div>
+  </div>
+</main>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="/studio/app.js"></script>
+</body>
+</html>

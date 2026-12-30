@@ -38,11 +38,15 @@
   ],
   "rewrites": [
     {
+      "source": "/studio",
+      "destination": "/studio/index.html"
+    },
+    {
       "source": "/logan",
       "destination": "/logan/index.html"
     },
     {
-      "source": "/((?!api/|assets/|audio/|icons/|learn/|logan/).*)",
+      "source": "/((?!api/|assets/|audio/|icons/|learn/|logan/|studio/).*)",
       "destination": "/index.html"
     }
   ],
@@ -69,6 +73,19 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+        }
+      ]
+    },
+    {
+      "source": "/studio(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
         }
       ]
     },
