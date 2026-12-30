@@ -578,7 +578,7 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .bubble .play { position: absolute; right: 8px; top: 8px; background: none; border: none; font-size: 1rem; padding: 4px; border-radius: 8px; opacity: .6; transition: opacity .2s; }
 .bubble .play:hover { opacity: 1; background: var(--bg-2); }
 .line-zh { font-family: var(--zh); font-size: 1.45rem; line-height: 1.55; }
-.line-zh .zw { display: inline-block; line-height: 1.35; white-space: nowrap; margin: 0 .09em; border-bottom: 2px dotted var(--line-2); cursor: pointer; border-radius: 3px 3px 0 0; transition: background .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
+.line-zh .zw { white-space: nowrap; margin: 0 .09em; border-bottom: 2px dotted var(--line-2); cursor: pointer; border-radius: 3px 3px 0 0; transition: background .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
 .line-zh .zw.course { border-bottom-color: color-mix(in srgb, var(--accent) 75%, transparent); }
 .line-zh .zw:hover, .line-zh .zw.on { background: color-mix(in srgb, var(--accent) 16%, transparent); border-bottom-color: var(--accent); }
 @media (hover: none) { .kbd-hint { display: none; } }
