@@ -127,7 +127,7 @@ export function ChatList({ state, onOpen }) {
 
 // ---------- one conversation ----------
 // onNext (first conversation only): what to do after the grade, 'lesson' | 'placement' | 'home'.
-export function ChatSession({ scenario: sc, onQuit, onDone, onNext }) {
+export function ChatSession({ scenario: sc, onQuit, onCost, onDone, onNext }) {
   const email = sc.channel === 'email'
   const [messages, setMessages] = useState(() => (sc.opener ? [{ from: 'them', text: sc.opener[0], en: sc.opener[1] }] : []))
   const [draft, setDraft] = useState('')
@@ -141,6 +141,7 @@ export function ChatSession({ scenario: sc, onQuit, onDone, onNext }) {
   const [report, setReport] = useState(null)
   const threadRef = useRef(), inputRef = useRef(), startedAt = useRef(Date.now())
   const mine = messages.filter(m => m.from === 'me').length
+  useEffect(() => { onCost?.(mine && !report ? { ask: true } : null) }, [mine > 0, !!report])
   const payload = { scenario: { ...sc, opener: undefined, starters: undefined } }
 
   useEffect(() => { threadRef.current?.scrollTo({ top: 1e9, behavior: 'smooth' }) }, [messages, busy, hint, wrapped])
@@ -335,7 +336,7 @@ function Report({ sc, g, messages, onQuit, onNext }) {
             <button className="btn primary wide" onClick={() => onNext('placement')}>Find my level →</button>
             <button className="btn soft wide" onClick={() => onNext('lesson')}>Skip the test and start a lesson</button>
           </> : <>
-            <p>Next, a short lesson with everyday words. It takes about 5 minutes.</p>
+            <p>Next, a short lesson on ordering food, at HSK 3. It takes about 5 minutes.</p>
             <button className="btn primary wide" onClick={() => onNext('lesson')}>Start my first lesson →</button>
           </>}
           <button className="link-btn" onClick={() => onNext('home')}>Look around on my own</button>

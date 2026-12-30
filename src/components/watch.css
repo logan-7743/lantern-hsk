@@ -4,7 +4,7 @@
 [data-theme='dark'] .watch .level.l5 { background: #2a2346; color: #b9a8ff; }
 [data-theme='dark'] .watch .level.l6 { background: #12303f; color: #8fd3f5; }
 
-.watch-mine.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+.watch-mine.active { background: var(--gold); border-color: var(--gold); color: #1d1b19; }
 .watch-mine:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 
 .watch-section { margin-bottom: 26px; }
@@ -42,7 +42,7 @@
 }
 
 .watch-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
-.watch-topic { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.watch-topic { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); }
 .watch-title {
   font-weight: 700; font-size: .93rem; line-height: 1.35; color: var(--ink);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -52,8 +52,8 @@
 .watch-ext { color: var(--muted); font-weight: 500; }
 
 .watch-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.watch-match { font-size: .68rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: color-mix(in srgb, var(--gold) 20%, transparent); color: color-mix(in srgb, var(--gold) 70%, var(--ink)); }
-.watch-kind, .watch-subs { font-size: .68rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--bg-2); color: var(--muted); }
+.watch-match { font-size: .75rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: color-mix(in srgb, var(--gold) 20%, transparent); color: color-mix(in srgb, var(--gold) 70%, var(--ink)); }
+.watch-kind, .watch-subs { font-size: .75rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--bg-2); color: var(--muted); }
 .watch-tracks { display: inline-flex; gap: 3px; margin-left: auto; }
 .watch-dot {
   display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px;
@@ -66,7 +66,7 @@
 .watch-link-head { display: flex; align-items: center; gap: 10px; }
 .watch-icon {
   flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-family: var(--zh); font-size: 1.15rem;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); font-family: var(--zh); font-size: 1.15rem;
 }
 
 /* player modal (widen the shared modal only when it holds a player) */
@@ -83,17 +83,17 @@
 .watch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .watch-shorts-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; font-size: 1rem; }
 .watch-shorts-icon {
-  display: inline-grid; place-items: center; width: 22px; height: 30px; border-radius: 6px; font-size: .7rem;
+  display: inline-grid; place-items: center; width: 22px; height: 30px; border-radius: 6px; font-size: .75rem;
   background: rgba(255, 255, 255, .25);
 }
 .watch-h small { display: block; font-weight: 500; font-size: .8rem; margin-top: 2px; }
 .watch-section.small .watch-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .watch-section.small .watch-why { display: none; }
 
-.watch-pace { font-size: .68rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--bg-2); color: var(--ink-2); }
+.watch-pace { font-size: .75rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--bg-2); color: var(--ink-2); }
 .watch-pace.slow { background: var(--jade-soft); color: var(--jade); }
 .watch-pace.fast { background: var(--red-soft); color: var(--red); }
-.watch-dur.short { background: var(--accent); }
+.watch-dur.short { background: var(--accent-strong); }
 
 /* player modal: vertical Shorts get a side-by-side layout */
 .watch-player.vertical { flex-direction: row; align-items: flex-start; gap: 18px; }
@@ -128,7 +128,7 @@
   background-size: cover; background-position: center;
 }
 .shorts-start-btn {
-  padding: 12px 22px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 800; font-size: 1rem;
+  padding: 12px 22px; border-radius: 99px; background: var(--accent-strong); color: #fff; font-weight: 800; font-size: 1rem;
   box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .6);
 }
 .shorts-side {
@@ -153,11 +153,19 @@
 .watch-shows { margin: -2px 0 12px; }
 .watch-platform {
   position: absolute; left: 8px; top: 8px; padding: 2px 7px; border-radius: 6px;
-  background: #00a1d6; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .02em;
+  background: #00a1d6; color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .02em;
 }
 @media (max-width: 760px) {
   /* Many shows: scroll the chips sideways instead of stacking four rows */
   .chips.watch-shows { flex-wrap: nowrap; overflow-x: auto; margin-left: -14px; margin-right: -14px; padding: 2px 14px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .watch-shows::-webkit-scrollbar { display: none; }
   .watch-shows .chip { flex: none; }
+}
+
+.watch-more { margin-top: 12px; }
+/* Phones: one swipeable line per filter row instead of a wall of chips. */
+@media (max-width: 760px) {
+  .watch .chips { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 28px); margin-left: -14px; margin-right: -14px; padding: 2px 14px 4px; scrollbar-width: none; }
+  .watch .chips::-webkit-scrollbar { display: none; }
+  .watch .chips .chip { flex: none; }
 }

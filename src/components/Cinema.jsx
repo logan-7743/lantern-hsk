@@ -1,3 +1,4 @@
+import { useBack } from '../lib/nav'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { TRACK_BY_ID, WORD_BY_ID } from '../data/index'
 import './cinema.css'
@@ -38,6 +39,7 @@ const fmtSecs = s => (s < 60 ? `${s}s` : `${Math.round(s / 60)} min`)
 const cleanTitle = t => (t || '').replace(/#[^\s#]+/g, '').replace(/\s*[|｜]\s*$/g, '').replace(/\s{2,}/g, ' ').trim()
 
 export default function Cinema({ items, start = 0, autostart = false, lvlOf, label, onClose, onAward, state, onAddReview }) {
+  useBack(onClose)
   const [i, setI] = useState(start)
   const [dir, setDir] = useState(1)
   const [started, setStarted] = useState(autostart)

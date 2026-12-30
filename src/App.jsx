@@ -14,6 +14,7 @@ import { FeedbackSheet, FeedbackPage } from './components/Feedback'
 import { pushPull, syncEnabled, lastSyncedAt, hosted, askSignOut } from './lib/sync'
 import { setRate, setPreferredVoice, speak } from './lib/speech'
 import { setSfx } from './lib/sfx'
+import { BackGuard, LeaveDialog, firstView, goTo, useViewHistory } from './lib/nav'
 import Home, { trackStatus } from './components/Home'
 import Lesson from './components/Lesson'
 import Words from './components/Words'
@@ -31,9 +32,18 @@ const NAV = [
   ['insights', '析', 'Insights'], ['progress', '进', 'Progress'], ['feedback', '记', 'Feedback'], ['settings', '设', 'Settings'],
 ]
 
+const VIEWS = NAV.map(n => n[0])
+// What leaving halfway costs, per activity.
+const LEAVE = {
+  session: ['Leave this lesson?', 'Your answers so far still count toward your review schedule, but you won’t get this lesson’s XP.'],
+  placing: ['Leave the placement test?', 'Your answers so far won’t be saved.'],
+  chat: ['Leave this conversation?', 'It won’t be graded or saved.'],
+  story: ['Leave this story?', 'You won’t get its XP, and it starts from the beginning next time.'],
+}
+
 export default function App() {
   const [state, setState] = useState(load)
-  const [view, setView] = useState('home')
+  const [view, showView] = useState(() => firstView(VIEWS))
   const [session, setSession] = useState(null) // { target, title, exercises, passMark?, accent }
   const [story, setStory] = useState(null)
   const [chat, setChat] = useState(null) // texting simulator: the situation being played
@@ -43,6 +53,24 @@ export default function App() {
   const [noting, setNoting] = useState(false) // feedback sheet open
   const [checked, setChecked] = useState(!syncEnabled()) // the first sync has finished, so an empty copy really is a new account
   const [reached, setReached] = useState(false) // …and it reached the cloud
+  const [leaving, setLeaving] = useState(false) // the "Leave this lesson?" question is open
+  const setView = v => { goTo(v); showView(v) }
+  useViewHistory(VIEWS, showView)
+  // The open activity reports what leaving would cost: { ask: true } mid-way, { finish } once it is over and only needs saving.
+  const cost = useRef(null)
+  const onCost = c => { cost.current = c }
+  const open = session ? 'session' : placing ? 'placing' : story ? 'story' : chat ? 'chat' : null
+  const closeAll = () => { cost.current = null; setLeaving(false); setSession(null); setPlacing(null); setStory(null); setChat(null) }
+  // ✕, Esc and the browser's Back button all come here. false = still open.
+  const leave = () => {
+    if (cost.current?.finish) { cost.current.finish(); return }
+    if (cost.current?.ask) { setLeaving(true); return false }
+    closeAll()
+  }
+  const cover = open && <>
+    <BackGuard onBack={leave} />
+    {leaving && <LeaveDialog title={LEAVE[open][0]} body={LEAVE[open][1]} onStay={() => setLeaving(false)} onLeave={closeAll} />}
+  </>
   const [sync, setSync] = useState({ status: syncEnabled() ? 'syncing' : 'off', at: lastSyncedAt() })
 
   useEffect(() => save(state), [state])
@@ -183,8 +211,9 @@ export default function App() {
     : (NAV.find(n => n[0] === view)?.[2] ?? view)
   const notes = (
     <>
-      <button className={`fb-fab ${session || placing || story || chat ? 'in-session' : ''}`} onClick={() => setNoting(true)} title="Leave a note for later" aria-label="Leave feedback">✎</button>
-      {noting && <FeedbackSheet where={where} onSave={n => { saveNote(n); setToast({ xp: 0, label: 'Note saved', k: Date.now() }) }} onClose={() => setNoting(false)} />}
+      {/* Pages have "Leave a note" in the sidebar or the More sheet; activities get a small corner button. */}
+      {open && <button className="fb-fab in-session" onClick={() => setNoting(true)} title="Leave a note" aria-label="Leave a note">✎</button>}
+      {noting && <FeedbackSheet where={where} onSave={n => { saveNote(n); setToast({ xp: 0, label: 'Thanks! Note sent', k: Date.now() }) }} onClose={() => setNoting(false)} />}
       <Lookup inReview={t => inReview(state, t)} onAdd={addReview} />
       {toast && <div key={toast.k} className="xp-toast">{toast.xp > 0 ? <b>+{toast.xp} XP</b> : <b>✓</b>}<span>{toast.label}</span></div>}
     </>
@@ -200,50 +229,50 @@ export default function App() {
         onAccept={(target, answer) => setState(s => ({ ...s, accepted: { ...s.accepted, [target]: [...new Set([...(s.accepted?.[target] || []), answer])] } }))}
         onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
         ratings={state.ratings} onRate={(item, r, ex) => setState(s => rateItem(s, item, r, { k: ex.type, unit: ex.word?.unit || session.title.split(' · ')[0] }))}
-        onQuit={() => setSession(null)}
+        onQuit={leave} onCost={onCost}
         onFinish={(xp, acc, passed, info) => { done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
-      />{notes}</>
+      />{notes}{cover}</>
     )
   }
   if (placing) {
     return (<>
       <PlacementTest
         trackId={placing} autoplay={state.settings.autoplay}
-        onQuit={() => setPlacing(null)}
+        onQuit={leave} onCost={onCost}
         onDone={r => { setState(s => addActivity({ ...s, placement: { ...s.placement, [placing]: r } }, 20, { kind: 'placement', label: `Placement test · ${TRACK_BY_ID[placing].title}`, track: placing })); setToast({ xp: 20, label: 'Placement test', k: Date.now() }); setPlacing(null); setView('placement') }}
-      />{notes}</>
+      />{notes}{cover}</>
     )
   }
   if (chat) {
     return (<>
       <ChatSession
         key={chat.id} scenario={chat}
-        onQuit={() => setChat(null)}
+        onQuit={leave} onCost={onCost}
         onNext={chat.short ? afterFirstChat : undefined}
         // Graded: keep the scores (Texting page, Insights report) and count it toward XP and the streak.
         onDone={r => {
           setState(s => addActivity({ ...s, chats: [...(s.chats || []), r].slice(-60) }, chatXp(r.overall), { kind: 'chat', label: `Texting · ${r.title}`, track: chat.track, acc: r.overall / 100, n: r.n, dur: r.dur }))
           setToast({ xp: chatXp(r.overall), label: 'Texting simulation', k: Date.now() })
         }}
-      />{notes}</>
+      />{notes}{cover}</>
     )
   }
   if (story) {
     return (<>
       <StoryPlayer
         story={story} showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
-        onQuit={() => setStory(null)}
+        onQuit={leave} onCost={onCost}
         onFinish={(xp, acc) => { done({ storyId: story.id }, xp, acc); setStory(null) }}
         onDictate={() => startStoryDictation(story)}
-      />{notes}</>
+      />{notes}{cover}</>
     )
   }
 
   // A brand-new account starts with a short text conversation instead of an empty dashboard.
   if (isNew(state) && !checked) return <Opening />
   if (isNew(state) && (reached || !syncEnabled())) {
-    const seen = pick => set({ welcome: { pick, t: Date.now() } })
-    return <Welcome onPick={f => { seen(f.pick); setChat({ ...f.chat, after: f.after }) }} onSkip={() => seen('skip')} />
+    const seen = (pick, track = 'food') => set({ track, welcome: { pick, t: Date.now() } }) // a track that opens at the right level
+    return <Welcome onPick={f => { seen(f.pick, f.track); setChat({ ...f.chat, after: f.after }) }} onSkip={() => seen('skip')} />
   }
 
   const todayXp = state.dailyXp[today()] ?? 0
@@ -256,18 +285,17 @@ export default function App() {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand"><span className="seal">灯</span><span>Lantern<small>HSK 3–5</small></span></div>
-        <nav>
+        <nav aria-label="Main">
           {NAV.map(([id, zh, label]) => (
             <button key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>
               <span className="nav-zh">{zh}</span><span className="nav-label">{label}</span>
             </button>
           ))}
         </nav>
-        {hosted() && (
-          <nav className="side-foot">
-            <button onClick={askSignOut}><span className="nav-zh">出</span><span className="nav-label">Sign out</span></button>
-          </nav>
-        )}
+        <nav className="side-foot" aria-label="More">
+          <button onClick={() => setNoting(true)}><span className="nav-zh">✎</span><span className="nav-label">Leave a note</span></button>
+          {hosted() && <button onClick={askSignOut}><span className="nav-zh">出</span><span className="nav-label">Sign out</span></button>}
+        </nav>
       </aside>
 
       <div className="main-col">

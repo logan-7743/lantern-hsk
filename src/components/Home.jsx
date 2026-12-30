@@ -41,10 +41,10 @@ export default function Home({ state, setTrack, setMode, isUnlocked, dueCount, s
         })}
       </div>
 
-      {placedCount < TRACKS.length && (
+      {placedCount === 0 && (
         <button className="placement-banner" onClick={onPlacement}>
           <span className="pb-icon">测</span>
-          <span><b>Find your level in each track</b><small>{placedCount ? `${placedCount} of ${TRACKS.length} tracks placed. ` : ''}A 5-minute adaptive test per topic, so lessons match where you really are.</small></span>
+          <span><b>Find your level in each track</b><small>A 5-minute adaptive test per topic, so lessons match where you really are.</small></span>
           <span className="pb-go">Take placement →</span>
         </button>
       )}
@@ -59,7 +59,7 @@ export default function Home({ state, setTrack, setMode, isUnlocked, dueCount, s
           <small>{st.done} of {st.total} lessons{st.unitTitle ? ` · up next: ${st.unitTitle}` : ''}</small>
         </div>
         <div className="hero-actions">
-          {!placed && <button className="btn glass" onClick={() => onPlace(track.id)}>Placement test</button>}
+          {placedCount > 0 && !placed && <button className="btn glass" onClick={() => onPlace(track.id)}>Placement test</button>}
           {st.next && <button className="btn white" onClick={() => onStart(st.next)}>{st.done ? 'Continue' : 'Start'} →</button>}
           <button className="btn glass" disabled={!seenCount} onClick={onPractice} title={dueCount ? `${dueCount} due` : ''}>
             ◎ Smart review{dueCount ? <span className="pill">{dueCount}</span> : null}

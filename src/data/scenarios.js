@@ -177,11 +177,12 @@ export const SCENARIOS = [
 
 export const SCENARIO_BY_ID = Object.fromEntries(SCENARIOS.map(s => [s.id, s]))
 
-// The first conversation, straight after signing up (components/Welcome.jsx). `short` asks the server for a quick,
+// The first conversation, straight after signing up (components/Welcome.jsx). `track` is where lessons continue
+// afterwards: Food & Dining opens at HSK 3, Everyday Life at HSK 4. `short` asks the server for a quick,
 // friendly exchange that closes after about three messages, and `starters` are replies the learner can tap to begin with.
 export const FIRST_CHATS = [
   {
-    pick: 'new', zh: '初', label: 'I know some basics', hint: 'You get replies to tap and send', after: 'lesson',
+    pick: 'new', track: 'food', zh: '初', label: 'I know some basics', hint: 'You get replies to tap and send', after: 'lesson',
     chat: {
       id: 'first-dinner', short: true, track: 'everyday', channel: 'wechat', register: 'casual', level: 2,
       title: 'Dinner this weekend?', who: '小雨', role: 'a friendly new friend', me: 'her friend, who is learning Chinese',
@@ -192,7 +193,7 @@ export const FIRST_CHATS = [
     },
   },
   {
-    pick: 'chat', zh: '中', label: 'I can hold a simple chat', hint: 'Around HSK 3', after: 'placement',
+    pick: 'chat', track: 'food', zh: '中', label: 'I can hold a simple chat', hint: 'Around HSK 3', after: 'placement',
     chat: {
       id: 'first-hotpot', short: true, track: 'social', channel: 'wechat', register: 'casual', level: 3,
       title: 'Hotpot on Saturday', who: '小雨', role: 'a good friend', me: 'her friend',
@@ -203,7 +204,7 @@ export const FIRST_CHATS = [
     },
   },
   {
-    pick: 'strong', zh: '高', label: 'I’m comfortable texting', hint: 'HSK 4 and up', after: 'placement',
+    pick: 'strong', track: 'everyday', zh: '高', label: 'I’m comfortable texting', hint: 'HSK 4 and up', after: 'placement',
     chat: {
       id: 'first-boss', short: true, track: 'business', channel: 'wechat', register: 'formal', level: 4,
       title: 'Your boss needs you on Friday', who: '王总', role: 'your department manager, busy and a bit strict', me: 'an employee on her team',

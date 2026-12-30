@@ -41,11 +41,11 @@ function audioOf(ex) {
 const GIVE_UP = new Set(['choice', 'type', 'write', 'transcribe', 'sentence'])
 // What a "too easy / too hard" rating is attached to: the word, or the sentence.
 export const itemOf = ex => ex.word?.h || ex.text || ex.target || ex.zh?.join('') || null
-const RATES = [['easy', 'Easy', 'Too easy for me'], ['ok', 'Right', 'Just right'], ['hard', 'Hard', 'Too hard for me']]
+const RATES = [['easy', 'Too easy', 'Show me less of this'], ['ok', 'Just right', 'Keep it at this level'], ['hard', 'Too hard', 'Give me more practice on this']]
 // Keeps the keyboard up (and the text field focused) when a footer button is tapped on a phone.
 const keepFocus = e => e.preventDefault()
 
-export default function Lesson({ title, exercises, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit, ratings = {}, onRate }) {
+export default function Lesson({ title, exercises, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit, onCost, ratings = {}, onRate }) {
   const [judging, setJudging] = useState(false)
   const [queue, setQueue] = useState(exercises)
   const [i, setI] = useState(0)
@@ -139,6 +139,8 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
   const xp = passed ? 10 + Math.round(10 * accuracy) : 5
   const finish = () => onFinish(xp, accuracy, passed, { n: stats.graded, dur: Date.now() - startedAt.current })
 
+  useEffect(() => { onCost?.(done ? { finish } : stats.graded ? { ask: true } : null) }, [done, stats.graded])
+
   function next() {
     setResult(null)
     if (i + 1 >= queue.length) {
@@ -207,13 +209,13 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
   return (
     <div className="lesson" style={style}>
       <header className="lesson-top">
-        <button className="icon-btn" onClick={onQuit} title="Quit (Esc)">✕</button>
+        <button className="icon-btn" onClick={onQuit} title="Quit (Esc)" aria-label="Quit">✕</button>
         <div className="bar"><div style={{ width: `${progress * 100}%` }}><span className="bar-shine" /></div></div>
         <div className={`combo ${combo >= 2 ? 'on' : ''}`} title="Answers in a row">🔥 {combo}</div>
       </header>
       <div className="lesson-title">
         <span>{title}</span>
-        {item && onRate && (
+        {item && onRate && result && (
           <span className="rate" role="group" aria-label="How hard is this one for you?">
             {RATES.map(([id, label, tip]) => (
               <button key={id} className={ratings[item]?.r === id ? `on ${id}` : ''} title={tip} aria-pressed={ratings[item]?.r === id}

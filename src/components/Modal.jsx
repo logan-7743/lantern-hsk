@@ -8,8 +8,8 @@ export default function Modal({ children, onClose, accent }) {
   }, [onClose])
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" style={{ '--accent': accent }} onClick={e => e.stopPropagation()}>
-        <button className="icon-btn modal-x" onClick={onClose}>✕</button>
+      <div className="modal" role="dialog" aria-modal="true" style={{ '--accent': accent }} onClick={e => e.stopPropagation()}>
+        <button className="icon-btn modal-x" aria-label="Close" onClick={onClose}>✕</button>
         {children}
       </div>
     </div>

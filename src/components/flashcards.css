@@ -22,20 +22,20 @@
 .fc-face.back { transform: rotateY(180deg); }
 .fc-zh { font-family: var(--zh); font-size: clamp(4rem, 12vw, 7rem); line-height: 1.1; font-weight: 500; }
 .fc-face.back .fc-zh { font-size: clamp(3rem, 8vw, 4.6rem); }
-.fc-py { font-size: 1.5rem; color: var(--accent); font-weight: 600; letter-spacing: .02em; }
+.fc-py { font-size: 1.5rem; color: var(--accent-ink); font-weight: 600; letter-spacing: .02em; }
 .fc-en { font-size: 1.15rem; color: var(--ink); }
 .fc-en.big { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 700; }
 .fc-ex { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
 .fc-ex-zh { font-family: var(--zh); font-size: 1.2rem; }
-.fc-ex-zh b { color: var(--accent); font-weight: 600; }
+.fc-ex-zh b { color: var(--accent-ink); font-weight: 600; }
 .fc-ex-en { color: var(--muted); font-size: .9rem; margin-top: 4px; }
 .fc-tap { position: absolute; bottom: 16px; font-size: .75rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
-.fc-audio { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 2.4rem; cursor: pointer; box-shadow: var(--shadow); transition: transform .2s var(--spring); }
+.fc-audio { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent-strong); color: #fff; font-size: 2.4rem; cursor: pointer; box-shadow: var(--shadow); transition: transform .2s var(--spring); }
 .fc-audio:hover { transform: scale(1.06); }
 
 .fc-foot { display: flex; gap: 12px; justify-content: center; margin-top: 18px; min-height: 52px; }
 .fc-foot .btn { min-width: 200px; }
-.fc kbd { font: inherit; font-size: .7rem; padding: 1px 6px; margin-left: 6px; border-radius: 5px; border: 1px solid currentColor; opacity: .55; }
+.fc kbd { font: inherit; font-size: .75rem; padding: 1px 6px; margin-left: 6px; border-radius: 5px; border: 1px solid currentColor; opacity: .55; }
 .fc-hint { font-size: .75rem; margin-top: 10px; }
 
 .fc-done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
@@ -59,22 +59,22 @@
 .fc-grade:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c, var(--line)); }
 .fc-grade-label { font-weight: 700; color: var(--c); }
 .fc-grade-ivl { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.fc-grade kbd { position: absolute; top: 6px; right: 8px; margin: 0; font-size: .6rem; }
-.fc-grade.again { --c: var(--red); } .fc-grade.hard { --c: var(--gold); } .fc-grade.good { --c: var(--jade); } .fc-grade.easy { --c: #3b82f6; }
+.fc-grade kbd { position: absolute; top: 6px; right: 8px; margin: 0; font-size: .75rem; }
+.fc-grade.again { --c: var(--red); } .fc-grade.hard { --c: var(--gold-ink); } .fc-grade.good { --c: var(--jade); } .fc-grade.easy { --c: var(--blue-ink, #2563c9); }
 .fc-grade.good { border-color: color-mix(in srgb, var(--jade) 50%, var(--line)); }
 
 /* Custom-deck cards */
 .fc-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fc-text.big { font-size: clamp(1.6rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.25; }
 .fc-text.small { font-size: 1.05rem; color: var(--muted); }
-.fc-text.accent { color: var(--accent); }
+.fc-text.accent { color: var(--accent-ink); }
 .fc-note { font-size: .92rem; color: var(--ink-2); margin-top: 6px; max-width: 46ch; }
-.fc-again-tag { position: absolute; top: 18px; left: 20px; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.fc-again-tag { position: absolute; top: 18px; left: 20px; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
 
 .fc-tally { display: flex; gap: 10px; margin: 8px 0 4px; }
 .fc-tally-item { display: flex; flex-direction: column; align-items: center; min-width: 70px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: .78rem; color: var(--muted); }
 .fc-tally-item b { font-size: 1.5rem; color: var(--c); }
-.fc-tally-item.again { --c: var(--red); } .fc-tally-item.hard { --c: var(--gold); } .fc-tally-item.good { --c: var(--jade); } .fc-tally-item.easy { --c: #3b82f6; }
+.fc-tally-item.again { --c: var(--red); } .fc-tally-item.hard { --c: var(--gold-ink); } .fc-tally-item.good { --c: var(--jade); } .fc-tally-item.easy { --c: var(--blue-ink, #2563c9); }
 @keyframes fc-rise { from { opacity: 0; transform: translateY(8px); } }
 
 /* Phones (after the base rules so it wins) */

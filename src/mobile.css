@@ -31,7 +31,7 @@
   .m-goal-text small { color: var(--muted); font-size: .72rem; font-weight: 600; }
   .m-log {
     flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-    border: 1px solid var(--line); background: var(--card); color: var(--accent); font-size: 1.25rem; font-weight: 700;
+    border: 1px solid var(--line); background: var(--card); color: var(--accent-ink); font-size: 1.25rem; font-weight: 700;
     box-shadow: var(--shadow-sm); transition: transform .15s var(--ease);
   }
   .m-log:active { transform: scale(.94); }
@@ -54,7 +54,7 @@
   }
   .m-tabs button {
     flex: 1; min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    background: none; border: none; padding: 4px 2px; color: var(--muted); font-size: .7rem; font-weight: 650;
+    background: none; border: none; padding: 4px 2px; color: var(--muted); font-size: .75rem; font-weight: 650;
     -webkit-tap-highlight-color: transparent;
   }
   .m-tabs .nav-zh { width: 30px; height: 28px; border-radius: 9px; font-size: 1rem; }

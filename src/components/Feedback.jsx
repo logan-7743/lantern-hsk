@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Notes to self about the app: ideas, bugs, content that's off. Saved with the progress and synced,
-// so a note jotted on the phone shows up on the laptop (and Claude can read them from the database).
+// Notes about the app: ideas, bugs, content that's off. Saved with the learner's progress and synced;
+// scripts/feedback.mjs prints everyone's open notes.
 export const KINDS = [
   ['idea', '💡', 'Idea'],
   ['bug', '🐞', 'Bug'],
@@ -31,7 +31,7 @@ export function FeedbackSheet({ where, onSave, onClose }) {
         onKeyDown={e => { e.stopPropagation(); if (e.key === 'Escape') onClose() }}>
         <div className="fb-grab" />
         <div className="fb-head">
-          <b>Note for later</b>
+          <b>Leave a note</b>
           <button className="icon-btn" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <div className="fb-kinds">
@@ -44,7 +44,7 @@ export function FeedbackSheet({ where, onSave, onClose }) {
           onKeyDown={e => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && save()} />
         <div className="fb-foot">
           <span className="muted small fb-where">📍 {where}</span>
-          <button className="btn primary small" disabled={!text.trim()} onClick={save}>Save note</button>
+          <button className="btn primary small" disabled={!text.trim()} onClick={save}>Send note</button>
         </div>
       </div>
     </div>
@@ -61,7 +61,7 @@ export function FeedbackPage({ notes = [], onNew, onUpdate }) {
     <div className="page feedback-page">
       <div className="page-head">
         <h1>Feedback <span className="muted">记</span></h1>
-        <p className="muted">Notes on what you want from Lantern. Jot them anywhere with the ✎ button; ask Claude to read them and build what's on the list.</p>
+        <p className="muted">Found a mistake, or want something added? Leave a note here, or tap ✎ during a lesson, story or chat. The person who builds Lantern reads them.</p>
       </div>
       <div className="fb-bar">
         <div className="seg">
@@ -71,7 +71,7 @@ export function FeedbackPage({ notes = [], onNew, onUpdate }) {
         </div>
         <button className="btn primary small" onClick={onNew}>✎ New note</button>
       </div>
-      {!list.length && <div className="panel empty muted">{show === 'open' ? 'No open notes. Tap ✎ whenever something comes to mind.' : 'Nothing here yet.'}</div>}
+      {!list.length && <div className="panel empty muted">{show === 'open' ? 'No open notes. Tap New note whenever something comes to mind.' : 'Nothing here yet.'}</div>}
       <div className="fb-list">
         {list.map(n => (
           <article key={n.id} className={`fb-note ${n.done ? 'done' : ''}`}>
@@ -85,7 +85,7 @@ export function FeedbackPage({ notes = [], onNew, onUpdate }) {
             </div>
             <div className="fb-actions">
               <button className="btn soft small" onClick={() => touch(n, { done: !n.done })}>{n.done ? 'Reopen' : '✓ Done'}</button>
-              <button className="icon-btn" title="Delete" onClick={() => confirm('Delete this note?') && touch(n, { deleted: true })}>🗑</button>
+              <button className="icon-btn" title="Delete" aria-label="Delete note" onClick={() => confirm('Delete this note?') && touch(n, { deleted: true })}>🗑</button>
             </div>
           </article>
         ))}

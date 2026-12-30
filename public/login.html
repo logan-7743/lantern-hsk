@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <title>Sign in · Lantern</title>
   <style>
-    :root { --bg: #f6f4ef; --card: #fff; --ink: #1d1b19; --muted: #8a847b; --line: #e7e2d8; --accent: #e04f3c; --red: #d64545; color-scheme: light dark; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #121212; --card: #1c1b1a; --ink: #f2efe9; --muted: #9a948a; --line: #2e2c29; } }
+    :root { --bg: #f6f4ef; --card: #fff; --ink: #1d1b19; --muted: #6b665e; --line: #e7e2d8; --accent: #c8341f; --red: #d64545; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121212; --card: #1c1b1a; --ink: #f2efe9; --muted: #a39d93; --line: #2e2c29; --link: #ff8a75; } }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
       background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%), var(--bg);
@@ -27,11 +27,11 @@
     label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; font-weight: 650; color: var(--muted); }
     input { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
     input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
-    button { margin-top: 6px; font: inherit; font-weight: 750; padding: 14px; border: 0; border-radius: 14px; color: #fff; background: var(--accent); box-shadow: 0 4px 0 #b53a2a; cursor: pointer; transition: transform .15s, filter .2s; }
+    button { margin-top: 6px; font: inherit; font-weight: 750; padding: 14px; border: 0; border-radius: 14px; color: #fff; background: var(--accent); box-shadow: 0 4px 0 #8f2415; cursor: pointer; transition: transform .15s, filter .2s; }
     button:active { transform: translateY(2px); box-shadow: 0 2px 0 #b53a2a; }
     button:disabled { filter: grayscale(.4) opacity(.7); }
     .alt { margin: 0; text-align: center; color: var(--muted); font-size: .88rem; }
-    .alt a { color: var(--accent); font-weight: 650; text-decoration: none; }
+    .alt a { color: var(--link, var(--accent)); font-weight: 650; text-decoration: none; }
     [hidden] { display: none !important; }
     .err.ok { color: var(--muted); }
     .pitch { margin: 6px 0 0; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .82rem; line-height: 1.5; }

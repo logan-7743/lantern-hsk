@@ -20,7 +20,7 @@
   transition: transform .25s var(--spring), background .2s;
 }
 .th-card:hover .th-poster-play { transform: scale(1.1); background: var(--accent); }
-.th-poster-done { position: absolute; right: 10px; top: 10px; background: var(--jade); color: #fff; font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.th-poster-done { position: absolute; right: 10px; top: 10px; background: #11805c; color: #fff; font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
 /* the 3D version's card: same art, graded warm and dark like the 3D set */
 .th-card-3d .th-poster .th-svg { filter: brightness(.62) saturate(1.25) sepia(.35) contrast(1.1); }
 .th-card-3d .th-poster::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, rgba(255, 190, 120, .28), rgba(20, 12, 6, .55) 75%); }
@@ -31,7 +31,7 @@
 .th-card-3d .th-poster-play { z-index: 1; }
 .th3d-boot { min-height: 70vh; display: grid; place-items: center; background: #120d0a; color: #ffd9a8; font-family: var(--zh); font-size: 1.6rem; }
 .th-card-meta { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px 16px; }
-.th-card-zh { font-family: var(--zh); font-size: 1.35rem; color: var(--accent); }
+.th-card-zh { font-family: var(--zh); font-size: 1.35rem; color: var(--accent-ink); }
 
 /* ---------- player ---------- */
 .th-player, .th-quiz { max-width: 1060px; margin: 0 auto; padding: 18px 20px 40px; }
@@ -56,11 +56,11 @@
   background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(10px); box-shadow: var(--shadow-lg);
   animation: pop .5s var(--spring) both;
 }
-.th-title-zh { font-family: var(--zh); font-size: clamp(1.6rem, 5cqw, 2.6rem); font-weight: 600; color: var(--accent); }
+.th-title-zh { font-family: var(--zh); font-size: clamp(1.6rem, 5cqw, 2.6rem); font-weight: 600; color: var(--accent-ink); }
 .th-title-en { font-weight: 700; }
 .th-title-cast { color: var(--muted); font-family: var(--zh); font-size: .9rem; margin-bottom: 10px; }
 .th-end-seal {
-  display: grid; place-items: center; width: 62px; height: 62px; border-radius: 16px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; width: 62px; height: 62px; border-radius: 16px; background: var(--accent-strong); color: #fff;
   font-family: var(--zh); font-size: 2rem; transform: rotate(-6deg); box-shadow: 0 8px 20px -8px var(--accent); margin: 0 auto 4px;
 }
 .th-end-btns { display: flex; gap: 10px; margin-top: 12px; justify-content: center; flex-wrap: wrap; }
@@ -83,14 +83,14 @@
   background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer;
   border-bottom: 2px dotted color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 3px; transition: background .2s, color .2s;
 }
-.th-w:hover, .th-w.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border-bottom-color: var(--accent); }
+.th-w:hover, .th-w.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); border-bottom-color: var(--accent); }
 .th-gloss {
   position: absolute; left: 50%; bottom: 3cqw; translate: -50% 0; display: flex; align-items: baseline; gap: 10px;
   background: var(--card); color: var(--ink); padding: 10px 14px 10px 16px; border-radius: 14px; box-shadow: var(--shadow-lg);
   animation: pop .35s var(--spring) both; cursor: pointer; max-width: 90%;
 }
 .th-gloss b { font-family: var(--zh); font-size: 1.5rem; font-weight: 500; }
-.th-gloss span { color: var(--accent); font-weight: 700; }
+.th-gloss span { color: var(--accent-ink); font-weight: 700; }
 .th-gloss small { color: var(--ink-2); }
 .th-gloss-say { background: var(--bg-2); border: none; border-radius: 9px; padding: 4px 8px; align-self: center; }
 
@@ -109,7 +109,7 @@
 }
 .th-btn:hover:not(:disabled) { background: var(--bg-2); transform: translateY(-1px); }
 .th-btn:disabled { opacity: .4; }
-.th-btn.th-play { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; border: none; font-size: 1.05rem; box-shadow: 0 6px 16px -6px var(--accent); }
+.th-btn.th-play { width: 52px; height: 52px; border-radius: 50%; background: var(--accent-strong); color: #fff; border: none; font-size: 1.05rem; box-shadow: 0 6px 16px -6px var(--accent); }
 .th-btn.th-play:hover { background: var(--accent); filter: brightness(1.06); }
 .th-count { margin: 0 6px; min-width: 52px; }
 .th-speed { display: flex; gap: 4px; margin-left: auto; }
@@ -124,7 +124,7 @@
 .th-vocab-item { display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
 .th-vocab-item:hover { background: var(--bg-2); }
 .th-vocab-item b { font-family: var(--zh); font-weight: 500; font-size: 1.15rem; }
-.th-vocab-item span { color: var(--accent); font-size: .8rem; font-weight: 700; }
+.th-vocab-item span { color: var(--accent-ink); font-size: .8rem; font-weight: 700; }
 .th-vocab-item small { color: var(--muted); }
 
 @media (max-width: 640px) {

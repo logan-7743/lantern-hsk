@@ -2,7 +2,7 @@
 .review-zh { font-family: var(--zh); font-weight: 400; color: var(--muted); font-size: .7em; margin-left: 6px; }
 .review-hero { display: grid; grid-template-columns: auto 1fr minmax(220px, 300px); gap: 28px; align-items: center; padding: 24px 28px; margin-bottom: 30px; }
 .review-big { text-align: center; padding-right: 26px; border-right: 1px solid var(--line); }
-.review-num { font-size: 4rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.review-num { font-size: 4rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; background: linear-gradient(135deg, var(--accent-strong), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .review-num-label { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 .review-actions { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .review-btns { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -10,7 +10,7 @@
 .review-bar { flex: 1; height: 100%; display: flex; align-items: flex-end; }
 .review-bar span { width: 100%; min-height: 3px; border-radius: 4px 4px 2px 2px; background: color-mix(in srgb, var(--accent) 35%, var(--line)); transition: height .6s var(--ease); }
 .review-bar span.today { background: var(--accent); }
-.review-forecast-axis { display: flex; justify-content: space-between; font-size: .7rem; color: var(--muted); margin-top: 6px; }
+.review-forecast-axis { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); margin-top: 6px; }
 .review-decks-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .review-decks-head h2 { margin: 0; font-size: 1.25rem; }
 .review-sub { margin: 4px 0 14px; }
@@ -21,9 +21,9 @@
 .deck-emoji { font-size: 1.9rem; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); flex: none; }
 .deck-info { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
 .deck-info b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.deck-due { color: var(--accent); font-weight: 700; }
+.deck-due { color: var(--accent-ink); font-weight: 700; }
 .deck-btns { display: flex; gap: 6px; flex: none; }
-.deck-add { font-weight: 700; color: var(--accent); font-size: .85rem; }
+.deck-add { font-weight: 700; color: var(--accent-ink); font-size: .85rem; }
 .deck-editor { display: flex; flex-direction: column; gap: 12px; width: min(640px, 86vw); }
 .deck-editor h3 { margin: 0; }
 .deck-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88rem; line-height: 1.6; resize: vertical; min-height: 200px; }
@@ -31,7 +31,7 @@
 .deck-emoji-pick { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 1.25rem; cursor: pointer; }
 .deck-emoji-pick.active { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
 .deck-editor-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.btn.danger { background: var(--red); color: #fff; border-color: var(--red); }
+.btn.danger { background: #cb2d33; color: #fff; border-color: var(--red); }
 @media (max-width: 900px) {
   .review-hero { grid-template-columns: 1fr; }
   .review-big { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 16px; }

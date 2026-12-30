@@ -139,7 +139,7 @@ function promptText(it) {
     : it.type === 'reading' ? `${it.zh} (${it.q})` : it.zh
 }
 
-export function PlacementTest({ trackId, autoplay, onDone, onQuit }) {
+export function PlacementTest({ trackId, autoplay, onDone, onQuit, onCost }) {
   const track = TRACK_BY_ID[trackId]
   const bank = PLACEMENT[trackId]
   const [level, setLevel] = useState(START_LEVEL)
@@ -151,6 +151,7 @@ export function PlacementTest({ trackId, autoplay, onDone, onQuit }) {
   const [result, setResult] = useState(null)
   const [stageNo, setStageNo] = useState(1)
   const it = stage[k]
+  useEffect(() => { onCost?.(result ? { finish: () => onDone(result) } : answers.length ? { ask: true } : null) }, [answers.length, result])
 
   useEffect(() => {
     setSel(null)
@@ -222,7 +223,7 @@ export function PlacementTest({ trackId, autoplay, onDone, onQuit }) {
   return (
     <div className="lesson placement-test" style={style}>
       <header className="lesson-top">
-        <button className="icon-btn" onClick={onQuit} title="Quit (Esc)">✕</button>
+        <button className="icon-btn" onClick={onQuit} title="Quit (Esc)" aria-label="Quit">✕</button>
         <div className="bar"><div style={{ width: `${((k) / stage.length) * 100}%` }}><span className="bar-shine" /></div></div>
         <div className="stage-tag">Section {stageNo}</div>
       </header>

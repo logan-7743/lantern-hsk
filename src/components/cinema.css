@@ -1,4 +1,5 @@
 /* ---------- Cinema: full-screen cinematic player ---------- */
+.cine, .cine * { --accent-ink: color-mix(in oklab, var(--accent) 70%, #fff); } /* always on black, in both themes */
 .cine {
   position: fixed; inset: 0; z-index: 1000; background: #050506; color: #fff; overflow: hidden;
   font-family: var(--sans); --glass: rgba(255, 255, 255, .08); --glass-line: rgba(255, 255, 255, .14);
@@ -73,7 +74,7 @@
 
 /* Info */
 .cine-info { display: flex; flex-direction: column; gap: 10px; animation: cine-rise .8s .12s var(--ease) both; text-shadow: 0 2px 20px rgba(0, 0, 0, .5); }
-.cine-eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); filter: brightness(1.25); }
+.cine-eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); filter: brightness(1.25); }
 .cine-title { margin: 0; font-family: var(--zh), var(--sans); font-size: clamp(1.5rem, 2.3vw, 2.5rem); line-height: 1.2; font-weight: 700; letter-spacing: -.01em;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .cine-creator { font-size: .95rem; color: rgba(255, 255, 255, .7); font-weight: 600; }
@@ -83,10 +84,10 @@
 .cine-tag.hot { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
 .cine-why { margin: 4px 0 0; font-size: .95rem; line-height: 1.6; color: rgba(255, 255, 255, .78); }
 .cine-words { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
-.cine-words-label { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .5); margin-right: 4px; }
+.cine-words-label { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .5); margin-right: 4px; }
 .cine-word { display: inline-flex; flex-direction: column; align-items: center; padding: 6px 10px 5px; border-radius: 10px; background: var(--glass); border: 1px solid var(--glass-line);
   font-family: var(--zh); font-size: 1.05rem; line-height: 1.1; }
-.cine-word small { font-family: var(--sans); font-size: .62rem; color: rgba(255, 255, 255, .6); margin-top: 2px; }
+.cine-word small { font-family: var(--sans); font-size: .75rem; color: rgba(255, 255, 255, .6); margin-top: 2px; }
 
 /* Rail */
 .cine-rail { display: flex; flex-direction: column; gap: 14px; }
@@ -103,7 +104,7 @@
 .cine-next:hover { transform: translateY(-2px); background: rgba(30, 30, 34, .7); }
 .cine-next-img { flex: none; width: 92px; height: 52px; border-radius: 9px; background-size: cover; background-position: center; }
 .cine-next-text { display: flex; flex-direction: column; gap: 2px; font-size: .85rem; font-weight: 600; line-height: 1.3; overflow: hidden; }
-.cine-next-text small { font-size: .65rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.cine-next-text small { font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
 .cine-main.v ~ .cine-next { display: flex; }
 .cine-empty { position: absolute; inset: 0; display: grid; place-content: center; gap: 16px; text-align: center; }
 .cine-btn { padding: 10px 18px; border-radius: 12px; border: 1px solid var(--glass-line); background: var(--glass); color: #fff; cursor: pointer; }

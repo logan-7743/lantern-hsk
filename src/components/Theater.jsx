@@ -3,6 +3,7 @@
 // onAddReview(token, line) from the smart subtitles' word popover.
 // Episodes listed in HAS_3D also get a "· 3D" card: a real-time three.js version (src/components/theater3d/),
 // lazy-loaded so neither it nor three.js is in the main bundle.
+import { BackGuard } from '../lib/nav'
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import './theater.css'
 import { EPISODES } from '../data/episodes'
@@ -75,23 +76,24 @@ export default function Theater({ state, onExit, onDone, onAddReview }) {
   const reduced = useReducedMotion()
   const open = (e, m) => { setMode(m); setEp(e) }
   const finish = (xp, accuracy) => { setEp(null); onDone?.(xp, { id: ep.id, accuracy }) }
+  const guard = <BackGuard onBack={() => setEp(null)} />
   if (ep && mode === '3d') return (
-    <Suspense fallback={<div className="th3d-boot"><span>{ep.zh}</span></div>}>
+    <>{guard}<Suspense fallback={<div className="th3d-boot"><span>{ep.zh}</span></div>}>
       <Theater3D key={ep.id} ep={ep} state={state} onAddReview={onAddReview}
         onQuit={() => setEp(null)} onQuestions={() => { setQuizFrom('3d'); setMode('quiz') }} onFallback={() => setMode('2d')} />
-    </Suspense>
+    </Suspense></>
   )
   if (ep && mode === 'anime') return (
-    <Suspense fallback={<div className="th3d-boot"><span>{ep.zh}</span></div>}>
+    <>{guard}<Suspense fallback={<div className="th3d-boot"><span>{ep.zh}</span></div>}>
       <TheaterVideo key={ep.id} ep={ep} state={state} onAddReview={onAddReview}
         onQuit={() => setEp(null)} onQuestions={() => { setQuizFrom('anime'); setMode('quiz') }} onFallback={() => setMode('2d')} />
-    </Suspense>
+    </Suspense></>
   )
-  if (ep && mode === 'quiz') return <Quiz ep={ep} onFinish={finish} onRewatch={() => setMode(quizFrom)} onQuit={() => setEp(null)} />
+  if (ep && mode === 'quiz') return <>{guard}<Quiz ep={ep} onFinish={finish} onRewatch={() => setMode(quizFrom)} onQuit={() => setEp(null)} /></>
   if (ep) return (
-    <Player key={ep.id} ep={ep} state={state} reduced={reduced} onAddReview={onAddReview}
+    <>{guard}<Player key={ep.id} ep={ep} state={state} reduced={reduced} onAddReview={onAddReview}
       onQuit={() => setEp(null)}
-      onFinish={finish} />
+      onFinish={finish} /></>
   )
   const cards = EPISODES.flatMap(e => [[e, '2d'], ...(HAS_3D.has(e.id) ? [[e, '3d']] : []), ...(HAS_ANIME[e.id] ? [[e, 'anime']] : [])])
   return (

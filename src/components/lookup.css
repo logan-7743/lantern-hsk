@@ -13,13 +13,13 @@
 .zl-x:hover { background: rgba(127, 127, 127, .15); }
 .zl-head { display: flex; align-items: baseline; gap: 10px; padding-right: 28px; flex-wrap: wrap; }
 .zl-zh { font-family: var(--zh); font-size: 1.9rem; line-height: 1.15; }
-.zl-py { color: var(--accent); font-weight: 700; font-size: 1rem; }
+.zl-py { color: var(--accent-ink); font-weight: 700; font-size: 1rem; }
 .zl-en { font-size: .95rem; line-height: 1.4; }
 .zl-dim { color: var(--muted); font-style: italic; }
 .zl-alt { font-size: .82rem; line-height: 1.35; color: var(--muted); }
 .zl-alt b { color: var(--ink); font-weight: 650; margin-right: 3px; }
 .zl-tags { display: flex; }
-.zl-tag { font-size: .7rem; font-weight: 750; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.zl-tag { font-size: .75rem; font-weight: 750; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-ink); }
 .zl-parts { display: flex; flex-direction: column; gap: 2px; margin: 2px -6px 0; padding-top: 6px; border-top: 1px solid var(--line); }
 .zl-part {
   display: grid; grid-template-columns: 1.6em auto 1fr; align-items: baseline; gap: 8px; padding: 5px 6px; border: none; border-radius: 9px;
@@ -27,15 +27,15 @@
 }
 .zl-part:hover { background: rgba(127, 127, 127, .12); }
 .zl-part-zh { font-family: var(--zh); font-size: 1.15rem; }
-.zl-part-py { color: var(--accent); font-weight: 650; font-size: .82rem; }
+.zl-part-py { color: var(--accent-ink); font-weight: 650; font-size: .82rem; }
 .zl-part-en { font-size: .82rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.zl-back { align-self: flex-start; border: none; background: none; padding: 2px 0; color: var(--accent); font: inherit; font-family: var(--zh), var(--sans); font-size: .88rem; font-weight: 650; cursor: pointer; }
+.zl-back { align-self: flex-start; border: none; background: none; padding: 2px 0; color: var(--accent-ink); font: inherit; font-family: var(--zh), var(--sans); font-size: .88rem; font-weight: 650; cursor: pointer; }
 .zl-btns { display: flex; gap: 6px; margin-top: 2px; }
 .zl-btn {
   flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 11px;
   border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
-.zl-btn.add { background: var(--accent); border-color: transparent; color: #fff; }
+.zl-btn.add { background: var(--accent-strong); border-color: transparent; color: #fff; }
 .zl-btn.add:disabled { opacity: .45; cursor: default; }
 .zl-btn.done { cursor: default; color: var(--jade); border-color: color-mix(in srgb, var(--jade) 40%, transparent); background: color-mix(in srgb, var(--jade) 10%, transparent); }
 

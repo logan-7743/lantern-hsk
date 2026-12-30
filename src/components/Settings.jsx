@@ -97,7 +97,7 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
         </Row>
         <Row title="Browser voice" desc="Fallback voice for anything without studio audio. Novelty voices are hidden.">
           <div className="voice-pick">
-            <select value={s.voice || voices[0]?.name || ''} onChange={e => setS({ voice: e.target.value })}>
+            <select aria-label="Browser voice" value={s.voice || voices[0]?.name || ''} onChange={e => setS({ voice: e.target.value })}>
               {voices.map(v => <option key={v.name} value={v.name}>{v.name}{v.localService ? '' : ' (online)'}</option>)}
             </select>
             <button className="btn soft small" onClick={() => speak('你好，我们开始学习吧。')}>▶ Test</button>
@@ -107,13 +107,13 @@ export default function Settings({ state, setState, sync = {}, onSync, onReset }
           <Seg value={s.rate} onChange={v => setS({ rate: v })} options={[[0.75, 'Slow'], [1, 'Normal'], [1.2, 'Fast']]} />
         </Row>
         <Row title="Show pinyin" desc="Pinyin above characters in lessons and stories.">
-          <Toggle on={state.showPinyin} onChange={v => setState(x => ({ ...x, showPinyin: v }))} />
+          <Toggle label="Show pinyin" on={state.showPinyin} onChange={v => setState(x => ({ ...x, showPinyin: v }))} />
         </Row>
         <Row title="Auto-play audio" desc="Speak new words, listening prompts and story lines automatically.">
-          <Toggle on={s.autoplay} onChange={v => setS({ autoplay: v })} />
+          <Toggle label="Auto-play audio" on={s.autoplay} onChange={v => setS({ autoplay: v })} />
         </Row>
         <Row title="Sound effects" desc="Chimes for right and wrong answers.">
-          <Toggle on={s.sound} onChange={v => setS({ sound: v })} />
+          <Toggle label="Sound effects" on={s.sound} onChange={v => setS({ sound: v })} />
         </Row>
       </section>
       <section className="panel settings-list danger">
@@ -136,6 +136,6 @@ function Row({ title, desc, children }) {
     </div>
   )
 }
-function Toggle({ on, onChange }) {
-  return <button className={`switch ${on ? 'on' : ''}`} onClick={() => onChange(!on)} aria-pressed={on}><i /></button>
+function Toggle({ label, on, onChange }) {
+  return <button className={`switch ${on ? 'on' : ''}`} onClick={() => onChange(!on)} role="switch" aria-checked={on} aria-label={label}><i /></button>
 }

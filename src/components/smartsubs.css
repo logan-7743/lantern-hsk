@@ -28,7 +28,7 @@
   border-bottom: 2px solid transparent; transition: background .15s, color .15s, border-color .15s; touch-action: manipulation;
 }
 .ss-w.course { border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.ss-w:hover, .ss-w.on { background: var(--ss-hi); color: var(--accent); border-bottom-color: var(--accent); }
+.ss-w:hover, .ss-w.on { background: var(--ss-hi); color: var(--accent-ink); border-bottom-color: var(--accent); }
 .ss.dark .ss-w:hover, .ss.dark .ss-w.on { color: #fff; }
 .ss-w ruby { ruby-position: over; ruby-align: center; }
 .ss-w rt { font-family: var(--sans); font-size: .46em; line-height: 1.25; color: var(--ss-muted); font-weight: 500; letter-spacing: .01em; padding-bottom: 1px; }
@@ -88,15 +88,15 @@
 .ss-pop-x:hover { background: var(--bg-2, rgba(127, 127, 127, .15)); }
 .ss-pop-head { display: flex; align-items: baseline; gap: 10px; padding-right: 26px; flex-wrap: wrap; }
 .ss-pop-zh { font-family: var(--zh); font-size: 1.9rem; line-height: 1.1; }
-.ss-pop-py { color: var(--accent); font-weight: 700; font-size: 1rem; }
+.ss-pop-py { color: var(--accent-ink); font-weight: 700; font-size: 1rem; }
 .ss.dark .ss-pop-py { filter: brightness(1.3); }
 .ss-pop-en { font-size: .95rem; line-height: 1.4; color: inherit; opacity: .9; }
 .ss-dim { color: var(--muted); font-style: italic; }
 .ss-pop-tags { display: flex; gap: 5px; flex-wrap: wrap; }
 .ss-pop-tags:empty { display: none; }
-.ss-tag { font-size: .7rem; font-weight: 750; padding: 3px 8px; border-radius: 999px; background: var(--bg-2, rgba(127, 127, 127, .15)); color: var(--ink-2, inherit); }
+.ss-tag { font-size: .75rem; font-weight: 750; padding: 3px 8px; border-radius: 999px; background: var(--bg-2, rgba(127, 127, 127, .15)); color: var(--ink-2, inherit); }
 .ss.dark .ss-tag { background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .85); }
-.ss-tag.course { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.ss-tag.course { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-ink); }
 .ss.dark .ss-tag.course { color: #fff; background: color-mix(in srgb, var(--accent) 45%, transparent); }
 .ss-pop-btns { display: flex; gap: 6px; margin-top: 2px; }
 .ss-pbtn {
@@ -104,7 +104,7 @@
   border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .ss.dark .ss-pbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); }
-.ss-pbtn.add { background: var(--accent); border-color: transparent; color: #fff; }
+.ss-pbtn.add { background: var(--accent-strong); border-color: transparent; color: #fff; }
 .ss-pbtn.done { cursor: default; color: var(--jade); border-color: color-mix(in srgb, var(--jade) 40%, transparent); background: color-mix(in srgb, var(--jade) 10%, transparent); }
 .ss.dark .ss-pbtn.done { color: #6fe0b4; }
 

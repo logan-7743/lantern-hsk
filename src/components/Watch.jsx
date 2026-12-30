@@ -139,6 +139,10 @@ export default function Watch({ state, onAward, onLog, onAddReview }) {
 
       {(toons ? cartoons.length === 0 : list.length === 0 && cartoons.length === 0) && <div className="card watch-empty muted">Nothing here yet. Try another filter.</div>}
 
+      {!toons && <>
+        <Section title="Quick clips" sub="Under 8 minutes, made for Chinese audiences" items={quick} render={card} />
+        <Section title="Longer watches" sub="Explainers, vlogs, dramas: settle in" items={longer} render={card} />
+      </>}
       <Section title="Cartoons 动画" sub="Official uploads: kids' classics for easy listening, plus animation made for teens and adults" items={cartoons} render={card}
         head={shows.length > 1 && (
           <div className="chips watch-shows">
@@ -151,8 +155,6 @@ export default function Watch({ state, onAward, onLog, onAddReview }) {
           </div>
         )} />
       {!toons && <>
-        <Section title="Quick clips" sub="Under 8 minutes, made for Chinese audiences" items={quick} render={card} />
-        <Section title="Longer watches" sub="Explainers, vlogs, dramas: settle in" items={longer} render={card} />
         <Section title="Channels, podcasts & shows" sub="Follow for more" items={links} render={card} links />
         <Section title="Made for learners" sub="Slower, explained content" items={learner} render={card} small />
       </>}
@@ -169,13 +171,16 @@ export default function Watch({ state, onAward, onLog, onAddReview }) {
   )
 }
 
+const FOLD = 6 // cards shown per shelf before "Show all"
 function Section({ title, sub, items, render, links, small, head }) {
+  const [all, setAll] = useState(false)
   if (!items.length) return null
   return (
     <section className={`watch-section ${small ? 'small' : ''}`}>
-      <h3 className="watch-h">{title} <span className="muted">· {items.length}</span>{sub && <small className="muted">{sub}</small>}</h3>
+      <h2 className="watch-h">{title} <span className="muted">· {items.length}</span>{sub && <small className="muted">{sub}</small>}</h2>
       {head}
-      <div className={`watch-grid ${links ? 'links' : ''}`}>{items.map(render)}</div>
+      <div className={`watch-grid ${links ? 'links' : ''}`}>{(all ? items : items.slice(0, FOLD)).map(render)}</div>
+      {items.length > FOLD && <button className="btn soft small watch-more" onClick={() => setAll(v => !v)}>{all ? 'Show fewer' : `Show all ${items.length}`}</button>}
     </section>
   )
 }

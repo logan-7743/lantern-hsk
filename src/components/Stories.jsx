@@ -74,7 +74,7 @@ function segment(text) {
 const AVATAR_COLORS = ['#e8833a', '#2d8fd5', '#16a085', '#d6468a', '#5b5bd6', '#c99a2e', '#e04f3c']
 const avatarColor = name => AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length]
 
-export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onDictate }) {
+export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onCost, onDictate }) {
   const [shown, setShown] = useState(1)
   const [answers, setAnswers] = useState({}) // itemIndex -> chosen option
   const [showEn, setShowEn] = useState(false)
@@ -126,6 +126,8 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onD
   const accuracy = questions.length ? correct / questions.length : 1
   const xp = 15 + Math.round(10 * accuracy)
 
+  useEffect(() => { onCost?.(finished ? { finish: () => onFinish(xp, accuracy) } : shown > 2 ? { ask: true } : null) }, [finished, shown > 2])
+
   function advance() {
     if (blocked) return
     if (finished) return onFinish(xp, accuracy)
@@ -150,7 +152,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onD
   return (
     <div className="lesson story" style={{ '--accent': track.color }}>
       <header className="lesson-top">
-        <button className="icon-btn" onClick={onQuit} title="Quit (Esc)">✕</button>
+        <button className="icon-btn" onClick={onQuit} title="Quit (Esc)" aria-label="Quit">✕</button>
         <div className="bar"><div style={{ width: `${(shown / items.length) * 100}%` }}><span className="bar-shine" /></div></div>
         <div className="story-toggles">
           <button className={`chip small ${auto ? 'active' : ''}`} onClick={() => { if (auto) stop(); setAuto(a => !a) }} title="Play the whole story hands-free: each line is read, then the next one scrolls in">{auto ? '⏸ Auto' : '▶ Auto'}</button>

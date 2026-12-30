@@ -6,7 +6,7 @@ import '../mobile.css'
 // Phone/tablet chrome. The desktop sidebar and right rail are hidden by CSS below their breakpoints;
 // these take their place: a sticky stats header (≤1180px) and a bottom tab bar with a "More" sheet (≤760px).
 
-export const PRIMARY_TABS = ['home', 'review', 'watch', 'words']
+export const PRIMARY_TABS = ['home', 'review', 'chat', 'watch']
 const SHORT = { watch: 'Watch' }
 
 export function MobileHeader({ studied, streak, xp, todayXp, goal, goalPct, onLog }) {

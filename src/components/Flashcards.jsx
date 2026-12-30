@@ -1,3 +1,4 @@
+import { useBack } from '../lib/nav'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { UNITS } from '../data/index'
 import { speak } from '../lib/speech'
@@ -83,6 +84,7 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
 
   // Rated cards always count: closing early still saves the XP for what you did.
   const finish = () => { if (rated.current) pay(false); onClose() }
+  useBack(finish)
 
   useEffect(() => {
     const h = e => {
