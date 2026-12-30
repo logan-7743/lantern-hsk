@@ -1,6 +1,7 @@
 import { useBack } from '../lib/nav'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { UNITS } from '../data/index'
+import { examplesOf } from '../lib/examples'
 import { speak } from '../lib/speech'
 import { shuffle } from '../lib/util'
 import { preview } from '../lib/fsrs'
@@ -11,12 +12,15 @@ import './flashcards.css'
 // the card next. "Again" cards come back later in the same session. ← → browse without rating.
 //
 // items: [{ key, kind: 'word', word }] or [{ key, kind: 'card', front, back, note? }]
+// practice: a quick drill that is not scheduled, with two buttons, Again and Got it.
 // sched(item) -> the item's current FSRS record (or undefined if new); onGrade(item, grade, ms)
 const GRADES = [[1, 'Again', 'again'], [2, 'Hard', 'hard'], [3, 'Good', 'good'], [4, 'Easy', 'easy']]
+const DRILL = [[1, 'Again', 'again'], [3, 'Got it', 'good']]
 const WORD_FRONTS = [['zh', '汉字 first'], ['en', 'English first'], ['audio', 'Audio first']]
 const CARD_FRONTS = [['front', 'Front first'], ['back', 'Back first']]
 
 function exampleFor(w) {
+  if (!w.unit) return examplesOf(w.h, 1)[0] // a word map word from outside the course
   const u = UNITS.find(x => x.id === w.unit)
   const s = u?.sentences.find(([toks]) => toks.includes(w.h)) || u?.sentences.find(([toks]) => toks.join('').includes(w.h))
   return s ? { zh: s[0].join(''), en: s[1] } : null
@@ -25,8 +29,9 @@ function exampleFor(w) {
 // XP for flashcards: 1 per 2 cards rated, no cap (a 100-card session is worth 50 XP).
 export const flashXp = n => Math.ceil(n / 2)
 
-export default function Flashcards({ items, title, sched, onGrade, onFinish, onClose, shuffleDeck = true }) {
+export default function Flashcards({ items, title, sched, onGrade, onFinish, onClose, shuffleDeck = true, practice }) {
   const isWords = items[0]?.kind === 'word'
+  const buttons = practice ? DRILL : GRADES
   const [deck, setDeck] = useState(() => (shuffleDeck ? shuffle(items) : items))
   const [i, setI] = useState(0)
   const [flipped, setFlipped] = useState(false)
@@ -41,7 +46,7 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
   const done = i >= deck.length
   const w = it?.kind === 'word' ? it.word : null
   const ex = useMemo(() => (w ? exampleFor(w) : null), [w])
-  const nexts = useMemo(() => (it ? preview(sched?.(it)) : []), [it, flipped, sched])
+  const nexts = useMemo(() => (it && !practice ? preview(sched?.(it)) : []), [it, flipped, sched])
 
   useEffect(() => {
     shownAt.current = performance.now()
@@ -93,7 +98,7 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip() }
       else if (e.key === 'ArrowRight') move(1)
       else if (e.key === 'ArrowLeft') move(-1)
-      else if (/^[1-4]$/.test(e.key)) grade(+e.key)
+      else if (buttons[e.key - 1]) grade(buttons[e.key - 1][0])
       else if (e.key === 'p' && w) speak(w.h)
     }
     window.addEventListener('keydown', h)
@@ -122,9 +127,10 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
   }
   const cardFace = side => {
     const [a, b] = front === 'front' ? [it.front, it.back] : [it.back, it.front]
+    const one = t => (/^[\u2e80-\u9fff]$/.test(t) ? ' glyph' : '')
     return side === 'front'
-      ? <div className="fc-text big">{a}</div>
-      : <><div className="fc-text small">{a}</div><div className="fc-text big accent">{b}</div>{it.note && <div className="fc-note">{it.note}</div>}</>
+      ? <div className={`fc-text big${one(a)}`}>{a}</div>
+      : <><div className={`fc-text small${one(a)}`}>{a}</div><div className={`fc-text big accent${one(b)}`}>{b}</div>{it.note && <div className="fc-note">{it.note}</div>}</>
   }
   const face = side => (
     <div className={`fc-face ${side}`}>
@@ -160,10 +166,10 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
           {rated.current > 0 && <div className="fc-xp">+{flashXp(rated.current)} XP</div>}
           {rated.current > 0 && (
             <div className="fc-tally">
-              {GRADES.map(([g, label, cls]) => <span key={g} className={`fc-tally-item ${cls}`}><b>{tally[g]}</b>{label}</span>)}
+              {buttons.map(([g, label, cls]) => <span key={g} className={`fc-tally-item ${cls}`}><b>{tally[g]}</b>{label}</span>)}
             </div>
           )}
-          <p className="muted small">Everything you rated is scheduled: you'll see each card again right before you'd forget it.</p>
+          <p className="muted small">{practice ? 'Quick practice: this does not change your review schedule.' : "Everything you rated is scheduled: you'll see each card again right before you'd forget it."}</p>
           <div className="fc-done-btns">
             <button className="btn primary" onClick={finish}>Done</button>
           </div>
@@ -182,17 +188,17 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
           </div>
 
           <footer className="fc-foot">
-            {flipped ? GRADES.map(([g, label, cls], k) => (
+            {flipped ? buttons.map(([g, label, cls], k) => (
               <button key={g} className={`fc-grade ${cls}`} onClick={() => grade(g)}>
                 <span className="fc-grade-label">{label}</span>
-                <span className="fc-grade-ivl">{nexts[k]}</span>
-                <kbd>{g}</kbd>
+                {!practice && <span className="fc-grade-ivl">{nexts[k]}</span>}
+                <kbd>{k + 1}</kbd>
               </button>
             )) : (
               <button className="btn primary fc-flip" onClick={flip}>Show answer <kbd>Space</kbd></button>
             )}
           </footer>
-          <div className="fc-hint muted">Space flip · 1–4 rate · ← → browse{w ? ' · P play' : ''}</div>
+          <div className="fc-hint muted">Space flip · 1–{buttons.length} rate · ← → browse{w ? ' · P play' : ''}</div>
         </>
       )}
     </div>

@@ -1,16 +1,19 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { WORD_BY_ID } from '../data/index'
 import { MAPS, hasMap, judge, meaningOf, sides, wordsOf } from '../lib/wordmap'
 import { loadDict, lookup } from '../lib/dict'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { BackGuard } from '../lib/nav'
+import { examplesOf } from '../lib/examples'
+import MissedCards from './MissedCards'
 
 const COLORS = ['#e8833a', '#2d8fd5', '#16a085', '#d6468a', '#5b5bd6', '#e04f3c']
 const colorOf = c => COLORS[c.charCodeAt(0) % COLORS.length]
 const gloss = c => meaningOf(c) || lookup(c)?.readings[0]?.e.split(';')[0] || ''
 
-export default function WordMap({ scores, inReview, onAddReview, onDone, onOpen }) {
+export default function WordMap({ scores, inReview, onAddReview, onDone, onOpen, onReviewed }) {
   const [trail, setTrail] = useState([]) // characters visited, newest last: hopping from map to map, and back
   const [mode, setMode] = useState('study')
   const [q, setQ] = useState('')
@@ -32,7 +35,7 @@ export default function WordMap({ scores, inReview, onAddReview, onDone, onOpen 
         </div>
         {mode === 'study'
           ? <Study key={c} c={c} inReview={inReview} onAddReview={onAddReview} onHop={x => go([...trail, x])} onTest={() => setMode('test')} />
-          : <Test key={c} c={c} best={scores[c]?.n || 0} onDone={onDone} onStudy={() => setMode('study')} />}
+          : <Test key={c} c={c} best={scores[c]?.n || 0} onDone={onDone} onReviewed={onReviewed} onStudy={() => setMode('study')} />}
       </div>
     )
   }
@@ -111,6 +114,12 @@ function Study({ c, inReview, onAddReview, onHop, onTest }) {
           <div className="wm-dock-word">
             <span className="wm-zh">{pick.h}</span><span className="wm-py">{pick.p}</span><span>{pick.e}</span>
           </div>
+          {examplesOf(pick.h).map(x => (
+            <button key={x.zh} className="wm-eg" onClick={() => speak(x.zh, 0.9)} title="Play the sentence">
+              <span className="wm-eg-zh">{x.zh.split(pick.h).flatMap((part, k) => (k ? [<b key={k}>{pick.h}</b>, part] : [part]))}</span>
+              <span className="wm-py">{x.py}</span><span className="wm-en">{x.en}</span>
+            </button>
+          ))}
           <div className="wm-dock-btns">
             <button className="btn soft small" onClick={() => speak(pick.h, 0.6)} title="Play slowly" aria-label="Play slowly">🐢</button>
             {inReview(pick.h) ? <span className="wm-added">✓ In review</span>
@@ -130,7 +139,7 @@ const SAY = {
   bonus: w => `${w} is a real word too! It isn’t on this map, but it counts as a bonus.`,
   unknown: w => `${w} isn’t in the dictionary.`,
 }
-function Test({ c, best, onDone, onStudy }) {
+function Test({ c, best, onDone, onStudy, onReviewed }) {
   const words = wordsOf(c)
   const [found, setFound] = useState([]) // words named, bonus ones included
   const [text, setText] = useState('')
@@ -164,7 +173,9 @@ function Test({ c, best, onDone, onStudy }) {
         <div className="wm-result">
           <b>{named.length} of {words.length}</b>
           <span className="muted">{named.length > best && best > 0 ? 'A new best! ' : ''}{bonus.length > 0 && `Plus ${bonus.length} bonus: ${bonus.join('、')}. `}{named.length < words.length ? 'The ones you missed are filled in below.' : 'Every single one. 太棒了!'}</span>
-          <div><button className="btn primary small" onClick={again}>Try again</button><button className="btn soft small" onClick={onStudy}>Study the map</button></div>
+          <div><MissedCards title={`${c} · words you missed`} onReviewed={onReviewed}
+            items={words.filter(w => !found.includes(w.h)).map(w => ({ key: w.h, kind: 'word', word: WORD_BY_ID[w.h] || w }))} />
+            <button className="btn soft small" onClick={again}>Try again</button><button className="btn soft small" onClick={onStudy}>Study the map</button></div>
         </div>
       ) : (
         <form className="wm-form" onSubmit={submit}>

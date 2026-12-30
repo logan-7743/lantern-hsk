@@ -353,6 +353,7 @@ function Quiz({ ep, onFinish, onRewatch, onQuit }) {
               return <button key={k} className={`option ${st}`} disabled={a != null} onClick={() => choose(k)}>{o}</button>
             })}
           </div>
+          {a == null && <button className="btn soft idk" onClick={() => choose(-1)}>I don’t know</button>}
           <div className="th-qfoot"><button className="btn primary" disabled={a == null} onClick={next}>{n < qs.length - 1 ? 'Next' : 'Finish'}</button></div>
         </div>
       ) : (

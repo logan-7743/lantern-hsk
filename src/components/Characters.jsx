@@ -6,7 +6,7 @@ import Radicals from './Radicals'
 import Writing from './Writing'
 import './characters.css'
 
-export default function Characters({ state, inReview, onAddReview, onMapDone, onRadicals, onRadicalsDone, onWrite, onWriteDone }) {
+export default function Characters({ state, inReview, onAddReview, onMapDone, onRadicals, onRadicalsDone, onWrite, onWriteDone, onReviewed }) {
   const [tab, setTab] = useState('map')
   const [open, setOpen] = useState(false) // a map, a radical or a quiz fills the page: hide the title and tabs
   return (
@@ -19,8 +19,8 @@ export default function Characters({ state, inReview, onAddReview, onMapDone, on
         </div>
       </>}
       {tab === 'writing' && <Writing state={state} onAnswer={onWrite} onDone={onWriteDone} onOpen={setOpen} />}
-      {tab === 'map' && <WordMap scores={state.maps || {}} inReview={inReview} onAddReview={onAddReview} onDone={onMapDone} onOpen={setOpen} />}
-      {tab === 'radicals' && <Radicals known={state.radicals || {}} onAnswer={onRadicals} onDone={onRadicalsDone} onOpen={setOpen} />}
+      {tab === 'map' && <WordMap scores={state.maps || {}} inReview={inReview} onAddReview={onAddReview} onDone={onMapDone} onReviewed={onReviewed} onOpen={setOpen} />}
+      {tab === 'radicals' && <Radicals known={state.radicals || {}} onAnswer={onRadicals} onDone={onRadicalsDone} onReviewed={onReviewed} onOpen={setOpen} />}
     </div>
   )
 }

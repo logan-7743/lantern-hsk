@@ -53,7 +53,7 @@
 
 /* Rating buttons */
 .fc-grade { position: relative; min-width: 112px; padding: 10px 14px 9px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 3px 0 var(--c, var(--line)); transition: transform .15s var(--spring), box-shadow .15s; animation: fc-rise .3s var(--ease) both; }
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 3px 0 var(--c, var(--line)); transition: transform .15s var(--spring), box-shadow .15s; animation: fc-rise .3s var(--ease) both; }
 .fc-grade:nth-child(2) { animation-delay: .03s; } .fc-grade:nth-child(3) { animation-delay: .06s; } .fc-grade:nth-child(4) { animation-delay: .09s; }
 .fc-grade:hover { transform: translateY(-2px); }
 .fc-grade:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c, var(--line)); }
@@ -67,6 +67,7 @@
 .fc-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fc-text.big { font-size: clamp(1.6rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.25; }
 .fc-text.small { font-size: 1.05rem; color: var(--muted); }
+.fc-text.glyph { font-family: var(--zh); font-size: 4.5rem; font-weight: 500; line-height: 1.15; color: var(--ink); } /* a single character, such as a radical */
 .fc-text.accent { color: var(--accent-ink); }
 .fc-note { font-size: .92rem; color: var(--ink-2); margin-top: 6px; max-width: 46ch; }
 .fc-again-tag { position: absolute; top: 18px; left: 20px; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }

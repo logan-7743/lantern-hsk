@@ -115,6 +115,10 @@ test('word map: study a word, hop to another map, then name some', async ({ page
   await page.locator('.ch-card', { hasText: '理' }).first().click()
   await page.locator('.wm-node', { hasText: '心理' }).click()
   await expect(page.locator('.wm-dock')).toContainText('psychology')
+  await expect(page.locator('.wm-eg')).toHaveCount(0) // no sentence in the course has this word
+  await page.locator('.wm-node', { hasText: '经理' }).click()
+  await expect(page.locator('.wm-eg').first()).toContainText('经理对我很满意。Jīnglǐ duì wǒ hěn mǎnyì.The manager is pleased with me.')
+  await page.locator('.wm-node', { hasText: '心理' }).click()
   await page.locator('.wm-dock').getByRole('button', { name: '心 map' }).click()
   await expect(page.locator('.wm-hub')).toContainText('心')
   await page.goBack()
@@ -126,6 +130,17 @@ test('word map: study a word, hop to another map, then name some', async ({ page
   await expect(page.locator('.wm-node.got')).toContainText('reason')
   await page.getByRole('button', { name: 'I’m done' }).click()
   await expect(page.locator('.wm-result')).toContainText('1 of 18')
+  // Flash cards of the 17 that were missed: practice, so nothing is scheduled. Back closes them, not the map.
+  await page.getByRole('button', { name: 'Flash cards: the 17 you missed' }).click()
+  await expect(page.locator('.fc-count')).toHaveText('1 / 17')
+  await page.locator('.fc-flip').click()
+  await expect(page.locator('.fc-grade')).toHaveText([/Again/, /Got it/])
+  await page.locator('.fc-grade.again').click()
+  await expect(page.locator('.fc-count')).toHaveText('2 / 18') // it comes back at the end
+  await page.goBack()
+  await expect(page.locator('.fc')).toHaveCount(0)
+  await expect(page.locator('.wm-result')).toBeVisible()
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).words, KEY)).toEqual({})
   await page.goBack()
   await expect(page.locator('.ch-card', { hasText: '理' }).first()).toContainText('Best 1 of 18')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
@@ -145,6 +160,84 @@ test('radicals: a full quiz ends with a score', async ({ page }) => {
     await expect(next).toHaveCount(0)
   }
   await expect(page.locator('.rad-end')).toContainText('of 10')
+})
+
+test('radicals: Back one works on the first one, and "I don’t know" is a miss with a flash card', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/characters')
+  await page.reload()
+  await page.getByRole('button', { name: /Radicals/ }).click()
+  await page.locator('.ch-card').first().click()
+  await page.getByRole('button', { name: /^Next/ }).click()
+  await page.getByRole('button', { name: 'Back one' }).click()
+  await expect(page.locator('.ch-top')).toContainText('1 of 48')
+  await page.locator('.rad-nav').getByRole('button', { name: 'All radicals' }).click()
+  await expect(page.locator('.ch-grid .ch-card')).toHaveCount(48)
+  await page.getByRole('button', { name: 'Quiz me' }).click()
+  const idk = page.getByRole('button', { name: 'I don’t know' }), next = page.getByRole('button', { name: 'Continue' })
+  for (let n = 0; n < 20; n++) {
+    await idk.click()
+    await expect(page.locator('.option.right')).toHaveCount(1)
+    await expect(page.locator('.option.wrong')).toHaveCount(0)
+    await expect(idk).toHaveCount(0)
+    await next.click()
+  }
+  await expect(page.locator('.rad-end')).toContainText('0 of 10')
+  const saved = await page.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k)).radicals), KEY)
+  expect(saved.map(r => [r.ok, r.reps])).toEqual(Array(10).fill([0, 1])) // the second look is not counted
+  await page.getByRole('button', { name: 'Flash cards: the 10 you missed' }).click()
+  await expect(page.locator('.fc-count')).toHaveText('1 / 10')
+})
+
+test('a story question can be answered with "I don’t know"', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/stories')
+  await page.reload()
+  await page.locator('.story-card', { hasText: 'The Sock Thief' }).click()
+  const next = page.locator('.lesson-foot .btn.primary'), idk = page.getByRole('button', { name: 'I don’t know' })
+  await expect(async () => {
+    if (!(await idk.count())) await next.click({ timeout: 500 })
+    await expect(idk).toBeVisible({ timeout: 300 })
+  }).toPass()
+  await expect(next).toBeDisabled()
+  await expect(async () => { // it scrolls to rest above the footer, not behind it
+    const a = await idk.boundingBox(), foot = await page.locator('.lesson-foot').boundingBox()
+    expect(a.y + a.height).toBeLessThanOrEqual(foot.y)
+  }).toPass()
+  await idk.click()
+  await expect(page.locator('.option.right')).toHaveCount(1)
+  await expect(page.locator('.option.wrong')).toHaveCount(0)
+  await expect(next).toBeEnabled()
+})
+
+test('a theater question can be answered with "I don’t know"', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/theater')
+  await page.reload()
+  await page.locator('button.th-card:not(.th-card-3d):not(.th-card-anime)').first().click()
+  await page.locator('.th-card-over .btn').first().click()
+  await page.locator('.th-skip').click()
+  await page.getByRole('button', { name: 'I don’t know' }).click()
+  await expect(page.locator('.option.right')).toHaveCount(1)
+  await expect(page.locator('.option.wrong')).toHaveCount(0)
+  await expect(page.locator('.th-qfoot .btn')).toBeEnabled()
+})
+
+test('feedback: a new note is listed as open beside the done ones', async ({ page }) => {
+  await open(page, { ...USED, feedback: [{ id: 'a', t: 1, u: 2, text: 'An old idea', kind: 'idea', where: 'Learn', device: 'computer', done: true }] })
+  await page.goto('/#/characters')
+  await page.reload()
+  const note = async () => { await tab(page, 'Characters'); await page.getByRole('button', { name: 'Leave a note' }).click() }
+  await note()
+  await page.locator('.fb-text').fill('More cats')
+  await page.getByRole('button', { name: 'Send note' }).click()
+  await note()
+  await page.getByRole('button', { name: 'See your notes (1 open)' }).click()
+  await expect(page.locator('.fb-note')).toHaveCount(2)
+  await expect(page.locator('.fb-note').first()).toContainText('More cats')
+  await expect(page.locator('.fb-status')).toHaveText(['Open', '✓ Done'])
+  await page.getByRole('button', { name: 'Done (1)' }).click()
+  await expect(page.locator('.fb-note')).toHaveText(/An old idea/)
 })
 
 // Draws a character on the pad the way a finger would, along the middle of each stroke in the character's own file.

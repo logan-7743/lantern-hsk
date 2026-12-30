@@ -5,15 +5,16 @@ import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { BackGuard } from '../lib/nav'
+import MissedCards from './MissedCards'
 
-export default function Radicals({ known, onAnswer, onDone, onOpen }) {
+export default function Radicals({ known, onAnswer, onDone, onOpen, onReviewed }) {
   const [at, setAt] = useState(null) // index of the open radical
   const [quiz, setQuiz] = useState(null)
   const show = i => { setAt(i); setQuiz(null); onOpen(i != null); window.scrollTo(0, 0) }
   const start = only => { setQuiz(buildRadicalQuiz(known, 10, only)); onOpen(true); window.scrollTo(0, 0) }
   const count = RADICALS.filter(r => isKnown(known[r.id])).length
 
-  if (quiz) return <><BackGuard onBack={() => show(null)} /><Quiz key={quiz[0].key + quiz.length} items={quiz} onAnswer={onAnswer} onDone={onDone} onClose={() => show(null)} onAgain={() => start()} /></>
+  if (quiz) return <><BackGuard onBack={() => show(null)} /><Quiz key={quiz[0].key + quiz.length} items={quiz} onAnswer={onAnswer} onDone={onDone} onReviewed={onReviewed} onClose={() => show(null)} onAgain={() => start()} /></>
   if (at != null) {
     const r = RADICALS[at]
     return (
@@ -40,7 +41,7 @@ export default function Radicals({ known, onAnswer, onDone, onOpen }) {
           ))}
         </div>
         <div className="rad-nav">
-          <button className="btn soft" disabled={!at} onClick={() => show(at - 1)}>‹ Back one</button>
+          <button className="btn soft" onClick={() => show(at ? at - 1 : null)}>‹ {at ? 'Back one' : 'All radicals'}</button>
           {at + 1 < RADICALS.length ? <button className="btn primary" onClick={() => show(at + 1)}>Next: {RADICALS[at + 1].r}</button>
             : <button className="btn primary" onClick={() => start()}>Quiz me</button>}
         </div>
@@ -68,7 +69,7 @@ export default function Radicals({ known, onAnswer, onDone, onOpen }) {
   )
 }
 
-function Quiz({ items, onAnswer, onDone, onClose, onAgain }) {
+function Quiz({ items, onAnswer, onDone, onClose, onAgain, onReviewed }) {
   const [queue, setQueue] = useState(items)
   const [i, setI] = useState(0)
   const [sel, setSel] = useState(null)
@@ -77,6 +78,7 @@ function Quiz({ items, onAnswer, onDone, onClose, onAgain }) {
   const next = useRef(null)
   useEffect(() => { if (sel != null) next.current?.focus({ preventScroll: true }) }, [sel])
 
+  // k: the option tapped, or -1 for "I don’t know", which counts as a miss.
   function pick(k) {
     if (sel != null) return
     setSel(k)
@@ -97,7 +99,9 @@ function Quiz({ items, onAnswer, onDone, onClose, onAgain }) {
   if (!x) return (
     <div className="wm-result rad-end">
       <b>{right} of {items.length}</b><span className="muted">{right === items.length ? 'Perfect. 太棒了!' : 'The ones you missed come up first next time.'}</span>
-      <div><button className="btn primary" onClick={onAgain}>Another round</button><button className="btn soft" onClick={onClose}>Back to radicals</button></div>
+      <div><MissedCards title="Radicals you missed" onReviewed={onReviewed}
+        items={queue.filter(q => q.retry).map(({ r }) => ({ key: r.id, kind: 'card', front: r.r, back: r.en, note: `${r.name} · ${r.hint}` }))} />
+        <button className={`btn ${right === items.length ? 'primary' : 'soft'}`} onClick={onAgain}>Another round</button><button className="btn soft" onClick={onClose}>Back to radicals</button></div>
     </div>
   )
   const eg = x.r.ex.slice(0, 3).map(e => e[0]).join('、')
@@ -115,6 +119,7 @@ function Quiz({ items, onAnswer, onDone, onClose, onAgain }) {
           </button>
         ))}
       </div>
+      {sel == null && <button className="btn soft idk" onClick={() => pick(-1)}>I don’t know</button>}
       {sel != null && (
         <div className={`rad-fb ${sel === x.answer ? 'ok' : 'bad'}`} role="status">
           <p><b>{x.r.r} {x.r.name}: {x.r.en}.</b> {x.r.hint}</p>

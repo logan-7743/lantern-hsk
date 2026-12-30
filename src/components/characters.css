@@ -42,6 +42,9 @@
 .wm-dock { position: sticky; bottom: 14px; z-index: 5; margin-top: 16px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
 .wm-dock-word { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin-bottom: 10px; }
 .wm-dock-word .wm-zh { font-size: 1.7rem; }
+.wm-eg { display: flex; flex-direction: column; width: 100%; margin-bottom: 10px; padding: 0 0 0 10px; text-align: left; background: none; border: 0; border-left: 3px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.wm-eg-zh { font-family: var(--zh); font-size: 1.05rem; line-height: 1.4; }
+.wm-eg-zh b { font-weight: 600; color: var(--accent-ink); }
 .wm-dock-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .wm-added { font-size: .85rem; font-weight: 700; color: var(--jade); padding: 0 6px; }
 

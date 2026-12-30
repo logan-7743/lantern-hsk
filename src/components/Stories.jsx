@@ -61,7 +61,7 @@ const avatarColor = name => AVATAR_COLORS[[...name].reduce((a, c) => a + c.charC
 
 export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onCost, onDictate }) {
   const [shown, setShown] = useState(1)
-  const [answers, setAnswers] = useState({}) // itemIndex -> chosen option
+  const [answers, setAnswers] = useState({}) // itemIndex -> chosen option, -1 = "I don’t know" (a miss)
   const [showEn, setShowEn] = useState(false)
   const [py, setPy] = useState(showPinyin)
   const [dict, setDict] = useState(dictLoaded()) // with the dictionary in memory, words outside the course are grouped too
@@ -174,6 +174,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
                 </button>
               })}
             </div>
+            {answers[i] == null && <button className="btn soft idk" onClick={() => answer(i, -1)}>I don’t know</button>}
           </div>
         ) : (
           <div key={i} className={`story-line ${side(it.s)}`}>
@@ -202,7 +203,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
             {onDictate && <button className="btn" onClick={() => { onFinish(xp, accuracy, true); onDictate() }}>听写 Now dictate it: type every line you hear</button>}
           </div>
         )}
-        <div ref={endRef} />
+        <div ref={endRef} className="story-tail" />
       </main>
       <footer className="lesson-foot">
         <div className="foot-inner">
