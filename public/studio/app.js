@@ -101,13 +101,18 @@ function renderOverview() {
   const recent = M.posts.filter((p) => p.published && p.published >= plusDays(D.today, -14) && has(p.views)).sort((a, b) => b.views - a.views);
   const missing = ["youtube", "x", "instagram", "tiktok"].filter((p) => !B[p] && !F[p]).map((p) => PN[p]);
   const taps = links ? Object.entries(links.totals).filter(([n]) => n !== "visit").sort((a, b) => b[1] - a[1]) : [];
+  // Posted / scheduled counts: one per platform post (a video on XHS and Bilibili counts twice),
+  // with the unique-video count and per-platform split in the tooltip.
+  const countBy = (...st) => { const items = D.schedule.filter((s) => st.includes(s.status) && s.platform); const per = {}; items.forEach((s) => (per[s.platform] = (per[s.platform] || 0) + 1)); return { n: items.length, videos: new Set(items.map((s) => clean(s.title))).size, per }; };
+  const postedC = countBy("live"), schedC = countBy("scheduled", "in review"); // in review = scheduled post the platform is still checking
+  const countTile = (label, c) => `<div class="card tile" tabindex="0" data-tip="${esc(`${c.videos} unique videos<br>` + Object.entries(c.per).sort((a, b) => b[1] - a[1]).map(([p, n]) => `${esc(PN[p] || p)}: <b>${n}</b>`).join("<br>"))}"><div class="label">${label}</div><div class="value">${fmt(c.n)}</div><div class="d muted">${c.videos} videos</div></div>`;
 
   $("#page-overview").innerHTML = `
   <section class="card hero">
     <div><div class="label">Followers</div><div class="huge">${fmt(sum(fp, (p) => F[p].latest))}</div>${has(fc) ? `<div class="big-d">${delta(fc)} <span class="muted">since the day before</span></div>` : ""}</div>
     <ul>${fp.map((p) => `<li>${plat(p)}<b>${fmt(F[p].latest)}</b>${delta(F[p].change) || '<span class="d"></span>'}</li>`).join("")}${missing.length ? `<li class="muted">Not connected yet: ${esc(missing.join(", "))}.${SRC ? "" : ' <a href="#setup">See setup</a>'}</li>` : ""}</ul>
   </section>
-  <section class="tiles">${METRICS.map((m) => `<div class="card tile" tabindex="0" data-tip="${esc(ps.map((p) => `${esc(PN[p])}: <b>${fmt(B[p][m])}</b> ${delta(B[p][m + "_change"])}`).join("<br>"))}"><div class="label">${cap(m)}</div><div class="value">${fmt(sum(ps, (p) => B[p][m]))}</div>${delta(any(ps, (p) => B[p][m + "_change"]) ? sum(ps, (p) => B[p][m + "_change"]) : null, "–")}</div>`).join("")}</section>
+  <section class="tiles">${METRICS.map((m) => `<div class="card tile" tabindex="0" data-tip="${esc(ps.map((p) => `${esc(PN[p])}: <b>${fmt(B[p][m])}</b> ${delta(B[p][m + "_change"])}`).join("<br>"))}"><div class="label">${cap(m)}</div><div class="value">${fmt(sum(ps, (p) => B[p][m]))}</div>${delta(any(ps, (p) => B[p][m + "_change"]) ? sum(ps, (p) => B[p][m + "_change"]) : null, "–")}</div>`).join("")}${countTile("Posts live", postedC)}${countTile("Scheduled", schedC)}</section>
   ${since ? `<p class="note">All tracked posts on ${esc(ps.map((p) => PN[p]).join(" and "))}. Green is the gain since ${shortDay(since)}.</p>` : ""}
   <section class="cols">
     <div class="card"><h3>Coming up</h3>${Object.keys(byDay).length ? Object.entries(byDay).slice(0, 5).map(([d, list]) => { const slot = {}; list.forEach((s) => s.conflict && (slot[s.when] = (slot[s.when] || 0) + 1)); const c = Object.entries(slot).find(([, n]) => n > 1);
@@ -125,22 +130,31 @@ const linkName = (n) => LINK_NAMES[n] || (n === "xiaohongshu" ? PN.xhs : PN[n]) 
 
 /* ------------------------------------------------------------ schedule */
 const hiddenSt = new Set(["planned"]);
+let schedPlat = "";
 function renderSchedule() {
-  const counts = {}; D.schedule.forEach((s) => (counts[s.status] = (counts[s.status] || 0) + 1));
-  $("#status-filters").innerHTML = Object.keys(STATUS).filter((s) => counts[s]).map((s) => `<button type="button" aria-pressed="${!hiddenSt.has(s)}" data-st="${s}">${esc(STATUS[s][2])} <span>${counts[s]}</span></button>`).join("");
+  const mine = (p) => !schedPlat || p === schedPlat, all = D.schedule.filter((s) => mine(s.platform));
+  const plats = [...new Set([...D.schedule.map((s) => s.platform), schedPlat])].filter(Boolean).sort((a, b) => D.platform_order.indexOf(a) - D.platform_order.indexOf(b));
+  const n = (p) => D.schedule.filter((s) => (!p || s.platform === p) && !hiddenSt.has(s.status)).length;
+  $("#sched-plats").innerHTML = ["", ...plats].map((p) => `<button type="button" aria-pressed="${schedPlat === p}" data-sp="${esc(p)}">${p ? esc(PN[p] || p) : "All platforms"} <span>${n(p)}</span></button>`).join("");
+  $("#sched-plats").querySelectorAll("button").forEach((b) => (b.onclick = () => { schedPlat = b.dataset.sp; renderSchedule(); $(`#sched-plats [data-sp="${schedPlat}"]`).focus(); }));
+  const counts = Object.fromEntries(D.schedule.map((s) => [s.status, 0])); all.forEach((s) => (counts[s.status] = (counts[s.status] || 0) + 1));
+  $("#status-filters").innerHTML = Object.keys(STATUS).filter((s) => s in counts).map((s) => `<button type="button" aria-pressed="${!hiddenSt.has(s)}" data-st="${s}">${esc(STATUS[s][2])} <span>${counts[s]}</span></button>`).join("");
   $("#status-filters").querySelectorAll("button").forEach((b) => (b.onclick = () => { const s = b.dataset.st; hiddenSt.has(s) ? hiddenSt.delete(s) : hiddenSt.add(s); renderSchedule(); $(`#status-filters [data-st="${s}"]`).focus(); }));
-  const show = D.schedule.filter((s) => !hiddenSt.has(s.status)), monday = plusDays(D.today, -((dayOf(D.today).getDay() + 6) % 7));
+  const show = all.filter((s) => !hiddenSt.has(s.status)), monday = plusDays(D.today, -((dayOf(D.today).getDay() + 6) % 7));
   const items = grouped(show.filter((s) => s.when && s.precision === "day")), weeks = [["Last week", -7], ["This week", 0], ["Next week", 7]];
   $("#calendar").innerHTML = weeks.map(([name, off]) => `<h3 class="week">${name}</h3><div class="cal">${Array.from({ length: 7 }, (_, i) => { const k = plusDays(monday, off + i), list = items.filter((s) => s.when.slice(0, 10) === k);
     return `<div class="cell ${k === D.today ? "today" : k < D.today ? "past" : ""} ${list.length ? "" : "empty"}"><div class="cd"><span>${dayOf(k).toLocaleDateString(undefined, { weekday: "short" })}</span> ${shortDay(k)}</div>${list.map((s) => `<div class="item" tabindex="0" data-tip="${esc(`<b>${esc(clean(s.title))}</b><br>${esc(s.platforms.map((p) => PN[p]).join(" + ") || "No platform")}${s.metrics ? `<br>${fmt(s.metrics.views)} views · ${fmt(s.metrics.likes)} likes` : ""}${s.conflict ? `<br>Same slot as: ${esc(s.conflict.map(clean).join("; "))}` : ""}${s.state ? `<br><span class="muted">${esc(s.state.slice(0, 200))}</span>` : ""}`)}"><div class="meta">${status(s)}${s.has_time ? `<span class="muted">${time(s.when)}</span>` : ""}</div><b>${esc(clean(s.title))}</b><div class="meta">${s.platforms.map(plat).join("")}</div>${s.conflict ? '<p class="warnline"><i aria-hidden="true">!</i>Same slot</p>' : ""}</div>`).join("")}</div>`; }).join("")}</div>`).join("");
+  const undated = all.filter((s) => !s.when).length, seen = items.some((s) => s.when.slice(0, 10) >= plusDays(monday, -7) && s.when.slice(0, 10) < plusDays(monday, 14));
+  $("#sched-empty").hidden = seen;
+  $("#sched-empty").textContent = `No ${schedPlat ? (PN[schedPlat] || schedPlat) + " " : ""}posts in these three weeks.${undated && !SRC ? ` ${undated} without a date ${undated === 1 ? "is" : "are"} listed below.` : ""}`;
   const row = (s, first) => `<tr><td class="nowrap">${first}</td><td>${status(s)}</td><td>${plat(s.platform)}</td><td><b>${esc(clean(s.title))}</b>${s.state || s.cell ? `<div class="muted">${esc((s.state || s.cell).slice(0, 220))}</div>` : ""}</td>${SRC ? "" : `<td class="muted nowrap">${esc(s.file)}:${s.line}</td>`}</tr>`;
   const headRow = (f) => `<tr><th>${f}</th><th>Status</th><th>Platform</th><th>Video</th>${SRC ? "" : "<th>Record</th>"}</tr>`;
   $("#schedule-list").innerHTML = `<table>${headRow("When")}${show.filter((s) => s.when).sort((a, b) => b.when.localeCompare(a.when)).map((s) => row(s, esc(when(s.when, s.has_time)) + (s.precision === "month" ? " (month only)" : ""))).join("")}</table>`;
   if (SRC) return;
-  const und = D.schedule.filter((s) => !s.when); $("#undated-count").textContent = und.length;
+  const und = all.filter((s) => !s.when), events = D.events.filter((e) => !schedPlat || e.platforms.includes(schedPlat)); $("#undated-count").textContent = und.length;
   $("#undated").innerHTML = `<table>${headRow("")}${und.map((s) => row(s, "")).join("")}</table>`;
-  $("#events-count").textContent = D.events.length;
-  $("#events").innerHTML = `<table><tr><th>When</th><th>What</th><th>Platform</th><th>Note</th></tr>${D.events.slice().sort((a, b) => b.when.localeCompare(a.when)).map((e) => `<tr><td class="nowrap">${esc(when(e.when, e.has_time))}</td><td>${status({ status: e.action })}</td><td>${e.platforms.map(plat).join(" ")}</td><td>${esc(e.text)}${e.slot ? `<div class="muted">Slot: ${esc(when(e.slot.when, e.slot.has_time))}${e.slot.beijing ? " Beijing" : ""}</div>` : ""}</td></tr>`).join("")}</table>`;
+  $("#events-count").textContent = events.length;
+  $("#events").innerHTML = `<table><tr><th>When</th><th>What</th><th>Platform</th><th>Note</th></tr>${events.sort((a, b) => b.when.localeCompare(a.when)).map((e) => `<tr><td class="nowrap">${esc(when(e.when, e.has_time))}</td><td>${status({ status: e.action })}</td><td>${e.platforms.map(plat).join(" ")}</td><td>${esc(e.text)}${e.slot ? `<div class="muted">Slot: ${esc(when(e.slot.when, e.slot.has_time))}${e.slot.beijing ? " Beijing" : ""}</div>` : ""}</td></tr>`).join("")}</table>`;
 }
 
 /* ------------------------------------------------------------ posts */
@@ -166,11 +180,14 @@ async function renderDrafts() {
   const el = $("#drafts-body");
   let data;
   try { data = await (await fetch("/api/drafts")).json(); } catch (e) { el.innerHTML = `<div class="placeholder">Could not load drafts: ${esc(e.message)}</div>`; return; }
-  if (!data.enabled) { el.innerHTML = `<div class="placeholder"><b>Drafts panel is off.</b> Set POSTS_DIR in .env to a folder of draft folders (mp4 + cover_*.jpg + publish_kits.md).</div>`; return; }
+  if (!data.enabled) { el.innerHTML = `<div class="placeholder"><b>Drafts panel is off.</b> Set POSTS_DIRS in .env to one or more folders of draft folders (mp4 + cover_*.jpg + publish_kits.md).</div>`; return; }
   if (data.choices_file) $("#choices-file").textContent = data.choices_file;
-  if (!data.folders.length) { el.innerHTML = `<div class="placeholder">No draft videos found in POSTS_DIR.</div>`; return; }
-  el.innerHTML = data.folders.map((f) => `<div class="folder"><h3>${esc(f.name)}${f.has_kit ? "" : ' <span class="muted">no publish kit</span>'}</h3>${versions(f.videos).map(groupCard).join("")}</div>`).join("");
-  el.querySelectorAll(".vgroup").forEach(wireGroup);
+  if (!data.folders.length) { el.innerHTML = `<div class="placeholder">No draft videos found in POSTS_DIRS.</div>`; return; }
+  data.folders.forEach((f) => f.videos.forEach((v) => Object.assign(v, { plat: platformOf(v, f.name), tech: isTech(f.name, v.base) })));
+  el.innerHTML = data.folders.map((f) => `<div class="folder"><h3>${esc(f.name)}${f.has_kit ? "" : ' <span class="muted">no publish kit</span>'}</h3>${versions(f).map(groupCard).join("")}</div>`).join("") + '<div class="placeholder" id="none-left" hidden></div>';
+  const groups = data.folders.flatMap(versions);
+  el.querySelectorAll(".vgroup").forEach((card, i) => { card.vs = groups[i]; wireGroup(card); });
+  filterVideos();
   // Show the first covers (and any chosen one); the rest are one click away.
   el.querySelectorAll(".covers").forEach((box) => {
     const extra = [...box.querySelectorAll(".cover")].filter((c, i) => i >= 6 && !c.classList.contains("chosen"));
@@ -183,29 +200,123 @@ async function renderDrafts() {
   });
 }
 // The same video cut for several platforms (name_short, name_xhs, name_bili) is one card with one review.
-const CUT = { short: "YouTube Short", shorts: "YouTube Short", youtube: "YouTube", yt: "YouTube", xhs: "Xiaohongshu", bili: "Bilibili", bilibili: "Bilibili", tiktok: "TikTok", ig: "Instagram", x: "X" };
-const cutOf = (v) => /^(.+)_([a-z]+)$/i.exec(v.base)?.slice(1).map((x) => x.toLowerCase()) || [];
-const cutName = (v) => CUT[cutOf(v)[1]] || v.kit.platform || v.file;
-function versions(videos) {
-  const m = new Map();
-  videos.forEach((v) => { const [stem, cut] = cutOf(v), k = cut in CUT ? stem : v.base.toLowerCase(); m.set(k, [...(m.get(k) || []), v]); });
-  return [...m.values()];
+const CUT = { short: "YouTube Short", shorts: "YouTube Short", youtube: "YouTube", yt: "YouTube", xhs: "Xiaohongshu", "3x4": "Xiaohongshu", bili: "Bilibili", bilibili: "Bilibili", tiktok: "TikTok", ig: "Instagram", x: "X" };
+const cutOf = (v) => /^(.+)_([a-z]+|3x4)$/i.exec(v.base)?.slice(1).map((x) => x.toLowerCase()) || [];
+function platformOf(v, folder) {
+  const cut = CUT[cutOf(v)[1]], kit = v.kit.platform || "", named = { xhs: "Xiaohongshu", bili: "Bilibili" }[kit.toLowerCase()] || kit;
+  if (cut || Object.values(CUT).includes(named)) return cut || named;
+  if (/_(3x4|xhs)(_|$)/i.test(v.base)) return "Xiaohongshu"; // the shape only Xiaohongshu uses
+  if (/_short\d*$/i.test(v.base) || /\/shorts$/.test(folder)) return "YouTube Short";
+  return /^youtube\b/.test(folder) ? "YouTube" : named || "Other";
 }
+// Chinese-learning videos go everywhere: their vertical file is posted to three places and shows under each.
+// Technical videos are for YouTube only: list their folders here, or the video itself when it sits in another folder.
+const TECH = [], TECH_VIDEOS = [];
+const SHORTS_TO = ["TikTok", "Instagram"], VERTICAL = ["YouTube Short", ...SHORTS_TO];
+const isTech = (folder, base = "") => folder.split("/").some((x) => TECH.includes(x)) || TECH_VIDEOS.some((x) => base === x || base.startsWith(x + "_"));
+const goesTo = (v) => (v.plat === "YouTube Short" && !v.tech ? VERTICAL : [v.plat]);
+// A learning video without a vertical cut or clips shows under those platforms too, with a line saying what is missing.
+const needsVertical = (vs, folder) => !vs[0].tech && !folder.videos.some((x) => x.plat === "YouTube Short" && x.base.startsWith(cutOf(vs[0])[1] in CUT ? cutOf(vs[0])[0] : vs[0].base));
+const onPlat = (vs, p) => !p || vs.some((v) => goesTo(v).includes(p)) || (vs.lacks && VERTICAL.includes(p));
+// Whose turn is it? A note without an approval is work for the editor, whichever version it was left on.
+const TURN = { you: ["Waiting for you", "◷"], ai: ["With your AI", "✎"], approved: ["Approved", "✓"] };
+// The editor hands a card back by writing `answered_at` (and a short `answer`) into its record in choices.json.
+const answered = (c) => !!c?.answered_at && Date.parse(c.answered_at) > Math.max(0, ...[c.review_at, c.notes_at].filter(Boolean).map(Date.parse));
+const asks = (v) => !answered(v.choice) && (v.choice?.review === "needs_changes" || (v.choice?.review !== "approved" && !!v.choice?.notes?.trim()));
+// A note on one version covers the others too, except a cut made after that note.
+const turnOf = (v, vs) => (v.choice?.review === "approved" ? "approved" : asks(v) || vs.some((x) => asks(x) && Date.parse(x.choice.notes_at || x.choice.review_at) > Date.parse(v.modified)) ? "ai" : "you");
+const turnsOf = (vs, plat) => { const on = vs.filter((v) => !plat || goesTo(v).includes(plat)); return (on.length || !onPlat(vs, plat) ? on : vs).map((v) => turnOf(v, vs)); };
+// What the review buttons act on: the versions waiting for you; if none, those with the editor; if none, all.
+const targetsOf = (vs) => { for (const t of ["you", "ai"]) { const x = vs.filter((v) => turnOf(v, vs) === t); if (x.length) return x; } return vs; };
+let turn = "you", vplat = "";
+function filterVideos(move = true) {
+  const cards = [...document.querySelectorAll(".vgroup")], has = onPlat;
+  const plats = [...new Set([...cards.flatMap((c) => c.vs.flatMap(goesTo)), ...SHORTS_TO])].sort(), here = cards.filter((c) => has(c.vs, vplat));
+  const btn = (k, val, on, label, n) => `<button type="button" data-${k}="${esc(val)}" aria-pressed="${on}">${esc(label)} <span>${n}</span></button>`;
+  const focus = document.activeElement?.closest("#video-filters") && (document.activeElement.dataset.turn ?? "p:" + document.activeElement.dataset.plat);
+  $("#video-filters").innerHTML = `<div class="filters" role="group" aria-label="Whose turn">${Object.entries(TURN).map(([k, [l]]) => btn("turn", k, turn === k, l, here.filter((c) => turnsOf(c.vs, vplat).includes(k)).length)).join("")}${btn("turn", "", !turn, "All", here.length)}</div>
+    <div class="filters" role="group" aria-label="Platform">${btn("plat", "", !vplat, "All platforms", cards.filter((c) => !turn || turnsOf(c.vs).includes(turn)).length)}${plats.map((p) => btn("plat", p, vplat === p, p, cards.filter((c) => has(c.vs, p) && (!turn || turnsOf(c.vs, p).includes(turn))).length)).join("")}</div>`;
+  document.querySelectorAll("#video-filters button").forEach((b) => (b.onclick = () => { if ("turn" in b.dataset) turn = b.dataset.turn; else vplat = b.dataset.plat; filterVideos(); }));
+  if (focus !== undefined && focus !== null && focus !== false) [...document.querySelectorAll("#video-filters button")].find((b) => (b.dataset.turn ?? "p:" + b.dataset.plat) === focus)?.focus();
+  cards.forEach((c) => {
+    const ts = turnsOf(c.vs), kinds = Object.keys(TURN).filter((k) => ts.includes(k));
+    c.querySelector(".turn").innerHTML = kinds.map((k) => `<span class="status ${k}"><i aria-hidden="true">${TURN[k][1]}</i>${TURN[k][0]}${kinds.length > 1 ? `: ${esc(c.vs.filter((v, i) => ts[i] === k).map((v) => v.plat).join(", "))}` : ""}</span>`).join("");
+    c.querySelectorAll("[data-cut]").forEach((b, i) => (b.querySelector("span").textContent = turnOf(c.vs[i], c.vs) === "approved" ? " ✓" : ""));
+    // A card you just reviewed stays where it is until you pick a filter, so nothing jumps while you type.
+    if (!move) return;
+    c.hidden = !has(c.vs, vplat) || (!!turn && !turnsOf(c.vs, vplat).includes(turn));
+    if (c.hidden) c.querySelectorAll("video").forEach((x) => x.pause());
+    if (c.hidden) return;
+    const first = c.vs.findIndex((v) => (vplat && c.vs.some((x) => goesTo(x).includes(vplat)) ? goesTo(v).includes(vplat) : !turn || turnOf(v, c.vs) === turn));
+    c.querySelector(`[data-cut="${first}"]`)?.click();
+  });
+  if (!move) return;
+  document.querySelectorAll("#drafts-body .folder").forEach((f) => (f.hidden = ![...f.querySelectorAll(".vgroup")].some((c) => !c.hidden)));
+  const none = $("#none-left"); none.hidden = cards.some((c) => !c.hidden);
+  none.textContent = turn === "you" ? "Nothing is waiting for you here." : turn === "ai" ? "Your AI has nothing to fix here." : "No videos here yet.";
+}
+// Versions reviewed apart can hold different notes: show them all, each with its platform.
+function notesOf(vs) {
+  const n = vs.filter((v) => v.choice?.notes?.trim()), text = [...new Set(n.map((v) => v.choice.notes.trim()))];
+  return { text: text.length > 1 ? n.map((v) => `${v.plat}: ${v.choice.notes.trim()}`).join("\n") : text[0] || "", at: n.map((v) => v.choice.notes_at).filter(Boolean).sort().pop() };
+}
+function versions(folder) {
+  const m = new Map();
+  folder.videos.forEach((v) => { const [stem, cut] = cutOf(v), k = cut in CUT ? stem : v.base.toLowerCase(); m.set(k, [...(m.get(k) || []), v]); });
+  return [...m.values()].map((vs) => Object.assign(vs, { lacks: needsVertical(vs, folder) }));
+}
+// A new cut starts with an empty box. Say so, and repeat what you said last.
+function freshNote(tg) {
+  if (tg.some((v) => v.choice?.review || v.choice?.notes?.trim())) return "";
+  const last = storyOf(tg).find((e) => ["note", "review"].includes(e.kind) && !tg.some((v) => v.file === e.file));
+  if (!last) return "";
+  const n = cutNo(last.file), said = last.kind === "note" ? `you wrote: “${last.text}”` : last.text === "approved" ? "you approved it" : "you asked for changes";
+  return `<div class="before done"><b>This is a new cut, so it needs a new review</b>\nOn ${n ? `version ${n}` : "the last one"}, ${esc(said)}</div>`;
+}
+const cutNo = (f) => /_v(\d+)\.\w+$/.exec(f)?.[1];
 function groupCard(vs) {
-  const cs = vs.map((v) => v.choice || {}), many = vs.length > 1, all = !many ? "" : vs.length === 2 ? " both" : ` all ${vs.length}`;
-  const approved = cs.every((c) => c.review === "approved"), changes = cs.some((c) => c.review === "needs_changes"), n = cs.find((c) => c.notes) || {};
+  const tg = targetsOf(vs), cs = tg.map((v) => v.choice || {}), many = vs.length > 1, names = tg.map((v) => v.plat).join(", ");
+  const all = !many ? "" : tg.length < vs.length ? ` ${names}` : vs.length === 2 ? " both" : ` all ${vs.length}`;
+  const approved = cs.every((c) => c.review === "approved"), changes = tg.some(asks), n = notesOf(tg);
   return `<div class="vgroup card">
-    ${many ? `<div class="cuts"><span class="muted">Same video, ${vs.length} platforms</span>${vs.map((v, i) => `<button type="button" data-cut="${i}" aria-pressed="${!i}">${esc(cutName(v))}</button>`).join("")}</div>` : ""}
+    <div class="turn"></div>
+    ${vs.lacks ? `<p class="lacks">Needs a 9:16 cut for TikTok, Instagram and YouTube Shorts</p>` : ""}
+    ${many ? `<div class="cuts"><span class="muted">Same video, ${vs.length} platforms</span>${vs.map((v, i) => `<button type="button" data-cut="${i}" aria-pressed="${!i}">${esc(v.plat)}<span></span></button>`).join("")}</div>` : ""}
     ${vs.map((v, i) => videoCard(v).replace('<div class="video"', `<div class="video"${i ? " hidden" : ""}`)).join("")}
+    ${freshNote(tg)}
     <div class="review">
-      <button type="button" data-review="approved" class="${approved ? "on" : ""}">Approve${all}</button>
+      <button type="button" data-review="approved" class="${approved ? "on" : ""}">Approve${esc(all)}</button>
       <button type="button" data-review="needs_changes" class="${changes ? "on" : ""}">Needs changes</button>
+      <button type="button" class="undo" ${approved || changes ? "" : "hidden"}>Clear review and notes</button>
       <span class="saved review-state" role="status"></span>
-      <textarea aria-label="Notes for the editor" placeholder="Notes for the editor…">${esc(n.notes || "")}</textarea>
+      <textarea aria-label="Notes for the editor" placeholder="Notes for the editor…">${esc(n.text)}</textarea>
       <button type="button" class="savenotes">Save notes</button>
-      <span class="saved notes-state" role="status">${n.notes ? `✓ Saved${n.notes_at ? " " + esc(when(n.notes_at, true)) : ""}` : ""}</span>
-      ${many ? `<p class="muted">Your review and notes count for${all} versions. To comment on only one, name it in the note.</p>` : ""}
-    </div></div>`;
+      <span class="saved notes-state" role="status">${n.text ? `✓ Saved${n.at ? " " + esc(when(n.at, true)) : ""}` : ""}</span>
+      ${many ? `<p class="muted">${tg.length < vs.length ? `This review is for ${esc(names)} only.` : `Your review and notes count for${all} versions. To comment on only one, name it in the note.`}</p>` : ""}
+    </div><div class="story">${storyHtml(vs)}</div></div>`;
+}
+// Everything said about this video, on every cut, newest first. Notes are never dropped from here.
+function storyOf(vs) {
+  const all = [];
+  vs.forEach((v) => (v.history || []).forEach((e) => {
+    // The same words saved to two platform versions at once are one entry.
+    const twin = all.find((x) => x.who === e.who && x.kind === e.kind && x.text === e.text && Math.abs(Date.parse(x.at) - Date.parse(e.at)) < 5000);
+    twin ? twin.on.add(v.plat) : all.push({ ...e, on: new Set([v.plat]) });
+  }));
+  // "Needs changes" next to a note says nothing new.
+  return all.filter((e) => !(e.kind === "review" && e.text === "needs_changes" && all.some((x) => x.kind === "note" && x.file === e.file && Math.abs(Date.parse(x.at) - Date.parse(e.at)) < 6e5))).reverse()
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+}
+function storyHtml(vs) {
+  const list = storyOf(vs), cut = cutNo;
+  // A cut that followed your review owes you a line about what changed.
+  const silent = (e) => e.kind === "cut" && list.some((x) => x.who === "you" && Date.parse(x.at) < Date.parse(e.at)) && !list.some((x) => x.kind === "reply" && x.file === e.file);
+  const said = { note: "You wrote", cleared: "You cleared your notes", reply: "Your AI replied", cut: "New cut", check: "You checked" };
+  if (!list.length) return "";
+  const row = (e) => `<li class="${e.who}"><b>${e.kind === "review" ? (e.text === "approved" ? "You approved it" : "You asked for changes") : said[e.kind]}</b>
+    <span class="muted">${esc(when(e.at, true))}${cut(e.file) ? ` · version ${cut(e.file)}` : ""}${vs.length > 1 ? ` · ${esc([...e.on].join(", "))}` : ""}</span>
+    ${["note", "reply", "check"].includes(e.kind) && e.text ? `<p>${esc(e.text)}</p>` : silent(e) ? '<p class="muted">Your AI hasn’t said what it changed.</p>' : ""}</li>`;
+  return `<h4>History</h4><ul>${list.slice(0, 6).map(row).join("")}</ul>${list.length > 6 ? `<details><summary>${list.length - 6} earlier</summary><ul>${list.slice(6).map(row).join("")}</ul></details>` : ""}`;
 }
 function videoCard(v) {
   const k = v.kit, c = v.choice || {};
@@ -215,16 +326,31 @@ function videoCard(v) {
       <div class="hint">${esc(v.file)} · ${v.size_mb} MB · ${esc(when(v.modified, true))}${v.older_versions.length ? `<br>Older: ${v.older_versions.map((o) => `<a href="${media(o)}" target="_blank">${esc(o.split("/").pop())}</a>`).join(", ")}` : ""}</div></div>
     <div class="meta">
       <h4>${esc(k.title || v.base)}</h4>
+      ${v.plat === "YouTube Short" ? `<div class="hint">Posts to ${v.tech ? "YouTube Shorts only" : "YouTube Shorts, TikTok and Instagram"}</div>` : ""}
       <div class="hint">${esc([k.platform, k.story].filter(Boolean).join(" · ") || "No publish kit entry for this file")}</div>
       ${k.caption || k.description ? `<div class="caption">${esc(k.caption || k.description)}</div>` : ""}
+      ${k.chapters ? `<details><summary>Chapters</summary><div class="caption">${esc(k.chapters)}</div></details>` : ""}
       ${k.tags ? `<div class="hint">Tags: ${esc(k.tags)}</div>` : ""}
       ${k.cover ? `<div class="hint">Kit cover note: ${esc(k.cover)}</div>` : ""}
+      ${answered(c) ? `<div class="before done"><b>${c.review === "approved" ? "Your AI replied" : "Your AI is done, take another look"}</b>${c.answer ? `<br>${esc(c.answer)}` : ""}</div>` : ""}
+      ${checksHtml(c.checks)}
       ${v.videos_md ? `<details><summary>Record in videos.md</summary><div class="hint">${esc(v.videos_md)}</div></details>` : ""}
       <div class="pick">Cover${v.candidates.length > 1 ? " · click to choose" : ""}</div>
       <div class="covers">${v.candidates.map((x) => `<button type="button" class="cover ${c.cover_rel === x.path ? "chosen" : ""}" data-cover="${esc(x.path)}" title="${esc(x.name)}">
         <img loading="lazy" src="${media(x.path)}" alt="${esc(x.name)}"><span class="cname">${c.cover_rel === x.path ? "CHOSEN · " : ""}${esc(x.name)}<br>${esc(x.kind)}${x.kit_pick ? " · kit pick" : ""}${x.shared ? " · folder-wide" : ""}${x.preclean ? " · pre-clean" : ""}</span></button>`).join("") || '<span class="hint">No cover candidates in this folder.</span>'}</div>
       <span class="saved cover-state" role="status"></span>
     </div></div>`;
+}
+// "What to check": what the editing agent was unsure of (python3 -m dashboard.answer … --check "0:03|caption|note").
+const secs = (t) => { const m = /^(\d+):(\d{2})(?::(\d{2}))?/.exec(t || ""); return m ? (m[3] ? +m[1] * 3600 + +m[2] * 60 + +m[3] : +m[1] * 60 + +m[2]) : null; };
+const checkCount = (cs) => `${cs.filter((x) => x.status === "ok" || x.fix).length} of ${cs.length} done`;
+function checksHtml(cs) {
+  if (!cs?.length) return "";
+  return `<div class="checks"><div class="pick">What to check <span class="muted ck-count">${checkCount(cs)}</span></div><ul>${cs.map((x) => `<li data-check="${esc(x.id)}" class="${x.status === "ok" ? "ok" : x.fix ? "fixed" : ""}">
+    ${x.t ? `<button type="button" class="ts" data-seek="${secs(x.t) ?? ""}" title="Play from ${esc(x.t)}">${esc(x.t)}</button>` : '<span class="ts none"></span>'}
+    <div class="ck-body"><div class="ck-text">${esc(x.text)}</div>${x.note ? `<div class="muted">${esc(x.note)}</div>` : ""}
+      <input type="text" class="ck-fix" aria-label="Correction for ${esc(x.t)} ${esc(x.text)}" placeholder="Wrong? Type the fix or a note" value="${esc(x.fix || "")}"></div>
+    <label class="ck-ok"><input type="checkbox" ${x.status === "ok" ? "checked" : ""}> OK</label></li>`).join("")}</ul><span class="saved check-state" role="status"></span></div>`;
 }
 function wireVideo(card) {
   const video = card.dataset.video, saved = card.querySelector(".cover-state");
@@ -240,29 +366,63 @@ function wireVideo(card) {
 }
 function wireGroup(card) {
   const panes = [...card.querySelectorAll(".video")]; panes.forEach(wireVideo);
+  const targets = targetsOf(card.vs); // fixed until the page is loaded again, so typing never changes who a note is for
   // One after another: each save rewrites the same file.
-  const each = async (body) => { for (const p of panes) await postChoice({ video: p.dataset.video, ...body }); };
+  const each = async (body) => { for (const v of targets) { await postChoice({ video: v.video, ...body }); v.choice = { ...v.choice, ...body, notes_at: new Date().toISOString() }; } light(); retell(); filterVideos(false); };
+  const undo = card.querySelector(".undo");
+  const retell = async () => { try {
+    const fresh = (await (await fetch("/api/drafts")).json()).folders.flatMap((f) => f.videos);
+    card.vs.forEach((v) => (v.history = fresh.find((x) => x.video === v.video)?.history || v.history));
+    card.querySelector(".story").innerHTML = storyHtml(card.vs);
+  } catch { /* the note itself is saved; the list catches up on reload */ } };
+  const light = () => { const on = targets.every((v) => v.choice?.review === "approved") ? "approved" : targets.some(asks) ? "needs_changes" : "";
+    card.querySelectorAll("[data-review]").forEach((b) => b.classList.toggle("on", b.dataset.review === on)); undo.hidden = !on; };
+  panes.forEach((pane, i) => wireChecks(pane, card.vs[i], () => { light(); retell(); filterVideos(false); }));
   card.querySelectorAll("[data-cut]").forEach((b) => b.onclick = () => {
     panes.forEach((p, i) => { p.hidden = i !== +b.dataset.cut; if (p.hidden) p.querySelector("video").pause(); });
     card.querySelectorAll("[data-cut]").forEach((o) => o.setAttribute("aria-pressed", o === b));
   });
   const rs = card.querySelector(".review-state");
-  card.querySelectorAll("[data-review]").forEach((b) => b.onclick = async () => {
-    const on = b.classList.contains("on");
-    try { await each({ review: on ? null : b.dataset.review });
-      card.querySelectorAll("[data-review]").forEach((o) => o.classList.remove("on")); if (!on) b.classList.add("on");
-      rs.textContent = on ? "Review cleared" : "✓ Saved"; rs.style.color = "var(--good)"; } catch (e) { rs.textContent = "Not saved: " + e.message; rs.style.color = "var(--bad)"; }
-  });
+  const review = async (body, done) => { try { await each(body); rs.textContent = done; rs.style.color = "var(--good)"; } catch (e) { rs.textContent = "Not saved: " + e.message; rs.style.color = "var(--bad)"; } };
+  card.querySelectorAll("[data-review]").forEach((b) => b.onclick = () => review({ review: b.dataset.review }, "✓ Saved"));
+  undo.onclick = async () => { if (!confirm("Clear your review and notes for this video? They stay in its history.")) return; clearTimeout(t); await review({ review: null, notes: "" }, "Review and notes cleared"); if (!rs.textContent.startsWith("Not")) { ta.value = ""; say("", ""); } };
   const state = card.querySelector(".notes-state"), say = (text, color) => { state.textContent = text; state.style.color = color; };
   const ta = card.querySelector("textarea"); let t;
   // Saves by itself after a pause in typing; the button is there for anyone who wants to be sure.
   const save = async () => {
     clearTimeout(t); const text = ta.value; say("Saving…", "var(--text-secondary)");
-    try { await each({ notes: text }); if (ta.value === text) say("✓ Saved " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), "var(--good)"); }
+    try { await each(text.trim() && !targets.every((v) => v.choice?.review === "approved") ? { notes: text, review: "needs_changes" } : { notes: text }); if (ta.value === text) say("✓ Saved " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), "var(--good)"); }
     catch (e) { say("Not saved: " + e.message, "var(--bad)"); }
   };
   ta.oninput = () => { clearTimeout(t); say("Not saved yet…", "var(--text-secondary)"); t = setTimeout(save, 700); };
   card.querySelector(".savenotes").onclick = save;
+}
+
+// Ticks and corrections are saved per file. A correction sends the video back to the editor, like a note.
+function wireChecks(pane, v, after) {
+  const box = pane.querySelector(".checks"); if (!box) return;
+  const video = pane.querySelector("video"), state = box.querySelector(".check-state");
+  box.querySelectorAll(".ts[data-seek]").forEach((b) => b.onclick = () => {
+    const s = +b.dataset.seek; if (b.dataset.seek === "") return;
+    const go = () => { video.currentTime = s; video.play().catch(() => {}); };
+    if (video.readyState >= 1) go(); else { video.addEventListener("loadedmetadata", go, { once: true }); video.preload = "metadata"; video.load(); }
+  });
+  box.querySelectorAll("li").forEach((li) => {
+    const id = li.dataset.check, ok = li.querySelector("input[type=checkbox]"), fix = li.querySelector(".ck-fix"); let t;
+    const save = async () => {
+      clearTimeout(t); const text = fix.value.trim(), body = { video: v.video, check: { id, status: text ? "fix" : ok.checked ? "ok" : null, fix: text } };
+      if (text && v.choice?.review !== "approved") body.review = "needs_changes";
+      state.textContent = "Saving…"; state.style.color = "var(--text-secondary)";
+      try {
+        const rec = await postChoice(body); v.choice = { ...v.choice, ...rec, cover_rel: v.choice?.cover_rel };
+        li.className = text ? "fixed" : ok.checked ? "ok" : ""; box.querySelector(".ck-count").textContent = checkCount(rec.checks || []);
+        state.textContent = "✓ Saved " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); state.style.color = "var(--good)"; after();
+      } catch (e) { state.textContent = "Not saved: " + e.message; state.style.color = "var(--bad)"; }
+    };
+    ok.onchange = () => { if (ok.checked && fix.value.trim()) fix.value = ""; save(); };
+    fix.oninput = () => { clearTimeout(t); if (fix.value.trim()) ok.checked = false; state.textContent = "Not saved yet…"; state.style.color = "var(--text-secondary)"; t = setTimeout(save, 800); };
+    fix.onkeydown = (e) => { if (e.key === "Enter") save(); };
+  });
 }
 
 /* ------------------------------------------------------------ site and GitHub */
@@ -282,6 +442,48 @@ function renderSite() {
     ${g.recent_items.length ? `<div class="card tablewrap"><h3>Recent issues and pull requests</h3><table>${g.recent_items.map((i) => `<tr><td class="nowrap">${esc(i.created)}</td><td>${esc(i.kind)}</td><td>${esc(i.repo)}</td><td><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="muted">${esc(i.author)} · ${esc(i.state)}</div></td></tr>`).join("")}</table></div>` : ""}`;
 }
 
+/* ------------------------------------------------------------ research */
+// Only short items: a title, a line or two, and where the full report is. Reports themselves are never shown here.
+async function loadResearch() {
+  const q = await (await fetch("/api/research", { cache: "no-store" })).json();
+  const n = q.items.filter((i) => i.status === "to review").length, tab = $('#tabs a[href="#research"]');
+  if (tab) tab.innerHTML = `Research${n ? ` <span class="count">${n}</span>` : ""}`;
+  return q;
+}
+async function renderResearch() {
+  const el = $("#research-body");
+  let q; try { q = await loadResearch(); } catch (e) { el.innerHTML = `<p class="placeholder">Could not load the review queue: ${esc(e.message)}</p>`; return; }
+  const by = (st) => q.items.filter((i) => i.status === st), newest = (a, b) => String(b.implemented_at || b.date).localeCompare(String(a.implemented_at || a.date));
+  const todo = by("to review"), approved = by("approved"), declined = by("declined"), done = by("implemented").sort(newest).slice(0, 10);
+  const row = (i) => `<li class="ritem" data-id="${esc(i.id)}">
+    <div class="rhead"><b>${esc(i.title)}</b><span class="muted nowrap">${esc(shortDay(i.date))}</span></div>
+    ${i.blurb ? `<p>${esc(i.blurb)}</p>` : ""}
+    <div class="ractions"><button type="button" data-st="approved" class="${i.status === "approved" ? "on" : ""}">Approve</button><button type="button" data-st="declined" class="${i.status === "declined" ? "on" : ""}">Decline</button><button type="button" class="fbtoggle" ${i.feedback ? "hidden" : ""}>Feedback</button><span class="saved" role="status"></span>
+      ${i.source ? `<span class="muted rsrc" title="${esc(q.file)}">${esc(i.source)}</span>` : ""}</div>
+    <textarea aria-label="Feedback on ${esc(i.title)}" placeholder="Your feedback…" ${i.feedback ? "" : "hidden"}>${esc(i.feedback || "")}</textarea></li>`;
+  const list = (items) => `<ul class="rlist">${items.map(row).join("")}</ul>`;
+  el.innerHTML = `${todo.length ? `<div class="card">${list(todo)}</div>` : '<p class="placeholder card">Nothing waiting for you.</p>'}
+    ${approved.length ? `<details class="card"><summary>Approved, in progress (${approved.length})</summary>${list(approved)}</details>` : ""}
+    <details class="card"><summary>Recently implemented (${done.length})</summary>${done.length ? `<ul class="rdone">${done.map((i) => `<li><span>${esc(i.title)}</span><span class="muted nowrap">${esc(shortDay(i.implemented_at || i.date))}</span></li>`).join("")}</ul>` : '<p class="muted">Nothing yet.</p>'}</details>
+    ${declined.length ? `<details class="card"><summary>Declined (${declined.length})</summary>${list(declined)}</details>` : ""}
+    <p class="muted">Kept in <code>${esc(q.file)}</code>. Agents add to it with <code>python3 -m dashboard.research add</code>.</p>`;
+  el.querySelectorAll(".ritem").forEach((li) => {
+    const id = li.dataset.id, msg = li.querySelector(".saved"), ta = li.querySelector("textarea"); let t;
+    const send = async (body, done) => { msg.textContent = "Saving…"; msg.style.color = "var(--text-secondary)";
+      try { const r = await fetch("/api/research", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...body }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || "save failed");
+        msg.textContent = done(j.item); msg.style.color = "var(--good)"; return j.item; } catch (e) { msg.textContent = "Not saved: " + e.message; msg.style.color = "var(--bad)"; } };
+    // Items stay where they are until the page is opened again, so nothing jumps under the mouse.
+    li.querySelectorAll("[data-st]").forEach((b) => b.onclick = async () => {
+      const st = b.classList.contains("on") ? "to review" : b.dataset.st, it = await send({ status: st }, (x) => (x.status === "to review" ? "Back to review" : `✓ ${cap(x.status)}`));
+      if (it) { li.querySelectorAll("[data-st]").forEach((o) => o.classList.toggle("on", o.dataset.st === it.status)); loadResearch().catch(() => {}); }
+    });
+    li.querySelector(".fbtoggle").onclick = (e) => { e.target.hidden = true; ta.hidden = false; ta.focus(); };
+    const saveFb = () => { clearTimeout(t); return send({ feedback: ta.value }, () => "✓ Feedback saved"); };
+    ta.oninput = () => { clearTimeout(t); msg.textContent = "Not saved yet…"; msg.style.color = "var(--text-secondary)"; t = setTimeout(saveFb, 800); };
+    ta.onblur = () => { if (msg.textContent === "Not saved yet…") saveFb(); };
+  });
+}
+
 /* ------------------------------------------------------------ setup */
 function renderSetup() {
   const st = { ok: ["good", "✓", "Connected"], error: ["bad", "✕", "Failed"], placeholder: ["", "○", "Not connected"], skipped: ["", "○", "Skipped"] };
@@ -298,8 +500,9 @@ function renderSetup() {
 }
 
 /* ------------------------------------------------------------ pages and boot */
-const PAGES = { overview: renderOverview, schedule: renderSchedule, posts: renderPosts, videos: null, site: renderSite, setup: renderSetup };
-if (SRC) { delete PAGES.videos; delete PAGES.setup; }
+const PAGES = { overview: renderOverview, schedule: renderSchedule, posts: renderPosts, videos: null, research: renderResearch, site: renderSite, setup: renderSetup };
+// The hosted copy is read only: no reviews, no research queue.
+if (SRC) { delete PAGES.videos; delete PAGES.setup; delete PAGES.research; $('#tabs a[href="#research"]')?.remove(); }
 const current = () => { const h = location.hash.slice(1); return h in PAGES ? h : "overview"; };
 // A page is drawn when it is shown, so charts know their real width.
 function show() {
@@ -327,4 +530,4 @@ if (!SRC) $("#refresh").onclick = async () => {
   catch (e) { $("#built").textContent = "Refresh failed: " + String(e.message).trim().split("\n").pop().slice(0, 120); }
   finally { b.disabled = false; b.textContent = "Refresh"; }
 };
-show(); load(); if (!SRC) renderDrafts();
+show(); load(); if (!SRC) { renderDrafts(); if (current() !== "research") loadResearch().catch(() => {}); }

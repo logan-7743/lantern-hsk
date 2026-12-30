@@ -21,7 +21,9 @@
   <div class="page" id="page-overview"></div>
   <div class="page" id="page-schedule" hidden>
     <h2>Schedule</h2>
-    <div class="filters" id="status-filters"></div>
+    <div class="filters" id="status-filters" role="group" aria-label="Status"></div>
+    <div class="filters" id="sched-plats" role="group" aria-label="Platform"></div>
+    <p class="placeholder" id="sched-empty" hidden></p>
     <div id="calendar"></div>
     <details class="card"><summary>Everything with a date, as a list</summary><div class="tablewrap" id="schedule-list"></div></details>
   </div>
