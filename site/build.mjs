@@ -34,7 +34,8 @@ const wordsIn = units => units.reduce((n, u) => n + u.words.length, 0)
 const KNOWN = new Map(TRACKS.flatMap(t => t.units.flatMap(u => u.words.map(([h, p]) => [h, p]))).filter(([h, p]) => h.length > 1 && !/[一不]/.test(h) && !/[;,/ ]/.test(p)))
 const FIXED = { 时候: 'shíhou', 麻烦: 'máfan', 收拾: 'shōushi', 谢谢: 'xièxie', 饺子: 'jiǎozi', 勺子: 'sháozi', 包子: 'bāozi', 意思: 'yìsi', 名字: 'míngzi', 看看: 'kànkan', 晒晒: 'shàishai', 试试: 'shìshi',
   女朋友: 'nǚpéngyou', 朋友: 'péngyou', 清楚: 'qīngchu', 月亮: 'yuèliang', 热闹: 'rènao', 消息: 'xiāoxi', 活泼: 'huópo', 故事: 'gùshi', 点儿: 'diǎnr', 有点儿: 'yǒudiǎnr', 一点儿: 'yìdiǎnr', 早点儿: 'zǎo diǎnr', 快点儿: 'kuài diǎnr',
-  东西: 'dōngxi', 小王: 'Xiǎo Wáng', 都: 'dōu', 吧: 'ba', 还: 'hái', 中国: 'Zhōngguó', 长城: 'Chángchéng', 春节: 'Chūnjié', 中秋节: 'Zhōngqiūjié', 汉语: 'Hànyǔ' }
+  东西: 'dōngxi', 小王: 'Xiǎo Wáng', 都: 'dōu', 吧: 'ba', 还: 'hái', 中国: 'Zhōngguó', 长城: 'Chángchéng', 春节: 'Chūnjié', 中秋节: 'Zhōngqiūjié', 汉语: 'Hànyǔ',
+  空: 'kòng', 早上: 'zǎoshang', 晚上: 'wǎnshang', 天上: 'tiānshang' }
 export function sentencePinyin(tokens, written = tokens.join('')) {
   const text = tokens.join(''), all = pinyin(text, { type: 'array' })
   const commas = new Set(); { let n = 0; for (const c of written) if (c === '，') commas.add(n); else n++ }
@@ -45,6 +46,7 @@ export function sentencePinyin(tokens, written = tokens.join('')) {
       const c = text[i + k], prev = text[i + k - 1]
       if (c === '得' && !'值觉获取'.includes(prev) && text[i + k + 1] !== '到') py[k] = 'de'
       if (c === '着' && prev === '不') py[k] = 'zháo'
+      if (c === '过' && (prev === '去' || prev === '看')) py[k] = 'guo'
     }
     i += n
     // An apostrophe separates a syllable that starts with a vowel (jiāo’ào).
@@ -54,6 +56,11 @@ export function sentencePinyin(tokens, written = tokens.join('')) {
   return out[0].toUpperCase() + out.slice(1)
 }
 export const written = tokens => COMMAS.get(tokens.join('')) || tokens.join('')
+// A practice sentence written out in full, with its pinyin. The app's word map uses these too (scripts/build-examples.mjs).
+export function fullSentence([tok, en]) {
+  const asks = /\?$/.test(en) && /[吗呢吧]$|什么|怎么|几|谁|哪|多少/.test(tok.join('')) // "Could we see the menu?" is a statement in Chinese
+  return { zh: written(tok) + (asks ? '？' : '。'), py: sentencePinyin(tok, written(tok)) + (asks ? '?' : '.') }
+}
 
 // Proves to Bing and others (IndexNow) that a list of new pages comes from this site. Public by design: see indexnow.mjs.
 export const INDEXNOW = 'b7c1e0d94f5a4e2c8a63d17f20be9c58'
@@ -141,7 +148,7 @@ ${cta('Do you know them, or only recognise them?', 'Lantern makes you recall and
 ${us.map(u => `<section id="${slug(u.title)}"><h2>${esc(u.title)}</h2>
 <div class="scroll"><table><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th></tr></thead><tbody>${u.words.map(([h, p, e]) => `<tr><td class="zh" lang="zh-Hans">${esc(h)}</td><td lang="zh-Latn">${esc(p)}</td><td>${esc(e)}</td></tr>`).join('')}</tbody></table></div>
 <h3>Example sentences</h3>
-<ul class="ex">${u.sentences.map(([tok, en]) => `<li>${zh(written(tok) + (/\?$/.test(en) ? '？' : '。'))}<span lang="zh-Latn">${esc(sentencePinyin(tok, written(tok)) + (/\?$/.test(en) ? '?' : '.'))}</span><br><span class="muted">${esc(en)}</span></li>`).join('')}</ul>
+<ul class="ex">${u.sentences.map(s => [fullSentence(s), s[1]]).map(([f, en]) => `<li>${zh(f.zh)}<span lang="zh-Latn">${esc(f.py)}</span><br><span class="muted">${esc(en)}</span></li>`).join('')}</ul>
 ${u.tip ? `<div class="note"><h3>Grammar: ${esc(u.tip.title)}</h3><p>${esc(u.tip.body)}</p>${u.tip.examples.map(([z, p, e]) => `<p>${zh(z)} <span class="muted small"><span lang="zh-Latn">${esc(p)}</span> ${esc(e)}</span></p>`).join('')}</div>` : ''}</section>`).join('\n')}
 ${stories.length ? `<h2>Read these words in a story</h2>${cards(stories.map(s => [storyPath(s), esc(s.title), zh(s.zh)]))}` : ''}
 ${others.length ? `<h2>More HSK ${l} topics</h2>${cards(others.map(x => [topicPath(x, l), esc(x.title), esc(x.blurb)]))}` : ''}
