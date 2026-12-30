@@ -6,7 +6,7 @@ import { STORIES, WORD_BY_ID } from '../../src/data/index'
 import { lineWords, lookup, splitRun, wordAt } from '../../src/lib/dict'
 import { groupByPinyin, plain } from '../../src/lib/words'
 import { MAPS, judge, sides, wordsOf } from '../../src/lib/wordmap'
-import { answerRadical, buildRadicalQuiz, isKnown } from '../../src/lib/radicals'
+import { alike, answerRadical, buildRadicalQuiz, isKnown } from '../../src/lib/radicals'
 import { mergeState } from '../../src/lib/merge'
 import { defaultState } from '../../src/lib/store'
 
@@ -86,7 +86,12 @@ describe('radicals', () => {
       expect(new Set(labels).size).toBe(4)
       expect(labels.includes('口') && labels.includes('囗')).toBe(false)
       expect(labels[x.answer]).toBe(x.kind === 'meaning' ? x.r.en : x.r.r)
+      const shown = x.options.map(o => RADICALS.find(r => (o.zh ? r.id === o.id : r.en === o.en)))
+      for (const o of shown) expect(alike(x.r, o), `${x.r.id} with ${o.id}`).toBe(false) // 走 and 辶 both mean walking
+      if (x.ex[0] === '问' && x.kind === 'char') expect(labels).not.toContain('口')
     }
+    const [walk, run] = ['辶', '走'].map(id => RADICALS.find(r => r.id === id))
+    expect(alike(walk, run)).toBe(true)
   })
   test('two in a row makes it known, a miss starts over, and known ones come last', () => {
     let m = answerRadical({}, '氵', true, 1)
