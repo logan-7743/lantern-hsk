@@ -88,6 +88,68 @@ test('the public home page links to signing up and the lessons', async ({ page }
   await expect(page.getByRole('link', { name: 'Start free' }).first()).toHaveAttribute('href', /login\.html/)
 })
 
+test('the home page demo: a tap or an arrow key changes the reply and its grade', async ({ page }) => {
+  await page.goto('/welcome.html')
+  const grade = page.locator('.demo .grade:visible'), tone = grade.locator('li', { hasText: 'Tone' }).locator('b')
+  await expect(grade).toHaveCount(1)
+  await expect(tone).toHaveText('28')
+  await page.locator('.ways label:visible', { hasText: 'Polite' }).click()
+  await expect(grade).toHaveCount(1)
+  await expect(tone).toHaveText('96')
+  await page.locator('.who label', { hasText: 'Friend' }).click()
+  await expect(tone).toHaveText('34')
+  await page.getByRole('radio', { name: /Stiff/ }).press('ArrowRight')
+  await expect(tone).toHaveText('96')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+
+// The slideshow beside the headline. Playwright's clock cannot speed up animations, so these set the time on the progress line itself.
+const skipAhead = page => page.evaluate(() => document.querySelector('.tabs [aria-selected="true"] i').getAnimations()[0]?.finish())
+const active = page => page.locator('.panel.on')
+
+test('the home page slideshow moves on by itself, and the tabs switch panels', async ({ page }) => {
+  await page.goto('/welcome.html')
+  await expect(active(page)).toHaveId('show-text')
+  await skipAhead(page)
+  await expect(active(page)).toHaveId('show-watch')
+  for (const name of ['Review', 'Listen', 'Watch', 'Text']) {
+    await page.getByRole('tab', { name }).click()
+    await expect(active(page)).toHaveId('show-' + name.toLowerCase())
+    await expect(page.getByRole('tab', { name })).toHaveAttribute('aria-selected', 'true')
+    expect(await page.locator('.panel:not(.on)').evaluateAll(all => all.every(p => p.inert))).toBe(true)
+    await expect(page.getByRole('tabpanel')).toHaveCount(1)
+  }
+  await page.getByRole('tab', { name: 'Text' }).press('ArrowLeft')
+  await expect(page.getByRole('tab', { name: 'Review' })).toBeFocused()
+  await expect(active(page)).toHaveId('show-review')
+})
+
+test('trying the chat stops the slideshow for good; play starts it again', async ({ page }) => {
+  await page.goto('/welcome.html')
+  await expect(page.locator('.show')).toHaveClass(/auto/)
+  await page.locator('.ways label:visible', { hasText: 'Polite' }).tap()
+  await expect(page.locator('.show')).not.toHaveClass(/auto/)
+  await skipAhead(page)
+  await page.waitForTimeout(900)
+  await expect(active(page)).toHaveId('show-text')
+  await page.getByRole('button', { name: 'Play the slideshow' }).tap()
+  await expect(active(page)).toHaveId('show-watch')
+  await page.getByRole('button', { name: 'Pause the slideshow' }).tap()
+  expect(await page.evaluate(() => document.querySelector('.tabs [aria-selected="true"] i').getAnimations()[0].playState)).toBe('paused')
+})
+
+test('with reduced motion the slideshow stays put and the tabs still work', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/welcome.html')
+  await expect(page.locator('.show')).toHaveClass(/js/)
+  await expect(page.locator('.show')).not.toHaveClass(/auto/)
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  await page.getByRole('tab', { name: 'Listen' }).click()
+  await expect(active(page)).toHaveId('show-listen')
+  await expect(page.locator('#show-listen .fb')).toBeVisible()
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+})
+
 test('the links page counts a visit and a tap', async ({ page }) => {
   const sent = []
   page.on('request', r => r.url().endsWith('/api/links') && sent.push(r.postData()))

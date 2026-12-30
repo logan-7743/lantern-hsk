@@ -15,6 +15,7 @@ import { SCENARIOS, CHANNELS } from '../src/data/scenarios.js'
 import { EXAMPLES, TONE } from './texting.mjs'
 import { COMMAS } from './commas.mjs'
 import { guides } from './guides.mjs'
+import { landing } from './landing/landing.mjs'
 
 export const SITE = (process.env.SITE_URL || 'https://lanternhsk.com').replace(/\/$/, '')
 const REPO = 'https://github.com/logan-7743/lantern-hsk'
@@ -57,7 +58,7 @@ export const written = tokens => COMMAS.get(tokens.join('')) || tokens.join('')
 // Proves to Bing and others (IndexNow) that a list of new pages comes from this site. Public by design: see indexnow.mjs.
 export const INDEXNOW = 'b7c1e0d94f5a4e2c8a63d17f20be9c58'
 export const pages = []
-function page({ path, title, desc, body, crumbs = [], ld = [], file, type = 'article' }) {
+function page({ path, title, desc, body, crumbs = [], ld = [], file, type = 'article', css = 'site.css', js }) {
   const url = SITE + path
   const trail = [['Lantern', '/'], ...crumbs]
   const data = [...ld, ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })) }] : [])]
@@ -84,8 +85,8 @@ function page({ path, title, desc, body, crumbs = [], ld = [], file, type = 'art
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/learn/site.css">
-${data.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
+<link rel="stylesheet" href="/learn/${css}">
+${js ? `<script type="module" src="/learn/${js}"></script>\n` : ''}${data.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <div class="wrap">
 <header class="top"><a class="brand" href="/"><i lang="zh-Hans">灯</i>Lantern</a>
@@ -217,52 +218,16 @@ ${cards([['/learn/stories/', `${STORIES.length} Chinese short stories`, 'Charact
 ${cta('Study it properly', 'Lessons that make you recall and type, dictation, spaced review, and a texting simulator graded by AI.')}`,
 })
 
-// ---- Home page (served at / to signed-out visitors by middleware.js)
-const pick = l => STORIES.find(s => s.level === l)
+// ---- Home page (served at / to signed-out visitors by middleware.js). Its content is site/landing/landing.mjs.
 page({
-  path: '/', file: 'welcome.html', type: 'website',
+  path: '/', file: 'welcome.html', type: 'website', css: 'landing.css', js: 'landing.js',
   title: 'Lantern: Free HSK 3–5 Chinese App for the Intermediate Plateau',
   desc: 'Stuck between HSK 3 and HSK 5? Lantern makes you recall and type Chinese, trains your ear with stories and dictation, and grades the messages you write. Free and open source.',
   ld: [
     { '@type': 'WebSite', name: 'Lantern', url: SITE + '/' },
     { '@type': 'WebApplication', name: 'Lantern', url: SITE + '/', applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en', description: 'A free, open-source app for learning Mandarin at HSK 3 to HSK 5, with a texting simulator that grades vocabulary, grammar and tone.', isAccessibleForFree: true, featureList: ['Texting simulator graded by AI for vocabulary, grammar and register', 'Free-form answers checked by an AI judge', 'Short stories with audio and dictation', 'Spaced review', 'Placement test for each topic'], audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'Intermediate Mandarin learners, HSK 3 to HSK 5' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, sameAs: [REPO] },
   ],
-  body: `<section class="hero"><div>
-<h1>Get past the HSK 3–5 plateau</h1>
-<p class="lead">You know the words when you see them. Lantern makes you say, type and hear them until you can use them. Free and open source.</p>
-<p class="row"><a class="btn" href="/login.html#new">Start free</a><a class="btn ghost" href="/learn/stories/">Read a story first</a></p>
-</div>
-<div class="chat" aria-label="Example of a graded message">
-<div class="bub me"><small>You, to your boss</small>${zh('你好，我周五不来。')}<small>Hello, I’m not coming on Friday.</small></div>
-<div class="fix"><p><b>Grammar: fine. Tone: too blunt.</b></p><p class="small muted">It tells your boss instead of asking. Use ${zh('您')}, give a reason, and ask.</p><p>${zh('王总您好，我家里有点事，周五想请一天假，可以吗？')}</p></div>
-</div></section>
-<h2>What you do in Lantern</h2>
-<h3>Text someone who answers back</h3>
-<p>Ask your boss for a day off, sort out a parcel with a courier, move a client meeting. An AI plays the other person, then grades your vocabulary, your grammar and whether your tone fit. <a href="/learn/texting-in-chinese/">See example messages</a>.</p>
-<h3>Recall, don’t just recognise</h3>
-<p>Lessons make you type words, build sentences and take dictation. If your own translation differs from the stored answer but is still right, the AI judge accepts it. Words come back for review just before you would forget them.</p>
-<h3>Start at your level in each topic</h3>
-<p>Six topics move independently, so you can be at HSK 4 for food and HSK 3 for work. A placement test skips what you already know.</p>
-<h3>Listen to how people really talk</h3>
-<p>${STORIES.length} short stories with audio, original animated episodes, and a library of Chinese videos sorted by level. Tap any character for its meaning.</p>
-<h2>Try it without an account</h2>
-${cards([
-    [storyPath(pick(3)), esc(pick(3).title), `${zh(pick(3).zh)} · HSK 3 story`],
-    [storyPath(pick(4)), esc(pick(4).title), `${zh(pick(4).zh)} · HSK 4 story`],
-    ['/learn/texting-in-chinese/', 'How to text in Chinese', 'Boss, landlord, courier, friend, client'],
-    ...LEVELS.map(l => [levelPath(l), `HSK ${l} vocabulary`, 'By topic, with example sentences']),
-  ])}
-<p><a href="/learn/stuck-at-hsk-3-or-4/">Why people get stuck at HSK 3 or 4</a> · <a href="/learn/best-apps-intermediate-chinese/">How Lantern compares with other apps</a></p>
-<h2>Questions</h2>
-<h3>Is it free?</h3>
-<p>Yes. AI grading costs money to run, so each account has a monthly allowance. Everything else has no limit, and the <a href="${REPO}">code is on GitHub</a>.</p>
-<h3>Is it for beginners?</h3>
-<p>No. Start here once you know roughly 300 words (about HSK 2) and basic sentence patterns.</p>
-<h3>Does it cover the whole HSK exam list?</h3>
-<p>No. It teaches ${total} words chosen for daily use at about HSK 3 to HSK 5, in depth. It works well next to an exam book.</p>
-<h3>Which devices does it work on?</h3>
-<p>Any phone or computer with a modern browser. You can add it to your home screen, and progress syncs between devices.</p>
-${cta('Find your level', 'Take the placement test and start where it gets interesting.')}`,
+  body: landing({ esc, tracks: TRACKS, stories: STORIES, storyPath, words: total, repo: REPO }),
 })
 
 export function buildSite(out) {
@@ -276,6 +241,7 @@ export function buildSite(out) {
   }
   copyFileSync(join(here, 'site.css'), join(out, 'learn/site.css'))
   copyFileSync(join(here, 'og.png'), join(out, 'learn/og.png'))
+  for (const f of ['landing.css', 'landing.js', 'watch-fork.webp', 'watch-chili.webp', 'watch-panda.webp']) copyFileSync(join(here, 'landing', f), join(out, 'learn', f))
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`)
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${SITE}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`)
   // For assistants that look for it (Google says its search ignores this file). Links to plain pages, nothing extra.
