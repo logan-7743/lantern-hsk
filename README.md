@@ -1,5 +1,7 @@
 # Lantern · HSK 3–5
 
+[![CI](https://github.com/logan-7743/lantern-hsk/actions/workflows/ci.yml/badge.svg)](https://github.com/logan-7743/lantern-hsk/actions/workflows/ci.yml)
+
 **An app that tells you your Chinese is correct, and that your boss would still be annoyed.** You text a boss, a landlord or a courier in Chinese; an AI plays the other person, then grades your vocabulary, your grammar and whether your tone fit.
 
 **Use it free: [lanternhsk.com](https://lanternhsk.com)** · [36 short stories with pinyin](https://lanternhsk.com/learn/stories/) · [HSK 3–5 vocabulary by topic](https://lanternhsk.com/learn/) · [How to text in Chinese](https://lanternhsk.com/learn/texting-in-chinese/)
@@ -30,6 +32,19 @@ node scripts/validate.mjs   # check content files (pinyin is cross-checked with 
 - **Look up anything**: tap any Chinese character in ordinary text, or press and hold one on a button, tile or card, for the word it belongs to: pinyin, meaning, each character on its own, ▶ and **+ Review**. Course words are scheduled for review; any other word goes to a "Saved words" flashcard deck. The pop-up is `src/components/Lookup.jsx`; it reads the text under your finger, so new screens need no extra code.
 - **Guides**: a grammar/usage tip per unit, shown at the start of Learn I and from the unit's 📖 button.
 - Spaced-repetition review per track, XP, streak, daily goal, progress page, light/dark themes, sound effects.
+
+## Tests and deploys
+| Command | What it does |
+| --- | --- |
+| `npm test` | Unit tests (`tests/unit`): review scheduling, merging progress from two devices, building every lesson, placement, sign-in tokens, who may open what, AI spending caps. About a second, no database or keys needed. |
+| `npm run validate` | Checks the course content and placement questions against their specs. |
+| `npm run test:browser` | A few phone-sized journeys through the built app (`tests/browser`), with Playwright and your installed Chrome. Run `npm run build` first. |
+| `npm run check` | All of the above, plus the build. |
+| `npm run deploy` | Puts the current commit live. |
+
+GitHub runs the same checks on every push to `main` and every pull request (`.github/workflows/ci.yml`). `npm run deploy` refuses to go ahead unless the commit is pushed and its checks passed there; afterwards it tests the live site and, if something is wrong, prints the command that brings the previous version back. Deploys start from a computer rather than from GitHub because the live site needs files that are not in this repo (listed below). For your own copy, set `SITE_URL` and `VERCEL_ARGS` in `.env.local`.
+
+When you fix a bug, add the test that would have caught it.
 
 ## Content
 Content lives in `src/data/tracks/*.js`. The format is in [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md).

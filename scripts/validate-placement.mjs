@@ -6,8 +6,10 @@ import { pathToFileURL } from 'node:url'
 import { pinyin } from 'pinyin-pro'
 
 const dir = resolve('src/data/placement')
-const files = process.argv.slice(2).length
-  ? process.argv.slice(2).map(f => resolve(f))
+const quiet = process.argv.includes('--quiet') // errors only
+const args = process.argv.slice(2).filter(a => a !== '--quiet')
+const files = args.length
+  ? args.map(f => resolve(f))
   : readdirSync(dir).filter(f => f.endsWith('.js') && f !== 'index.js').map(f => join(dir, f))
 
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '')
@@ -18,7 +20,7 @@ const SKILL = { meaning: 'vocab', reverse: 'vocab', listen: 'listening', reading
 
 let errors = 0, warnings = 0
 const err = m => { errors++; console.log(`  ✗ ${m}`) }
-const warn = m => { warnings++; console.log(`  ! ${m}`) }
+const warn = m => { warnings++; if (!quiet) console.log(`  ! ${m}`) }
 
 for (const file of files) {
   console.log(`\n${file.split('/').pop()}`)
@@ -39,7 +41,9 @@ for (const file of files) {
     const where = `item ${k} (L${it.level} ${it.type})`
     if (![2, 3, 4, 5].includes(it.level)) err(`${where}: level must be 2-5`)
     if (!WANT[it.type]) return err(`${where}: unknown type`)
-    if (it.skill !== SKILL[it.type]) err(`${where}: skill should be ${SKILL[it.type]}`)
+    // Topic tracks (mix: 'topic') blank out a topic word, so their cloze items test vocabulary.
+    const skill = t.mix === 'topic' && it.type === 'cloze' ? 'vocab' : SKILL[it.type]
+    if (it.skill !== skill) err(`${where}: skill should be ${skill}`)
     if (!Array.isArray(it.options) || it.options.length !== 4) return err(`${where}: needs 4 options`)
     if (new Set(it.options).size !== 4) err(`${where}: duplicate options`)
     if (!(Number.isInteger(it.answer) && it.answer >= 0 && it.answer < 4)) return err(`${where}: bad answer index`)

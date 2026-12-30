@@ -5,6 +5,7 @@ dist
 .neon
 .vercel
 .env*
+!.env.local.example
 
 # Not in the repo: large video, transcripts of other people's videos, third-party 3D models, scratch files
 public/watch/
@@ -17,3 +18,7 @@ public/voices.html
 .DS_Store
 __pycache__/
 *.pyc
+
+# Browser test output
+test-results/
+playwright-report/

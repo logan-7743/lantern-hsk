@@ -9,3 +9,7 @@ scripts
 public/audition
 public/voices.html
 *.bak
+tests
+test-results
+playwright-report
+.github

@@ -7,8 +7,10 @@ import { pathToFileURL } from 'node:url'
 import { pinyin } from 'pinyin-pro'
 
 const dir = resolve('src/data/tracks')
-const files = process.argv.slice(2).length
-  ? process.argv.slice(2).map(f => resolve(f))
+const quiet = process.argv.includes('--quiet') // errors only
+const args = process.argv.slice(2).filter(a => a !== '--quiet')
+const files = args.length
+  ? args.map(f => resolve(f))
   : readdirSync(dir).filter(f => f.endsWith('.js') && f !== 'index.js').map(f => join(dir, f))
 
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ü/g, 'u').replace(/[^a-z]/g, '')
@@ -18,7 +20,7 @@ const PUNCT = /[，。！？、；：,.!?;:“”"'（）()…·\s]/
 
 let errors = 0, warnings = 0
 const err = (f, m) => { errors++; console.log(`  ✗ ${m}`) }
-const warn = (f, m) => { warnings++; console.log(`  ! ${m}`) }
+const warn = (f, m) => { warnings++; if (!quiet) console.log(`  ! ${m}`) }
 
 for (const file of files) {
   console.log(`\n${file.split('/').pop()}`)
