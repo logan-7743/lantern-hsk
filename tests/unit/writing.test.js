@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { CHARS, answerWriting, blank, canWrite, dueWriting, findChars, pickWriting, wordFor, writingOrder, writingSteps, wroteIt } from '../../src/lib/writing'
-import { missingStrokes, strokeChars } from '../../scripts/strokes.mjs'
+import { missingStrokes, strokeChars } from '../../site/strokes.mjs'
 import { mergeState } from '../../src/lib/merge'
 import { defaultState } from '../../src/lib/store'
 
