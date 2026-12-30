@@ -93,7 +93,9 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .btn.primary:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
 .btn.primary:disabled { background: var(--line-2); color: var(--muted); box-shadow: 0 4px 0 var(--line); }
 .btn.soft { background: var(--bg-2); color: var(--ink-2); }
-.btn.soft:hover { background: var(--line); }
+.btn.soft:hover:not(:disabled) { background: var(--line); }
+.btn.soft:disabled { opacity: .5; }
+.btn.idk { display: flex; width: 100%; margin-top: 12px; }
 .btn.white { background: #fff; color: var(--accent-strong); box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .3); }
 .btn.white:hover { transform: translateY(-1px); }
 .btn.glass { background: rgba(255, 255, 255, .18); color: #fff; backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .25); }
@@ -184,6 +186,7 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .ring circle { fill: none; stroke-width: 5; stroke-linecap: round; }
 .ring-bg { stroke: var(--line); }
 .ring-fg { stroke: var(--gold); transition: stroke-dasharray .8s var(--ease); }
+.rail-note { margin: 10px 0 0; line-height: 1.4; }
 .card-title { display: block; margin-bottom: 8px; font-size: .9rem; }
 .rail-track {
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 6px; border: none; background: none;
@@ -563,6 +566,7 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 /* ============ story player ============ */
 .story-toggles { display: flex; gap: 6px; }
 .story-body { max-width: 700px; padding-bottom: 180px; }
+.story-tail { scroll-margin-bottom: calc(100px + env(safe-area-inset-bottom)); } /* the newest line or question stops above the footer */
 .story-hero { text-align: center; margin: 8px 0 30px; animation: pop .5s var(--spring); }
 .story-hero-zh { display: block; font-family: var(--zh); font-size: 2.6rem; color: var(--accent-ink); }
 .story-hero h2 { margin: 2px 0 4px; }
@@ -815,8 +819,11 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
 .fb-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .fb-list { display: flex; flex-direction: column; gap: 10px; }
 .fb-note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
-.fb-note.done { opacity: .55; }
-.fb-note.done p { text-decoration: line-through; }
+.fb-note.done { background: transparent; }
+.fb-note.done p { color: var(--muted); }
+.fb-status { color: var(--gold-ink); }
+.fb-status.done { color: var(--jade); }
+.fb-mine { align-self: flex-start; font-size: .9rem; }
 .fb-kind { font-size: 1.3rem; line-height: 1.2; }
 .fb-body { flex: 1; min-width: 0; }
 .fb-body p { margin: 0 0 4px; white-space: pre-wrap; line-height: 1.5; }

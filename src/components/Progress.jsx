@@ -49,6 +49,7 @@ export default function Progress({ state, onPickTrack }) {
 
       <section className="panel">
         <h3>Tracks</h3>
+        <p className="muted small">A track moves when you finish its lessons or test out of a unit. Reviews, stories, texting, videos and characters add to your total XP and streak, not to a track.</p>
         <div className="track-progress">
           {TRACKS.map(t => {
             const s = trackStatus(state, t.id)

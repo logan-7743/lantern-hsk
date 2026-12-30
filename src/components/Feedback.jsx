@@ -18,7 +18,7 @@ export function newNote(text, kind, where) {
 }
 
 // The quick-capture sheet. `where` describes what was on screen ("Lesson · Tidying Up · Mixed").
-export function FeedbackSheet({ where, onSave, onClose }) {
+export function FeedbackSheet({ where, onSave, onClose, openNotes = 0, onList }) {
   const [text, setText] = useState('')
   const [kind, setKind] = useState('idea')
   const ref = useRef()
@@ -46,32 +46,34 @@ export function FeedbackSheet({ where, onSave, onClose }) {
           <span className="muted small fb-where">📍 {where}</span>
           <button className="btn primary small" disabled={!text.trim()} onClick={save}>Send note</button>
         </div>
+        {onList && <button className="link-btn fb-mine" onClick={onList}>See your notes{openNotes > 0 && ` (${openNotes} open)`}</button>}
       </div>
     </div>
   )
 }
 
 export function FeedbackPage({ notes = [], onNew, onUpdate }) {
-  const [show, setShow] = useState('open')
+  const [show, setShow] = useState('all')
   const live = notes.filter(n => !n.deleted)
   const open = live.filter(n => !n.done)
-  const list = show === 'open' ? open : show === 'done' ? live.filter(n => n.done) : live
+  const done = live.filter(n => n.done)
+  const list = show === 'open' ? open : show === 'done' ? done : [...open, ...done]
   const touch = (n, patch) => onUpdate({ ...n, ...patch, u: Date.now() })
   return (
     <div className="page feedback-page">
       <div className="page-head">
         <h1>Feedback <span className="muted">记</span></h1>
-        <p className="muted">Found a mistake, or want something added? Leave a note here, or tap ✎ during a lesson, story or chat. The person who builds Lantern reads them.</p>
+        <p className="muted">Found a mistake, or want something added? Leave a note here, or tap ✎ during a lesson, story or chat. The person who builds Lantern reads them and marks them done once they are dealt with.</p>
       </div>
       <div className="fb-bar">
         <div className="seg">
-          {[['open', `Open (${open.length})`], ['done', 'Done'], ['all', 'All']].map(([v, l]) => (
+          {[['all', `All (${live.length})`], ['open', `Open (${open.length})`], ['done', `Done (${done.length})`]].map(([v, l]) => (
             <button key={v} className={show === v ? 'active' : ''} onClick={() => setShow(v)}>{l}</button>
           ))}
         </div>
         <button className="btn primary small" onClick={onNew}>✎ New note</button>
       </div>
-      {!list.length && <div className="panel empty muted">{show === 'open' ? 'No open notes. Tap New note whenever something comes to mind.' : 'Nothing here yet.'}</div>}
+      {!list.length && <div className="panel empty muted">{show === 'done' ? 'Nothing done yet.' : 'No open notes. Tap New note whenever something comes to mind.'}</div>}
       <div className="fb-list">
         {list.map(n => (
           <article key={n.id} className={`fb-note ${n.done ? 'done' : ''}`}>
@@ -79,12 +81,13 @@ export function FeedbackPage({ notes = [], onNew, onUpdate }) {
             <div className="fb-body">
               <p>{n.text}</p>
               <small className="muted">
+                <b className={`fb-status ${n.done ? 'done' : ''}`}>{n.done ? '✓ Done' : 'Open'}</b>{' · '}
                 {new Date(n.t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                 {' · '}{n.device === 'phone' ? '📱' : n.device === 'tablet' ? '📲' : '💻'}{n.where ? ` · ${n.where}` : ''}
               </small>
             </div>
             <div className="fb-actions">
-              <button className="btn soft small" onClick={() => touch(n, { done: !n.done })}>{n.done ? 'Reopen' : '✓ Done'}</button>
+              <button className="btn soft small" onClick={() => touch(n, { done: !n.done })}>{n.done ? 'Reopen' : 'Mark done'}</button>
               <button className="icon-btn" title="Delete" aria-label="Delete note" onClick={() => confirm('Delete this note?') && touch(n, { deleted: true })}>🗑</button>
             </div>
           </article>

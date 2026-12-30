@@ -59,6 +59,11 @@ describe('merging two devices', () => {
     const m = mergeState(state({ words: { a: { last: 1 }, b: { last: 9 } } }), state({ words: { a: { last: 5 }, c: { last: 2 } } }), base)
     expect(m.words).toEqual({ a: { last: 5 }, b: { last: 9 }, c: { last: 2 } })
   })
+  test('a note marked done in the cloud shows as done here, and a note written here is kept', () => {
+    const old = { id: 'a', t: 1, u: 1, text: 'x', done: false }, mine = { id: 'b', t: 2, u: 2, text: 'y', done: false }
+    const m = mergeState(state({ feedback: [{ ...old, done: true, u: 5 }] }), state({ feedback: [mine, old] }), base)
+    expect(m.feedback.map(n => [n.id, n.done])).toEqual([['b', false], ['a', true]])
+  })
   test('a deleted deck stays deleted', () => {
     const m = mergeState(state({ decks: [{ id: 'd' }], cards: { 'd:1': { last: 1 } } }), state({ deletedDecks: ['d'] }), base)
     expect(m.decks).toEqual([])

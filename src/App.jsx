@@ -208,6 +208,7 @@ export default function App() {
     else if (next === 'lesson' && lesson) startLesson(lesson)
   }
   const set = patch => setState(s => ({ ...s, ...patch }))
+  const openNotes = (state.feedback || []).filter(n => !n.deleted && !n.done).length
   const saveNote = n => setState(s => ({ ...s, feedback: [n, ...(s.feedback || []).filter(x => x.id !== n.id)] }))
   // What was on screen when a note was jotted, so it makes sense later.
   const where = session ? `Lesson · ${session.title}` : placing ? `Placement · ${TRACK_BY_ID[placing].title}` : story ? `Story · ${story.title}` : chat ? `Texting · ${chat.title}`
@@ -216,7 +217,9 @@ export default function App() {
     <>
       {/* Pages have "Leave a note" in the sidebar or the More sheet; activities get a small corner button. */}
       {open && <button className="fb-fab in-session" onClick={() => setNoting(true)} title="Leave a note" aria-label="Leave a note">✎</button>}
-      {noting && <FeedbackSheet where={where} onSave={n => { saveNote(n); setToast({ xp: 0, label: 'Thanks! Note sent', k: Date.now() }) }} onClose={() => setNoting(false)} />}
+      {noting && <FeedbackSheet where={where} onSave={n => { saveNote(n); setToast({ xp: 0, label: 'Thanks! Note sent', k: Date.now() }) }} onClose={() => setNoting(false)}
+        // During a lesson the link would leave it, so it is only offered on the pages.
+        openNotes={openNotes} onList={!open && view !== 'feedback' ? () => { setNoting(false); setView('feedback') } : null} />}
       <Lookup inReview={t => inReview(state, t)} onAdd={addReview} />
       {toast && <div key={toast.k} className="xp-toast">{toast.xp > 0 ? <b>+{toast.xp} XP</b> : <b>✓</b>}<span>{toast.label}</span></div>}
     </>
@@ -320,7 +323,7 @@ export default function App() {
         {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
         {view === 'chat' && <ChatList state={state} onOpen={setChat} />}
         {view === 'words' && <Words state={state} onGrammar={startGrammar} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
-        {view === 'characters' && <Characters state={state} inReview={t => inReview(state, t)} onAddReview={addReview}
+        {view === 'characters' && <Characters state={state} inReview={t => inReview(state, t)} onAddReview={addReview} onReviewed={flashcardsDone}
           onMapDone={(c, n, of, all) => {
             setState(s => ({ ...s, maps: { ...s.maps, [c]: { n: Math.max(s.maps?.[c]?.n || 0, n), of, times: (s.maps?.[c]?.times || 0) + 1 } } }))
             award(Math.min(30, 2 * all), { kind: 'wordmap', label: `Word map · ${c}`, n, acc: n / of })
@@ -379,6 +382,7 @@ export default function App() {
               </button>
             )
           })}
+          <p className="muted small rail-note">Finishing a track’s lessons or testing out moves its bar. Everything else only adds to your total XP.</p>
         </div>
         {wotd && (
           <button className="card wotd" onClick={() => speak(wotd.h)}>
