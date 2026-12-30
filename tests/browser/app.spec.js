@@ -137,12 +137,13 @@ test('radicals: a full quiz ends with a score', async ({ page }) => {
   await page.reload()
   await page.getByRole('button', { name: /Radicals/ }).click()
   await page.getByRole('button', { name: 'Quiz me' }).click()
-  await expect(async () => {
-    if (await page.locator('.rad-end').count()) return
-    await page.locator('.rad-quiz .option').first().click({ timeout: 500 })
-    await page.getByRole('button', { name: 'Continue' }).click({ timeout: 500 })
-    expect(await page.locator('.rad-end').count()).toBe(1)
-  }).toPass({ intervals: [50] })
+  // Ten questions, and each miss comes back once. Every turn is an answer, then Continue.
+  const end = page.locator('.rad-end'), option = page.locator('.rad-quiz .option').first(), next = page.getByRole('button', { name: 'Continue' })
+  for (let n = 0; n < 20 && !(await end.count()); n++) {
+    await option.click()
+    await next.click()
+    await expect(next).toHaveCount(0)
+  }
   await expect(page.locator('.rad-end')).toContainText('of 10')
 })
 
