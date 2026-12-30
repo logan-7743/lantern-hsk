@@ -32,6 +32,7 @@ node scripts/validate.mjs   # check content files (pinyin is cross-checked with 
 - **Look up anything**: tap any Chinese character in ordinary text, or press and hold one on a button, tile or card, for the word it belongs to: pinyin, meaning, each character on its own, ▶ and **+ Review**. Course words are scheduled for review; any other word goes to a "Saved words" flashcard deck. The pop-up is `src/components/Lookup.jsx`; it reads the text under your finger, so new screens need no extra code. Story lines underline every word, grouped by the line's own pinyin (`src/lib/words.js`), and names are explained as names.
 - **Word map** (Characters page): one character in the middle and the everyday words it builds around it (理: 理由, 管理, 心理 …). Study them, hop to another character's map, then test yourself: how many can you name? Words are in `src/data/families.js`, plus any course word with that character.
 - **Radicals** (Characters page): the 48 most useful ones, each with its Chinese nickname, what it hints at and characters to spot it in, plus a quiz that asks about the ones you don't know yet. They are in `src/data/radicals.js`.
+- **Writing** (Characters page): watch the strokes, trace them, then write the character from memory with a finger or mouse. Each stroke is checked for shape, direction and order. Characters from words you have studied come first, and each one returns after 1, 3, 7, 16 … days (`src/lib/writing.js`). It uses [Hanzi Writer](https://hanziwriter.org); `scripts/strokes.mjs` copies the stroke files for the course's 838 characters into the build.
 - **Guides**: a grammar/usage tip per unit, shown at the start of Learn I and from the unit's 📖 button.
 - Spaced-repetition review per track, XP, streak, daily goal, progress page, light/dark themes, sound effects.
 
@@ -85,4 +86,4 @@ Safety notes for a hosted copy: every AI call sets aside its largest possible co
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Third-party data and models keep their own licences (CC-CEDICT is CC BY-SA 4.0; see `public/theater3d/models/CREDITS.txt`).
+MIT, see [LICENSE](LICENSE). Third-party data and models keep their own licences (CC-CEDICT is CC BY-SA 4.0; the stroke data comes from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) and Arphic Technology under the Arphic Public License, published with the site at `/strokes/ARPHICPL.TXT`; see `public/theater3d/models/CREDITS.txt`).

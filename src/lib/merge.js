@@ -77,6 +77,7 @@ export function mergeState(server, local, base) {
     theater: mergeMap(server.theater, local.theater, bestOf),
     maps: mergeMap(server.maps, local.maps, (a, b) => ({ ...a, ...b, n: Math.max(a.n || 0, b.n || 0), times: Math.max(a.times || 0, b.times || 0) })),
     radicals: mergeMap(server.radicals, local.radicals, byLast),
+    writing: mergeMap(server.writing, local.writing, byLast),
     placement: mergeMap(server.placement, local.placement, newerDate),
     // Answers the AI judge accepted, per reference sentence: union.
     accepted: Object.fromEntries([...new Set([...Object.keys(server.accepted || {}), ...Object.keys(local.accepted || {})])]

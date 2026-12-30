@@ -146,6 +146,66 @@ test('radicals: a full quiz ends with a score', async ({ page }) => {
   await expect(page.locator('.rad-end')).toContainText('of 10')
 })
 
+// Draws a character on the pad the way a finger would, along the middle of each stroke in the character's own file.
+async function draw(page, c) {
+  const { medians } = await page.evaluate(u => fetch(u).then(r => r.json()), `/strokes/${c.codePointAt(0).toString(16)}.json`)
+  const b = await page.locator('.wr-pad').boundingBox()
+  const pad = b.width * 0.07, k = (b.width - 2 * pad) / 1024 // the drawing area is 1024 units, with its top at y = 900
+  const at = ([x, y]) => [b.x + pad + x * k, b.y + pad + (900 - y) * k]
+  for (const m of medians) {
+    await page.mouse.move(...at(m[0]))
+    await page.mouse.down()
+    for (const pt of m.slice(1)) await page.mouse.move(...at(pt), { steps: 3 })
+    await page.mouse.up()
+  }
+}
+test('writing: trace, write from memory, and it is remembered', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/characters')
+  await page.reload()
+  await page.getByRole('button', { name: /Writing/ }).click()
+  await page.getByPlaceholder(/Find a character/).fill('理')
+  await page.locator('.ch-card').first().click()
+  const pad = page.locator('.wr-pad')
+  await expect(pad).toHaveAttribute('data-phase', 'watch')
+  await pad.click({ position: { x: 5, y: 5 } })
+  await expect(pad).toHaveAttribute('data-phase', 'write')
+  await draw(page, '理')
+  await expect(page.locator('.rad-fb.ok')).toBeVisible()
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(page.locator('.wr h2')).toHaveText('Now from memory')
+  await expect(page.locator('.wr-word')).toContainText('＿')
+  await expect(pad).toHaveAttribute('data-phase', 'write')
+  await draw(page, '理')
+  await expect(page.locator('.rad-fb.ok')).toContainText('理')
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(page.locator('.wr-end')).toContainText('1 of 1')
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).writing['理'].ok, KEY)).toBe(1)
+  await page.goBack()
+  await expect(page.locator('.wr-grid')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+test('writing: "I don’t know" shows the strokes and brings the character back', async ({ page }) => {
+  await open(page, { ...USED, writing: { 心: { ok: 1, reps: 1, last: 1, due: 1 } } })
+  await page.goto('/#/characters')
+  await page.reload()
+  await page.getByRole('button', { name: /Writing/ }).click()
+  await page.getByRole('button', { name: 'Practice 5' }).click()
+  await page.getByRole('button', { name: 'I don’t know' }).click()
+  await expect(page.locator('.rad-fb.bad')).toBeVisible()
+  await expect(page.locator('.ch-top')).toContainText('of 11')
+})
+test('writing: strokes that will not load can be skipped', async ({ page }) => {
+  await page.route('**/strokes/*.json', r => r.fulfill({ status: 404, body: '' }))
+  await open(page)
+  await page.goto('/#/characters')
+  await page.reload()
+  await page.getByRole('button', { name: /Writing/ }).click()
+  await page.locator('.ch-card').first().click()
+  await page.getByRole('button', { name: 'Skip it' }).click()
+  await expect(page.locator('.wr-end')).toContainText('could not be loaded')
+})
+
 test('the public home page links to signing up and the lessons', async ({ page }) => {
   await page.goto('/welcome.html')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()

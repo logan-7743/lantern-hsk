@@ -46,7 +46,7 @@
       "destination": "/logan/index.html"
     },
     {
-      "source": "/((?!api/|assets/|audio/|icons/|learn/|logan/|studio/).*)",
+      "source": "/((?!api/|assets/|audio/|icons/|learn/|logan/|studio/|strokes/).*)",
       "destination": "/index.html"
     }
   ],
@@ -100,6 +100,15 @@
     },
     {
       "source": "/audio/(.*).mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/strokes/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

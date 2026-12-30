@@ -15,6 +15,7 @@ export const defaultState = {
   cards: {},        // scheduling for custom cards: { '<deckId>:<cardId>': { s, d, last, dueAt, ... } }
   maps: {},         // word map tests: { '理': { n: 9, of: 18, times: 2 } }
   radicals: {},     // radicals quiz: { '氵': { ok: right answers in a row, reps, last } }
+  writing: {},      // handwriting: { '理': { ok: times in a row from memory, reps, last, due } }
   placement: {},
   sessions: [],     // [{ t, kind, track, mode, n, acc, dur }] for analytics    // { food: { study, label, score, note, byLevel, bySkill, answers, date } }
   showPinyin: true,

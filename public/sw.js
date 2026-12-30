@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return
   if (req.mode === 'navigate') return e.respondWith(networkFirst(req, '/'))
   if (url.pathname.startsWith('/assets/')) return e.respondWith(cacheFirst(req, SHELL)) // hashed, never change
-  if (url.pathname.startsWith('/dict/')) return e.respondWith(cacheFirst(req, MEDIA)) // versioned file name
+  if (url.pathname.startsWith('/dict/') || /^\/strokes\/.*\.json$/.test(url.pathname)) return e.respondWith(cacheFirst(req, MEDIA)) // these never change
   if (url.pathname.startsWith('/audio/') && url.pathname.endsWith('.mp3')) return e.respondWith(cacheFirst(req, MEDIA))
   e.respondWith(networkFirst(req))
 })

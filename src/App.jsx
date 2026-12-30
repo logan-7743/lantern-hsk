@@ -20,6 +20,7 @@ import Lesson from './components/Lesson'
 import Words from './components/Words'
 import Characters from './components/Characters'
 import { answerRadical } from './lib/radicals'
+import { answerWriting } from './lib/writing'
 import { flashXp } from './components/Flashcards'
 import Progress from './components/Progress'
 import Settings from './components/Settings'
@@ -325,7 +326,9 @@ export default function App() {
             award(Math.min(30, 2 * all), { kind: 'wordmap', label: `Word map · ${c}`, n, acc: n / of })
           }}
           onRadicals={(id, ok) => setState(s => ({ ...s, radicals: answerRadical(s.radicals, id, ok) }))}
-          onRadicalsDone={(n, of) => award(5 + n, { kind: 'radicals', label: 'Radicals quiz', n: of, acc: n / of })} />}
+          onRadicalsDone={(n, of) => award(5 + n, { kind: 'radicals', label: 'Radicals quiz', n: of, acc: n / of })}
+          onWrite={(c, ok) => setState(s => ({ ...s, writing: answerWriting(s.writing, c, ok) }))}
+          onWriteDone={(n, of) => award(2 * of + 2 * n, { kind: 'writing', label: 'Writing practice', n: of, acc: n / of })} />}
         {view === 'review' && (
           <Review state={state}
             onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
