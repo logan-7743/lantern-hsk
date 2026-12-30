@@ -19,9 +19,5 @@ swap(/  <div class="page" id="page-setup"[^]*?\n  <\/div>\n/, '')
 swap(/    <details class="card"><summary>Ideas and drafts[^\n]*\n    <details class="card"><summary>Posting log[^\n]*\n/, '')
 mkdirSync('public/studio', { recursive: true })
 writeFileSync('public/studio/index.html', html)
-copyFileSync(`${from}/style.css`, 'public/studio/style.css')
-// Names of drafts are only used by the Videos page, and this folder is public.
-const js = readFileSync(`${from}/app.js`, 'utf8'), names = /const TECH = \[[^\]]*\], TECH_VIDEOS = \[[^\]]*\];/
-if (!names.test(js)) throw new Error('The page changed: the list of technical videos was not found')
-writeFileSync('public/studio/app.js', js.replace(names, 'const TECH = [], TECH_VIDEOS = [];'))
+for (const f of ['app.js', 'style.css']) copyFileSync(`${from}/${f}`, `public/studio/${f}`)
 console.log('✓ public/studio')
