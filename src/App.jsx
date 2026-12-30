@@ -18,6 +18,8 @@ import { BackGuard, LeaveDialog, firstView, goTo, useViewHistory } from './lib/n
 import Home, { trackStatus } from './components/Home'
 import Lesson from './components/Lesson'
 import Words from './components/Words'
+import Characters from './components/Characters'
+import { answerRadical } from './lib/radicals'
 import { flashXp } from './components/Flashcards'
 import Progress from './components/Progress'
 import Settings from './components/Settings'
@@ -28,7 +30,7 @@ import { ChatList, ChatSession, chatXp } from './components/Chat'
 import Welcome, { Opening, isNew } from './components/Welcome'
 
 const NAV = [
-  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['words', '字', 'Words'],
+  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['words', '字', 'Words'], ['characters', '网', 'Characters'],
   ['insights', '析', 'Insights'], ['progress', '进', 'Progress'], ['feedback', '记', 'Feedback'], ['settings', '设', 'Settings'],
 ]
 
@@ -317,6 +319,13 @@ export default function App() {
         {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
         {view === 'chat' && <ChatList state={state} onOpen={setChat} />}
         {view === 'words' && <Words state={state} onGrammar={startGrammar} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
+        {view === 'characters' && <Characters state={state} inReview={t => inReview(state, t)} onAddReview={addReview}
+          onMapDone={(c, n, of, all) => {
+            setState(s => ({ ...s, maps: { ...s.maps, [c]: { n: Math.max(s.maps?.[c]?.n || 0, n), of, times: (s.maps?.[c]?.times || 0) + 1 } } }))
+            award(Math.min(30, 2 * all), { kind: 'wordmap', label: `Word map · ${c}`, n, acc: n / of })
+          }}
+          onRadicals={(id, ok) => setState(s => ({ ...s, radicals: answerRadical(s.radicals, id, ok) }))}
+          onRadicalsDone={(n, of) => award(5 + n, { kind: 'radicals', label: 'Radicals quiz', n: of, acc: n / of })} />}
         {view === 'review' && (
           <Review state={state}
             onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}

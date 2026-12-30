@@ -9,7 +9,7 @@ import { speak } from '../lib/speech'
 import './lookup.css'
 
 const SKIP = '.ss, .zl-pop, input, textarea, select, [contenteditable="true"], [data-no-lookup]'
-const PRESSABLE = 'button, a, label, summary, [role="button"], .known'
+const PRESSABLE = 'button, a, label, summary, [role="button"]'
 const HOLD_MS = 450
 
 // Is the point inside character i of this text node?
@@ -48,7 +48,7 @@ export default function Lookup({ inReview, onAdd }) {
       const hit = charAtPoint(x, y, target)
       if (!hit) return false
       const b = hit.box
-      setPop({ text: hit.node.data, i: hit.i, box: { left: b.left, right: b.right, top: b.top, bottom: b.bottom } })
+      setPop({ text: hit.node.data, i: hit.i, el: hit.node.parentElement?.closest('.zw'), box: { left: b.left, right: b.right, top: b.top, bottom: b.bottom } })
       loadDict().then(() => setReady(true))
       return true
     }
@@ -110,7 +110,14 @@ export default function Lookup({ inReview, onAdd }) {
     }
   }, [pop])
 
-  const found = pop && wordAt(pop.text, pop.i)
+  // Text that is already split into words (story lines) marks each one with .zw: keep that word lit while its pop-up is open.
+  useEffect(() => {
+    const word = pop?.el
+    word?.classList.add('on')
+    return () => word?.classList.remove('on')
+  }, [pop?.el])
+
+  const found = pop && (pop.el ? { w: pop.text } : wordAt(pop.text, pop.i))
   const w = pop?.sub || found?.w
   const entry = w && lookup(w)
   const main = entry?.readings[0]
@@ -130,7 +137,8 @@ export default function Lookup({ inReview, onAdd }) {
   const loading = !dictLoaded() && !entry
   const parts = !pop.sub && w.length > 1 ? [...w] : []
   const has = inReview?.(w)
-  const line = pop.text.trim().length > w.length && pop.text.trim().length <= 60 ? pop.text.trim() : undefined
+  const around = (pop.el?.parentElement.textContent || pop.text).trim() // the sentence it came from goes on the review card
+  const line = around.length > w.length && around.length <= 60 ? around : undefined
 
   return (
     <div ref={el} className={`zl-pop ${place?.below ? 'below' : ''}`} role="dialog" aria-label={`${w}: ${main?.e || ''}`}
@@ -145,6 +153,7 @@ export default function Lookup({ inReview, onAdd }) {
       {entry?.readings.slice(1, 4).map((r, k) => (
         <div key={k} className="zl-alt"><b>{r.p}</b> {r.e}</div>
       ))}
+      {entry?.name && <div className="zl-tags"><span className="zl-tag">Name</span></div>}
       {entry?.course && <div className="zl-tags"><span className="zl-tag">In your course · HSK {entry.course.level}</span></div>}
       {parts.length > 0 && (
         <div className="zl-parts">
@@ -163,7 +172,7 @@ export default function Lookup({ inReview, onAdd }) {
       {pop.sub && found && <button className="zl-back" onClick={() => setPop(p => ({ ...p, sub: undefined }))}>‹ {found.w}</button>}
       <div className="zl-btns">
         <button className="zl-btn" onClick={() => speak(w, 0.85)}>▶ Play</button>
-        {onAdd && (has
+        {onAdd && !entry?.name && (has
           ? <span className="zl-btn done">✓ In review</span>
           : <button className="zl-btn add" disabled={!main} onClick={() => onAdd({ t: w, p: main.p, e: main.e }, line)}>+ Review</button>)}
       </div>

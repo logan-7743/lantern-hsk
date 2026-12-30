@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import { TRACKS, TRACK_BY_ID, WORD_BY_ID, STORIES, SPEAKERS } from '../data/index'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { TRACKS, TRACK_BY_ID, STORIES, SPEAKERS } from '../data/index'
 import { speak, speakAsync, stop } from '../lib/speech'
+import { dictLoaded, lineWords, loadDict } from '../lib/dict'
 import { storyVoiceRoles } from '../lib/voices'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
@@ -55,22 +56,6 @@ export function StoryList({ state, onOpen }) {
   )
 }
 
-// Split a line into known course words (glossed) and plain text, longest match first.
-function segment(text) {
-  const out = []
-  let i = 0
-  while (i < text.length) {
-    let hit = null
-    for (let len = 4; len >= 1; len--) {
-      const w = text.slice(i, i + len)
-      if (WORD_BY_ID[w]) { hit = w; break }
-    }
-    if (hit) { out.push({ w: WORD_BY_ID[hit] }); i += hit.length }
-    else { out.push({ t: text[i] }); i++ }
-  }
-  return out
-}
-
 const AVATAR_COLORS = ['#e8833a', '#2d8fd5', '#16a085', '#d6468a', '#5b5bd6', '#c99a2e', '#e04f3c']
 const avatarColor = name => AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length]
 
@@ -79,10 +64,12 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
   const [answers, setAnswers] = useState({}) // itemIndex -> chosen option
   const [showEn, setShowEn] = useState(false)
   const [py, setPy] = useState(showPinyin)
-  const [gloss, setGloss] = useState(null)
+  const [dict, setDict] = useState(dictLoaded()) // with the dictionary in memory, words outside the course are grouped too
+  useEffect(() => { loadDict().then(setDict) }, [])
   const [finished, setFinished] = useState(false)
   const endRef = useRef()
   const items = story.items
+  const lines = useMemo(() => items.map(it => it.zh && lineWords(it.zh, it.py)), [story, dict])
   const track = TRACK_BY_ID[story.track]
   const current = items[shown - 1]
   const blocked = current?.q && answers[shown - 1] == null
@@ -195,9 +182,9 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
               <div className="speaker-name">{it.s} <small>{SPEAKERS[it.s]}</small></div>
               <div className="bubble">
                 <div className="line-zh">
-                  {segment(it.zh).map((seg, k) => seg.w
-                    ? <span key={k} className={`known ${gloss?.h === seg.w.h ? 'active' : ''}`} onClick={() => { setGloss(seg.w); speak(seg.w.h) }}>{seg.w.h}</span>
-                    : <span key={k}>{seg.t}</span>)}
+                  {(lines[i] || []).map((w, k) => (w.han
+                    ? <span key={k} className={`zw ${w.course ? 'course' : ''}`} onClick={() => speak(w.t)}>{w.t}</span>
+                    : <span key={k}>{w.t}</span>))}
                 </div>
                 {py && <div className="line-py">{it.py}</div>}
                 {showEn ? <div className="line-en">{it.en}</div>
@@ -220,9 +207,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
       <footer className="lesson-foot">
         <div className="foot-inner">
           <div className="feedback">
-            {gloss
-              ? <span className="gloss" onClick={() => setGloss(null)}><b>{gloss.h}</b><span>{gloss.p}</span><small>{gloss.e}</small></span>
-              : <span className="muted small">Tap underlined words for a definition · Enter to continue</span>}
+            <span className="muted small">Tap any word for its meaning<span className="kbd-hint"> · Enter to continue</span></span>
           </div>
           <button className="btn primary" disabled={blocked} onClick={advance}>
             {finished ? 'Collect XP' : atEnd ? 'Finish' : blocked ? 'Answer to continue' : 'Continue'}

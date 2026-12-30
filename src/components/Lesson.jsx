@@ -38,6 +38,11 @@ function audioOf(ex) {
   if (ex.type === 'write' || ex.type === 'type') return ex.audio ? { text: ex.word.h } : null
   return null
 }
+// Once answered, everything with Chinese in it can be heard again, whether or not it was a listening question.
+const answerAudio = ex => {
+  const text = ex.type === 'sentence' ? ex.zh.join('') : ex.target || ex.text || ex.word?.h
+  return text ? { text, voice: ex.voice, rate: 0.9 } : null
+}
 const GIVE_UP = new Set(['choice', 'type', 'write', 'transcribe', 'sentence'])
 // What a "too easy / too hard" rating is attached to: the word, or the sentence.
 export const itemOf = ex => ex.word?.h || ex.text || ex.target || ex.zh?.join('') || null
@@ -130,7 +135,7 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
     const r = grade(ex, ex.type === 'sentence' ? [] : ex.type === 'choice' ? -1 : '', accepted)
     record(false, r.answer, { gaveUp: true })
   }
-  const audio = audioOf(ex || {})
+  const audio = ex && (result ? answerAudio(ex) : audioOf(ex))
   const replay = slow => audio && speak(audio.text, slow ? 0.6 : audio.rate, audio.voice)
   const item = ex ? itemOf(ex) : null
 
@@ -206,6 +211,10 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
   }
 
   const progress = (i + (result ? 1 : 0)) / queue.length
+  const replays = <>
+    <button className="foot-tool" onMouseDown={keepFocus} onClick={() => replay(false)} title="Play it again" aria-label="Play again">🔊</button>
+    <button className="foot-tool" onMouseDown={keepFocus} onClick={() => replay(true)} title="Play it slowly" aria-label="Play slowly">🐢</button>
+  </>
   return (
     <div className="lesson" style={style}>
       <header className="lesson-top">
@@ -251,13 +260,13 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
         <div className="foot-inner">
           <div className="feedback">{result && <Feedback ex={ex} result={result} />}</div>
           {UNGRADED.has(ex.type) || result
-            ? <button className="btn primary" onClick={next}>Continue</button>
+            ? <>
+              {result && audio && <div className="foot-tools">{replays}</div>}
+              <button className="btn primary" onClick={next}>Continue</button>
+            </>
             : ex.type !== 'match' && ex.type !== 'speak' && <>
               <div className="foot-tools">
-                {audio && <>
-                  <button className="foot-tool" onMouseDown={keepFocus} onClick={() => replay(false)} title="Play it again" aria-label="Play again">🔊</button>
-                  <button className="foot-tool" onMouseDown={keepFocus} onClick={() => replay(true)} title="Play it slowly" aria-label="Play slowly">🐢</button>
-                </>}
+                {audio && replays}
                 <button className="foot-tool text" disabled={judging} onMouseDown={keepFocus} onClick={giveUp} title="Show the answer; it comes back later">I don’t know</button>
               </div>
               <button className="btn primary" disabled={!canCheck(ex, sel) || judging} onClick={check}>{judging ? 'Checking with AI…' : 'Check'}</button>

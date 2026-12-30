@@ -13,6 +13,8 @@ export const defaultState = {
   words: {},        // { '打扫': { s, d, last, dueAt, due, reps, lapses, box, right, wrong, hist } }
   decks: [],        // custom flashcard decks: [{ id, name, cards: [{ id, front, back, note? }], created }]
   cards: {},        // scheduling for custom cards: { '<deckId>:<cardId>': { s, d, last, dueAt, ... } }
+  maps: {},         // word map tests: { '理': { n: 9, of: 18, times: 2 } }
+  radicals: {},     // radicals quiz: { '氵': { ok: right answers in a row, reps, last } }
   placement: {},
   sessions: [],     // [{ t, kind, track, mode, n, acc, dur }] for analytics    // { food: { study, label, score, note, byLevel, bySkill, answers, date } }
   showPinyin: true,

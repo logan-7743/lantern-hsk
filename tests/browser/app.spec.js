@@ -74,12 +74,76 @@ test('tabs, refresh and Back', async ({ page }) => {
 
 test('every screen opens', async ({ page }) => {
   await open(page)
-  for (const v of ['review', 'placement', 'stories', 'chat', 'theater', 'watch', 'words', 'insights', 'progress', 'feedback', 'settings']) {
+  for (const v of ['review', 'placement', 'stories', 'chat', 'theater', 'watch', 'words', 'characters', 'insights', 'progress', 'feedback', 'settings']) {
     await page.goto('/#/' + v)
     await page.reload()
     await expect(page.locator('main h1, main h2').first(), v).toBeVisible()
     expect(page.url()).toContain('#/' + v)
   }
+})
+
+test('a story: any word opens its meaning, and a name says it is a name', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/stories')
+  await page.reload()
+  await page.locator('.story-card', { hasText: 'The Sock Thief' }).click()
+  await page.locator('.zw', { hasText: '小王' }).first().tap()
+  await expect(page.locator('.zl-pop')).toContainText('a person’s name (Xiao Wang)')
+  await page.keyboard.press('Escape')
+  await page.locator('.zw', { hasText: '袜子' }).first().tap()
+  await expect(page.locator('.zl-pop')).toContainText('sock')
+})
+
+test('after an answer, the audio can still be replayed', async ({ page }) => {
+  await open(page, { ...USED, mode: 'listening' })
+  await page.locator('.hero .btn.white').click()
+  const next = page.locator('.lesson-foot .btn.primary'), options = page.locator('.option')
+  await expect(async () => {
+    if (!(await options.count())) await next.click({ timeout: 500 })
+    await expect(options.first()).toBeVisible({ timeout: 300 })
+  }).toPass()
+  await options.first().click()
+  await next.click()
+  await expect(page.locator('.lesson-foot').getByRole('button', { name: 'Play again' })).toBeVisible()
+  await expect(page.locator('.lesson-foot').getByRole('button', { name: 'Play slowly' })).toBeVisible()
+})
+
+test('word map: study a word, hop to another map, then name some', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/characters')
+  await page.reload()
+  await page.locator('.ch-card', { hasText: '理' }).first().click()
+  await page.locator('.wm-node', { hasText: '心理' }).click()
+  await expect(page.locator('.wm-dock')).toContainText('psychology')
+  await page.locator('.wm-dock').getByRole('button', { name: '心 map' }).click()
+  await expect(page.locator('.wm-hub')).toContainText('心')
+  await page.goBack()
+  await expect(page.locator('.ch-grid')).toBeVisible()
+  await page.locator('.ch-card', { hasText: '理' }).first().click()
+  await page.getByRole('button', { name: 'Test', exact: true }).click()
+  await page.locator('#wm-in').fill('理由')
+  await page.locator('#wm-in').press('Enter')
+  await expect(page.locator('.wm-node.got')).toContainText('reason')
+  await page.getByRole('button', { name: 'I’m done' }).click()
+  await expect(page.locator('.wm-result')).toContainText('1 of 18')
+  await page.goBack()
+  await expect(page.locator('.ch-card', { hasText: '理' }).first()).toContainText('Best 1 of 18')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+
+test('radicals: a full quiz ends with a score', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/characters')
+  await page.reload()
+  await page.getByRole('button', { name: /Radicals/ }).click()
+  await page.getByRole('button', { name: 'Quiz me' }).click()
+  await expect(async () => {
+    if (await page.locator('.rad-end').count()) return
+    await page.locator('.rad-quiz .option').first().click({ timeout: 500 })
+    await page.getByRole('button', { name: 'Continue' }).click({ timeout: 500 })
+    expect(await page.locator('.rad-end').count()).toBe(1)
+  }).toPass({ intervals: [50] })
+  await expect(page.locator('.rad-end')).toContainText('of 10')
 })
 
 test('the public home page links to signing up and the lessons', async ({ page }) => {
