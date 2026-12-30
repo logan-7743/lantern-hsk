@@ -44,7 +44,7 @@ if (!show('npx', 'vercel', 'deploy', '--prod', '--yes', ...extra)) stop('The dep
 // 5. Is the live site answering the way it should?
 const checks = [
   ['/', 200, 'Start free'], ['/login.html', 200, 'Lantern'], ['/privacy.html', 200, 'Lantern'], ['/learn/', 200, 'HSK'], ['/sitemap.xml', 200, '<urlset'],
-  ['/api/state', 401], ['/api/login', 200], ['/assets/x.js', 302],
+  ['/logan', 200, '安守仁Logan'], ['/api/links', 401], ['/api/state', 401], ['/api/login', 200], ['/assets/x.js', 302],
 ]
 const check = async ([path, status, text]) => {
   try {

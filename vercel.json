@@ -38,7 +38,11 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|audio/|icons/|learn/).*)",
+      "source": "/logan",
+      "destination": "/logan/index.html"
+    },
+    {
+      "source": "/((?!api/|assets/|audio/|icons/|learn/|logan/).*)",
       "destination": "/index.html"
     }
   ],

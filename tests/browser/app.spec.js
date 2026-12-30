@@ -87,3 +87,14 @@ test('the public home page links to signing up and the lessons', async ({ page }
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Start free' }).first()).toHaveAttribute('href', /login\.html/)
 })
+
+test('the links page counts a visit and a tap', async ({ page }) => {
+  const sent = []
+  page.on('request', r => r.url().endsWith('/api/links') && sent.push(r.postData()))
+  await page.route('https://github.com/**', r => r.fulfill({ body: 'ok' }))
+  await page.goto('/logan/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('安守仁Logan')
+  await page.getByRole('link', { name: /GitHub/ }).click()
+  await page.waitForURL('https://github.com/logan-7743')
+  expect(sent).toEqual(['{"to":"visit"}', '{"to":"github"}'])
+})
