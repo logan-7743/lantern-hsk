@@ -52,6 +52,7 @@ export default {
 - Use at least one of the unit's words in each sentence; the rest of the vocabulary at or below the unit's level.
 - Natural, useful, everyday sentences; the English is a natural translation.
 - Where possible, use the unit's grammar tip in 2+ sentences.
+- Each unit's guide also has an entry in `src/data/grammar.js` for the Grammar page: the pattern, three or more extra examples, and a common mistake where there is a clear one.
 
 **Stories** (the learner's favourite feature: make them good)
 - Original short dialogues with a little plot, a twist, humour or warmth, and recurring characters within the track.

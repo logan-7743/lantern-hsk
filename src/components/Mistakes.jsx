@@ -79,11 +79,12 @@ function Rates({ title, rows }) {
 function Item({ x }) {
   const w = WORD_BY_ID[x.q]
   const chat = x.from.length === 1 && x.from[0] === 'chat'
+  const homework = x.from.includes('homework') // sentences of the learner's own: there is no single right answer
   return (
     <li>
-      <div className="mis-q"><b>{x.q}</b><small className="muted">{w ? `${w.p} · ${w.e}` : x.a ? (chat ? x.a : `Answer: ${x.a}`) : ''}</small></div>
+      <div className="mis-q"><b>{x.q}</b><small className="muted">{w ? `${w.p} · ${w.e}` : x.a ? (chat ? x.a : homework ? `Last correction: ${x.a}` : `Answer: ${x.a}`) : ''}</small></div>
       <div className="mis-said">
-        {x.instead.slice(0, 3).map(([c, n]) => <span key={c}>{chat ? 'You wrote' : 'You answered'} <b>{c}</b>{n > 1 && ` ×${n}`}</span>)}
+        {x.instead.slice(0, 3).map(([c, n]) => <span key={c}>{chat || homework ? 'You wrote' : 'You answered'} <b>{c}</b>{n > 1 && ` ×${n}`}</span>)}
         {x.dunno > 0 && <span>Didn’t know{x.dunno > 1 && ` ×${x.dunno}`}</span>}
       </div>
       <small className="muted mis-meta">{chat ? 'Corrected' : 'Missed'} {x.missed}{!chat && ` of ${x.tries}`} · {x.from.map(s => SOURCES[s]).join(', ')} · {ago((Date.now() - x.last) / 864e5)}</small>

@@ -1,4 +1,5 @@
 import { mergeAnswers } from './answers.js'
+import { mergeHomework } from './homework.js'
 
 // Merging progress between devices (phone, laptop). Shared by the browser and the /api/state function.
 //
@@ -80,6 +81,7 @@ export function mergeState(server, local, base) {
     maps: mergeMap(server.maps, local.maps, (a, b) => ({ ...a, ...b, n: Math.max(a.n || 0, b.n || 0), times: Math.max(a.times || 0, b.times || 0) })),
     radicals: mergeMap(server.radicals, local.radicals, byLast),
     writing: mergeMap(server.writing, local.writing, byLast),
+    homework: mergeHomework(server.homework, local.homework),
     placement: mergeMap(server.placement, local.placement, newerDate),
     // Answers the AI judge accepted, per reference sentence: union.
     accepted: Object.fromEntries([...new Set([...Object.keys(server.accepted || {}), ...Object.keys(local.accepted || {})])]

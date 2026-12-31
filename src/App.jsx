@@ -20,6 +20,8 @@ import { BackGuard, LeaveDialog, firstView, goTo, useViewHistory } from './lib/n
 import Home, { trackStatus } from './components/Home'
 import Lesson from './components/Lesson'
 import Words from './components/Words'
+import Grammar from './components/Grammar'
+import { drilled } from './lib/homework'
 import Characters from './components/Characters'
 import { answerRadical } from './lib/radicals'
 import { answerWriting } from './lib/writing'
@@ -33,7 +35,7 @@ import { ChatList, ChatSession, chatXp } from './components/Chat'
 import Welcome, { Opening, isNew } from './components/Welcome'
 
 const NAV = [
-  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['game', '拳', 'Game'], ['words', '字', 'Words'], ['characters', '网', 'Characters'],
+  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['game', '拳', 'Game'], ['words', '字', 'Words'], ['grammar', '语', 'Grammar'], ['characters', '网', 'Characters'],
   ['insights', '析', 'Insights'], ['progress', '进', 'Progress'], ['feedback', '记', 'Feedback'], ['settings', '设', 'Settings'],
 ]
 
@@ -53,13 +55,14 @@ export default function App() {
   const [story, setStory] = useState(null)
   const [chat, setChat] = useState(null) // texting simulator: the situation being played
   const [placing, setPlacing] = useState(null) // track id
+  const [point, setPoint] = useState(null) // Grammar page: the open grammar point
   const [logging, setLogging] = useState(null) // preset for the Log study dialog
   const [toast, setToast] = useState(null) // { xp, label, k }
   const [noting, setNoting] = useState(false) // feedback sheet open
   const [checked, setChecked] = useState(!syncEnabled()) // the first sync has finished, so an empty copy really is a new account
   const [reached, setReached] = useState(false) // …and it reached the cloud
   const [leaving, setLeaving] = useState(false) // the "Leave this lesson?" question is open
-  const setView = v => { if (v === 'game') { save(stateRef.current); location.href = '/game/index.html'; return } goTo(v); showView(v) }
+  const setView = v => { if (v === 'game') { save(stateRef.current); location.href = '/game/index.html'; return } goTo(v); setPoint(null); showView(v) }
   useViewHistory(VIEWS, showView)
   // The open activity reports what leaving would cost: { ask: true } mid-way, { finish } once it is over and only needs saving.
   const cost = useRef(null)
@@ -193,10 +196,11 @@ export default function App() {
       title: `${st.title} · 听写 Dictation`, exercises: buildStoryDictation(st, storyVoiceRoles(st)), story: st,
     })
   }
-  // Grammar drill for one grammar point (Words → Grammar).
+  const setHomework = (id, fn) => setState(s => ({ ...s, homework: { ...s.homework, [id]: fn(s.homework?.[id] || {}) } }))
+  // Grammar drill for one grammar point (Grammar page).
   function startGrammar(g) {
     setSession({
-      from: 'grammar', level: g.level, target: { mode: 'mixed', kind: 'grammar', track: g.track }, accent: TRACK_BY_ID[g.track].color,
+      from: 'grammar', level: g.level, target: { mode: 'mixed', kind: 'grammar', track: g.track, point: g.id }, accent: TRACK_BY_ID[g.track].color,
       title: `语法 · ${g.title}`, exercises: buildGrammar(g),
     })
   }
@@ -253,7 +257,7 @@ export default function App() {
         onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
         ratings={state.ratings} onRate={(item, r, ex) => setState(s => rateItem(s, item, r, { k: ex.type, unit: ex.word?.unit || session.title.split(' · ')[0] }))}
         onQuit={leave} onCost={onCost}
-        onFinish={(xp, acc, passed, info) => { done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
+        onFinish={(xp, acc, passed, info) => { if (session.target.point) setHomework(session.target.point, r => drilled(r, acc)); done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
       />{notes}{cover}</>
     )
   }
@@ -340,7 +344,9 @@ export default function App() {
         })} />}
         {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
         {view === 'chat' && <ChatList state={state} onOpen={setChat} />}
-        {view === 'words' && <Words state={state} onGrammar={startGrammar} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
+        {view === 'words' && <Words state={state} onGrammar={() => setView('grammar')} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
+        {view === 'grammar' && <Grammar state={state} point={point} onPoint={setPoint} onDrill={startGrammar} onHomework={setHomework} onAward={award}
+          onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
         {view === 'characters' && <Characters state={state} inReview={t => inReview(state, t)} onAddReview={addReview} onReviewed={flashcardsDone}
           onMapDone={(c, n, of, all) => {
             setState(s => ({ ...s, maps: { ...s.maps, [c]: { n: Math.max(s.maps?.[c]?.n || 0, n), of, times: (s.maps?.[c]?.times || 0) + 1 } } }))
