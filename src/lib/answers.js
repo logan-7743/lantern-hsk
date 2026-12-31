@@ -15,7 +15,7 @@ export const LOG = 1200, ITEMS = 1500, INSTEAD = 6 // caps: answers in full, ite
 
 export const SOURCES = {
   lesson: 'Lessons', smart: 'Smart review', test: 'Test out', dictation: 'Dictation', grammar: 'Grammar drills', homework: 'Grammar homework', cards: 'Word flash cards', deck: 'My decks',
-  story: 'Stories', theater: 'Theater', clip: 'What did they say?', chat: 'Texting', place: 'Placement tests', map: 'Word map', radical: 'Radicals', hand: 'Handwriting', game: 'Game',
+  story: 'Stories', theater: 'Theater', tdict: 'Theater dictation', clip: 'What did they say?', chat: 'Texting', place: 'Placement tests', map: 'Word map', radical: 'Radicals', hand: 'Handwriting', game: 'Game',
 }
 export const SKILLS = {
   recog: 'Recognition', listen: 'Listening', produce: 'Recall & writing', speak: 'Speaking', read: 'Reading', grammar: 'Grammar',

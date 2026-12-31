@@ -337,7 +337,7 @@ export default function App() {
         )}
         {view === 'placement' && <PlacementPage state={state} onStart={setPlacing} />}
         {view === 'watch' && <Watch state={state} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onAward={award} onLog={setLogging} onAddReview={addReview} />}
-        {view === 'theater' && <Theater state={state} onAddReview={addReview} onDone={(xp, { id, accuracy }) => setState(s => {
+        {view === 'theater' && <Theater state={state} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onAddReview={addReview} onDone={(xp, { id, accuracy }) => setState(s => {
           const prev = s.theater?.[id]
           const next = finishSession(s, { kind: 'theater', track: 'everyday' }, xp, accuracy)
           return { ...next, theater: { ...s.theater, [id]: { best: Math.max(prev?.best ?? 0, accuracy), times: (prev?.times ?? 0) + 1 } } }

@@ -26,6 +26,7 @@ button.thv-card { cursor: pointer; }
 .thv-card-en { font-weight: 700; }
 .thv-play { margin-top: 8px; padding: 9px 18px; border-radius: 999px; background: var(--accent, #d65); color: #fff; font-weight: 700; }
 .thv-seal { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: var(--accent, #d65); color: #fff; font-family: var(--zh); font-size: 1.8rem; transform: rotate(-6deg); }
+.thv-score { font-size: .92rem; margin-top: 4px; }
 .thv-btns { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
 .thv-subs { margin-top: 12px; }
 .thv-controls { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }

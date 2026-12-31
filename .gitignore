@@ -9,6 +9,8 @@ dist
 
 # Not in the repo: large video, transcripts of other people's videos, third-party 3D models, scratch files
 public/watch/
+public/series
+public/series/
 public/subs/
 public/dict/
 public/game/assets/

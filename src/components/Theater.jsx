@@ -7,6 +7,7 @@ import { BackGuard } from '../lib/nav'
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import './theater.css'
 import { EPISODES } from '../data/episodes'
+import { SERIES, SERIES_TITLE } from '../data/series'
 import { WORD_BY_ID, TRACK_BY_ID } from '../data/index'
 import { speak, speakAsync, stop } from '../lib/speech'
 import { sfx } from '../lib/sfx'
@@ -67,10 +68,7 @@ const fallbackCues = (ep, castBy) => {
     tokens: segment(b.zh).map(x => (x.w ? { t: x.w.h, p: x.w.p, e: x.w.e, hsk: x.w.level } : { t: x.t })) }))
 }
 
-// The anime series: full episodes hosted as plain pages under /watch/ (videos are not in the repo).
-const SERIES = [[1, '听懂了', 'Totally Got It', '9:20'], [2, '八千八', '8,888', '5:17'], [3, '星期五', 'Friday', '6:01'], [4, '没人要', 'Nobody Wants Us', '8:09'], [5, '四川（上）', 'Sichuan, Part 1', '6:51'], [6, '四川（下）', 'Sichuan, Part 2', '12:05'], [7, '踢馆', 'Kicking the Gym', '9:58']]
-
-export default function Theater({ state, onExit, onDone, onAddReview }) {
+export default function Theater({ state, onExit, onDone, onAnswer, onAddReview }) {
   const [ep, setEp] = useState(null)
   const [mode, setMode] = useState('2d') // 2d | 3d | anime | quiz (questions after the 3D / anime version)
   const [quizFrom, setQuizFrom] = useState('3d')
@@ -86,8 +84,8 @@ export default function Theater({ state, onExit, onDone, onAddReview }) {
   )
   if (ep && mode === 'anime') return (
     <>{guard}<Suspense fallback={<div className="th3d-boot"><span>{ep.zh}</span></div>}>
-      <TheaterVideo key={ep.id} ep={ep} state={state} onAddReview={onAddReview}
-        onQuit={() => setEp(null)} onQuestions={() => { setQuizFrom('anime'); setMode('quiz') }} onFallback={() => setMode('2d')} />
+      <TheaterVideo key={ep.id} ep={ep} state={state} onAnswer={onAnswer} onAddReview={onAddReview}
+        next={ep.series && SERIES[SERIES.indexOf(ep) + 1]} onNext={setEp} onQuit={() => setEp(null)} onQuestions={() => { setQuizFrom('anime'); setMode('quiz') }} onFallback={() => setMode('2d')} />
     </Suspense></>
   )
   if (ep && mode === 'quiz') return <>{guard}<Quiz ep={ep} onFinish={finish} onRewatch={() => setMode(quizFrom)} onQuit={() => setEp(null)} /></>
@@ -106,21 +104,21 @@ export default function Theater({ state, onExit, onDone, onAddReview }) {
           <p className="muted">Short animated episodes with voices, subtitles and tap-to-gloss. Watch, then answer a few questions.</p>
         </div>
       </div>
-      <h2 className="th-series-h">玉米地来的老外 <span className="muted small">The Foreigner from the Cornfield · the series</span></h2>
+      <h2 className="th-series-h">{SERIES_TITLE.zh} <span className="muted small">{SERIES_TITLE.en} · the series</span></h2>
       <div className="th-grid th-series">
-        {SERIES.map(([n, zh, en, len]) => (
-          <a key={n} className="th-card th-card-anime" href={`/watch/ep0${n}.html`}>
+        {SERIES.map(x => (
+          <button key={x.id} className="th-card th-card-anime" onClick={() => open(x, 'anime')}>
             <div className="th-poster">
-              <img className="th-poster-img" src={`/watch/ep0${n}.jpg`} alt="" loading="lazy" />
+              <img className="th-poster-img" src={x.video.poster} alt="" loading="lazy" />
               <span className="th-poster-play">▶</span>
-              <span className="th-poster-3d">TV-14</span>
+              <span className="th-poster-3d">{x.rating}</span>
             </div>
             <div className="th-card-meta">
-              <span className="th-card-zh">第{n}集《{zh}》</span>
-              <b>Episode {n}: {en}</b>
-              <span className="muted small">{len} · Chinese, pinyin and English captions</span>
+              <span className="th-card-zh">第{x.n}集《{x.zh}》</span>
+              <b>Episode {x.n}: {x.title}</b>
+              <span className="muted small">{x.len} · Tap any word · Dictation</span>
             </div>
-          </a>
+          </button>
         ))}
       </div>
       <h2 className="th-series-h">Short episodes <span className="muted small">with questions</span></h2>

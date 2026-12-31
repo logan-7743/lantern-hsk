@@ -427,7 +427,7 @@ export const EXTRA = {
     form: '随着 + X 的 + 发展 / 提高 / 变化，result', uses: /随着./,
     more: [
       ['随着互联网的发展，看报纸的人越来越少。', 'Suízhe hùliánwǎng de fāzhǎn, kàn bàozhǐ de rén yuè lái yuè shǎo.', 'As the internet has developed, fewer and fewer people read newspapers.'],
-      ['随着天气的变化，树叶的颜色也变了。', 'Suízhe tiānqì de biànhuà, shùyè de yánsè yě biàn le.', 'As the weather changed, the leaves changed colour too.'],
+      ['随着季节的变化，树叶的颜色也变了。', 'Suízhe jìjié de biànhuà, shùyè de yánsè yě biàn le.', 'As the seasons changed, the leaves changed colour too.'],
       ['随着中文水平的提高，我能看懂中文电影了。', 'Suízhe Zhōngwén shuǐpíng de tígāo, wǒ néng kàndǒng Zhōngwén diànyǐng le.', 'As my Chinese has improved, I’ve become able to understand Chinese films.'],
     ],
     slip: ['科学随着发展，生活更方便了。', '随着科学的发展，生活更方便了。', '随着 comes first, then what is changing, then 的 + the change.'],
