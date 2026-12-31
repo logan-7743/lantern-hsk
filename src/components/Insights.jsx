@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { TRACKS, ALL_WORDS, WORD_BY_ID } from '../data/index'
 import { metrics, priority, ago, fmtMs, FLAG_INFO, SKILL_NAMES, analyticsReport } from '../lib/analytics'
+import Mistakes from './Mistakes'
 import { speak } from '../lib/speech'
 
 const SORTS = [
@@ -52,9 +53,12 @@ export default function Insights({ state, onSmart }) {
     <div className="insights page">
       <div className="page-head">
         <h1>Insights</h1>
-        <p className="muted">How well you know each word: accuracy, speed, recency and skill. Smart sessions use this to build lessons around your weak spots.</p>
+        <p className="muted">What you get wrong anywhere in the app, and how well you know each word. Smart sessions build lessons around your weak spots.</p>
       </div>
 
+      <Mistakes answers={state.answers} onPractise={words => onSmart(words, 'Words you got wrong')} />
+
+      <h2 className="ins-h">Word by word</h2>
       <div className="filters">
         <div className="chips">
           <button className={`chip ${track === 'all' ? 'active' : ''}`} onClick={() => setTrack('all')}>All tracks</button>

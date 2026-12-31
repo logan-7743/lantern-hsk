@@ -5,6 +5,7 @@ import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { BackGuard } from '../lib/nav'
+import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 
 const PAGE = 60
 
@@ -65,12 +66,13 @@ function Session({ first, words, onAnswer, onDone, onClose, onAgain }) {
   const step = steps[i]
   useEffect(() => { if (res) cont.current?.focus({ preventScroll: true }) }, [res])
 
-  function finish(strokes, mistakes, helped) {
+  function finish(strokes, mistakes, helped, gaveUp) {
     const { c, kind, retry } = step
     const ok = kind === 'trace' || wroteIt(mistakes, strokes, helped)
     ok ? sfx.correct() : sfx.wrong()
     speak(wordFor(c, words).h)
     setRes({ ok, mistakes })
+    if (kind === 'memory') answered({ s: 'hand', k: 'hand', q: c, o: ok ? RIGHT : gaveUp ? DUNNO : WRONG, w: [wordFor(c, words).h], n: retry })
     if (kind === 'trace' || retry) return // only the first try from memory counts
     onAnswer(c, ok)
     if (ok) setRight(n => n + 1)
@@ -164,7 +166,7 @@ function Pad({ c, kind, done, onFinish, onSkip }) {
   }, [c, kind, tries])
 
   const p = pad.current
-  const giveUp = () => { p.writer.cancelQuiz(); p.watch(() => cb.current(p.strokes, p.mistakes, true)) }
+  const giveUp = () => { p.writer.cancelQuiz(); p.watch(() => cb.current(p.strokes, p.mistakes, true, true)) }
   return (
     <>
       <div className="wr-pad" ref={box} data-phase={done ? 'done' : phase} data-no-lookup role="img" aria-label={kind === 'trace' ? `Trace ${c}` : 'Write the missing character'}

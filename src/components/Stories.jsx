@@ -5,6 +5,7 @@ import { dictLoaded, lineWords, loadDict } from '../lib/dict'
 import { storyVoiceRoles } from '../lib/voices'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
+import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 
 export function StoryList({ state, onOpen }) {
   const [track, setTrack] = useState('all')
@@ -133,6 +134,8 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
 
   function answer(i, k) {
     setAnswers(x => ({ ...x, [i]: k }))
+    const it = items[i], opt = n => it.oz?.[n] || it.options[n]
+    answered({ s: 'story', k: 'read', q: it.qz || it.q, a: opt(it.answer), o: k === it.answer ? RIGHT : k < 0 ? DUNNO : WRONG, c: k < 0 ? null : opt(k), l: story.level })
     k === items[i].answer ? sfx.correct() : sfx.wrong()
   }
 

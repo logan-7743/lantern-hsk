@@ -17,6 +17,15 @@ export function captureKeyFromUrl() {
   history.replaceState(null, '', location.pathname + location.search)
 }
 export const syncKey = () => localStorage.getItem(KEY)
+// A short name for this browser, so answers given here are never counted twice when devices merge (lib/answers.js).
+const DEVICE = 'lantern-device'
+let device = null
+export function deviceId() {
+  if (device) return device
+  device = localStorage.getItem(DEVICE)
+  if (!device) { device = Math.random().toString(36).slice(2, 8).padEnd(6, '0'); localStorage.setItem(DEVICE, device) }
+  return device
+}
 export const hosted = () => !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
 export const syncEnabled = () => hosted() || Boolean(syncKey())
 export async function signOut() {
@@ -44,7 +53,7 @@ export async function deleteAccount(typed, byEmail) {
 }
 // Drop this browser's copy of someone's progress (their cloud copy is untouched).
 function forgetLocal() {
-  for (const k of [STORE_KEY, BASE, AT, USER]) localStorage.removeItem(k)
+  for (const k of [STORE_KEY, BASE, AT, USER, DEVICE]) localStorage.removeItem(k)
 }
 export function setSyncKey(k) {
   if (k) localStorage.setItem(KEY, k.trim()); else localStorage.removeItem(KEY)

@@ -17,6 +17,7 @@ export const defaultState = {
   radicals: {},     // radicals quiz: { '氵': { ok: right answers in a row, reps, last } }
   writing: {},      // handwriting: { '理': { ok: times in a row from memory, reps, last, due } }
   placement: {},
+  answers: { since: 0, log: [], sum: {} }, // every graded answer, right or wrong (see lib/answers.js)
   sessions: [],     // [{ t, kind, track, mode, n, acc, dur }] for analytics    // { food: { study, label, score, note, byLevel, bySkill, answers, date } }
   showPinyin: true,
   track: 'everyday',
@@ -158,4 +159,4 @@ export function liveStreak(s) {
   return s.lastDay === t || s.lastDay === addDays(t, -1) ? s.streak : 0
 }
 
-export const resetProgress = s => ({ ...defaultState, settings: s.settings, track: s.track, mode: s.mode, placement: s.placement, decks: s.decks || [], welcome: s.welcome || { pick: 'reset', t: Date.now() } })
+export const resetProgress = s => ({ ...defaultState, answers: { since: Date.now(), log: [], sum: {} }, settings: s.settings, track: s.track, mode: s.mode, placement: s.placement, decks: s.decks || [], welcome: s.welcome || { pick: 'reset', t: Date.now() } })

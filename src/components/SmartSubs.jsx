@@ -10,6 +10,7 @@ import { WORD_BY_ID } from '../data/index'
 import { speak } from '../lib/speech'
 import { hashId } from '../lib/cards'
 import { inVideoDeck } from '../lib/store'
+import { LOOKUP, answered } from '../lib/answers'
 import './smartsubs.css'
 
 // ---------- data ----------
@@ -258,6 +259,7 @@ function WordPop({ tok, line, at, state, onAddReview, onClose }) {
   const course = WORD_BY_ID[tok.t]
   const hsk = tok.hsk || course?.level
   const has = inReview(state, tok.t)
+  useEffect(() => { answered({ s: 'look', k: 'listen', q: tok.t, o: LOOKUP, l: hsk }) }, [tok.t])
   // Centre on the word, but stay inside the subtitle box.
   useLayoutEffect(() => {
     const w = ref.current?.offsetWidth || 0

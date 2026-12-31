@@ -6,6 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { HAN, dictLoaded, loadDict, lookup, wordAt } from '../lib/dict'
 import { speak } from '../lib/speech'
+import { LOOKUP, answered } from '../lib/answers'
 import './lookup.css'
 
 const SKIP = '.ss, .zl-pop, input, textarea, select, [contenteditable="true"], [data-no-lookup]'
@@ -121,6 +122,10 @@ export default function Lookup({ inReview, onAdd }) {
   const w = pop?.sub || found?.w
   const entry = w && lookup(w)
   const main = entry?.readings[0]
+
+  // Looking a word up says it was not known at that moment. Counted once per pop-up, and never as a mistake.
+  const known = dictLoaded()
+  useEffect(() => { if (w && main && known && !entry.name) answered({ s: 'look', k: 'read', q: w, o: LOOKUP }) }, [pop?.box, w, known])
 
   // Sit above the word, or below it when there is no room; never off the side of the screen.
   useLayoutEffect(() => {

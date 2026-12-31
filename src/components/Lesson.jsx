@@ -6,7 +6,8 @@ import { canRecognize, recognize, similarity, normalizeZh } from '../lib/listen'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { skillOf } from '../lib/analytics'
-import { diffZh, runs, wordsHeard } from '../lib/transcribe'
+import { courseWords, diffZh, runs, wordsHeard } from '../lib/transcribe'
+import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 
 // Returns { correct, answer } for exercises that use the Check button.
 function grade(ex, sel, accepted = {}) {
@@ -44,13 +45,15 @@ const answerAudio = ex => {
   return text ? { text, voice: ex.voice, rate: 0.9 } : null
 }
 const GIVE_UP = new Set(['choice', 'type', 'write', 'transcribe', 'sentence'])
+// What the learner put, as text.
+const given = (ex, sel, heard) => (ex.type === 'speak' ? heard : ex.type === 'choice' ? ex.options[sel]?.label : ex.type === 'sentence' ? sel.map(i => ex.bank[i]).join('') : sel)
 // What a "too easy / too hard" rating is attached to: the word, or the sentence.
 export const itemOf = ex => ex.word?.h || ex.text || ex.target || ex.zh?.join('') || null
 const RATES = [['easy', 'Too easy', 'Show me less of this'], ['ok', 'Just right', 'Keep it at this level'], ['hard', 'Too hard', 'Give me more practice on this']]
 // Keeps the keyboard up (and the text field focused) when a footer button is tapped on a phone.
 const keepFocus = e => e.preventDefault()
 
-export default function Lesson({ title, exercises, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit, onCost, ratings = {}, onRate }) {
+export default function Lesson({ from = 'lesson', level, title, exercises, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit, onCost, ratings = {}, onRate }) {
   const [judging, setJudging] = useState(false)
   const [queue, setQueue] = useState(exercises)
   const [i, setI] = useState(0)
@@ -89,6 +92,12 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
   function record(correct, answer, extra = {}) {
     const ms = ex.type === 'speak' ? null : (timing.current.pick ?? performance.now()) - timing.current.start
     if (ex.word) onAnswer(ex.word.h, correct, { ms, skill: skillOf(ex) })
+    const heard = extra.diff && !extra.gaveUp ? wordsHeard(extra.diff).map(({ word, ok }) => (ok ? '' : '-') + word.h) : null
+    answered({
+      s: from, k: ex.type === 'transcribe' || (ex.type === 'sentence' && ex.audio) ? 'listen' : ex.type === 'sentence' ? 'produce' : skillOf(ex), v: ex.mode || ex.type,
+      q: ex.word?.h || itemOf(ex), o: correct ? RIGHT : extra.gaveUp ? DUNNO : WRONG, c: extra.gaveUp ? null : given(ex, sel, answer),
+      ms, l: ex.word?.level || level, w: ex.word ? null : heard || courseWords(itemOf(ex)), n: ex.retry, u: extra.unchecked, p: heard && [extra.diff.hit, extra.diff.total],
+    })
     setStats(s => ({ graded: s.graded + 1, wrong: s.wrong + (correct ? 0 : 1) }))
     bumpCombo(correct)
     if (!correct) {
@@ -113,7 +122,7 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
       if (v.verdict === 'correct') onAccept?.(ex.target, sel.trim())
       record(v.verdict === 'correct', r.answer, { ai: v, yours: sel.trim() })
     } catch {
-      record(false, r.answer, { aiDown: true })
+      record(false, r.answer, { aiDown: true, unchecked: true })
     } finally { setJudging(false) }
   }
 
@@ -126,7 +135,7 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
       const ms = performance.now() - timing.current.start
       wordsHeard(r.diff).forEach(({ word, ok }) => onAnswer(word.h, ok, { ms, skill: 'listen' }))
     }
-    record(r.correct, r.answer, r.diff ? { diff: r.diff } : {})
+    record(r.correct, r.answer, r.diff ? { diff: r.diff } : ex.type === 'write' && !r.correct ? { unchecked: true } : {}) // offline, another right answer can’t be recognised
   }
 
   // "I don't know": counts as a miss, shows the answer, and the item comes back at the end like any other miss.
@@ -253,7 +262,7 @@ export default function Lesson({ title, exercises, showPinyin, accent, passMark,
             if (mistakes) sfx.correct()
             setResult({ correct: !mistakes, answer: null, match: true })
           }}
-          onPair={(h, ok) => { onAnswer(h, ok, { skill: 'recog' }); ok ? sfx.tap() : sfx.wrong() }} />}
+          onPair={(h, ok, instead, again) => { onAnswer(h, ok, { skill: 'recog' }); answered({ s: from, k: 'recog', v: 'match', q: h, o: ok ? RIGHT : WRONG, c: instead, n: again || ex.retry }); ok ? sfx.tap() : sfx.wrong() }} />}
       </main>
 
       <footer className={`lesson-foot ${result ? (result.correct ? 'ok' : 'bad') : ''}`}>
@@ -587,7 +596,7 @@ function Match({ ex, onDone, onPair, showPinyin }) {
   const [pick, setPick] = useState(null) // { side, h }
   const [matched, setMatched] = useState([])
   const [flash, setFlash] = useState(null)
-  const mistakes = useRef(0)
+  const mistakes = useRef(0), slipped = useRef(new Set())
 
   function tap(side, h) {
     if (matched.includes(h)) return
@@ -595,11 +604,13 @@ function Match({ ex, onDone, onPair, showPinyin }) {
     if (!pick || pick.side === side) return setPick({ side, h })
     if (pick.h === h) {
       const m = [...matched, h]
-      setMatched(m); onPair(h, true); setPick(null)
+      setMatched(m); onPair(h, true, null, slipped.current.has(h)); setPick(null)
       if (m.length === ex.words.length) onDone(mistakes.current)
     } else {
       mistakes.current++
-      onPair(side === 'l' ? h : pick.h, false)
+      const [zh, en] = side === 'l' ? [h, pick.h] : [pick.h, h]
+      onPair(zh, false, ex.words.find(w => w.h === en).e, slipped.current.has(zh))
+      slipped.current.add(zh)
       setFlash([pick, { side, h }]); setPick(null)
       setTimeout(() => setFlash(null), 450)
     }

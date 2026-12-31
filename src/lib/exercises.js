@@ -161,6 +161,7 @@ function smartKind(m, mode) {
 }
 
 function whyText(m) {
+  if (!m.attempts) return '◎ you missed this one'
   const bits = []
   if (m.flags.includes('struggling')) bits.push(`missed ${Math.round(m.errRate * 100)}% of the time`)
   if (m.flags.includes('slow')) bits.push(`slow recall (${fmtMs(m.medianMs)})`)
@@ -174,8 +175,7 @@ function whyText(m) {
 export function buildSmart(words, wordStats, mode = 'mixed', n = 10, ratings = {}) {
   const now = Date.now()
   const ranked = words
-    .map(w => ({ w, m: metrics(wordStats[w.h], now) }))
-    .filter(x => x.m)
+    .map(w => ({ w, m: metrics(wordStats[w.h] || {}, now) })) // a word missed outside lessons may not have a record of its own yet
     .map(x => ({ ...x, p: priority(x.m) + (rated(ratings, x.w) === 'hard' ? 25 : rated(ratings, x.w) === 'easy' ? -40 : 0) }))
     .sort((a, b) => b.p - a.p)
     .slice(0, n)

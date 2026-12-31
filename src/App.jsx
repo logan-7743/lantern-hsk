@@ -11,8 +11,9 @@ import Review from './components/Review'
 import LogStudy from './components/LogStudy'
 import Theater from './components/Theater'
 import { FeedbackSheet, FeedbackPage } from './components/Feedback'
-import { pushPull, syncEnabled, lastSyncedAt, hosted, askSignOut } from './lib/sync'
+import { deviceId, pushPull, syncEnabled, lastSyncedAt, hosted, askSignOut } from './lib/sync'
 import { setRate, setPreferredVoice, speak } from './lib/speech'
+import { answered, addAnswer, entryOf, onAnswered } from './lib/answers'
 import { setSfx } from './lib/sfx'
 import { BackGuard, LeaveDialog, firstView, goTo, useViewHistory } from './lib/nav'
 import Home, { trackStatus } from './components/Home'
@@ -39,7 +40,7 @@ const VIEWS = NAV.map(n => n[0])
 // What leaving halfway costs, per activity.
 const LEAVE = {
   session: ['Leave this lesson?', 'Your answers so far still count toward your review schedule, but you won’t get this lesson’s XP.'],
-  placing: ['Leave the placement test?', 'Your answers so far won’t be saved.'],
+  placing: ['Leave the placement test?', 'You won’t get a result, and the test starts from the beginning next time.'],
   chat: ['Leave this conversation?', 'It won’t be graded or saved.'],
   story: ['Leave this story?', 'You won’t get its XP, and it starts from the beginning next time.'],
 }
@@ -75,6 +76,12 @@ export default function App() {
     {leaving && <LeaveDialog title={LEAVE[open][0]} body={LEAVE[open][1]} onStay={() => setLeaving(false)} onLeave={closeAll} />}
   </>
   const [sync, setSync] = useState({ status: syncEnabled() ? 'syncing' : 'off', at: lastSyncedAt() })
+
+  // Every graded answer in the app lands here (see lib/answers.js).
+  useEffect(() => onAnswered(a => {
+    const e = entryOf({ l: WORD_BY_ID[a.q]?.level, ...a }, deviceId())
+    setState(s => addAnswer(s, e))
+  }), [])
 
   useEffect(() => save(state), [state])
   // Another open Lantern tab saved: adopt its progress instead of overwriting it with this tab's stale copy.
@@ -139,7 +146,7 @@ export default function App() {
 
   function startLesson(l) {
     setSession({
-      target: { lessonId: l.id, mode: mode.id, track: l.track }, accent: TRACK_BY_ID[l.track].color,
+      from: 'lesson', level: l.unit.level, target: { lessonId: l.id, mode: mode.id, track: l.track }, accent: TRACK_BY_ID[l.track].color,
       title: `${l.unit.title} · ${l.title} · ${mode.label}`,
       exercises: buildLesson(l, mode.id, state.ratings),
     })
@@ -149,7 +156,7 @@ export default function App() {
     const { exercises } = buildSmart(words, state.words, mode.id, 10, state.ratings)
     if (!exercises.length) return
     setSession({
-      target: { mode: mode.id, kind: 'smart', track: trackId }, accent: trackId ? TRACK_BY_ID[trackId].color : '#5b5bd6',
+      from: 'smart', target: { mode: mode.id, kind: 'smart', track: trackId }, accent: trackId ? TRACK_BY_ID[trackId].color : '#5b5bd6',
       title: `${title} · ${mode.label}`, exercises,
     })
   }
@@ -163,7 +170,7 @@ export default function App() {
     const pending = upTo.filter(u => !lessonsFor(u.track).filter(l => l.unit.id === u.id).every(l => state.completed[l.id]))
     const lessonIds = pending.flatMap(u => [`${u.id}-1`, `${u.id}-2`, `${u.id}-3`])
     setSession({
-      target: { testOut: lessonIds, mode: mode.id, track: unit.track }, accent: TRACK_BY_ID[unit.track].color, passMark: PASS_MARK,
+      from: 'test', level: unit.level, target: { testOut: lessonIds, mode: mode.id, track: unit.track }, accent: TRACK_BY_ID[unit.track].color, passMark: PASS_MARK,
       title: `Test out · ${pending.map(u => u.title).join(', ')}`,
       exercises: buildTestOut(pending, mode.id),
     })
@@ -172,14 +179,14 @@ export default function App() {
   function startStoryDictation(st) {
     setStory(null)
     setSession({
-      target: { mode: 'transcribe', kind: 'dictation', track: st.track }, accent: TRACK_BY_ID[st.track].color,
+      from: 'dictation', level: st.level, target: { mode: 'transcribe', kind: 'dictation', track: st.track }, accent: TRACK_BY_ID[st.track].color,
       title: `${st.title} · 听写 Dictation`, exercises: buildStoryDictation(st, storyVoiceRoles(st)),
     })
   }
   // Grammar drill for one grammar point (Words → Grammar).
   function startGrammar(g) {
     setSession({
-      target: { mode: 'mixed', kind: 'grammar', track: g.track }, accent: TRACK_BY_ID[g.track].color,
+      from: 'grammar', level: g.level, target: { mode: 'mixed', kind: 'grammar', track: g.track }, accent: TRACK_BY_ID[g.track].color,
       title: `语法 · ${g.title}`, exercises: buildGrammar(g),
     })
   }
@@ -229,7 +236,7 @@ export default function App() {
     return (<>
       <Lesson
         key={session.title + session.exercises[0]?.key}
-        title={session.title} exercises={session.exercises} accent={session.accent} passMark={session.passMark}
+        from={session.from} level={session.level} title={session.title} exercises={session.exercises} accent={session.accent} passMark={session.passMark}
         showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
         accepted={state.accepted || {}}
         onAccept={(target, answer) => setState(s => ({ ...s, accepted: { ...s.accepted, [target]: [...new Set([...(s.accepted?.[target] || []), answer])] } }))}
@@ -256,8 +263,9 @@ export default function App() {
         onQuit={leave} onCost={onCost}
         onNext={chat.short ? afterFirstChat : undefined}
         // Graded: keep the scores (Texting page, Insights report) and count it toward XP and the streak.
-        onDone={r => {
+        onDone={({ fixes, ...r }) => {
           setState(s => addActivity({ ...s, chats: [...(s.chats || []), r].slice(-60) }, chatXp(r.overall), { kind: 'chat', label: `Texting · ${r.title}`, track: chat.track, acc: r.overall / 100, n: r.n, dur: r.dur }))
+          fixes.forEach(answered)
           setToast({ xp: chatXp(r.overall), label: 'Texting simulation', k: Date.now() })
         }}
       />{notes}{cover}</>
@@ -314,7 +322,7 @@ export default function App() {
             onPlacement={() => setView('placement')} onPlace={setPlacing} />
         )}
         {view === 'placement' && <PlacementPage state={state} onStart={setPlacing} />}
-        {view === 'watch' && <Watch state={state} onAward={award} onLog={setLogging} onAddReview={addReview} />}
+        {view === 'watch' && <Watch state={state} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onAward={award} onLog={setLogging} onAddReview={addReview} />}
         {view === 'theater' && <Theater state={state} onAddReview={addReview} onDone={(xp, { id, accuracy }) => setState(s => {
           const prev = s.theater?.[id]
           const next = finishSession(s, { kind: 'theater', track: 'everyday' }, xp, accuracy)

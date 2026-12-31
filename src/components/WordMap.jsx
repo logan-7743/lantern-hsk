@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { WORD_BY_ID } from '../data/index'
 import { MAPS, hasMap, judge, meaningOf, sides, wordsOf } from '../lib/wordmap'
-import { loadDict, lookup } from '../lib/dict'
+import { dictLoaded, loadDict, lookup } from '../lib/dict'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { BackGuard } from '../lib/nav'
 import { examplesOf } from '../lib/examples'
+import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 import MissedCards from './MissedCards'
 
 const COLORS = ['#e8833a', '#2d8fd5', '#16a085', '#d6468a', '#5b5bd6', '#e04f3c']
@@ -152,6 +153,10 @@ function Test({ c, best, onDone, onStudy, onReviewed }) {
 
   function finish(all) {
     setOver(true)
+    if (all.length) {
+      const got = words.filter(w => all.includes(w.h)).length
+      answered({ s: 'map', k: 'recall', q: c, o: got === words.length ? RIGHT : DUNNO, p: [got, words.length], w: words.map(w => (all.includes(w.h) ? '' : '-') + w.h) })
+    }
     if (all.length) onDone(c, all.filter(h => words.some(w => w.h === h)).length, words.length, all.length)
     if (all.length >= words.length / 2) { sfx.complete(); confetti([colorOf(c), '#f5c542', '#ffffff', '#16a085']) }
   }
@@ -163,7 +168,8 @@ function Test({ c, best, onDone, onStudy, onReviewed }) {
       setFound(all); setText(''); sfx.correct(); speak(w)
       setSay(r === 'bonus' ? { ok: true, t: SAY.bonus(w) } : { ok: true, t: `${w}: ${words.find(x => x.h === w).e}` })
       if (words.every(x => all.includes(x.h))) finish(all)
-    } else { setSay({ ok: false, t: SAY[r](w, c) }); if (r === 'again') setText('') }
+    } else { setSay({ ok: false, t: SAY[r](w, c) }); if (r === 'missing' || (r === 'unknown' && dictLoaded())) answered({ s: 'map', k: 'recall', v: r, q: c, o: WRONG, c: w, n: true }); // kept, but only the finished test counts
+      if (r === 'again') setText('') }
   }
   const again = () => { setFound([]); setSay(null); setOver(false); setText(''); setTimeout(() => input.current?.focus(), 0) }
 

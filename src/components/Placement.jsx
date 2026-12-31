@@ -5,6 +5,7 @@ import { buildStage, nextLevel, summarize, reportText, LEVELS, START_LEVEL, SKIL
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
+import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 import Modal from './Modal'
 
 // ---------- overview page ----------
@@ -134,6 +135,7 @@ const TYPE_PROMPT = {
   cloze: 'Fill in the blank',
 }
 
+const PLACE_SKILL = { vocab: 'recog', listening: 'listen', reading: 'read', grammar: 'grammar' }
 function promptText(it) {
   return it.type === 'meaning' ? it.zh : it.type === 'reverse' ? it.en : it.type === 'listen' ? it.audio
     : it.type === 'reading' ? `${it.zh} (${it.q})` : it.zh
@@ -165,6 +167,7 @@ export function PlacementTest({ trackId, autoplay, onDone, onQuit, onCost }) {
       level: it.level, skill: it.skill, type: it.type, correct,
       prompt: promptText(it), right: it.options[it.answer], chose: choice == null ? null : it.options[choice],
     }
+    answered({ s: 'place', k: PLACE_SKILL[it.skill], v: it.type, q: a.prompt, a: a.right, o: correct ? RIGHT : a.chose == null ? DUNNO : WRONG, c: a.chose, l: it.level })
     const all = [...answers, a]
     setAnswers(all)
     if (k + 1 < stage.length) { setK(k + 1); return }

@@ -5,6 +5,7 @@ import { examplesOf } from '../lib/examples'
 import { speak } from '../lib/speech'
 import { shuffle } from '../lib/util'
 import { preview } from '../lib/fsrs'
+import { RIGHT, WRONG, answered } from '../lib/answers'
 import './flashcards.css'
 
 // Flashcards for Chinese words and for custom decks, scheduled by FSRS.
@@ -78,7 +79,11 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
   }
   const grade = useCallback(g => {
     if (!it || !flipped) return
-    onGrade?.(it, g, performance.now() - shownAt.current)
+    const ms = performance.now() - shownAt.current
+    onGrade?.(it, g, ms)
+    const byEar = w && front === 'audio', fromEn = w && front === 'en'
+    answered({ s: w ? 'cards' : 'deck', k: byEar ? 'listen' : fromEn || (!w && front === 'back') ? 'produce' : 'recog', v: practice ? 'drill' : 'card', q: w ? w.h : it.front, a: w ? null : it.back,
+      o: g > 1 ? RIGHT : WRONG, g, ms, n: it.again || practice }) // practice cards were just missed in a test, so they are second tries
     rated.current++
     if (g === 1) missed.current++
     if (rated.current % 10 === 0) pay(true)

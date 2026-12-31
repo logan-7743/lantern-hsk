@@ -11,6 +11,7 @@ import { WORD_BY_ID, TRACK_BY_ID } from '../data/index'
 import { speak, speakAsync, stop } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
+import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 import { Stage, worldAt, camFor, walkDur } from './TheaterArt'
 import SmartSubs, { useSubs, useSubsPrefs } from './SmartSubs'
 
@@ -330,6 +331,7 @@ function Quiz({ ep, onFinish, onRewatch, onQuit }) {
   function choose(k) {
     if (a != null) return
     setAnswers(x => ({ ...x, [n]: k }))
+    answered({ s: 'theater', k: 'listen', q: q.q, a: q.options[q.answer], o: k === q.answer ? RIGHT : k < 0 ? DUNNO : WRONG, c: q.options[k], l: ep.level })
     k === q.answer ? sfx.correct() : sfx.wrong()
   }
   function next() {

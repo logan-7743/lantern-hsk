@@ -5,6 +5,7 @@ import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { BackGuard } from '../lib/nav'
+import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 import MissedCards from './MissedCards'
 
 export default function Radicals({ known, onAnswer, onDone, onOpen, onReviewed }) {
@@ -85,6 +86,8 @@ function Quiz({ items, onAnswer, onDone, onClose, onAgain, onReviewed }) {
     const ok = k === x.answer
     ok ? sfx.correct() : sfx.wrong()
     if (x.kind === 'char') speak(x.ex[0])
+    const name = o => o && [o.zh, o.en].filter(Boolean).join(' ')
+    answered({ s: 'radical', k: 'radical', v: x.kind, q: x.kind === 'char' ? x.ex[0] : x.r.r, a: name(x.options[x.answer]), o: ok ? RIGHT : k < 0 ? DUNNO : WRONG, c: name(x.options[k]), n: x.retry })
     if (x.retry) return // the second look is practice; the first answer is the one that counts
     onAnswer(x.r.id, ok)
     if (ok) setRight(n => n + 1)

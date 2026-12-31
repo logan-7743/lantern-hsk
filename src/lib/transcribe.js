@@ -29,6 +29,9 @@ export function diffZh(target, input) {
   }
 }
 
+// The course words in a line of text.
+export const courseWords = text => [...new Set(wordsHeard(diffZh(text, text)).map(x => x.word.h))]
+
 // Mark the target text with spans for runs of missed characters so feedback reads as words, not letters.
 export function runs(marks) {
   const out = []

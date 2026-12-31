@@ -378,3 +378,71 @@ test('the links page counts a visit and a tap', async ({ page }) => {
   await page.waitForURL('https://github.com/logan-7743')
   expect(sent).toEqual(['{"to":"visit"}', '{"to":"github"}'])
 })
+
+// Every graded answer goes into one record, and Insights reads it back.
+const log = page => page.evaluate(k => JSON.parse(localStorage.getItem(k)).answers?.log || [], KEY)
+test('answers from different screens land in one record, with what was picked instead', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/stories')
+  await page.reload()
+  await page.locator('.story-card', { hasText: 'The Sock Thief' }).click()
+  const next = page.locator('.lesson-foot .btn.primary'), idk = page.getByRole('button', { name: 'I don’t know' })
+  await expect(async () => {
+    if (!(await idk.count())) await next.click({ timeout: 500 })
+    await expect(idk).toBeVisible({ timeout: 300 })
+  }).toPass()
+  await idk.click()
+  await expect.poll(async () => (await log(page)).map(e => [e.s, e.k, e.o])).toEqual([['story', 'read', 2]])
+  await page.goto('/#/characters')
+  await page.reload()
+  await page.getByRole('button', { name: /Radicals/ }).click()
+  await page.getByRole('button', { name: 'Quiz me' }).click()
+  const option = page.locator('.rad-quiz .option')
+  for (let n = 0; n < 3; n++) {
+    const text = (await option.first().innerText()).replace(/\s+/g, ' ').trim()
+    await option.first().click()
+    await expect.poll(async () => (await log(page)).length).toBe(2 + n)
+    const e = (await log(page)).at(-1), wrong = await page.locator('.option.wrong').count()
+    expect([e.s, e.o]).toEqual(['radical', wrong ? 0 : 1])
+    if (wrong) for (const part of text.split(' ')) expect(e.c).toContain(part) // the record also has the half the option hides
+    await page.getByRole('button', { name: 'Continue' }).click()
+  }
+})
+test('a lesson question missed once is one miss, and Insights lists it', async ({ page }) => {
+  await open(page, { ...USED, mode: 'vocab' })
+  await page.locator('.hero .btn.white').click()
+  const next = page.locator('.lesson-foot .btn.primary'), idk = page.getByRole('button', { name: 'I don’t know' })
+  await expect(async () => {
+    if (!(await idk.count())) await next.click({ timeout: 500 })
+    await expect(idk).toBeVisible({ timeout: 300 })
+  }).toPass()
+  await idk.click()
+  await expect.poll(async () => (await log(page)).length).toBe(1)
+  const [e] = await log(page)
+  expect(e).toMatchObject({ s: 'lesson', o: 2 })
+  await page.goto('/#/insights')
+  await page.reload()
+  await expect(page.locator('.mis-list li')).toHaveCount(1)
+  await expect(page.locator('.mis-list li')).toContainText(e.q)
+  await expect(page.locator('.mis')).toContainText('Not enough answers yet')
+})
+const ANSWERS = { since: 0, log: [], sum: { aaaaaa: {
+  q: { 'lesson|菜单': [2, 3, 1, 1, { 服务员: 2, 点菜: 1 }], 'radical|氵': [0, 1, 0, 2, { '冰 ice': 1 }, '三点水 water'] },
+  b: { 'lesson|recog|3': [30, 6, 4], 'radical|radical|0': [1, 1, 0] },
+} } }
+test('Insights: mix-ups, filter by source, and practising the missed words', async ({ page }) => {
+  await open(page, { ...USED, answers: ANSWERS })
+  await page.goto('/#/insights')
+  await page.reload()
+  const list = page.locator('.mis-list li')
+  await expect(list).toHaveCount(2)
+  await expect(list.first()).toContainText('You answered 服务员 ×2')
+  await expect(page.locator('.mis-rate', { hasText: 'Recognition' })).toContainText('75%')
+  await page.locator('.mis .chip', { hasText: 'Radicals' }).click()
+  await expect(list).toHaveCount(1)
+  await expect(list).toContainText('三点水 water')
+  await page.locator('.mis .chip', { hasText: 'Everything' }).click()
+  await page.getByRole('button', { name: 'Practise this word' }).click()
+  await expect(page.locator('.lesson')).toContainText('Words you got wrong')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})

@@ -1027,3 +1027,23 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
 .account-row { flex-wrap: wrap; }
 .account-row > * { white-space: nowrap; flex: none; }
 .account-row a.btn { text-decoration: none; }
+
+/* Insights: what you get wrong */
+.ins-h { font-size: 1.15rem; margin: 26px 0 12px; }
+.mis h4 { margin: 0 0 6px; font-size: .92rem; }
+.mis-n { margin: 10px 0 14px; }
+.mis-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px 32px; margin-bottom: 20px; }
+.mis-rate { display: grid; grid-template-columns: 122px minmax(0, 1fr) 40px 34px; gap: 8px; align-items: center; margin: 8px 0; font-size: .88rem; }
+.mis-rate > i { grid-column: 2 / 4; font-style: normal; font-size: .8rem; }
+.mis-rate b, .mis-rate small { text-align: right; font-variant-numeric: tabular-nums; }
+.mis-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mis-list { list-style: none; margin: 6px 0 12px; padding: 0; }
+.mis-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.mis-q b { display: block; font-family: var(--zh); font-weight: 500; font-size: 1.12rem; }
+.mis-said { display: flex; flex-direction: column; gap: 2px; font-size: .88rem; color: var(--ink-2); }
+.mis-said b { color: var(--red); font-weight: 600; }
+.mis-meta { grid-column: 1 / -1; }
+.mis-looked { margin-top: 20px; }
+.mis-words { display: flex; flex-wrap: wrap; gap: 6px; }
+.mis-words span { font-family: var(--zh); padding: 4px 10px; border-radius: 99px; background: var(--bg-2); }
+@media (max-width: 620px) { .mis-list li { grid-template-columns: 1fr; } }

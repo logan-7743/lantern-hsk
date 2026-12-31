@@ -5,6 +5,7 @@ import { speak } from '../lib/speech'
 import { syncKey } from '../lib/sync'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
+import { WRONG } from '../lib/answers'
 import './chat.css'
 
 // Texting simulator. You are dropped into a situation (ask your boss for a day off on WeChat, deal with a courier
@@ -189,6 +190,7 @@ export function ChatSession({ scenario: sc, onQuit, onCost, onDone, onNext }) {
       onDone({
         id: `${sc.id}-${Date.now().toString(36)}`, t: Date.now(), sid: sc.id, title: sc.title, channel: sc.channel, register: sc.register,
         overall: g.overall, scores: Object.fromEntries(SCORE_KEYS.map(([k]) => [k, g.scores[k].score])), n: mine, dur: Date.now() - startedAt.current,
+        fixes: (g.corrections || []).filter(c => c.yours && c.better).map(c => ({ s: 'chat', k: 'text', q: c.better, a: c.why, o: WRONG, c: c.yours, l: sc.level })),
       })
     } catch (e) { setError(e.message) } finally { setBusy(null) }
   }

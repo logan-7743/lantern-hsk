@@ -1,4 +1,5 @@
 import { retrievability } from './fsrs'
+import { SKILLS, SOURCES, mistakes, percent, total } from './answers'
 // Per-word learning analytics: accuracy, error rate, recognition speed, recency/forgetting, per-skill accuracy.
 // These drive Smart sessions (dynamic lessons) and the Insights page.
 
@@ -95,6 +96,20 @@ export function analyticsReport(state, wordsById) {
   for (const f of ['struggling', 'slow', 'fading']) {
     const list = by(f)
     lines.push('', `${FLAG_INFO[f].label} (${list.length}):`, ...list.slice(0, 25).map(r => '  ' + fmt(r)))
+  }
+  // What went wrong anywhere in the app, not only in lessons.
+  const all = mistakes(state.answers)
+  if (all.n || all.missed.length) {
+    const rate = (name, v) => `${name} ${percent(v) == null ? 'too few to say' : percent(v) + '%'} (${total(v)})`
+    lines.push('', `Every graded answer: ${all.n}, first tries only`,
+      '  By skill: ' + Object.entries(all.skills).map(([k, v]) => rate(SKILLS[k] || k, v)).join(', '),
+      '  By HSK level: ' + (Object.entries(all.levels).map(([l, v]) => rate(l, v)).join(', ') || 'none yet'),
+      '  Missed most:')
+    for (const m of all.missed.slice(0, 40)) {
+      const w = wordsById[m.q]
+      lines.push(`    ${m.q}${w ? ` ${w.p} (${w.e})` : m.a ? ` [${m.a}]` : ''}: missed ${m.missed} of ${m.tries}${m.dunno ? `, ${m.dunno}× didn't know` : ''}${m.instead.length ? `, answered ${m.instead.slice(0, 3).map(([c, n]) => `“${c}”${n > 1 ? ` ×${n}` : ''}`).join(', ')}` : ''} · ${m.from.map(s => SOURCES[s] || s).join(', ')}`)
+    }
+    if (all.looked.length) lines.push('  Looked up more than once: ' + all.looked.slice(0, 30).map(([w, n]) => `${w} ×${n}`).join(' · '))
   }
   // The learner's own "too easy / too hard" marks, for re-levelling content.
   const marks = Object.entries(state.ratings || {}).filter(([, v]) => v?.r)
