@@ -635,3 +635,55 @@ test('story dictation: the story fills in, the box empties, and going over misse
   await page.locator('.done-card .primary').click()
   await expect(page.locator('.lesson')).toHaveCount(0)
 })
+
+test('flash cards: a word in the example sentence can be looked up without turning the card', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/words')
+  await page.locator('.fc-unit-btn').first().click()
+  const card = page.locator('.fc-card')
+  await card.click()
+  await expect(card).toHaveClass(/flipped/)
+  const words = page.locator('.fc-face.back .fc-ex-zh .zw')
+  await page.waitForTimeout(700) // the card has finished turning
+  for (const word of [words.first(), words.last()]) {
+    await word.click()
+    await expect(page.locator('.zl-pop .zl-zh')).toHaveText(await word.innerText())
+    await expect(page.locator('.zl-pop .zl-py')).not.toBeEmpty()
+    await expect(card).toHaveClass(/flipped/)
+  }
+  // Tapping the card with the pop-up open only closes it; the next tap turns the card.
+  await page.locator('.fc-face.back .fc-ex-en').click()
+  await expect(page.locator('.zl-pop')).toHaveCount(0)
+  await expect(card).toHaveClass(/flipped/)
+  await page.locator('.fc-face.back .fc-ex-en').click()
+  await expect(card).not.toHaveClass(/flipped/)
+})
+
+test('flash cards can be limited to one HSK level, on Words and on Review', async ({ page }) => {
+  const due = { box: 1, right: 1, wrong: 0, dueAt: 1, due: '2020-01-01', s: 1, d: 5, last: 1 }
+  await open(page, { ...USED, words: { 菜单: due, 点菜: due, 服务员: due } })
+  const count = async sel => +(await page.locator(sel).innerText()).match(/\d+/)[0]
+  await page.goto('/#/words')
+  await page.locator('.chip', { hasText: 'All tracks' }).click()
+  const start = '.words-head-row .btn.primary'
+  const all = await count(start)
+  const chips = page.locator('[aria-label="HSK level"] .chip')
+  let sum = 0
+  for (let k = 1; k < await chips.count(); k++) {
+    await chips.nth(k).click()
+    const name = await chips.nth(k).innerText()
+    sum += await count(start)
+    for (const l of await page.locator('.words-unit .level').allInnerTexts()) expect(l).toBe(name)
+  }
+  expect(sum).toBe(all)
+  await page.locator(start).click()
+  await expect(page.locator('.fc-title')).toContainText(await chips.last().innerText())
+  await page.goBack()
+  await page.goto('/#/review')
+  const per = (await chips.allInnerTexts()).map(t => +t.split('·')[1])
+  expect(per[0]).toBeGreaterThan(0)
+  expect(per.slice(1).reduce((a, b) => a + b, 0)).toBe(per[0])
+  const k = per.findIndex((n, i) => i > 0 && n > 0)
+  await chips.nth(k).click()
+  await expect(page.locator('.review-btns .primary')).toContainText(`Review ${per[k]} due`)
+})

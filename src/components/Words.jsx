@@ -3,6 +3,7 @@ import { TRACKS, UNITS, ALL_WORDS, GRAMMAR } from '../data/index'
 import { TipBody } from './Lesson'
 import { speak } from '../lib/speech'
 import Flashcards from './Flashcards'
+import LevelChips from './LevelChips'
 
 const STATUS = [
   ['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['strong', 'Strong'], ['grammar', '语法 Grammar words'],
@@ -14,17 +15,18 @@ export default function Words({ state, onAnswer, onReviewed, onGrammar }) {
   const [open, setOpen] = useState(null) // grammar point id with its guide expanded
   const [q, setQ] = useState('')
   const [track, setTrack] = useState(state.track)
+  const [level, setLevel] = useState('all') // HSK level; also decides what goes into the flashcards
   const [status, setStatus] = useState('all')
   const [cards, setCards] = useState(null) // { words, title, color } while flashcards are open
   const s = q.trim().toLowerCase()
   const list = useMemo(() => ALL_WORDS.filter(w =>
-    (track === 'all' || w.track === track) &&
+    (track === 'all' || w.track === track) && (level === 'all' || w.level === level) &&
     (status === 'all' || (status === 'grammar' ? w.grammar : statusOf(state.words[w.h]) === status)) &&
     (!s || w.h.includes(s) || w.p.includes(s) || w.e.toLowerCase().includes(s))
-  ), [s, track, status, state.words])
+  ), [s, track, level, status, state.words])
 
   const units = UNITS.filter(u => track === 'all' || u.track === track)
-  const points = GRAMMAR.filter(g => (track === 'all' || g.track === track) &&
+  const points = GRAMMAR.filter(g => (track === 'all' || g.track === track) && (level === 'all' || g.level === level) &&
     (!s || g.title.toLowerCase().includes(s) || g.tip.body.toLowerCase().includes(s) || g.unit.title.toLowerCase().includes(s)))
   const gWords = g => g.words.map(h => ALL_WORDS.find(w => w.unit === g.unit.id && w.h === h)).filter(Boolean)
   return (
@@ -39,7 +41,7 @@ export default function Words({ state, onAnswer, onReviewed, onGrammar }) {
           <p className="muted">{view === 'grammar' ? `${points.length} grammar points · open one to read the guide, or drill it` : `${list.length} words · tap any card to hear it`}</p>
         </div>
         {view === 'words' && <button className="btn primary" disabled={!list.length}
-          onClick={() => setCards({ words: list, title: `${track === 'all' ? 'All tracks' : TRACKS.find(t => t.id === track)?.title}${status !== 'all' ? ` · ${status}` : ''}${s ? ` · “${q.trim()}”` : ''}`, color: TRACKS.find(t => t.id === track)?.color })}>
+          onClick={() => setCards({ words: list, title: `${track === 'all' ? 'All tracks' : TRACKS.find(t => t.id === track)?.title}${level !== 'all' ? ` · HSK ${level}` : ''}${status !== 'all' ? ` · ${status}` : ''}${s ? ` · “${q.trim()}”` : ''}`, color: TRACKS.find(t => t.id === track)?.color })}>
           ▶ Flashcards ({list.length})
         </button>}
       </div>
@@ -53,6 +55,7 @@ export default function Words({ state, onAnswer, onReviewed, onGrammar }) {
             </button>
           ))}
         </div>
+        <LevelChips value={level} onChange={setLevel} />
         {view === 'words' && <div className="chips">
           {STATUS.map(([id, label]) => (
             <button key={id} className={`chip ${status === id ? 'active' : ''}`} onClick={() => setStatus(id)}>{label}</button>
@@ -86,6 +89,7 @@ export default function Words({ state, onAnswer, onReviewed, onGrammar }) {
           })}
         </div>
       )}
+      {view === 'words' && !list.length && <div className="panel empty muted">No words match these filters.</div>}
       {view === 'words' && units.map(u => {
         const ws = list.filter(w => w.unit === u.id)
         if (!ws.length) return null

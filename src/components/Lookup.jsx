@@ -1,5 +1,6 @@
 // Look up any Chinese on screen. Mounted once (App.jsx); nothing else in the app has to opt in.
 //   · tap a character in ordinary text                    → the word it belongs to: pinyin, meaning, ▶, + Review
+//   · tap a character inside [data-lookup]               → the same, even when it sits on a card that does something when tapped
 //   · press and hold a character on a button, tile, card  → the same (a plain tap still does what the button does)
 // The word is found by reading the text under the finger, so new screens get this without any extra code.
 // Places with their own word pop-up (smart subtitles) and text fields are left alone.
@@ -11,6 +12,7 @@ import './lookup.css'
 
 const SKIP = '.ss, .zl-pop, input, textarea, select, [contenteditable="true"], [data-no-lookup]'
 const PRESSABLE = 'button, a, label, summary, [role="button"]'
+const TAPPABLE = '[data-lookup]'
 const HOLD_MS = 450
 
 // Is the point inside character i of this text node?
@@ -41,10 +43,11 @@ export default function Lookup({ inReview, onAdd }) {
   const [pop, setPop] = useState(null) // { text, i, box: { left, right, top, bottom }, sub?: a single character picked inside the word }
   const [, setReady] = useState(dictLoaded())
   const el = useRef(null)
+  const openNow = useRef(false); openNow.current = !!pop
   const [place, setPlace] = useState(null)
 
   useEffect(() => {
-    let hold = null, swallow = false, down = null
+    let hold = null, swallow = false, down = null, closing = false
     const open = (x, y, target) => {
       const hit = charAtPoint(x, y, target)
       if (!hit) return false
@@ -56,13 +59,20 @@ export default function Lookup({ inReview, onAdd }) {
     const usable = t => t?.closest && !t.closest(SKIP)
     const click = e => {
       if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); return } // the click that ends a press-and-hold
-      if (e.button || !usable(e.target) || e.target.closest(PRESSABLE)) return
+      if (e.button || !usable(e.target)) return
+      const btn = e.target.closest(PRESSABLE), inside = e.target.closest(TAPPABLE)
+      if (btn && inside && btn.contains(inside)) { e.preventDefault(); e.stopPropagation() } // a near miss does not press the card either
+      else if (btn) {
+        if (closing && btn.querySelector(TAPPABLE)) { e.preventDefault(); e.stopPropagation() } // this tap only put the pop-up away
+        return
+      }
       if (String(getSelection?.() || '')) return // dragging to select text is not a look-up
       open(e.clientX, e.clientY, e.target)
     }
     const cancel = () => { clearTimeout(hold); hold = null }
     const pdown = e => {
       cancel()
+      closing = openNow.current
       if (e.button || !usable(e.target)) return
       const btn = e.target.closest(PRESSABLE)
       if (!btn || !HAN.test(btn.textContent)) return

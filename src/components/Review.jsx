@@ -3,6 +3,7 @@ import { TRACKS, TRACK_BY_ID, ALL_WORDS, UNITS, WORD_BY_ID } from '../data/index
 import { isDue } from '../lib/fsrs'
 import { newToday } from '../lib/store'
 import Flashcards from './Flashcards'
+import LevelChips from './LevelChips'
 import Modal from './Modal'
 import { STARTER_DECKS } from '../data/decks'
 import { parseCards, cardsToText as toText } from '../lib/cards'
@@ -14,25 +15,22 @@ export default function Review({ state, onAnswer, onGradeCard, onReviewed, onSav
   const [session, setSession] = useState(null) // { items, title, color }
   const [editing, setEditing] = useState(null) // deck being edited (or {} for new)
   const [scope, setScope] = useState('all')
+  const [level, setLevel] = useState('all')
   const now = Date.now()
 
   const studied = useMemo(() => Object.entries(state.words).filter(([h]) => WORD_BY_ID[h]), [state.words])
-  const dueByTrack = useMemo(() => {
-    const out = {}
-    for (const [h, w] of studied) if (isDue(w, now)) {
-      const tr = ALL_WORDS.find(x => x.h === h)?.track
-      out[tr] = (out[tr] || 0) + 1
-    }
-    return out
-  }, [studied])
-  const dueWords = studied.filter(([h, w]) => isDue(w, now) && (scope === 'all' || ALL_WORDS.find(x => x.h === h)?.track === scope))
-    .sort((a, b) => (a[1].dueAt ?? 0) - (b[1].dueAt ?? 0)).map(([h]) => WORD_BY_ID[h])
-  const dueTotal = Object.values(dueByTrack).reduce((a, b) => a + b, 0)
+  const allDue = useMemo(() => studied.filter(([, w]) => isDue(w, now)).sort((a, b) => (a[1].dueAt ?? 0) - (b[1].dueAt ?? 0)).map(([h]) => WORD_BY_ID[h]), [studied])
+  const atLevel = w => level === 'all' || w.level === level
+  const inScope = w => scope === 'all' || w.track === scope
+  const dueWords = allDue.filter(w => atLevel(w) && inScope(w))
+  const dueIn = id => allDue.filter(w => atLevel(w) && (id === 'all' || w.track === id)).length
+  const dueTotal = allDue.length
 
   // New words: unseen words in unit order for the chosen track (or the active one), within today's limit.
   const newTrack = scope === 'all' ? state.track : scope
   const newLeft = Math.max(0, (state.settings.newPerDay ?? 15) - newToday(state))
-  const newPool = UNITS.filter(u => u.track === newTrack).flatMap(u => ALL_WORDS.filter(w => w.unit === u.id && !state.words[w.h]))
+  const newPool = UNITS.filter(u => u.track === newTrack).flatMap(u => ALL_WORDS.filter(w => w.unit === u.id && atLevel(w) && !state.words[w.h]))
+  const lvl = level === 'all' ? '' : ` · HSK ${level}`
   const newWords = newPool.slice(0, newLeft)
 
   const deckStats = d => {
@@ -76,22 +74,23 @@ export default function Review({ state, onAnswer, onGradeCard, onReviewed, onSav
         </div>
         <div className="review-actions">
           <div className="chips">
-            <button className={`chip ${scope === 'all' ? 'active' : ''}`} onClick={() => setScope('all')}>All tracks · {dueTotal}</button>
+            <button className={`chip ${scope === 'all' ? 'active' : ''}`} onClick={() => setScope('all')}>All tracks · {dueIn('all')}</button>
             {TRACKS.map(t => (
               <button key={t.id} className={`chip ${scope === t.id ? 'active' : ''}`} style={{ '--accent': t.color }} onClick={() => setScope(t.id)}>
-                <span className="chip-icon">{t.zh}</span>{dueByTrack[t.id] || 0}
+                <span className="chip-icon">{t.zh}</span>{dueIn(t.id)}
               </button>
             ))}
           </div>
+          <LevelChips value={level} onChange={setLevel} count={l => allDue.filter(w => inScope(w) && (l === 'all' || w.level === l)).length} />
           <div className="review-btns">
             <button className="btn primary" disabled={!dueWords.length}
-              onClick={() => studyWords(dueWords, `Due review · ${scope === 'all' ? 'All tracks' : TRACK_BY_ID[scope].title}`, TRACK_BY_ID[scope]?.color)}>
+              onClick={() => studyWords(dueWords, `Due review · ${scope === 'all' ? 'All tracks' : TRACK_BY_ID[scope].title}${lvl}`, TRACK_BY_ID[scope]?.color)}>
               {dueWords.length ? `Review ${dueWords.length} due word${dueWords.length > 1 ? 's' : ''}` : 'Nothing due 🎉'}
             </button>
             <button className="btn" disabled={!newWords.length}
-              onClick={() => studyWords(newWords, `New words · ${TRACK_BY_ID[newTrack].title}`, TRACK_BY_ID[newTrack].color)}
+              onClick={() => studyWords(newWords, `New words · ${TRACK_BY_ID[newTrack].title}${lvl}`, TRACK_BY_ID[newTrack].color)}
               title={`Up to ${state.settings.newPerDay ?? 15} new words a day (Settings)`}>
-              {newLeft === 0 ? 'New-word limit reached today' : newWords.length ? `Learn ${newWords.length} new · ${TRACK_BY_ID[newTrack].title}` : `No new words left in ${TRACK_BY_ID[newTrack].title}`}
+              {newLeft === 0 ? 'New-word limit reached today' : newWords.length ? `Learn ${newWords.length} new · ${TRACK_BY_ID[newTrack].title}${lvl}` : `No new words left in ${TRACK_BY_ID[newTrack].title}${lvl}`}
             </button>
           </div>
         </div>

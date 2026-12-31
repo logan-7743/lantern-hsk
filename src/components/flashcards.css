@@ -26,8 +26,11 @@
 .fc-en { font-size: 1.15rem; color: var(--ink); }
 .fc-en.big { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 700; }
 .fc-ex { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
-.fc-ex-zh { font-family: var(--zh); font-size: 1.2rem; }
-.fc-ex-zh b { color: var(--accent-ink); font-weight: 600; }
+.fc-ex-zh { font-family: var(--zh); font-size: 1.3rem; line-height: 1.7; }
+.fc-ex-zh [data-lookup] { padding: 6px 4px; }
+.fc-ex-zh .zw { white-space: nowrap; margin: 0 .06em; border-bottom: 2px dotted var(--line-2); border-radius: 3px 3px 0 0; -webkit-tap-highlight-color: transparent; }
+.fc-ex-zh .zw.me { color: var(--accent-ink); font-weight: 600; }
+.fc-ex-zh .zw:hover, .fc-ex-zh .zw.on { background: color-mix(in srgb, var(--accent) 16%, transparent); border-bottom-color: var(--accent); }
 .fc-ex-en { color: var(--muted); font-size: .9rem; margin-top: 4px; }
 .fc-tap { position: absolute; bottom: 16px; font-size: .75rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
 .fc-audio { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent-strong); color: #fff; font-size: 2.4rem; cursor: pointer; box-shadow: var(--shadow); transition: transform .2s var(--spring); }

@@ -2,6 +2,7 @@ import { useBack } from '../lib/nav'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { UNITS } from '../data/index'
 import { examplesOf } from '../lib/examples'
+import { dictLoaded, lineWords, loadDict } from '../lib/dict'
 import { speak } from '../lib/speech'
 import { shuffle } from '../lib/util'
 import { preview } from '../lib/fsrs'
@@ -25,6 +26,18 @@ function exampleFor(w) {
   const u = UNITS.find(x => x.id === w.unit)
   const s = u?.sentences.find(([toks]) => toks.includes(w.h)) || u?.sentences.find(([toks]) => toks.join('').includes(w.h))
   return s ? { zh: s[0].join(''), en: s[1] } : null
+}
+
+// The example sentence, every word of it tappable (components/Lookup.jsx) without turning the card. The card's own word is bold.
+function Example({ zh, word }) {
+  const [dict, setDict] = useState(dictLoaded())
+  useEffect(() => { loadDict().then(setDict) }, [])
+  const parts = useMemo(() => zh.split(word).flatMap((part, k) => [...(k ? [{ t: word, han: true, me: true }] : []), ...lineWords(part)]), [zh, word, dict])
+  return (
+    <div className="fc-ex-zh"><span data-lookup>
+      {parts.map((x, k) => (x.han ? <span key={k} className={`zw ${x.me ? 'me' : ''}`}>{x.t}</span> : <span key={k}>{x.t}</span>))}
+    </span></div>
+  )
 }
 
 // XP for flashcards: 1 per 2 cards rated, no cap (a 100-card session is worth 50 XP).
@@ -123,7 +136,7 @@ export default function Flashcards({ items, title, sched, onGrade, onFinish, onC
         {showEn && <div className={`fc-en ${side === 'front' ? 'big' : ''}`}>{w.e}</div>}
         {side === 'back' && ex && (
           <div className="fc-ex">
-            <div className="fc-ex-zh">{ex.zh.split(w.h).flatMap((part, k, arr) => k < arr.length - 1 ? [part, <b key={k}>{w.h}</b>] : [part])}</div>
+            <Example zh={ex.zh} word={w.h} />
             <div className="fc-ex-en">{ex.en}</div>
           </div>
         )}

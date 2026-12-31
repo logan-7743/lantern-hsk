@@ -76,7 +76,7 @@ export function splitRun(run) {
 // A story line as tappable words: [{ t, han, course?, name? }]. The line's own pinyin says where the words are; a group the
 // dictionary does not have (天天来) is split again so that every piece has a meaning.
 export function lineWords(zh, py) {
-  const groups = groupByPinyin(zh, py) || zh.match(/[\u3400-\u9fff]+|[^\u3400-\u9fff]/g) || []
+  const groups = (py && groupByPinyin(zh, py)) || zh.match(/[\u3400-\u9fff]+|[^\u3400-\u9fff]/g) || []
   return joinKnown(groups, w => !!NAMES[w] || !!WORD_BY_ID[w])
     .flatMap(g => (HAN.test(g) && !known(g) ? splitRun(g) : [g]))
     .map(t => ({ t, han: HAN.test(t), course: !!WORD_BY_ID[t], name: !!NAMES[t] }))
