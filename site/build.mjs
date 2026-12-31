@@ -93,6 +93,7 @@ function page({ path, title, desc, body, crumbs = [], ld = [], file, type = 'art
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/learn/${css}">
+<script type="module" src="/learn/visit.js"></script>
 ${js ? `<script type="module" src="/learn/${js}"></script>\n` : ''}${data.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <div class="wrap">
@@ -248,6 +249,7 @@ export function buildSite(out) {
   }
   copyFileSync(join(here, 'site.css'), join(out, 'learn/site.css'))
   copyFileSync(join(here, 'og.png'), join(out, 'learn/og.png'))
+  copyFileSync(join(here, 'visit.js'), join(out, 'learn/visit.js'))
   for (const f of ['landing.css', 'landing.js', 'watch-fork.webp', 'watch-chili.webp', 'watch-panda.webp']) copyFileSync(join(here, 'landing', f), join(out, 'learn', f))
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`)
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${SITE}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`)

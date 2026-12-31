@@ -3,11 +3,12 @@ import { sql, crossSite, json, readBody } from './_lib.js'
 import { limit, clientIp } from './_ratelimit.js'
 import { OWNER, readCookie, verifyToken } from './_session.js'
 
-// Tap counts for the links page (public/logan/): one row per link per day (UTC), nothing about who tapped.
+// Tap counts for the links page (public/logan/), and how often the public pages are opened (page_…, sent by site/visit.js):
+// one row per name per day (UTC), nothing about who it was.
 //   POST { to }                    adds one; open to visitors, limited per network address, known names only
 //   GET  Authorization: Bearer …   reads the last 90 days; needs LINKS_KEY, and is off while that is not set
 // The owner's own visits are kept apart (`owner` in the answer), so they never inflate the numbers.
-export const NAMES = ['visit', 'lantern', 'youtube', 'bilibili', 'xiaohongshu', 'github', 'x', 'instagram', 'tiktok', 'hackernews']
+export const NAMES = ['visit', 'lantern', 'youtube', 'bilibili', 'xiaohongshu', 'github', 'x', 'instagram', 'tiktok', 'hackernews', 'page_home', 'page_learn', 'page_signin']
 
 let ready
 const ensure = () => (ready ||= Promise.all([

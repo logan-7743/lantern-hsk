@@ -60,3 +60,10 @@ test('the page is open to everyone without opening anything else', () => {
   for (const p of ['/logan', '/logan/', '/logan/avatar.jpg', '/api/links']) expect(guarded(p), p).toBe(false)
   for (const p of ['/', '/logan-private', '/api/state', '/api/linksx', '/subs/x.json', '/assets/a.js']) expect(guarded(p), p).toBe(true)
 })
+
+test('the public pages report openings under names the counter knows, and the script is open to everyone', () => {
+  const names = [...readFileSync('site/visit.js', 'utf8').matchAll(/'(page_\w+)'/g)].map(m => m[1])
+  expect(names).toHaveLength(3)
+  expect(names.filter(n => !NAMES.includes(n))).toEqual([])
+  expect(new RegExp('^' + config.matcher[0] + '$').test('/learn/visit.js')).toBe(false)
+})

@@ -1,4 +1,4 @@
-// Do new people get to a grade, and do they come back?  node --env-file=.env.local scripts/stats.mjs
+// Do new people get to a grade, and do they come back?  node --env-file=.env.local scripts/stats.mjs [--json]
 // Totals only: no emails or account ids are printed. The owner is not counted, and deleted accounts are gone from here too.
 import { neon } from '@neondatabase/serverless'
 const sql = neon(process.env.DATABASE_URL)
@@ -11,6 +11,14 @@ const users = await sql`select u.id, u.created_at, (now() at time zone 'utc')::d
   (select extract(epoch from m.at - u.created_at) / 60 from milestones m where m.user_id = u.id and m.name = 'lesson') as lesson,
   (select s.data->'welcome'->>'pick' from lantern_state s where s.id = u.id) as pick
   from users u`
+
+if (process.argv.includes('--json')) {
+  const back = (from, to) => { const ready = users.filter(u => u.age > to); return { n: ready.filter(u => u.days.some(d => d >= from && d <= to)).length, of: ready.length } }
+  const count = f => users.filter(f).length
+  console.log(JSON.stringify({ accounts: users.length, week: count(u => u.age < 7), message: count(u => u.message != null), grade: count(u => u.grade != null), lesson: count(u => u.lesson != null),
+    studied: count(u => u.studied), back: { day: back(1, 1), week: back(7, 13), month: back(30, 36) } }))
+  process.exit()
+}
 
 if (!users.length) { console.log('No accounts yet (yours is not counted).'); process.exit() }
 const pct = (n, of) => (of ? `${n} of ${of} (${Math.round((100 * n) / of)}%)` : 'too early to say')
