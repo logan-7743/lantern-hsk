@@ -50,7 +50,7 @@
 .gr-try-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
 .gr-unchecked { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); font-size: .92rem; }
 .gr-unchecked p { margin: 0 0 10px; line-height: 1.5; }
-.gr-unchecked .btn.soft { background: var(--card); }
+.gr-unchecked .btn.soft { background: var(--card); border: 1px solid var(--line-2); }
 .gr-try ol { list-style: none; margin: 6px 0 0; padding: 0; }
 .gr-try li { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .gr-try li p { margin: 0; }
