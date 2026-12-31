@@ -190,7 +190,7 @@ export default function App() {
     setStory(null)
     setSession({
       from: 'dictation', level: st.level, target: { mode: 'transcribe', kind: 'dictation', track: st.track }, accent: TRACK_BY_ID[st.track].color,
-      title: `${st.title} · 听写 Dictation`, exercises: buildStoryDictation(st, storyVoiceRoles(st)),
+      title: `${st.title} · 听写 Dictation`, exercises: buildStoryDictation(st, storyVoiceRoles(st)), story: st,
     })
   }
   // Grammar drill for one grammar point (Words → Grammar).
@@ -246,7 +246,7 @@ export default function App() {
     return (<>
       <Lesson
         key={session.title + session.exercises[0]?.key}
-        from={session.from} level={session.level} title={session.title} exercises={session.exercises} accent={session.accent} passMark={session.passMark}
+        from={session.from} level={session.level} title={session.title} exercises={session.exercises} story={session.story} accent={session.accent} passMark={session.passMark}
         showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
         accepted={state.accepted || {}}
         onAccept={(target, answer) => setState(s => ({ ...s, accepted: { ...s.accepted, [target]: [...new Set([...(s.accepted?.[target] || []), answer])] } }))}

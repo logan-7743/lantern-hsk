@@ -6,7 +6,7 @@
 
 **Use it free: [lanternhsk.com](https://lanternhsk.com)** · [36 short stories with pinyin](https://lanternhsk.com/learn/stories/) · [HSK 3–5 vocabulary by topic](https://lanternhsk.com/learn/) · [How to text in Chinese](https://lanternhsk.com/learn/texting-in-chinese/)
 
-Lantern is for learners stuck between HSK 3 and HSK 5: independent topic tracks, lessons that make you recall and type, stories with dictation, spaced review and level-sorted videos.
+Lantern is for learners stuck between HSK 3 and HSK 5: independent topic tracks, lessons that make you recall and type, stories you can take down by ear line by line (scored by the characters you catch), spaced review and level-sorted videos.
 
 ![A message to a boss with correct grammar and the wrong tone, and a better version](site/og.png)
 

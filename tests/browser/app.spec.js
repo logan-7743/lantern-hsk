@@ -595,3 +595,43 @@ test('the game trains your own due words and Lantern counts the answers', async 
   await expect.poll(() => page.evaluate(([k, h]) => JSON.parse(localStorage.getItem(k)).words[h]?.right, [KEY, w.word])).toBe(w.word === '紧张' ? 4 : 1)
   expect(await page.evaluate(() => localStorage.getItem('zp-answers'))).toBe(null)
 })
+
+test('story dictation: the story fills in, the box empties, and going over missed lines is a choice', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/stories')
+  await page.locator('.story-card').first().click()
+  await page.locator('button', { hasText: 'Dictate' }).first().click()
+  const box = page.locator('.tx-in')
+  // The answer of each line is only on the page once it was checked.
+  const answer = async () => {
+    await expect(box).toHaveValue('')
+    await box.fill('测')
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.tx-line').first()).toBeVisible()
+    const text = (await page.locator('.dict-story .story-line').last().locator('.line-zh').innerText()).trim()
+    await page.keyboard.press('Enter')
+    return text
+  }
+  const lines = []
+  while (!(await page.locator('.done-card').isVisible())) {
+    const shown = await page.locator('.story-line').count()
+    lines.push(await answer())
+    expect(shown).toBeLessThan(lines.length * 4)
+    await page.waitForTimeout(60)
+  }
+  expect(lines.length).toBeGreaterThan(3)
+  await expect(page.locator('.stat-tile.jade b')).toHaveText(/^\d%$/)
+  await expect(page.locator('.done-card .primary')).toHaveText('Finish')
+  await page.locator('.done-card button', { hasText: 'you missed' }).click()
+  for (const text of lines) {
+    await expect(box).toHaveValue('')
+    await expect(page.locator('.story-so-far')).not.toContainText(text)
+    await box.fill(text)
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.lesson-foot.ok')).toBeVisible()
+    await page.keyboard.press('Enter')
+  }
+  await expect(page.locator('.stat-tile.jade b')).toHaveText('100%')
+  await page.locator('.done-card .primary').click()
+  await expect(page.locator('.lesson')).toHaveCount(0)
+})

@@ -7,6 +7,10 @@ import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { skillOf } from '../lib/analytics'
 import { courseWords, diffZh, runs, wordsHeard } from '../lib/transcribe'
+import { accuracyOf, better, dictated, missedIn, percent } from '../lib/score'
+import { dictLoaded, loadDict } from '../lib/dict'
+import { storyVoiceRoles } from '../lib/voices'
+import StoryLine, { sideOf } from './StoryLine'
 import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 
 // Returns { correct, answer } for exercises that use the Check button.
@@ -53,13 +57,17 @@ const RATES = [['easy', 'Too easy', 'Show me less of this'], ['ok', 'Just right'
 // Keeps the keyboard up (and the text field focused) when a footer button is tapped on a phone.
 const keepFocus = e => e.preventDefault()
 
-export default function Lesson({ from = 'lesson', level, title, exercises, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit, onCost, ratings = {}, onRate }) {
+export default function Lesson({ from = 'lesson', level, title, exercises, story, showPinyin, accent, passMark, autoplay = true, accepted, onAccept, onAnswer, onFinish, onQuit, onCost, ratings = {}, onRate }) {
   const [judging, setJudging] = useState(false)
   const [queue, setQueue] = useState(exercises)
   const [i, setI] = useState(0)
   const [sel, setSel] = useState(null)
   const [result, setResult] = useState(null)
-  const [stats, setStats] = useState({ graded: 0, wrong: 0 })
+  const [graded, setGraded] = useState(0)
+  const [scores, setScores] = useState({}) // item key -> { got, of } (see lib/score.js)
+  const [before, setBefore] = useState(null) // the score before going over the missed lines, once the learner chose to
+  // Only dictation: missed lines wait for the learner to ask for them at the end, instead of coming back by themselves.
+  const askFirst = !passMark && exercises.every(e => UNGRADED.has(e.type) || e.type === 'transcribe')
   const [combo, setCombo] = useState(0)
   const [bestCombo, setBestCombo] = useState(0)
   const [comboFlash, setComboFlash] = useState(null)
@@ -89,7 +97,13 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
     else sfx.correct()
   }
 
-  function record(correct, answer, extra = {}) {
+  function score(points) {
+    setGraded(n => n + 1)
+    setScores(s => ({ ...s, [ex.again || ex.key]: ex.again ? better(s[ex.again], points) : points }))
+  }
+
+  // points: part marks for a dictated line; everything else is right or wrong.
+  function record(correct, answer, extra = {}, points = null) {
     const ms = ex.type === 'speak' ? null : (timing.current.pick ?? performance.now()) - timing.current.start
     if (ex.word) onAnswer(ex.word.h, correct, { ms, skill: skillOf(ex) })
     const heard = extra.diff && !extra.gaveUp ? wordsHeard(extra.diff).map(({ word, ok }) => (ok ? '' : '-') + word.h) : null
@@ -98,12 +112,12 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
       q: ex.word?.h || itemOf(ex), o: correct ? RIGHT : extra.gaveUp ? DUNNO : WRONG, c: extra.gaveUp ? null : given(ex, sel, answer),
       ms, l: ex.word?.level || level, w: ex.word ? null : heard || courseWords(itemOf(ex)), n: ex.retry, u: extra.unchecked, p: heard && [extra.diff.hit, extra.diff.total],
     })
-    setStats(s => ({ graded: s.graded + 1, wrong: s.wrong + (correct ? 0 : 1) }))
+    score(points || { got: correct ? 1 : 0, of: 1 })
     bumpCombo(correct)
     if (!correct) {
       sfx.wrong()
       // Missed items come back at the end of the lesson instead of costing "lives".
-      if (!passMark && !ex.retry) setQueue(q => [...q, { ...ex, key: ex.key + 'r', retry: true }])
+      if (!passMark && !ex.retry && !askFirst) setQueue(q => [...q, { ...ex, key: ex.key + 'r', retry: true }])
     }
     setResult({ correct, answer, ...extra })
     const said = ex.type === 'sentence' ? ex.zh.join('') : ex.target || ex.text || ex.word?.h
@@ -135,32 +149,41 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
       const ms = performance.now() - timing.current.start
       wordsHeard(r.diff).forEach(({ word, ok }) => onAnswer(word.h, ok, { ms, skill: 'listen' }))
     }
-    record(r.correct, r.answer, r.diff ? { diff: r.diff } : ex.type === 'write' && !r.correct ? { unchecked: true } : {}) // offline, another right answer can’t be recognised
+    record(r.correct, r.answer, r.diff ? { diff: r.diff } : ex.type === 'write' && !r.correct ? { unchecked: true } : {}, r.diff && dictated(r.diff)) // offline, another right answer can’t be recognised
   }
 
-  // "I don't know": counts as a miss, shows the answer, and the item comes back at the end like any other miss.
+  // "I don't know": counts as a miss and shows the answer, like any other miss.
   function giveUp() {
     if (result || judging || !GIVE_UP.has(ex.type)) return
     const r = grade(ex, ex.type === 'sentence' ? [] : ex.type === 'choice' ? -1 : '', accepted)
-    record(false, r.answer, { gaveUp: true })
+    record(false, r.answer, { gaveUp: true }, r.diff && dictated(r.diff))
   }
   const audio = ex && (result ? answerAudio(ex) : audioOf(ex))
   const replay = slow => audio && speak(audio.text, slow ? 0.6 : audio.rate, audio.voice)
   const item = ex ? itemOf(ex) : null
 
-  const accuracy = stats.graded ? (stats.graded - stats.wrong) / stats.graded : 1
+  const accuracy = accuracyOf(scores)
+  const missed = askFirst ? missedIn(scores) : []
   const passed = passMark ? accuracy >= passMark : true
   const xp = passed ? 10 + Math.round(10 * accuracy) : 5
-  const finish = () => onFinish(xp, accuracy, passed, { n: stats.graded, dur: Date.now() - startedAt.current })
+  const finish = () => onFinish(xp, accuracy, passed, { n: graded, dur: Date.now() - startedAt.current })
 
-  useEffect(() => { onCost?.(done ? { finish } : stats.graded ? { ask: true } : null) }, [done, stats.graded])
+  // Once the lesson has been finished, leaving keeps its score, also halfway through going over the missed lines.
+  useEffect(() => { onCost?.(done || before != null ? { finish } : graded ? { ask: true } : null) }, [done, graded, before])
 
   function next() {
     setResult(null)
+    setSel(null) // with the question it belonged to, so the next text box never opens with the last answer in it
     if (i + 1 >= queue.length) {
       setDone(true)
       if (passed) { sfx.complete(); confetti(accent ? [accent, '#f5c542', '#16a085', '#ffffff'] : undefined) }
     } else setI(i + 1)
+  }
+
+  function reviewMissed() {
+    setBefore(b => b ?? accuracy)
+    setQueue(exercises.filter(e => missed.includes(e.key)).map(e => ({ ...e, key: `${e.key}r${graded}`, again: e.key, retry: true })))
+    setI(0); setSel(null); setDone(false)
   }
 
   // Keyboard: Enter = check/continue, 1-4 = choose option, Esc = quit.
@@ -168,8 +191,10 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
   keyRef.current = e => {
     if (e.isComposing || e.keyCode === 229) return // Enter that confirms a Chinese IME candidate
     if (e.key === 'Escape') return onQuit()
-    if (done) { if (e.key === 'Enter') finish(); return }
+    if (done) { if (e.key === 'Enter' && !/^(BUTTON|SUMMARY)$/.test(document.activeElement?.tagName)) finish(); return }
     if (e.key === 'Enter') {
+      // Otherwise the same key press goes on to type a line break into the next question's text box, or to press a focused button.
+      e.preventDefault()
       if (result || UNGRADED.has(ex.type)) next()
       else if (ex.type !== 'speak') check()
     } else if (!result && ex.type === 'choice' && /^[1-4]$/.test(e.key) && document.activeElement?.tagName !== 'INPUT') {
@@ -206,14 +231,17 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
           <p className="muted">
             {passMark
               ? passed ? 'Those lessons are now unlocked. 加油!' : `You need ${Math.round(passMark * 100)}% to test out. Work through the lessons and try again later.`
-              : accuracy === 1 ? 'Flawless. 太棒了!' : accuracy > 0.8 ? 'Great work. 很好!' : 'Every mistake is a word you just learned. 加油!'}
+              : before != null && accuracy > before ? `Up from ${percent(before)}%. 进步了!` : accuracy === 1 ? 'Flawless. 太棒了!' : accuracy > 0.8 ? 'Great work. 很好!' : 'Every mistake is a word you just learned. 加油!'}
           </p>
           <div className="done-stats">
             <Stat label="XP earned" value={xp} prefix="+" tone="gold" />
-            <Stat label="Accuracy" value={Math.round(accuracy * 100)} suffix="%" tone="jade" />
+            <Stat label="Accuracy" value={percent(accuracy)} suffix="%" tone="jade" />
             <Stat label="Best combo" value={bestCombo} tone="accent" />
           </div>
-          <button className="btn primary wide" onClick={finish}>Continue</button>
+          {askFirst && <p className="muted small">Accuracy is the share of characters you caught.</p>}
+          <button className="btn primary wide" onClick={finish}>{missed.length ? 'Finish' : 'Continue'}</button>
+          {missed.length > 0 && <button className="btn soft wide" onClick={reviewMissed}>↺ Go over the {missed.length === 1 ? 'line' : `${missed.length} lines`} you missed and raise your score</button>}
+          {story && <details className="done-story"><summary>Read the whole story</summary><StorySoFar story={story} upTo={story.items.length} py={showPinyin} /></details>}
         </div>
       </div>
     )
@@ -244,7 +272,9 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
       </div>
       {comboFlash && <div className="combo-flash" key={comboFlash}>{comboFlash} in a row!</div>}
 
-      <main className="lesson-body" key={ex.key}>
+      <main className={`lesson-body ${story ? 'dict-story' : ''}`} key={story ? 'story' : ex.key}>
+        {story && <StorySoFar story={story} upTo={ex.at + (result ? 1 : 0)} py={showPinyin} follow />}
+        <div className="dict-now" key={ex.key}>
         {ex.retry && <div className="retry-tag">↺ One more try at this one</div>}
         {ex.why && !ex.retry && <div className="why-tag">{ex.why}</div>}
         {ex.type === 'tip' && <Tip ex={ex} />}
@@ -257,12 +287,13 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
         {ex.type === 'sentence' && <Sentence ex={ex} sel={Array.isArray(sel) ? sel : []} setSel={setSel} locked={!!result} />}
         {ex.type === 'match' && <Match ex={ex} showPinyin={showPinyin}
           onDone={mistakes => {
-            setStats(s => ({ graded: s.graded + 1, wrong: s.wrong + (mistakes ? 1 : 0) }))
+            score({ got: mistakes ? 0 : 1, of: 1 })
             bumpCombo(!mistakes)
             if (mistakes) sfx.correct()
             setResult({ correct: !mistakes, answer: null, match: true })
           }}
           onPair={(h, ok, instead, again) => { onAnswer(h, ok, { skill: 'recog' }); answered({ s: from, k: 'recog', v: 'match', q: h, o: ok ? RIGHT : WRONG, c: instead, n: again || ex.retry }); ok ? sfx.tap() : sfx.wrong() }} />}
+        </div>
       </main>
 
       <footer className={`lesson-foot ${result ? (result.correct ? 'ok' : 'bad') : ''}`}>
@@ -276,7 +307,7 @@ export default function Lesson({ from = 'lesson', level, title, exercises, showP
             : ex.type !== 'match' && ex.type !== 'speak' && <>
               <div className="foot-tools">
                 {audio && replays}
-                <button className="foot-tool text" disabled={judging} onMouseDown={keepFocus} onClick={giveUp} title="Show the answer; it comes back later">I don’t know</button>
+                <button className="foot-tool text" disabled={judging} onMouseDown={keepFocus} onClick={giveUp} title={askFirst ? 'Show the answer' : 'Show the answer; it comes back later'}>I don’t know</button>
               </div>
               <button className="btn primary" disabled={!canCheck(ex, sel) || judging} onClick={check}>{judging ? 'Checking with AI…' : 'Check'}</button>
             </>}
@@ -456,6 +487,23 @@ function TranscribeFeedback({ ex, d }) {
       )}
       {ex.py && <span className="fb-detail">{ex.py}</span>}
       <span className="fb-detail">{ex.en}</span>
+    </div>
+  )
+}
+
+// Story dictation: the lines already done, as the story shows them. The line being asked stays out until it is answered.
+function StorySoFar({ story, upTo, py, follow }) {
+  const [dict, setDict] = useState(dictLoaded())
+  const [roles] = useState(() => storyVoiceRoles(story))
+  const end = useRef()
+  useEffect(() => { loadDict().then(setDict) }, [])
+  useEffect(() => { if (follow && upTo) end.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, [upTo])
+  const lines = story.items.map((it, at) => [it, at]).filter(([it, at]) => it.zh && at < upTo)
+  return (
+    <div className="story-so-far" aria-label="The story so far">
+      {lines.map(([it, at], k) => (
+        <div key={at} ref={k === lines.length - 1 ? end : null}><StoryLine it={it} side={sideOf(story, it.s)} voice={roles[it.s]} py={py} dict={dict} /></div>
+      ))}
     </div>
   )
 }

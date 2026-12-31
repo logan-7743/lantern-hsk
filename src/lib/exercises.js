@@ -139,9 +139,10 @@ export function buildGrammar(g) {
 
 // Dictate a whole story: every spoken line (4+ characters) becomes a transcription, in the story's own voices.
 export function buildStoryDictation(story, roles) {
-  return keyed(story.items
-    .filter(it => it.zh && [...it.zh.replace(/[^\u4e00-\u9fff]/g, '')].length >= 4)
-    .map(it => ({ type: 'transcribe', text: it.zh, en: it.en, py: it.py, voice: roles[it.s], speaker: it.s })))
+  // at: the line's place in the story, so the story can be filled in around it (lines too short to dictate included).
+  return keyed(story.items.map((it, at) => [it, at])
+    .filter(([it]) => it.zh && [...it.zh.replace(/[^\u4e00-\u9fff]/g, '')].length >= 4)
+    .map(([it, at]) => ({ type: 'transcribe', text: it.zh, en: it.en, py: it.py, voice: roles[it.s], speaker: it.s, at })))
 }
 
 // ---------- Smart sessions (dynamic lessons driven by analytics) ----------

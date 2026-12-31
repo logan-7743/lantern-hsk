@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { TRACKS, TRACK_BY_ID, STORIES, SPEAKERS } from '../data/index'
+import { useEffect, useRef, useState } from 'react'
+import { TRACKS, TRACK_BY_ID, STORIES } from '../data/index'
 import { speak, speakAsync, stop } from '../lib/speech'
-import { dictLoaded, lineWords, loadDict } from '../lib/dict'
+import { dictLoaded, loadDict } from '../lib/dict'
 import { storyVoiceRoles } from '../lib/voices'
 import { sfx } from '../lib/sfx'
 import { confetti } from '../lib/confetti'
 import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
+import StoryLine, { sideOf } from './StoryLine'
 
 export function StoryList({ state, onOpen }) {
   const [track, setTrack] = useState('all')
@@ -57,9 +58,6 @@ export function StoryList({ state, onOpen }) {
   )
 }
 
-const AVATAR_COLORS = ['#e8833a', '#2d8fd5', '#16a085', '#d6468a', '#5b5bd6', '#c99a2e', '#e04f3c']
-const avatarColor = name => AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length]
-
 export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onCost, onDictate }) {
   const [shown, setShown] = useState(1)
   const [answers, setAnswers] = useState({}) // itemIndex -> chosen option, -1 = "I don’t know" (a miss)
@@ -70,14 +68,11 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
   const [finished, setFinished] = useState(false)
   const endRef = useRef()
   const items = story.items
-  const lines = useMemo(() => items.map(it => it.zh && lineWords(it.zh, it.py)), [story, dict])
   const track = TRACK_BY_ID[story.track]
   const current = items[shown - 1]
   const blocked = current?.q && answers[shown - 1] == null
   const atEnd = shown >= items.length && !blocked
-  const speakers = [...new Set(items.filter(i => i.s).map(i => i.s))]
   const [roles] = useState(() => storyVoiceRoles(story))
-  const side = name => (speakers.indexOf(name) % 2 === 0 ? 'left' : 'right')
 
   // Auto: the story plays itself. Each line is read, then the next one appears and scrolls into view;
   // it waits at a question until you answer, and stops if you tap a word or press pause.
@@ -180,23 +175,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
             {answers[i] == null && <button className="btn soft idk" onClick={() => answer(i, -1)}>I don’t know</button>}
           </div>
         ) : (
-          <div key={i} className={`story-line ${side(it.s)}`}>
-            <div className="avatar" style={{ background: avatarColor(it.s) }} title={`${it.s} · ${SPEAKERS[it.s] || ''}`}>{[...it.s].slice(-1)[0]}</div>
-            <div className="bubble-wrap">
-              <div className="speaker-name">{it.s} <small>{SPEAKERS[it.s]}</small></div>
-              <div className="bubble">
-                <div className="line-zh">
-                  {(lines[i] || []).map((w, k) => (w.han
-                    ? <span key={k} className={`zw ${w.course ? 'course' : ''}`} onClick={() => speak(w.t)}>{w.t}</span>
-                    : <span key={k}>{w.t}</span>))}
-                </div>
-                {py && <div className="line-py">{it.py}</div>}
-                {showEn ? <div className="line-en">{it.en}</div>
-                  : <details className="line-en"><summary>translate</summary>{it.en}</details>}
-                <button className="play" onClick={() => speak(it.zh, 0.9, roles[it.s])} title="Play">🔊</button>
-              </div>
-            </div>
-          </div>
+          <StoryLine key={i} it={it} side={sideOf(story, it.s)} voice={roles[it.s]} py={py} showEn={showEn} dict={dict} />
         ))}
         {finished && (
           <div className="story-end">

@@ -738,6 +738,12 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
 
 /* ---------- Full-sentence dictation ---------- */
 .tx-in { min-height: 84px; resize: none; font-size: 1.5rem; line-height: 1.5; }
+.story-so-far > div { scroll-margin-top: 14px; }
+.dict-story .dict-now { margin-top: 10px; }
+.done-story { margin-top: 18px; text-align: left; }
+.done-story > summary { text-align: center; cursor: pointer; color: var(--accent-ink); font-weight: 650; padding: 8px; }
+.done-story .story-so-far { margin-top: 12px; }
+.done-card .btn.soft.wide { margin-top: 10px; }
 .tx-meta { margin: 4px 0 14px; text-align: center; }
 .link-btn { background: none; border: 0; padding: 0; color: var(--accent-ink); font: inherit; cursor: pointer; text-decoration: underline dotted; }
 .tx-fb { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
