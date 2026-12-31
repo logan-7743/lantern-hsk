@@ -1,0 +1,41 @@
+/* "What did they say?" */
+.clipq { position: fixed; inset: 0; z-index: 950; overflow-y: auto; background: var(--bg); overscroll-behavior: contain; }
+.clipq .lesson-top { padding-right: 24px; }
+.clipq-screen { position: relative; aspect-ratio: 16 / 9; max-height: 42vh; margin: 0 auto 14px; border-radius: var(--radius); overflow: hidden; background: #000; }
+.clipq-screen.tall { aspect-ratio: 9 / 16; height: 42vh; }
+.clipq-screen[hidden] { display: none; }
+.clipq-frame, .clipq-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.clipq-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; background: #1d1b19; color: #f6f4ef; }
+.clipq-cover small { max-width: 34ch; color: #b9b2a6; }
+.clipq-wave { display: flex; align-items: center; gap: 5px; height: 34px; }
+.clipq-wave i { width: 5px; height: 8px; border-radius: 9px; background: #f0654d; }
+.clipq-wave.on i { animation: clipq-wave .9s ease-in-out infinite alternate; }
+.clipq-wave i:nth-child(2) { animation-delay: -.5s !important; }
+.clipq-wave i:nth-child(3) { animation-delay: -.2s !important; }
+.clipq-wave i:nth-child(4) { animation-delay: -.7s !important; }
+.clipq-wave i:nth-child(5) { animation-delay: -.35s !important; }
+@keyframes clipq-wave { to { height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .clipq-wave.on i { animation: none; height: 20px; } }
+.clipq-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.clipq-tools .seg { margin-left: auto; }
+.clipq-zh { font-family: var(--zh); font-size: 1.08rem; text-align: left; line-height: 1.5; }
+.clipq-note { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: var(--bg-2); font-size: .9rem; }
+.clipq-intro { padding: 6vh 0 0; text-align: center; }
+.clipq-intro .seg { margin: 10px 0 4px; }
+.clipq-go { display: block; width: 100%; max-width: 320px; margin: 20px auto 0; }
+.clipq-answer { margin-top: 18px; scroll-margin-bottom: 150px; }
+.clipq-answer a { color: var(--accent-ink); }
+.clipq-line { font-family: var(--zh); font-size: 1.45rem; line-height: 1.6; }
+.clipq-answer .line-py, .clipq-answer .line-en { margin-top: 4px; }
+.clipq-answer .tx-yours { margin-top: 10px; font-family: var(--zh); }
+.clipq-end ul { list-style: none; padding: 0; margin: 14px 0; text-align: left; }
+.clipq-end li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.clipq-end li .clipq-line { font-size: 1.15rem; }
+
+/* The way in, on the Watch page */
+.watch-quiz { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 18px; padding: 14px 18px; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.watch-quiz > span:nth-child(2) { flex: 1; }
+.watch-quiz b, .watch-quiz small { display: block; }
+.watch-quiz-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--red-soft); color: var(--red); font-family: var(--zh); font-size: 1.25rem; }
+.watch-quiz:hover { border-color: var(--line-2); }
+.watch-quiz:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }

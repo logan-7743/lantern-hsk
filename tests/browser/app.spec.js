@@ -446,3 +446,130 @@ test('Insights: mix-ups, filter by source, and practising the missed words', asy
   await expect(page.locator('.lesson')).toContainText('Words you got wrong')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
+
+// "What did they say?" with a stand-in for YouTube's player and made-up subtitles: nothing is loaded from the internet.
+// The stand-in keeps a clock: play and seek move it, and the quiz must stop it at the end of each line.
+const FAKE_YT = `window.__yt = { log: [], bad: [] }
+window.YT = { Player: class {
+  constructor(el, o) { this.e = o.events; const f = document.createElement('iframe'); el.replaceWith(f); this.t = 0; this.s = -1; this.rate = 1; window.__yt.p = this
+    setInterval(() => { if (this.s === 1) this.t += 0.25 * this.rate }, 25); setTimeout(() => this.e.onReady(), 20) }
+  loadVideoById({ videoId, startSeconds }) { window.__yt.log.push('load ' + videoId); this.s = -1
+    if (window.__yt.bad.includes(videoId)) return void setTimeout(() => this.e.onError({ data: 150 }), 20)
+    if (window.__yt.block) { window.__yt.block = false; this.late = startSeconds; return }
+    this.t = startSeconds; this.s = 1 }
+  seekTo(t) { this.t = t } playVideo() { this.s = 1 } pauseVideo() { if (this.s === 1) window.__yt.log.push('stop ' + this.t.toFixed(1)); this.s = 2 }
+  getCurrentTime() { return this.t } getPlayerState() { return this.s } setPlaybackRate(r) { this.rate = r; window.__yt.log.push('rate ' + r) } unloadModule() {} destroy() { this.s = 0 }
+} }
+window.onYouTubeIframeAPIReady()`
+const LINES = ['今天的天气真不错', '我想点一杯热咖啡', '你把菜单给服务员', '他每天坐地铁上班', '这家饭馆人特别多', '周末我们去爬山吧', '老师让大家安静点', '妈妈买了很多水果']
+async function clips(page, { state = USED, files = true, yt = true, ids } = {}) {
+  await page.route(/youtube(-nocookie)?\.com|ytimg\.com/, r => (yt && r.request().url().includes('iframe_api') ? r.fulfill({ contentType: 'text/javascript', body: FAKE_YT }) : r.abort()))
+  const all = ids || ['n_jQGRymHCw', 'fW5yXno_4Hw', 'CCN3jeueHQ4']
+  await page.route('**/subs/**', r => {
+    const id = r.request().url().match(/subs\/(.+)\.json/)[1]
+    if (!files || (id !== 'index' && !all.includes(id))) return r.fulfill({ status: 404, body: '' })
+    if (id === 'index') return r.fulfill({ json: { ids: all } })
+    const n = all.indexOf(id)
+    return r.fulfill({ json: { id, cues: LINES.map((zh, k) => ({ start: 10 + k * 5, end: 13 + k * 5, zh: zh + '一二三'[n], en: `Line ${n}-${k}.`, tokens: [{ t: zh, p: 'pinyin', e: 'x', hsk: 3 }, { t: '一二三'[n], p: 'y', e: 'n', hsk: 1 }] })) } })
+  })
+  await open(page, state)
+  await page.goto('/#/watch')
+  await page.reload()
+  await page.getByRole('button', { name: /What did they say/ }).click()
+}
+const asked = page => page.evaluate(() => { const p = window.__yt.p, k = Math.round((p.t - 13) / 5); return k })
+const check = page => page.getByRole('button', { name: 'Check' }), more = page => page.getByRole('button', { name: 'Continue' })
+
+test('clips: a line plays and stops, the picture stays hidden until the answer, and a miss comes back', async ({ page }) => {
+  await clips(page)
+  await page.getByRole('button', { name: '▶ Start' }).click()
+  const cover = page.locator('.clipq-cover'), options = page.locator('.clipq .option')
+  await expect(cover).toContainText('What did they say?')
+  await expect(options).toHaveCount(4)
+  const k = await asked(page), stop = await page.evaluate(() => +window.__yt.log.at(-1).split(' ')[1])
+  expect(stop).toBeGreaterThanOrEqual(13 + k * 5) // the whole line was heard
+  expect(stop).toBeLessThan(15 + k * 5) // and none of the next one
+  await expect(page.locator('.clipq')).not.toContainText(`-${k}.`) // its English is not shown yet
+  await page.getByRole('button', { name: 'Slower' }).click()
+  await expect.poll(() => page.evaluate(() => window.__yt.log.filter(x => x === 'rate 0.75').length)).toBeGreaterThan(0)
+  await expect(cover).toContainText('What did they say?')
+  await options.filter({ hasNotText: LINES[k] }).first().click()
+  await check(page).click()
+  await expect(cover).toHaveCount(0)
+  await expect(page.locator('.option.right')).toContainText(LINES[k])
+  await expect(page.locator('.clipq-answer')).toContainText(`-${k}.`)
+  await expect.poll(async () => (await log(page)).map(e => [e.s, e.v, e.o])).toEqual([['clip', 'pick', 0]])
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).words, KEY)).toEqual({}) // picking proves nothing about single words
+  await more(page).click()
+  for (let n = 1; n < 9; n++) { // the other seven, then the missed one again
+    await expect(cover).toContainText('What did they say?')
+    await options.filter({ hasText: LINES[await asked(page)] }).first().click()
+    await check(page).click()
+    await expect(page.locator('.clipq .lesson-foot')).toHaveClass(/ok/)
+    await more(page).click()
+  }
+  await expect(page.locator('.clipq-end')).toContainText('7 of 8')
+  await expect(page.locator('.clipq-end li')).toHaveCount(1)
+  const s = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY)
+  expect(s.xp).toBe(30) // 2 for each line and 2 more for each one caught, nothing for the second look
+  expect(s.answers.log.map(e => e.n || 0)).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 1])
+  await page.goBack()
+  await expect(page.locator('.clipq')).toHaveCount(0)
+  await expect(page.locator('.watch')).toBeVisible()
+})
+test('clips: typing marks what was missed and counts the words heard; leaving early keeps the XP', async ({ page }) => {
+  await clips(page)
+  await page.locator('.clipq .seg button', { hasText: 'Type' }).click()
+  await page.getByRole('button', { name: '▶ Start' }).click()
+  await expect(page.locator('.clipq-cover')).toContainText('What did they say?')
+  const k = await asked(page), line = LINES[k]
+  await page.locator('.clipq textarea').fill(line.slice(0, 4))
+  await check(page).click()
+  await expect(page.locator('.clipq-line .tx-miss').first()).toHaveText(line.slice(4))
+  await expect(page.locator('.clipq .lesson-foot')).toHaveClass(/bad/)
+  const [e] = await log(page), words = await page.evaluate(k => JSON.parse(localStorage.getItem(k)).words, KEY)
+  expect(e).toMatchObject({ v: 'type', o: 0, c: line.slice(0, 4), p: [4, 9] })
+  expect(Object.keys(words).sort()).toEqual((e.w || []).map(w => w.replace('-', '')).sort())
+  await more(page).click()
+  await page.getByRole('button', { name: 'I don’t know' }).click()
+  await expect.poll(async () => (await log(page)).at(-1).o).toBe(2)
+  await page.goBack()
+  await expect(page.locator('.clipq')).toHaveCount(0)
+  await expect.poll(() => page.evaluate(k => JSON.parse(localStorage.getItem(k)).xp, KEY)).toBe(4)
+})
+test('clips: a video that can’t be embedded is swapped for others', async ({ page }) => {
+  await page.addInitScript(() => { const t = setInterval(() => { if (window.__yt) { window.__yt.bad = ['n_jQGRymHCw']; clearInterval(t) } }, 1) })
+  await clips(page)
+  await page.getByRole('button', { name: '▶ Start' }).click()
+  const cover = page.locator('.clipq-cover'), idk = page.getByRole('button', { name: 'I don’t know' })
+  let swapped = false
+  for (let n = 0; n < 16 && !(await page.locator('.clipq-end').count()); n++) {
+    await expect(cover).toContainText('What did they say?')
+    swapped ||= (await page.locator('.clipq-note').count()) > 0
+    await idk.click()
+    await more(page).click()
+  }
+  expect(swapped).toBe(true)
+  await expect(page.locator('.clipq-end')).toContainText(/0 of [67]/) // 3 lines at most from each of the two that work, plus what was swapped in
+})
+test('clips: a browser that wants a tap on the video itself is told so', async ({ page }) => {
+  await page.addInitScript(() => { const t = setInterval(() => { if (window.__yt) { window.__yt.block = true; clearInterval(t) } }, 1) })
+  await clips(page)
+  await page.getByRole('button', { name: '▶ Start' }).click()
+  await expect(page.locator('.clipq-note')).toContainText('tap ▶ on the video once', { timeout: 15000 })
+  await expect(page.locator('.clipq-cover')).toHaveCount(0)
+  await page.evaluate(() => { const p = window.__yt.p; p.t = p.late; p.s = 1 }) // the learner taps the video
+  await expect(page.locator('.clipq-cover')).toContainText('What did they say?')
+})
+test('clips: clear words when YouTube, the subtitles or the connection is missing', async ({ page }) => {
+  await clips(page, { yt: false })
+  await page.getByRole('button', { name: '▶ Start' }).click()
+  await expect(page.locator('.clipq-intro')).toContainText('YouTube didn’t load')
+  await page.context().setOffline(true)
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.locator('.clipq-intro')).toContainText('You’re offline')
+  await page.context().setOffline(false)
+  await page.goBack()
+  await clips(page, { files: false })
+  await expect(page.locator('.clipq-intro')).toContainText('No clips are available')
+})

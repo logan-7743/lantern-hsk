@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { TRACKS, TRACK_BY_ID, WORD_BY_ID } from '../data/index'
 import MEDIA from '../data/media'
 import Cinema from './Cinema'
+import ClipQuiz from './ClipQuiz'
 import './watch.css'
 
 const KINDS = [['all', 'All'], ['video', 'Videos'], ['podcast', 'Podcasts'], ['channel', 'Channels'], ['show', 'Shows']]
@@ -35,7 +36,7 @@ function shuffle(arr) {
   return a
 }
 
-export default function Watch({ state, onAward, onLog, onAddReview }) {
+export default function Watch({ state, onAnswer, onAward, onLog, onAddReview }) {
   const active = TRACK_BY_ID[state?.track] ? state.track : 'all'
   const [track, setTrack] = useState(active)
   const [kind, setKind] = useState('all')
@@ -43,6 +44,7 @@ export default function Watch({ state, onAward, onLog, onAddReview }) {
   const [show, setShow] = useState('all') // cartoon shelf: one show or all
   const [toons, setToons] = useState(false) // "Cartoons" filter: show only the cartoon shelf
   const [away, setAway] = useState(null) // an external podcast/show/channel the learner just opened
+  const [quiz, setQuiz] = useState(false) // "What did they say?"
   const [cinema, setCinema] = useState(null) // { items, start, autostart, label } while the player is open
 
   // Unplaced tracks fall back to the active track's level as a rough guide.
@@ -114,6 +116,12 @@ export default function Watch({ state, onAward, onLog, onAddReview }) {
         </button>
       </div>
 
+      <button className="card watch-quiz" onClick={() => setQuiz(true)}>
+        <span className="watch-quiz-icon" aria-hidden="true">听</span>
+        <span><b>What did they say?</b><small className="muted">Hear a few seconds of a real video, then pick or type the line.</small></span>
+        <span aria-hidden="true">→</span>
+      </button>
+
       <div className="filters">
         <div className="chips">
           <button className={`chip ${track === 'all' && !toons ? 'active' : ''}`} onClick={() => { setTrack('all'); setToons(false) }}>All tracks</button>
@@ -160,6 +168,7 @@ export default function Watch({ state, onAward, onLog, onAddReview }) {
       </>}
 
       {cinema && <Cinema {...cinema} lvlOf={itemLevel} onAward={onAward} state={state} onAddReview={onAddReview} onClose={() => setCinema(null)} />}
+      {quiz && <ClipQuiz state={state} level={focusLevel} onAnswer={onAnswer} onAward={onAward} onClose={() => setQuiz(false)} />}
       {away && (
         <div className="watch-away">
           <span>{away.kind === 'podcast' ? '🎧' : '🎬'} Back from <b>{away.title}</b>? Log the time for XP.</span>

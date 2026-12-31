@@ -63,7 +63,8 @@ function count(sum = { q: {}, b: {} }, e) {
   // The words inside a dictated line, or on a word map: each one heard or missed. They are not extra answers, so not in the buckets.
   if (e.k === 'recall' || e.k === 'listen') for (const w of e.w || []) {
     const miss = w[0] === '-', h = miss ? w.slice(1) : w
-    if (h !== e.q && (miss || e.o === RIGHT || e.p)) item(h, miss ? DUNNO : RIGHT)
+    // Picking the right line out of four doesn't prove that each word in it was heard.
+    if (h !== e.q && (miss || (e.o === RIGHT && e.v !== 'pick') || e.p)) item(h, miss ? DUNNO : RIGHT)
   }
   // Texting only ever reports corrections, so it has no accuracy.
   if (e.s !== 'chat') {

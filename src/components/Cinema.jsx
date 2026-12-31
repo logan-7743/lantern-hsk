@@ -1,6 +1,7 @@
 import { useBack } from '../lib/nav'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { TRACK_BY_ID, WORD_BY_ID } from '../data/index'
+import { loadYT } from '../lib/youtube'
 import './cinema.css'
 import SmartSubs, { useSubs, useSubsPrefs, useYouTubeCues, useClockCues } from './SmartSubs'
 
@@ -20,18 +21,6 @@ const artOf = it => (isBili(it) ? it.thumb : thumb(it?.youtubeId))
 const bgOf = it => (isBili(it) ? undefined : { backgroundImage: `url(${thumb(it?.youtubeId)})` })
 const BiliArt = ({ it }) => (isBili(it) ? <img className="cine-art" src={it.thumb} alt="" referrerPolicy="no-referrer" /> : null)
 
-// YouTube's iframe API, loaded once, lets us count time that is actually spent playing.
-let ytReady
-function loadYT() {
-  if (window.YT?.Player) return Promise.resolve(window.YT)
-  return (ytReady ||= new Promise(res => {
-    const prev = window.onYouTubeIframeAPIReady
-    window.onYouTubeIframeAPIReady = () => { prev?.(); res(window.YT) }
-    const sc = document.createElement('script')
-    sc.src = 'https://www.youtube.com/iframe_api'
-    document.head.appendChild(sc)
-  }))
-}
 // Watching earns XP: 2 per minute actually played (1 per 30 s), +5 for finishing a clip (85%+).
 export const watchXp = (secs, finished) => Math.floor(secs / 30) + (finished ? 5 : 0)
 const fmtSecs = s => (s < 60 ? `${s}s` : `${Math.round(s / 60)} min`)
@@ -182,7 +171,7 @@ export default function Cinema({ items, start = 0, autostart = false, lvlOf, lab
           if (w.secs % 30 === 0 || (w.finished && w.paid < watchXp(w.secs, true))) { pay(true); setPending(0) }
         } catch { /* player not ready yet */ }
       }, 1000)
-    })
+    }).catch(() => { /* YouTube's script is blocked: the video may still play, its time just isn't counted */ })
     return () => { dead = true; clearInterval(timer); pay(false); setPending(0); playerRef.current = null }
   }, [m?.id, started, reloads])
 
