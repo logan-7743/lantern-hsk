@@ -697,6 +697,8 @@ async function theater(page, { video = true } = {}) {
   await page.addInitScript(() => localStorage.setItem('lantern-subs-prefs', JSON.stringify({ list: true, autoPause: true })))
   const file = await readFile(new URL('./fixtures/clip.webm', import.meta.url))
   await page.route('**/theater-video/series-ep03.subs.json', r => r.fulfill({ json: { cues: LINES3 } }))
+  // The hosted app answers a missing file with its start page.
+  if (!video) await page.route('**/series/ep03.mp4', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
   if (video) await page.route('**/series/ep03.mp4', r => {
     const [, a, b] = r.request().headers().range?.match(/bytes=(\d+)-(\d*)/) || [0, 0, '']
     const end = b ? +b : file.length - 1
