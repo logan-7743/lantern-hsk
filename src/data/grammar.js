@@ -346,7 +346,7 @@ export const EXTRA = {
     form: '只要 A，(subject) 就 B', uses: ZHIYAO,
     more: [
       ['只要你给我发短信，我就去接你。', 'Zhǐyào nǐ gěi wǒ fā duǎnxìn, wǒ jiù qù jiē nǐ.', 'Just text me and I’ll come and pick you up.'],
-      ['只要大家在一起，就很快乐。', 'Zhǐyào dàjiā zài yìqǐ, jiù hěn kuàilè.', 'As long as we’re all together, we’re happy.'],
+      ['只要大家在一起，我就很快乐。', 'Zhǐyào dàjiā zài yìqǐ, wǒ jiù hěn kuàilè.', 'As long as we’re all together, I’m happy.'],
       ['只要你不生气，我就告诉你。', 'Zhǐyào nǐ bù shēngqì, wǒ jiù gàosu nǐ.', 'As long as you don’t get angry, I’ll tell you.'],
     ],
     slip: ['只要你开心，就我开心。', '只要你开心，我就开心。', '就 goes after the subject of the second half.'],

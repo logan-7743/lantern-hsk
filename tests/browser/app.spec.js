@@ -848,7 +848,7 @@ test('grammar: find a point, look up a word, drill it and come back; Words links
   await expect(cards).toHaveCount(1)
   await cards.click()
   await page.locator('.gr-examples mark', { hasText: '感兴趣' }).first().click()
-  await expect(page.locator('.zl-pop')).toContainText('感兴趣')
+  await expect(page.locator('.zl-pop')).toContainText('interest')
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Drill this pattern' }).click()
   await expect(page.locator('.lesson')).toContainText('Interested in')

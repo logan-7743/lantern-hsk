@@ -24,10 +24,12 @@ export const UNITS = RAW.flatMap(t => t.units.map((u, i) => ({ ...u, track: t.id
 const cjk = str => str.match(/[\u4e00-\u9fff]+/g) || []
 export const GRAMMAR = UNITS.filter(u => u.tip).map(u => {
   const anchors = cjk(u.tip.title)
+  // Pattern, common mistake and more examples: data/grammar.js. A unit that is not in there yet still works.
+  const extra = EXTRA[u.id] || { form: u.tip.title, uses: new RegExp(anchors.join('|')), more: [] }
   return {
     id: u.id, unit: u, track: u.track, level: u.level, title: u.tip.title, tip: u.tip, anchors,
     words: u.words.filter(([h]) => anchors.some(a => a.includes(h))).map(w => w[0]),
-    ...EXTRA[u.id], examples: [...u.tip.examples, ...EXTRA[u.id].more], // pattern, common mistake, more examples: data/grammar.js
+    ...extra, examples: [...u.tip.examples, ...extra.more],
   }
 })
 const GRAMMAR_WORDS = new Set(GRAMMAR.flatMap(g => g.words.map(h => g.unit.id + ':' + h)))
