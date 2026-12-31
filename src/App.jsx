@@ -14,6 +14,7 @@ import { FeedbackSheet, FeedbackPage } from './components/Feedback'
 import { deviceId, pushPull, syncEnabled, lastSyncedAt, hosted, askSignOut } from './lib/sync'
 import { setRate, setPreferredVoice, speak } from './lib/speech'
 import { answered, addAnswer, entryOf, onAnswered } from './lib/answers'
+import { GAME_KEY, addGameAnswers, takeGameAnswers } from './lib/game'
 import { setSfx } from './lib/sfx'
 import { BackGuard, LeaveDialog, firstView, goTo, useViewHistory } from './lib/nav'
 import Home, { trackStatus } from './components/Home'
@@ -32,11 +33,11 @@ import { ChatList, ChatSession, chatXp } from './components/Chat'
 import Welcome, { Opening, isNew } from './components/Welcome'
 
 const NAV = [
-  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['words', '字', 'Words'], ['characters', '网', 'Characters'],
+  ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['game', '拳', 'Game'], ['words', '字', 'Words'], ['characters', '网', 'Characters'],
   ['insights', '析', 'Insights'], ['progress', '进', 'Progress'], ['feedback', '记', 'Feedback'], ['settings', '设', 'Settings'],
 ]
 
-const VIEWS = NAV.map(n => n[0])
+const VIEWS = NAV.map(n => n[0]).filter(v => v !== 'game') // the game is a page of its own (public/game)
 // What leaving halfway costs, per activity.
 const LEAVE = {
   session: ['Leave this lesson?', 'Your answers so far still count toward your review schedule, but you won’t get this lesson’s XP.'],
@@ -58,7 +59,7 @@ export default function App() {
   const [checked, setChecked] = useState(!syncEnabled()) // the first sync has finished, so an empty copy really is a new account
   const [reached, setReached] = useState(false) // …and it reached the cloud
   const [leaving, setLeaving] = useState(false) // the "Leave this lesson?" question is open
-  const setView = v => { goTo(v); showView(v) }
+  const setView = v => { if (v === 'game') { save(stateRef.current); location.href = '/game/index.html'; return } goTo(v); showView(v) }
   useViewHistory(VIEWS, showView)
   // The open activity reports what leaving would cost: { ask: true } mid-way, { finish } once it is over and only needs saving.
   const cost = useRef(null)
@@ -82,6 +83,15 @@ export default function App() {
     const e = entryOf({ l: WORD_BY_ID[a.q]?.level, ...a }, deviceId())
     setState(s => addAnswer(s, e))
   }), [])
+
+  // Words answered in the game: taken in when the app opens, when Back returns to it, and when another tab plays (lib/game.js).
+  useEffect(() => {
+    const take = () => { const got = takeGameAnswers(); if (got.length) setState(s => addGameAnswers(s, got, deviceId())) }
+    const other = e => { if (e.key === GAME_KEY && e.newValue) take() }
+    take()
+    window.addEventListener('pageshow', take); window.addEventListener('storage', other)
+    return () => { window.removeEventListener('pageshow', take); window.removeEventListener('storage', other) }
+  }, [])
 
   useEffect(() => save(state), [state])
   // Another open Lantern tab saved: adopt its progress instead of overwriting it with this tab's stale copy.

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import STARTER from '../../public/game/src/starter.js'
 
 // A few journeys through the built app on a phone-sized screen. The server is never contacted: /api is answered here.
 const KEY = 'lantern-hsk-v2'
@@ -572,4 +573,25 @@ test('clips: clear words when YouTube, the subtitles or the connection is missin
   await page.goBack()
   await clips(page, { files: false })
   await expect(page.locator('.clipq-intro')).toContainText('No clips are available')
+})
+
+test('the game trains your own due words and Lantern counts the answers', async ({ page }) => {
+  const words = { 紧张: { s: 30, d: 5, last: 1, dueAt: 2, due: '2026-01-01', reps: 3, lapses: 0, right: 3, wrong: 0 } }
+  await open(page, { ...USED, words })
+  await page.locator('.m-tabs button').last().click()
+  await page.locator('.m-sheet-grid button', { hasText: 'Game' }).click()
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect(page.locator('.due')).toContainText('1 word due')
+  await page.locator('.pin').first().click()
+  await page.locator('.act').first().click()
+  await page.getByRole('button', { name: 'Start' }).click()
+  // Whichever word comes up first: answer it with its tones.
+  const text = await page.locator('#panel > p', { hasText: ' · starts with ' }).textContent()
+  const w = STARTER.find(x => text === `${x.gloss} · starts with ${x.py[0][0]}`)
+  await page.locator('#ans').fill(w.py.join(''))
+  await page.locator('#ans').press('Enter')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('zp-answers'))).toContain(w.word)
+  await page.goto('/')
+  await expect.poll(() => page.evaluate(([k, h]) => JSON.parse(localStorage.getItem(k)).words[h]?.right, [KEY, w.word])).toBe(w.word === '紧张' ? 4 : 1)
+  expect(await page.evaluate(() => localStorage.getItem('zp-answers'))).toBe(null)
 })

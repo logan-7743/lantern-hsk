@@ -54,6 +54,7 @@ export async function deleteAccount(typed, byEmail) {
 // Drop this browser's copy of someone's progress (their cloud copy is untouched).
 function forgetLocal() {
   for (const k of [STORE_KEY, BASE, AT, USER, DEVICE]) localStorage.removeItem(k)
+  for (const k of Object.keys(localStorage)) if (k.startsWith('zp-')) localStorage.removeItem(k) // the game's saves (public/game)
 }
 export function setSyncKey(k) {
   if (k) localStorage.setItem(KEY, k.trim()); else localStorage.removeItem(KEY)

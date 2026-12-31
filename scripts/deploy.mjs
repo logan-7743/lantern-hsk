@@ -1,6 +1,6 @@
 // Put the current commit live: npm run deploy
 // It runs from this machine, not from GitHub, because some files the live site needs are not in the public repo
-// (public/dict, public/subs, public/watch and two 3D models: see the README). It refuses to deploy unless the commit is pushed and its
+// (public/dict, public/subs, public/watch, public/game/assets and two 3D models: see the README). It refuses to deploy unless the commit is pushed and its
 // checks passed on GitHub, then makes sure the live site answers properly.
 //   SITE_URL       the live address                   default https://lanternhsk.com
 //   VERCEL_ARGS    extra arguments for the Vercel CLI  e.g. --scope my-team
@@ -26,7 +26,7 @@ const sha = read('git', 'rev-parse', 'HEAD')
 if (sha !== read('git', 'rev-parse', 'origin/main')) stop('main and origin/main differ. Push (or pull) first.')
 
 // 2. The files that are not in git have to be here, or the live site would lose them.
-for (const dir of ['public/dict', 'public/subs', 'public/watch']) if (!existsSync(dir) || !readdirSync(dir).length) stop(`${dir} is missing or empty, and the live site needs it.`)
+for (const dir of ['public/dict', 'public/subs', 'public/watch', 'public/game/assets/art', 'public/game/assets/voice']) if (!existsSync(dir) || !readdirSync(dir).length) stop(`${dir} is missing or empty, and the live site needs it.`)
 for (const f of ['AvatarSample_C', 'VRM1_Constraint_Twist_Sample']) if (!existsSync(`public/theater3d/models/${f}.vrm`)) stop(`The 3D model ${f}.vrm is missing, and the live site needs it.`)
 
 // 3. The checks on GitHub must have passed for exactly this commit.
@@ -45,7 +45,7 @@ if (!show('npx', 'vercel', 'deploy', '--prod', '--yes', ...extra)) stop('The dep
 // 5. Is the live site answering the way it should?
 const checks = [
   ['/', 200, 'Start free'], ['/login.html', 200, 'Lantern'], ['/privacy.html', 200, 'Lantern'], ['/learn/', 200, 'HSK'], ['/sitemap.xml', 200, '<urlset'],
-  ['/logan', 200, '安守仁Logan'], ['/api/links', 401], ['/api/state', 401], ['/api/login', 200], ['/assets/x.js', 302],
+  ['/logan', 200, '安守仁Logan'], ['/api/links', 401], ['/api/state', 401], ['/api/login', 200], ['/assets/x.js', 302], ['/game/index.html', 302],
 ]
 const check = async ([path, status, text]) => {
   try {

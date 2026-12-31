@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b1014">
+<title>嘴炮 · Trash Talk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f2bf2f'/><text x='16' y='24' font-size='23' text-anchor='middle'>炮</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" data-screen="title">
+  <div id="stage">
+    <div id="cam"><img id="shot" alt=""></div>
+    <div id="world"><img src="assets/art/map.webp" alt=""><div id="pins"></div></div>
+    <div id="lines"></div><div id="flash"></div>
+    <div id="slam"></div>
+  </div>
+  <header id="hud">
+    <div class="bar me"><span lang="zh">安守仁</span><i class="hp" role="meter" aria-label="Your health" aria-valuemin="0" aria-valuemax="100"><b></b></i><i class="combo" role="meter" aria-label="Combo meter" aria-valuemin="0" aria-valuemax="100"><b></b></i></div>
+    <div id="round"></div>
+    <div class="bar him"><span lang="zh">胖哥</span><i class="hp" role="meter" aria-label="Fat Bro’s health" aria-valuemin="0" aria-valuemax="100"><b></b></i><em id="notes"></em></div>
+  </header>
+  <div id="tally"></div>
+  <nav id="opts">
+    <a id="o-app" href="/" hidden>Lantern</a><button id="o-map">Map</button><button id="o-en" aria-pressed="true">English</button><button id="o-time" aria-pressed="true">Timer</button><button id="o-snd" aria-pressed="true">Sound</button><button id="o-mus" aria-pressed="true">Music</button>
+  </nav>
+  <section id="panel" aria-live="polite"></section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

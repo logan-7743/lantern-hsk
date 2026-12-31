@@ -11,6 +11,7 @@ dist
 public/watch/
 public/subs/
 public/dict/
+public/game/assets/
 public/audition/
 public/voices.html
 *.vrm

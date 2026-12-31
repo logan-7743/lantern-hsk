@@ -42,12 +42,12 @@ export function load() {
 export const save = s => localStorage.setItem(KEY, JSON.stringify(s))
 
 // Every graded answer anywhere in the app. meta.grade (1–4) comes from flashcards; otherwise it is
-// derived from right/wrong and response time.
+// derived from right/wrong and response time. meta.at: when it was answered, if that was earlier.
 export function recordAnswer(s, id, correct, meta = {}) {
   const g = meta.grade ?? gradeFrom(correct, meta)
   const prev = migrate(s.words[id])
-  let w = applyAttempt({ right: 0, wrong: 0, ...prev }, { ok: g > 1, ...meta })
-  w = { ...w, ...review(prev, g), right: w.right + (g > 1 ? 1 : 0), wrong: w.wrong + (g > 1 ? 0 : 1) }
+  let w = applyAttempt({ right: 0, wrong: 0, ...prev }, { ok: g > 1, ...meta }, meta.at)
+  w = { ...w, ...review(prev, g, meta.at), right: w.right + (g > 1 ? 1 : 0), wrong: w.wrong + (g > 1 ? 0 : 1) }
   return { ...s, words: { ...s.words, [id]: w } }
 }
 

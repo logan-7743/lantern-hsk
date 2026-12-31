@@ -8,6 +8,11 @@
   ],
   "redirects": [
     {
+      "source": "/game",
+      "destination": "/game/index.html",
+      "permanent": false
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
@@ -46,7 +51,7 @@
       "destination": "/logan/index.html"
     },
     {
-      "source": "/((?!api/|assets/|audio/|icons/|learn/|logan/|studio/|strokes/).*)",
+      "source": "/((?!api/|assets/|audio/|game/|icons/|learn/|logan/|studio/|strokes/).*)",
       "destination": "/index.html"
     }
   ],
@@ -104,6 +109,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/game/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     },
