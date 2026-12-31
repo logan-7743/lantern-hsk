@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import STARTER from '../../public/game/src/starter.js'
 
@@ -686,4 +687,111 @@ test('flash cards can be limited to one HSK level, on Words and on Review', asyn
   const k = per.findIndex((n, i) => i > 0 && n > 0)
   await chips.nth(k).click()
   await expect(page.locator('.review-btns .primary')).toContainText(`Review ${per[k]} due`)
+})
+
+// ---------- Theater: watch with dictation ----------
+// A 12-second test picture stands in for the episode, with lines at known times.
+const cue = (zh, start, end, more) => ({ s: '丝雨', zh, py: 'x', en: `english ${start}`, tokens: [...zh].map(t => (/\p{P}/u.test(t) ? { t } : { t, p: 'x', e: 'x' })), start, end, ...more })
+const LINES3 = [cue('今天星期五。', 0.6, 1.4), cue('你好，小子。', 1.42, 2, { en_audio: true }), cue('我不卖。', 2.02, 2.8), cue('先去医院。', 4, 4.8), cue('然后吃面。', 4.82, 5.6), cue('……这次你用对了。', 9, 9.8)]
+async function theater(page, { video = true } = {}) {
+  await page.addInitScript(() => localStorage.setItem('lantern-subs-prefs', JSON.stringify({ list: true, autoPause: true })))
+  const file = await readFile(new URL('./fixtures/clip.webm', import.meta.url))
+  await page.route('**/theater-video/series-ep03.subs.json', r => r.fulfill({ json: { cues: LINES3 } }))
+  if (video) await page.route('**/series/ep03.mp4', r => {
+    const [, a, b] = r.request().headers().range?.match(/bytes=(\d+)-(\d*)/) || [0, 0, '']
+    const end = b ? +b : file.length - 1
+    return r.fulfill({ status: 206, contentType: 'video/webm', body: file.subarray(+a, end + 1), headers: { 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${end}/${file.length}` } })
+  })
+  await open(page)
+  await page.goto('/#/theater')
+  await page.locator('.th-series .th-card', { hasText: 'Friday' }).click()
+}
+const film = (page, f) => page.locator('video').evaluate((v, f) => (f === 'paused' ? v.paused : f === 'rate' ? v.playbackRate : v.currentTime), f)
+
+test('theater dictation: stops after a line, hides its text, marks the answer, goes on; switched off it just plays', async ({ page }) => {
+  await theater(page)
+  const sw = page.getByRole('switch', { name: /Dictation/ }), box = page.getByLabel('Type what you heard'), player = page.locator('.thv')
+  await expect(player).toContainText('今天星期五') // the transcript is open
+  await sw.click()
+  await expect(sw).toHaveAttribute('aria-checked', 'true')
+  for (const x of ['今天星期五', '我不卖', '先去医院', 'english 0.6']) await expect(player).not.toContainText(x)
+  await expect(player).toContainText('你好，小子') // spoken in English: not asked, so not hidden
+  await page.getByRole('button', { name: /Play episode/ }).click()
+
+  // The line ends, playback stops before the next one, and its text is nowhere on the page.
+  await expect(box).toBeFocused()
+  expect(await film(page, 'paused')).toBe(true)
+  expect(await film(page)).toBeGreaterThan(1.3)
+  expect(await film(page)).toBeLessThan(1.45)
+  expect(await page.content()).not.toContain('今天星期五')
+  expect(await page.content()).not.toContain('english 0.6')
+  await page.getByRole('button', { name: /Slow/ }).click()
+  await expect.poll(() => film(page, 'rate')).toBe(0.7)
+  await expect.poll(() => film(page, 'paused')).toBe(true)
+  await expect(box).toBeFocused()
+
+  // Keys belong to the box while typing; Enter that ends a pinyin word is not the answer.
+  await box.pressSequentially('r ')
+  expect(await film(page, 'paused')).toBe(true)
+  await box.fill('今天星期')
+  await box.dispatchEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true })
+  await expect(box).toBeVisible()
+  await box.press('Enter')
+  await expect(page.locator('.tdi-miss')).toHaveText('五')
+  await expect(page.locator('.tdi')).toContainText('80% caught')
+  await expect(page.locator('.ss-cue')).toContainText('english 0.6') // now the captions are back, to tap
+  await page.keyboard.press('Enter') // Continue has the focus
+
+  // The English line plays through; the next question starts empty.
+  await expect(box).toBeVisible()
+  await expect(box).toHaveValue('')
+  expect(await film(page)).toBeGreaterThan(2.6)
+  await box.fill('我不')
+  // Off in the middle of the question: the film goes on, with no pause at the next lines.
+  await sw.click()
+  await expect(page.locator('.tdi')).toHaveCount(0)
+  await expect.poll(() => film(page), { timeout: 8000 }).toBeGreaterThan(6.5)
+  expect(await film(page, 'paused')).toBe(false)
+  await expect(player).toContainText('先去医院')
+  await expect(page.locator('.tdi')).toHaveCount(0)
+
+  // On again: from the next line. "I don't know" counts, a skipped line does not.
+  await sw.click()
+  await expect(player).not.toContainText('这次你用对了')
+  await expect(box).toBeVisible({ timeout: 8000 })
+  await page.getByRole('button', { name: 'I don’t know' }).click()
+  await expect(page.locator('.tdi')).toContainText('Here it is')
+  await expect(page.locator('.tdi-note')).toContainText('2 lines') // 4 of 5 and 0 of 6
+  await expect(page.locator('.tdi-note')).toContainText('36%')
+  const state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY)
+  expect(state.answers.log.map(e => [e.s, e.o, e.p])).toEqual([['tdict', 0, [4, 5]], ['tdict', 2, [0, 6]]])
+  await page.getByRole('button', { name: /Continue/ }).click()
+  await expect(page.locator('.thv-score')).toContainText('36%', { timeout: 8000 })
+  await expect(page.getByRole('button', { name: /Episode 4/ })).toBeVisible()
+})
+
+test('theater dictation: skipping, jumping, and moving the video by hand', async ({ page }) => {
+  await theater(page)
+  const box = page.getByLabel('Type what you heard')
+  await page.getByRole('button', { name: /Play episode/ }).click()
+  await page.getByRole('switch', { name: /Dictation/ }).click()
+  await expect(box).toBeVisible()
+  await page.getByRole('button', { name: 'Skip line' }).click()
+  await expect(box).toHaveCount(0)
+  await page.locator('.ss-li').nth(3).click() // a hidden line in the transcript: jump there
+  await expect(box).toBeVisible()
+  expect(await film(page)).toBeGreaterThan(4.6)
+  expect(await film(page)).toBeLessThan(4.83)
+  await page.locator('video').evaluate(v => { v.currentTime = 8.5; v.play() }) // the video's own controls
+  await expect(box).toHaveCount(0)
+  await expect(box).toBeVisible()
+  expect(await film(page)).toBeGreaterThan(9.7)
+  await expect(page.locator('.tdi-note')).toContainText('Stops after each line') // nothing attempted, nothing scored
+})
+
+test('theater: an episode without its video file says so', async ({ page }) => {
+  await theater(page, { video: false })
+  await expect(page.getByRole('alert')).toContainText('This video isn’t available here')
+  await page.getByRole('button', { name: 'Back to Theater' }).click()
+  await expect(page.locator('.th-series')).toBeVisible()
 })

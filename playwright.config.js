@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test'
 // Runs against the production build in dist/, so run `npm run build` first.
 // GitHub uses Playwright's own Chromium. Anywhere else it uses the installed Google Chrome (in a separate, temporary
 // profile), so there is nothing extra to download; PW_CHANNEL picks another browser, e.g. msedge.
-const PORT = 4174
+const PORT = +process.env.PW_PORT || 4174
 export default defineConfig({
   testDir: 'tests/browser',
   fullyParallel: true,

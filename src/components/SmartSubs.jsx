@@ -143,14 +143,17 @@ const stop = e => e.stopPropagation()
 //   state, onAddReview(tok, line)                 "+ Review"
 //   dark                                          on the Cinema's black background
 //   speakers (bool), empty (node shown with no active line)
-export default function SmartSubs({ cues, active, onJump, onPrev, onNext, onReplay, onWordTap, prefs, setPrefs, state, onAddReview, dark, speakers, empty, className = '' }) {
+//   hidden(k)                                     lines whose text must not be shown yet (dictation)
+//   noLine                                        leave the current line out (its place is taken by something else)
+export default function SmartSubs({ cues, active, onJump, onPrev, onNext, onReplay, onWordTap, prefs, setPrefs, state, onAddReview, dark, speakers, empty, hidden, noLine, className = '' }) {
   const cue = cues?.[active]
+  const secret = !!cue && !!hidden?.(active)
   const [pop, setPop] = useState(null) // { k (token index), cue, x, y, w } relative to the root
   const [shown, setShown] = useState(-1) // line whose blurred English was tapped
   const root = useRef(null)
   const list = useRef(null)
 
-  useEffect(() => { setPop(null) }, [active])
+  useEffect(() => { setPop(null) }, [active, secret])
   // Close the popover on Escape (before the players' own Escape handlers) or a tap elsewhere.
   useEffect(() => {
     if (!pop) return
@@ -181,8 +184,8 @@ export default function SmartSubs({ cues, active, onJump, onPrev, onNext, onRepl
 
   return (
     <div ref={root} className={`ss ${dark ? 'dark' : ''} ${className}`} onTouchStart={stop} onTouchEnd={stop} onWheel={stop}>
-      <div className="ss-line" aria-live="polite">
-        {cue ? (
+      {!noLine && <div className="ss-line" aria-live="polite">
+        {secret ? <div className="ss-empty">{speakers && cue.s && <div className="ss-who">{cue.s}</div>}Listen…</div> : cue ? (
           <div className="ss-cue" key={active}>
             {speakers && cue.s && <div className="ss-who">{cue.s}</div>}
             {(prefs.zh || prefs.py) && (
@@ -203,7 +206,7 @@ export default function SmartSubs({ cues, active, onJump, onPrev, onNext, onRepl
             {!prefs.zh && !prefs.py && !prefs.en && <div className="ss-off">Subtitles hidden · listen only</div>}
           </div>
         ) : <div className="ss-empty">{empty ?? 'Subtitles appear here · tap any word'}</div>}
-      </div>
+      </div>}
 
       <div className="ss-bar">
         {(onPrev || onReplay || onNext) && (
@@ -237,8 +240,8 @@ export default function SmartSubs({ cues, active, onJump, onPrev, onNext, onRepl
                 {c.start != null && <span className="ss-t">{fmt(c.start)}</span>}
                 {speakers && c.s && <span className="ss-t">{c.s}</span>}
                 <span className="ss-li-text">
-                  <span className="ss-li-zh">{c.zh}</span>
-                  {prefs.en && c.en && <span className={`ss-li-en ${prefs.blur && k >= active ? 'blur' : ''}`}>{c.en}</span>}
+                  <span className="ss-li-zh">{hidden?.(k) ? '•••' : c.zh}</span>
+                  {prefs.en && c.en && !hidden?.(k) && <span className={`ss-li-en ${prefs.blur && k >= active ? 'blur' : ''}`}>{c.en}</span>}
                 </span>
               </button>
             </li>

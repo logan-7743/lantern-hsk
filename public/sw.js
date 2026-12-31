@@ -39,5 +39,6 @@ self.addEventListener('fetch', e => {
   if (url.pathname.startsWith('/assets/')) return e.respondWith(cacheFirst(req, SHELL)) // hashed, never change
   if (url.pathname.startsWith('/dict/') || /^\/strokes\/.*\.json$/.test(url.pathname)) return e.respondWith(cacheFirst(req, MEDIA)) // these never change
   if (url.pathname.startsWith('/audio/') && url.pathname.endsWith('.mp3')) return e.respondWith(cacheFirst(req, MEDIA))
+  if (url.pathname.endsWith('.mp4')) return // videos stream in pieces and are far too large to keep
   e.respondWith(networkFirst(req))
 })
