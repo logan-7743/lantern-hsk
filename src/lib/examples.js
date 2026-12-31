@@ -15,7 +15,7 @@ function lines() {
   const cut = l => ({ zh: l.zh, py: l.py, en: l.en.replace(/^\([^)]*\)\s*/, ''), words: joinKnown(groupByPinyin(l.zh, l.py) || [], w => !!WORD_BY_ID[w]) })
   return LINES = [
     ...UNITS.flatMap(u => u.sentences).filter(([t]) => WRITTEN[t.join('')]).map(([t, en]) => { const [zh, py] = WRITTEN[t.join('')]; return { zh, py, en, words: t, practice: true } }),
-    ...GRAMMAR.flatMap(g => g.tip.examples).map(([zh, py, en]) => cut({ zh, py, en })),
+    ...GRAMMAR.flatMap(g => g.examples).map(([zh, py, en]) => cut({ zh, py, en })),
     ...STORIES.flatMap(s => s.items.filter(i => i.zh)).map(cut),
     ...EPISODES.flatMap(e => e.scenes.flatMap(s => s.beats)).map(cut),
   ]

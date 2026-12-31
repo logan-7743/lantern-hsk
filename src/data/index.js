@@ -5,6 +5,7 @@ import travel from './tracks/travel'
 import business from './tracks/business'
 import social from './tracks/social'
 import culture from './tracks/culture'
+import { EXTRA } from './grammar'
 
 const RAW = [everyday, food, travel, business, social, culture]
 const COLORS = {
@@ -26,6 +27,7 @@ export const GRAMMAR = UNITS.filter(u => u.tip).map(u => {
   return {
     id: u.id, unit: u, track: u.track, level: u.level, title: u.tip.title, tip: u.tip, anchors,
     words: u.words.filter(([h]) => anchors.some(a => a.includes(h))).map(w => w[0]),
+    ...EXTRA[u.id], examples: [...u.tip.examples, ...EXTRA[u.id].more], // pattern, common mistake, more examples: data/grammar.js
   }
 })
 const GRAMMAR_WORDS = new Set(GRAMMAR.flatMap(g => g.words.map(h => g.unit.id + ':' + h)))

@@ -16,6 +16,7 @@ export const defaultState = {
   maps: {},         // word map tests: { '理': { n: 9, of: 18, times: 2 } }
   radicals: {},     // radicals quiz: { '氵': { ok: right answers in a row, reps, last } }
   writing: {},      // handwriting: { '理': { ok: times in a row from memory, reps, last, due } }
+  homework: {},     // grammar homework: { 'food-3b': { draft, drill, tries } } (see lib/homework.js)
   placement: {},
   answers: { since: 0, log: [], sum: {} }, // every graded answer, right or wrong (see lib/answers.js)
   sessions: [],     // [{ t, kind, track, mode, n, acc, dur }] for analytics    // { food: { study, label, score, note, byLevel, bySkill, answers, date } }
