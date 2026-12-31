@@ -16,6 +16,7 @@ describe('scores', () => {
     expect(line('你好吗', '你好吗啊')).toMatchObject({ got: 2, of: 3 })
     expect(line('好', '一二三四')).toMatchObject({ got: 0 })
   })
+  test('他, 她 and 它 sound the same, so any of them is right', () => expect(diffZh('她喜欢它', '他喜欢他').exact).toBe(true))
   test('mixed with other questions, each question weighs the same', () =>
     expect(accuracyOf({ a: { got: 1, of: 1 }, b: { got: 0, of: 1 }, c: { got: 5, of: 10, chars: true } })).toBeCloseTo(0.5))
   test('going over a line again never lowers it', () => {

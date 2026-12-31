@@ -6,15 +6,17 @@ import { normalizeZh } from './listen'
 const strip = s => normalizeZh(s || '').replace(/[^\p{Script=Han}0-9a-zA-Z]/gu, '')
 
 // Align target and input. Returns per-character marks for both sides plus a capture score.
+// 他/她/它 count as the same character: nobody can hear the difference.
+const sound = c => ('她它'.includes(c) ? '他' : c)
 export function diffZh(target, input) {
   const a = [...strip(target)], b = [...strip(input)]
   const n = a.length, m = b.length
   const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1))
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
-    L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])
+    L[i][j] = sound(a[i]) === sound(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])
   const tOk = new Array(n).fill(false), iOk = new Array(m).fill(false)
   for (let i = 0, j = 0; i < n && j < m;) {
-    if (a[i] === b[j]) { tOk[i] = iOk[j] = true; i++; j++ }
+    if (sound(a[i]) === sound(b[j])) { tOk[i] = iOk[j] = true; i++; j++ }
     else if (L[i + 1][j] >= L[i][j + 1]) i++
     else j++
   }

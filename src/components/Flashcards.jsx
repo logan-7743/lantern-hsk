@@ -25,7 +25,7 @@ function exampleFor(w) {
   if (!w.unit) return examplesOf(w.h, 1)[0] // a word map word from outside the course
   const u = UNITS.find(x => x.id === w.unit)
   const s = u?.sentences.find(([toks]) => toks.includes(w.h)) || u?.sentences.find(([toks]) => toks.join('').includes(w.h))
-  return s ? { zh: s[0].join(''), en: s[1] } : null
+  return s ? { zh: s[0].join(''), en: s[1] } : examplesOf(w.h, 1)[0]
 }
 
 // The example sentence, every word of it tappable (components/Lookup.jsx) without turning the card. The card's own word is bold.

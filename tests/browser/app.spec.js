@@ -641,16 +641,24 @@ test('flash cards: a word in the example sentence can be looked up without turni
   await page.goto('/#/words')
   await page.locator('.fc-unit-btn').first().click()
   const card = page.locator('.fc-card')
+  // The deck is shuffled, and not every word has a sentence.
+  await expect(card).toBeVisible()
+  while (!(await page.locator('.fc-ex').count())) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(50) }
+  await page.waitForTimeout(600) // the card has slid in
   await card.click()
   await expect(card).toHaveClass(/flipped/)
   const words = page.locator('.fc-face.back .fc-ex-zh .zw')
   await page.waitForTimeout(700) // the card has finished turning
-  for (const word of [words.first(), words.last()]) {
-    await word.click()
-    await expect(page.locator('.zl-pop .zl-zh')).toHaveText(await word.innerText())
-    await expect(page.locator('.zl-pop .zl-py')).not.toBeEmpty()
-    await expect(card).toHaveClass(/flipped/)
-  }
+  // The dictionary is not in git: only the card's own word is sure to have a meaning.
+  await words.first().click()
+  await expect(page.locator('.zl-pop .zl-zh')).toHaveText(await words.first().innerText())
+  await expect(card).toHaveClass(/flipped/)
+  await page.locator('.zl-x').click() // it may cover the next word
+  const own = page.locator('.fc-face.back .fc-ex-zh .zw.me').first()
+  await own.click()
+  await expect(page.locator('.zl-pop .zl-zh')).toHaveText(await own.innerText())
+  await expect(page.locator('.zl-pop .zl-py')).not.toBeEmpty()
+  await expect(card).toHaveClass(/flipped/)
   // Tapping the card with the pop-up open only closes it; the next tap turns the card.
   await page.locator('.fc-face.back .fc-ex-en').click()
   await expect(page.locator('.zl-pop')).toHaveCount(0)
