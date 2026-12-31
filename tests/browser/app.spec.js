@@ -75,7 +75,7 @@ test('tabs, refresh and Back', async ({ page }) => {
 
 test('every screen opens', async ({ page }) => {
   await open(page)
-  for (const v of ['review', 'placement', 'stories', 'chat', 'theater', 'watch', 'words', 'characters', 'insights', 'progress', 'feedback', 'settings']) {
+  for (const v of ['review', 'placement', 'stories', 'chat', 'theater', 'watch', 'words', 'grammar', 'characters', 'insights', 'progress', 'feedback', 'settings']) {
     await page.goto('/#/' + v)
     await page.reload()
     await expect(page.locator('main h1, main h2').first(), v).toBeVisible()
@@ -686,4 +686,182 @@ test('flash cards can be limited to one HSK level, on Words and on Review', asyn
   const k = per.findIndex((n, i) => i > 0 && n > 0)
   await chips.nth(k).click()
   await expect(page.locator('.review-btns .primary')).toContainText(`Review ${per[k]} due`)
+})
+
+// Grammar homework. The AI teacher is always answered here; no real one is ever asked.
+const MINE = ['今天比昨天热。', '他比我高。', '苹果比西瓜贵。'], POINT = 'food-3b'
+const ok = { uses: true, grammatical: true, corrected: '', reason: 'Good.' }
+const homework = (page, p = POINT) => page.evaluate(([k, p]) => JSON.parse(localStorage.getItem(k)).homework?.[p], [KEY, p])
+async function teacher(page, reply) {
+  const asked = []
+  await page.route('**/api/homework', async r => { const b = r.request().postDataJSON(); asked.push(b); await reply(r, b, asked.length) })
+  return asked
+}
+async function openPoint(page, title = 'Comparing with 比') {
+  await page.goto('/#/grammar')
+  await page.reload()
+  await page.locator('.gr-card', { hasText: title }).click()
+  await expect(page.locator('.gr-point h1')).toHaveText(title)
+}
+const box = page => page.locator('.gr-box textarea')
+async function writeAll(page, list = MINE) { for (const [i, s] of list.entries()) await box(page).nth(i).fill(s) }
+const submit = page => page.getByRole('button', { name: /^Hand in/ })
+
+test('grammar homework: hand in, read the corrections, fix the marked one, and it all stays after a reload', async ({ page }) => {
+  const asked = await teacher(page, (r, b, n) => r.fulfill({ json: { results: n === 1
+    ? [ok, { uses: true, grammatical: false, corrected: '他比我高得多。', reason: 'No 很 in a 比 sentence.' }, ok] : [ok] } }))
+  await open(page)
+  await tab(page, 'More')
+  await page.locator('.m-sheet-grid button', { hasText: 'Grammar' }).click()
+  await openPoint(page)
+  await expect(page.locator('.gr-examples li')).toHaveCount(5)
+  await expect(submit(page)).toBeDisabled()
+  await writeAll(page, [MINE[0], '他比我很高。', MINE[2]])
+  await page.reload()
+  await expect(page.locator('.gr-card', { hasText: 'Comparing with 比' })).toContainText('In progress')
+  await openPoint(page)
+  await expect(box(page).nth(1)).toHaveValue('他比我很高。') // the draft was kept
+  await submit(page).click()
+  await expect(page.locator('.gr-try-head')).toContainText('2 of 3 correct')
+  await expect(page.locator('.gr-try li.bad')).toHaveCount(1)
+  await expect(page.locator('.gr-try li.bad')).toContainText('他比我高得多。')
+  await expect(page.locator('.gr-try li.bad')).toContainText('No 很 in a 比 sentence.')
+  expect(asked[0]).toEqual({ point: POINT, sentences: [MINE[0], '他比我很高。', MINE[2]] })
+  await page.reload()
+  await expect(page.locator('.gr-card', { hasText: 'Comparing with 比' })).toContainText('Needs another go')
+  await expect(page.locator('.gr-today')).toContainText('Comparing with 比')
+  await openPoint(page)
+  await page.getByRole('button', { name: 'Fix the marked ones' }).click()
+  await expect(box(page)).toHaveCount(1)
+  await submit(page).click()
+  await expect(page.locator('.gr-problem')).toContainText('hasn’t changed')
+  await box(page).fill('他比我高很多。')
+  await submit(page).click()
+  await expect(page.locator('.gr-try-head').first()).toContainText('All correct')
+  expect(asked[1].sentences).toEqual(['他比我高很多。']) // the right ones are not checked, or paid for, twice
+  await page.reload()
+  await expect(page.locator('.gr-card', { hasText: 'Comparing with 比' })).toContainText('Homework done')
+  await openPoint(page)
+  await page.locator('.gr-old summary').click()
+  await expect(page.locator('.gr-old')).toContainText('他比我很高。')
+  // One miss in Insights, under the pattern's name; the second go is not a first try.
+  expect((await log(page)).map(e => [e.s, e.q, e.o, e.n])).toEqual([['homework', 'Comparing with 比', 1, undefined], ['homework', 'Comparing with 比', 0, undefined], ['homework', 'Comparing with 比', 1, undefined], ['homework', 'Comparing with 比', 1, 1]])
+  await page.goto('/#/insights')
+  await page.reload()
+  await expect(page.locator('.mis-list li')).toHaveCount(1)
+  await expect(page.locator('.mis-list li')).toContainText('You wrote 他比我很高。')
+  await expect(page.locator('.mis-list li')).toContainText('Grammar homework')
+})
+
+test('grammar homework: with the AI down the work is kept, nothing is marked wrong, and it can be checked later', async ({ page }) => {
+  let up = false
+  await teacher(page, r => (up ? r.fulfill({ json: { results: [ok, ok, ok] } }) : r.fulfill({ status: 502, json: { error: 'x' } })))
+  await open(page)
+  await openPoint(page)
+  await writeAll(page, [MINE[0], MINE[1], '我喜欢苹果。'])
+  await submit(page).click()
+  await expect(page.locator('.gr-problem')).toContainText('sentence 3')
+  await page.getByRole('button', { name: 'Hand in anyway' }).click()
+  await expect(page.locator('.gr-unchecked')).toContainText('nothing has been marked wrong')
+  await expect(page.locator('.gr-try li.bad, .gr-try li.ok')).toHaveCount(0)
+  await expect(page.locator('.gr-try li').nth(0)).toContainText('The pattern is there.')
+  await expect(page.locator('.gr-try li').nth(2)).toContainText('can’t find the pattern')
+  expect(await log(page)).toEqual([])
+  await page.reload()
+  await expect(page.locator('.gr-card', { hasText: 'Comparing with 比' })).toContainText('Waiting to be checked')
+  await openPoint(page)
+  await expect(page.locator('.gr-try')).toContainText(MINE[1])
+  up = true
+  await page.getByRole('button', { name: 'Check them now' }).click()
+  await expect(page.locator('.gr-try-head')).toContainText('All correct')
+  expect((await homework(page)).tries).toHaveLength(1)
+})
+
+test('grammar homework: signed out, allowance used up and offline each say so', async ({ page, context }) => {
+  let status = 401
+  const asked = await teacher(page, r => r.fulfill({ status, json: { error: 'x', message: 'You have used this month’s AI allowance.' } }))
+  await open(page)
+  await openPoint(page)
+  await writeAll(page)
+  await submit(page).click()
+  await expect(page.locator('.gr-unchecked')).toContainText('signed in')
+  status = 402
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.locator('.gr-unchecked')).toContainText('allowance')
+  await context.setOffline(true)
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.locator('.gr-unchecked')).toContainText('You’re offline')
+  expect(asked).toHaveLength(2)
+  expect((await homework(page)).tries[0].items.map(x => x.zh)).toEqual(MINE)
+})
+
+test('grammar homework: leaving while it is being checked still saves the marks', async ({ page }) => {
+  let answer
+  const asked = await teacher(page, r => new Promise(done => { answer = () => done(r.fulfill({ json: { results: [ok, ok, ok] } })) }))
+  await open(page)
+  await openPoint(page)
+  await writeAll(page)
+  await submit(page).click()
+  await expect(page.locator('.gr-try-head')).toContainText('is reading')
+  await page.goBack()
+  await expect(page.locator('.gr-list')).toBeVisible()
+  await page.locator('.gr-card', { hasText: 'Comparing with 比' }).click()
+  await expect(page.locator('.gr-try-head')).toContainText('is reading')
+  await page.goBack()
+  answer()
+  await expect(page.locator('.gr-card', { hasText: 'Comparing with 比' })).toContainText('Homework done')
+  expect(asked).toHaveLength(1)
+})
+
+test('grammar homework: Enter goes to the next box, but not while a Chinese keyboard is choosing', async ({ page }) => {
+  await open(page)
+  await openPoint(page)
+  await box(page).first().fill(MINE[0])
+  await box(page).first().dispatchEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true })
+  await expect(box(page).first()).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(box(page).nth(1)).toBeFocused()
+  await expect(box(page).nth(0)).toHaveValue(MINE[0])
+  await expect(box(page).nth(1)).toHaveValue('')
+  await box(page).nth(1).fill('Zhège bǐ nàge dà')
+  await box(page).nth(2).fill(MINE[2])
+  await submit(page).click()
+  await expect(page.locator('.gr-problem')).toContainText('no Chinese characters')
+})
+
+test('grammar: find a point, look up a word, drill it and come back; Words links here', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/words')
+  await page.reload()
+  await page.getByRole('button', { name: '语法 Grammar →' }).click()
+  const cards = page.locator('.gr-card')
+  const all = await cards.count()
+  let sum = 0
+  for (const l of [3, 4, 5]) {
+    await page.locator('[aria-label="HSK level"] .chip', { hasText: `HSK ${l}` }).click()
+    await expect(cards.locator('.level').first()).toHaveText(`HSK ${l}`)
+    sum += await cards.count()
+  }
+  expect(sum).toBe(all)
+  await page.locator('[aria-label="HSK level"] .chip').first().click()
+  await page.getByPlaceholder(/Search patterns/).fill('interested')
+  await expect(cards).toHaveCount(1)
+  await cards.click()
+  await page.locator('.gr-examples mark', { hasText: '感兴趣' }).first().click()
+  await expect(page.locator('.zl-pop')).toContainText('感兴趣')
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Drill this pattern' }).click()
+  await expect(page.locator('.lesson')).toContainText('Interested in')
+  const next = page.locator('.lesson-foot .btn.primary'), idk = page.getByRole('button', { name: 'I don’t know' }), end = page.locator('.done-card .btn.primary')
+  for (let n = 0; n < 60 && !(await end.count()); n++) {
+    if (await idk.count()) await idk.click()
+    else if (await next.count()) await next.click()
+    await page.waitForTimeout(30)
+  }
+  await end.click()
+  await expect(page.locator('.gr-point h1')).toContainText('Interested in')
+  await expect(page.locator('.gr-point')).toContainText('Last drilled just now')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  await page.goBack()
+  await expect(page.locator('.gr-list')).toBeVisible()
 })

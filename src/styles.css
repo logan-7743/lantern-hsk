@@ -988,7 +988,7 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
   .story-card:hover .story-glyph { transform: none; }
 }
 
-/* Short laptop windows: tighten the sidebar so all 11 pages fit without scrolling. */
+/* Short laptop windows: tighten the sidebar so all 15 pages fit without scrolling. */
 @media (min-width: 761px) and (max-height: 900px) {
   .sidebar { padding: 16px 12px; gap: 16px; }
   .sidebar nav { gap: 2px; }
@@ -1002,19 +1002,7 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
   .brand .seal { width: 30px; height: 30px; font-size: 1rem; }
 }
 
-/* ---------- Grammar view (Words page) ---------- */
 .words-view { margin-bottom: 14px; }
-.gram-list { display: flex; flex-direction: column; gap: 10px; }
-.gram-card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 16px; overflow: hidden; }
-.gram-head { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title chev" "meta chev"; gap: 4px 12px; width: 100%; padding: 14px 16px 6px; background: none; border: 0; text-align: left; color: var(--ink); cursor: pointer; font: inherit; }
-.gram-title { grid-area: title; font-weight: 750; font-size: 1.05rem; }
-.gram-meta { grid-area: meta; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.gram-chev { grid-area: chev; align-self: center; font-size: 1.3rem; color: var(--muted); width: 28px; text-align: center; }
-.gram-body { padding: 4px 16px 4px; }
-.gram-body h2 { display: none; }
-.gram-body p { line-height: 1.6; color: var(--ink-2); margin: 4px 0 10px; }
-.gram-actions { display: flex; gap: 8px; padding: 8px 16px 14px; flex-wrap: wrap; }
-@media (max-width: 760px) { .gram-actions .btn { flex: 1; } }
 .speak-skip { display: block; margin: 14px auto 0; font-size: .9rem; color: var(--muted); }
 .hint-btn { display: block; margin: 8px auto 0; font-size: .85rem; color: var(--muted); }
 .fb-ai { color: var(--ink); line-height: 1.5; } .zh-inline { font-family: var(--zh); font-weight: 600; }
