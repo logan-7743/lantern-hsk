@@ -441,4 +441,84 @@ export const EXTRA = {
     ],
     slip: ['为了我病了，我没去上课。', '因为我病了，所以没去上课。', '为了 gives a goal. To give a cause, use 因为.'],
   },
+  'school-3a': {
+    form: 'number + 加 / 减 / 乘以 / 除以 + number + 等于 + answer', uses: /等于/,
+    more: [
+      ['七加八等于十五。', 'Qī jiā bā děngyú shíwǔ.', 'Seven plus eight equals fifteen.'],
+      ['一百减一等于九十九。', 'Yìbǎi jiǎn yī děngyú jiǔshíjiǔ.', 'A hundred minus one equals ninety-nine.'],
+      ['九乘以九等于八十一。', 'Jiǔ chéngyǐ jiǔ děngyú bāshíyī.', 'Nine times nine equals eighty-one.'],
+      ['二十除以五等于几？', 'Èrshí chúyǐ wǔ děngyú jǐ?', 'What is twenty divided by five?'],
+    ],
+    slip: ['三次四等于十二。', '三乘以四等于十二。', '次 counts how many times something happens. In a sum, “times” is 乘以 (or just 乘).'],
+  },
+  'school-3b': {
+    form: 'thing + 有 + number + unit + 长 / 宽 / 高 / 重　·　有 + 多 + 长 / 宽 / 高？', uses: /有.+[长宽高重远深厚]/,
+    more: [
+      ['这座山有三千米高。', 'Zhè zuò shān yǒu sānqiān mǐ gāo.', 'This mountain is three thousand metres high.'],
+      ['长城有两万多公里长。', 'Chángchéng yǒu liǎngwàn duō gōnglǐ cháng.', 'The Great Wall is more than twenty thousand kilometres long.'],
+      ['这个西瓜有五公斤重。', 'Zhège xīguā yǒu wǔ gōngjīn zhòng.', 'This watermelon weighs five kilos.'],
+      ['从我家到学校有两公里远。', 'Cóng wǒ jiā dào xuéxiào yǒu liǎng gōnglǐ yuǎn.', 'It is two kilometres from my home to school.'],
+    ],
+    slip: ['这条河有多少长？', '这条河有多长？', 'To ask about size, use 多 + adjective (多长, 多高, 多重). 多少 asks how many things there are.'],
+  },
+  'school-3c': {
+    form: 'A + 在 + B + 的 + 东 / 南 / 西 / 北 + 边', uses: /在.+的.*[东南西北]/,
+    more: [
+      ['加拿大在美国的北边。', 'Jiānádà zài Měiguó de běibian.', 'Canada is to the north of the United States.'],
+      ['非洲在欧洲的南边。', 'Fēizhōu zài Ōuzhōu de nánbian.', 'Africa is to the south of Europe.'],
+      ['上海在北京的东南边。', 'Shànghǎi zài Běijīng de dōngnánbian.', 'Shanghai is to the south-east of Beijing.'],
+      ['图书馆在教学楼的西边。', 'Túshūguǎn zài jiàoxuélóu de xībian.', 'The library is to the west of the teaching building.'],
+    ],
+    slip: ['日本在东边的中国。', '日本在中国的东边。', 'The place you measure from comes first, then 的, then the direction.'],
+  },
+  'school-3d': {
+    form: '越 + A，越 + B　·　subject + 越 + verb + 越 + adjective', uses: /越(?!来越).+越/,
+    more: [
+      ['你越往北走，天气越冷。', 'Nǐ yuè wǎng běi zǒu, tiānqì yuè lěng.', 'The further north you go, the colder the weather.'],
+      ['风越刮越大。', 'Fēng yuè guā yuè dà.', 'The wind is blowing harder and harder.'],
+      ['星星离我们越远，看起来越小。', 'Xīngxing lí wǒmen yuè yuǎn, kàn qǐlai yuè xiǎo.', 'The further a star is from us, the smaller it looks.'],
+      ['这道题我越想越不明白。', 'Zhè dào tí wǒ yuè xiǎng yuè bù míngbai.', 'The more I think about this question, the less I understand it.'],
+    ],
+    slip: ['山越高，气温越很低。', '山越高，气温越低。', 'No 很 after 越. 越 already says that the amount keeps changing.'],
+  },
+  'school-4a': {
+    form: 'whole + 分之 + part　·　百分之 + number', uses: /分之/,
+    more: [
+      ['地球表面大约百分之七十一是海洋。', 'Dìqiú biǎomiàn dàyuē bǎifēnzhī qīshíyī shì hǎiyáng.', 'About seventy-one percent of the earth’s surface is ocean.'],
+      ['他花了二分之一的零花钱。', 'Tā huā le èr fēn zhī yī de línghuāqián.', 'He spent half of his pocket money.'],
+      ['这个月的雨量下降了百分之三十。', 'Zhège yuè de yǔliàng xiàjiàng le bǎifēnzhī sānshí.', 'Rainfall this month fell by thirty percent.'],
+      ['五分之二写成小数是零点四。', 'Wǔ fēn zhī èr xiě chéng xiǎoshù shì líng diǎn sì.', 'Two fifths written as a decimal is 0.4.'],
+    ],
+    slip: ['二十百分之的学生迟到了。', '百分之二十的学生迟到了。', '百分之 comes first and the number follows it, the reverse of “twenty percent”.'],
+  },
+  'school-4b': {
+    form: 'A + 是 + B + 的 + number + 倍', uses: /.倍/, mark: ['倍'],
+    more: [
+      ['中国的面积大约是日本的二十五倍。', 'Zhōngguó de miànjī dàyuē shì Rìběn de èrshíwǔ bèi.', 'China’s area is about twenty-five times Japan’s.'],
+      ['太阳的直径大约是地球的一百零九倍。', 'Tàiyáng de zhíjìng dàyuē shì dìqiú de yìbǎi líng jiǔ bèi.', 'The sun’s diameter is about 109 times the earth’s.'],
+      ['我哥哥的年龄是我的两倍。', 'Wǒ gēge de niánlíng shì wǒ de liǎng bèi.', 'My older brother is twice my age.'],
+      ['这个城市的人口是十年前的三倍。', 'Zhège chéngshì de rénkǒu shì shí nián qián de sān bèi.', 'This city has three times the population it had ten years ago.'],
+    ],
+    slip: ['中国的人口是四倍美国的。', '中国的人口是美国的四倍。', 'The thing you compare with comes first, then 的, then the number and 倍.'],
+  },
+  'school-4c': {
+    form: 'whole + 由 + parts + 组成', uses: /由.+组成/,
+    more: [
+      ['空气主要由氮气和氧气组成。', 'Kōngqì zhǔyào yóu dànqì hé yǎngqì zǔchéng.', 'Air is made up mainly of nitrogen and oxygen.'],
+      ['一个星期由七天组成。', 'Yí ge xīngqī yóu qī tiān zǔchéng.', 'A week is made up of seven days.'],
+      ['这支球队由十一个人组成。', 'Zhè zhī qiúduì yóu shíyī ge rén zǔchéng.', 'This team is made up of eleven people.'],
+      ['植物的细胞由很多部分组成。', 'Zhíwù de xìbāo yóu hěn duō bùfen zǔchéng.', 'A plant cell is made up of many parts.'],
+    ],
+    slip: ['水组成由氢和氧。', '水由氢和氧组成。', '由 introduces the parts, and 组成 goes at the very end.'],
+  },
+  'school-4d': {
+    form: 'cause + 使 + thing or person + result　(spoken: 让)', uses: /(^|[^即大天促])使(?!用|劲|馆|者)./,
+    more: [
+      ['太阳的能量使植物生长。', 'Tàiyáng de néngliàng shǐ zhíwù shēngzhǎng.', 'The sun’s energy makes plants grow.'],
+      ['运动使心脏跳得更快。', 'Yùndòng shǐ xīnzàng tiào de gèng kuài.', 'Exercise makes the heart beat faster.'],
+      ['这次失败使他明白了很多。', 'Zhè cì shībài shǐ tā míngbai le hěn duō.', 'This failure taught him a great deal.'],
+      ['电使我们的生活方便多了。', 'Diàn shǐ wǒmen de shēnghuó fāngbiàn duō le.', 'Electricity has made our lives much more convenient.'],
+    ],
+    slip: ['老师使我们回家。', '老师让我们回家。', '使 gives a cause and its result. To tell or allow someone to do something, use 让.'],
+  },
 }

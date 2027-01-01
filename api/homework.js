@@ -10,6 +10,7 @@ import travel from '../src/data/tracks/travel.js'
 import business from '../src/data/tracks/business.js'
 import social from '../src/data/tracks/social.js'
 import culture from '../src/data/tracks/culture.js'
+import school from '../src/data/tracks/school.js'
 
 // Grammar homework: the learner wrote sentences of their own with one grammar pattern; mark each one.
 //   POST { point: unit id, sentences: ['…', …] } -> { results: [{ uses, grammatical, corrected, reason }] }, in the same order
@@ -17,7 +18,7 @@ import culture from '../src/data/tracks/culture.js'
 const MODEL = process.env.JUDGE_MODEL || 'google/gemini-2.5-flash'
 const MAX_OUT = 4000 // output tokens, the model's own thinking included
 const MAX_SENTENCE = 100
-const POINTS = Object.fromEntries([everyday, food, travel, business, social, culture].flatMap(t => t.units).filter(u => u.tip)
+const POINTS = Object.fromEntries([everyday, food, travel, business, social, culture, school].flatMap(t => t.units).filter(u => u.tip)
   .map(u => [u.id, { level: u.level, title: u.tip.title, body: u.tip.body, form: EXTRA[u.id]?.form }]))
 
 const SYSTEM = `You are a precise, encouraging Mandarin teacher marking homework. The learner was asked to write their own sentences using one grammar pattern.

@@ -43,8 +43,8 @@ const STILLS = [
   ['panda', 940, 'Episode 5', ['它叫滚滚。别吵，它在上班。', 'Tā jiào Gǔngun. Bié chǎo, tā zài shàngbān.', 'Its name is Gungun. Keep it down, it’s at work.'], 'A panda fast asleep on its back on a log platform in a bamboo forest'],
 ]
 const SKILLS = [['词', 'Vocabulary'], ['法', 'Grammar'], ['气', 'Tone']]
-const COLORS = { everyday: '#a84900', food: '#c2321e', travel: '#0070b0', business: '#5656d0', social: '#b02a7a', culture: '#0f7a68' }
-const LEVEL = { food: 4, everyday: 4, social: 4, travel: 3, business: 3, culture: 3 } // an example learner
+const COLORS = { everyday: '#a84900', food: '#c2321e', travel: '#0070b0', business: '#5656d0', social: '#b02a7a', culture: '#0f7a68', school: '#4d7a12' }
+const LEVEL = { food: 4, everyday: 4, social: 4, travel: 3, business: 3, culture: 3, school: 3 } // an example learner
 
 export function landing({ esc, tracks, stories, storyPath, words, repo }) {
   const line = ([z, p, e]) => `<span class="zh" lang="zh-Hans">${esc(z)}</span><span class="py" lang="zh-Latn">${esc(p)}</span><span class="en">${esc(e)}</span>`

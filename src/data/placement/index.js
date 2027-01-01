@@ -5,7 +5,8 @@ import travel from './travel'
 import business from './business'
 import social from './social'
 import culture from './culture'
+import school from './school'
 
 export const PLACEMENT = Object.fromEntries(
-  [everyday, food, travel, business, social, culture].map(b => [b.track, b.items.map((it, i) => ({ ...it, id: `${b.track}-${i}`, mix: b.mix }))])
+  [everyday, food, travel, business, social, culture, school].map(b => [b.track, b.items.map((it, i) => ({ ...it, id: `${b.track}-${i}`, mix: b.mix }))])
 )

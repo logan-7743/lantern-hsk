@@ -89,7 +89,7 @@ ${cards([['/learn/hsk-4-vocabulary/', 'HSK 4 vocabulary by topic', 'With example
 <tr><th scope="row">For</th><td>English speakers who are past the beginner stage and stuck between HSK 3 and HSK 5</td></tr>
 <tr><th scope="row">Price</th><td>Free. AI grading has a monthly allowance per account.</td></tr>
 <tr><th scope="row">Works on</th><td>Phones, tablets and computers, in a web browser. There is no app-store version.</td></tr>
-<tr><th scope="row">Topics</th><td>Everyday life, food, travel, business, social life, and study and culture. Each has its own level.</td></tr>
+<tr><th scope="row">Topics</th><td>Everyday life, food, travel, business, social life, study and culture, and school subjects (maths, geography, science). Each has its own level.</td></tr>
 <tr><th scope="row">Content</th><td>${words} course words, ${stories} short stories and ${situations} texting situations</td></tr>
 <tr><th scope="row">Characters</th><td>Simplified, with pinyin</td></tr>
 <tr><th scope="row">AI</th><td>Google Gemini grades free writing and plays the other person in texting practice</td></tr>

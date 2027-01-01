@@ -10,7 +10,7 @@ const HAN = /[\u3400-\u9fff]/
 // People in the stories. The speakers whose pinyin starts with a capital are names; the rest are roles (司机, 妈妈).
 const TITLED = {
   张叔叔: 'Uncle Zhang', 李叔叔: 'Uncle Li', 张阿姨: 'Auntie Zhang', 张姐: 'Zhang, said to a slightly older woman', 王老板: 'Boss Wang',
-  王经理: 'Manager Wang', 陈总: 'Chen, the head of the company', 王师傅: 'Wang, a skilled worker or driver', 陈老师: 'Teacher Chen', 王校长: 'Principal Wang',
+  王经理: 'Manager Wang', 陈总: 'Chen, the head of the company', 王师傅: 'Wang, a skilled worker or driver', 陈老师: 'Teacher Chen', 王校长: 'Principal Wang', 周老师: 'Teacher Zhou',
 }
 export const NAMES = Object.fromEntries(Object.entries(SPEAKERS).filter(([, p]) => /^\p{Lu}/u.test(p))
   .map(([w, p]) => [w, { p, e: `a person’s name (${TITLED[w] || plain(p)})` }]))

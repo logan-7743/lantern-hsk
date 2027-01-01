@@ -60,4 +60,14 @@ export default { tracks: [
     {"id":"culture-4c","level":4,"title":"History & Society","words":["社会","科学","交通","世纪","著名","发展","传统","民族","长城","博物馆","技术","改变"]},
     {"id":"culture-4d","level":4,"title":"Nature & Environment","words":["污染","保护","空气","森林","塑料袋","垃圾桶","节约","浪费","地球","减少","严重","环境"]},
   ] },
+  { id: "school", zh: "科", title: "School Subjects", units: [
+    {"id":"school-3a","level":3,"title":"Numbers & Arithmetic","words":["数字","加","减","乘","除","等于","计算","题","错","一半","零","万"]},
+    {"id":"school-3b","level":3,"title":"Shapes & Measuring","words":["形状","圆","三角形","正方形","长方形","边","宽","米","厘米","公里","公斤","尺子"]},
+    {"id":"school-3c","level":3,"title":"The Map","words":["地理","世界","国家","首都","东","南","西","北","亚洲","欧洲","海洋","岛"]},
+    {"id":"school-3d","level":3,"title":"Weather, Earth & Sky","words":["地球","太阳","月球","星星","天空","云","季节","气温","度","晴","刮风","转"]},
+    {"id":"school-4a","level":4,"title":"Fractions, Percent & Graphs","words":["分数","百分之","小数","平均","比例","图表","数量","增长","下降","大约","超过","公式"]},
+    {"id":"school-4b","level":4,"title":"Countries, Climate & People","words":["人口","面积","气候","沙漠","草原","地区","亿","倍","平方","干燥","热带","赤道"]},
+    {"id":"school-4c","level":4,"title":"Living Things & the Body","words":["生物","植物","细胞","组成","器官","心脏","血液","呼吸","氧气","骨头","大脑","叶子"]},
+    {"id":"school-4d","level":4,"title":"Matter, Energy & Experiments","words":["实验","观察","物理","化学","能量","电","力","液体","固体","气体","反应","加热"]},
+  ] },
 ] }

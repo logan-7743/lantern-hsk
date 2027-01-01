@@ -5,13 +5,15 @@ import travel from './tracks/travel'
 import business from './tracks/business'
 import social from './tracks/social'
 import culture from './tracks/culture'
+import school from './tracks/school'
 import { EXTRA } from './grammar'
 import { BOOK_SPEAKERS } from './books/index'
 
-const RAW = [everyday, food, travel, business, social, culture]
+const RAW = [everyday, food, travel, business, social, culture, school]
 const COLORS = {
   everyday: '#e8833a', food: '#e04f3c', travel: '#2d8fd5',
   business: '#5b5bd6', social: '#d6468a', culture: '#16a085',
+  school: '#6b9e23',
 }
 
 export const TRACKS = RAW.map(t => ({ id: t.id, zh: t.zh, title: t.title, blurb: t.blurb, color: COLORS[t.id] || '#c8442c' }))

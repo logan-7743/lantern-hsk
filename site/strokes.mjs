@@ -10,6 +10,7 @@ import travel from '../src/data/tracks/travel.js'
 import business from '../src/data/tracks/business.js'
 import social from '../src/data/tracks/social.js'
 import culture from '../src/data/tracks/culture.js'
+import school from '../src/data/tracks/school.js'
 import FAMILIES from '../src/data/families.js'
 
 const require = createRequire(import.meta.url)
@@ -17,7 +18,7 @@ const DATA = dirname(require.resolve('hanzi-writer-data/package.json'))
 const WRITER = join(dirname(require.resolve('hanzi-writer')), '..')
 const file = c => join(DATA, `${c}.json`)
 
-const words = [...[everyday, food, travel, business, social, culture].flatMap(t => t.units.flatMap(u => u.words.map(w => w[0]))), ...FAMILIES.flatMap(f => f[2].map(w => w[0]))]
+const words = [...[everyday, food, travel, business, social, culture, school].flatMap(t => t.units.flatMap(u => u.words.map(w => w[0]))), ...FAMILIES.flatMap(f => f[2].map(w => w[0]))]
 export const strokeChars = [...new Set(words.join('').match(/[\u3400-\u9fff]/g))]
 export const missingStrokes = strokeChars.filter(c => !existsSync(file(c)))
 

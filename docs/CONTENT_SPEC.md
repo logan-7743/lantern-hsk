@@ -43,6 +43,7 @@ export default {
 
 **Words**
 - Use words from the official **HSK 2.0 level 3 list** for level-3 units and the **level 4 list** for level-4 units. A few very useful HSK 1–2 or HSK 5 words for the theme are OK (at most 2 per unit).
+- **School Subjects is the exception to the HSK-list rule.** Its words are middle-school subject terms (三角形, 百分之, 赤道, 细胞), and many are not on the HSK 3–4 lists. Choose the term a Chinese middle-schooler uses in class, prefer one that is on an HSK list when there is a choice, and set level 3 or 4 by how hard the idea and the word are. The facts in its sentences and stories must be right: it is a school track.
 - No duplicate hanzi within a track. Avoid words that are better suited to another track (see the track list below), but common overlap is fine.
 - Pinyin: tone marks (ā á ǎ à, ǖ ǘ ǚ ǜ), syllables of one word written together (`xīhóngshì`), neutral tone unmarked (`kuàizi`, `rènwu`), lowercase except proper nouns. Use dictionary citation form (`bù kèqi` style sandhi is not needed in word entries: write `yīdìng`, `bùguò` as in a dictionary).
 - English: short gloss, at most about 5 words, the most common meaning first; use `;` between senses; start verbs with "to".
@@ -79,6 +80,7 @@ export default {
 | business | 商 | Business & Work | office, jobs, meetings, interviews, salary, companies, economy, negotiation, email |
 | social | 友 | Social Life | friends, family, relationships, emotions, personality, parties, hobbies, sports |
 | culture | 文 | Study & Culture | school, learning languages, media, arts, history, festivals, nature & environment, society |
+| school | 科 | School Subjects | what is taught in class: arithmetic, shapes & measuring, fractions & graphs, the map, countries & climate, weather & space, living things & the body, matter & experiments |
 
 **Books** (`src/data/books/<id>.js`, listed in `src/data/books/index.js`)
 
