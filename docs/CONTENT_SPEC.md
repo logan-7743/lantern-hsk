@@ -79,3 +79,22 @@ export default {
 | business | 商 | Business & Work | office, jobs, meetings, interviews, salary, companies, economy, negotiation, email |
 | social | 友 | Social Life | friends, family, relationships, emotions, personality, parties, hobbies, sports |
 | culture | 文 | Study & Culture | school, learning languages, media, arts, history, festivals, nature & environment, society |
+
+**Books** (`src/data/books/<id>.js`, listed in `src/data/books/index.js`)
+
+A book is a long story in chapters, shown first on the Stories page. Only use a story that is in the public domain, and write the text yourself: never paste in a published translation or a modern adaptation.
+
+```js
+export default {
+  id: 'xiyouji', zh: '西游记', title: 'Journey to the West', sub: 'Volume 1: The Monkey King', level: 5, blurb: '...',
+  speakers: { '悟空': 'Wùkōng' },        // every speaker in any chapter -> pinyin
+  voices: { '悟空': 'm1' },              // every speaker -> a voice role from src/lib/voices.js
+  chapters: [{ id: 'xyj-01', n: 1, zh: '石猴出世', title: 'The Stone Monkey',
+    words: [['瀑布', 'pùbù', 'waterfall']],   // about 12 new words, in the order they appear
+    items: [ /* the same lines and questions as a story */ ] }],
+}
+```
+
+- About 55 lines a chapter, 8–45 characters a line, roughly half dialogue, 4 questions spread through it.
+- Videos for a chapter go in `<id>-videos.js`: the item shape of `src/data/media.js` plus `chapter` (and `also` for other chapters it covers). Official uploads only, checked by oEmbed.
+- `tests/unit/books.test.js` checks the shape.

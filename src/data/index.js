@@ -6,6 +6,7 @@ import business from './tracks/business'
 import social from './tracks/social'
 import culture from './tracks/culture'
 import { EXTRA } from './grammar'
+import { BOOK_SPEAKERS } from './books/index'
 
 const RAW = [everyday, food, travel, business, social, culture]
 const COLORS = {
@@ -15,7 +16,7 @@ const COLORS = {
 
 export const TRACKS = RAW.map(t => ({ id: t.id, zh: t.zh, title: t.title, blurb: t.blurb, color: COLORS[t.id] || '#c8442c' }))
 export const TRACK_BY_ID = Object.fromEntries(TRACKS.map(t => [t.id, t]))
-export const SPEAKERS = Object.assign({}, ...RAW.map(t => t.speakers || {}))
+export const SPEAKERS = Object.assign({}, BOOK_SPEAKERS, ...RAW.map(t => t.speakers || {}))
 
 export const UNITS = RAW.flatMap(t => t.units.map((u, i) => ({ ...u, track: t.id, index: i })))
 

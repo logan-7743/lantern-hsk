@@ -25,6 +25,7 @@ export function storyVoiceRoles(story) {
   for (const it of story.items) {
     const s = it.s
     if (!s || roles[s]) continue
+    if (story.voices?.[s]) { roles[s] = story.voices[s]; continue } // a book casts its own characters
     if (ANNOUNCER.has(s)) roles[s] = 'announcer'
     else if (MATURE_F.has(s)) roles[s] = 'fmature'
     else if (OLDER_M.has(s)) roles[s] = 'molder'

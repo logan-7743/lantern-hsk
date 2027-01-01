@@ -64,6 +64,15 @@ for (const f of trackFiles) {
     s.items.forEach(it => it.zh && add(roles[it.s] || 'default', it.zh))
   }
 }
+// Books: every chapter line in its character's voice, and the chapter's new words.
+for (const f of readdirSync('src/data/books').filter(f => !/^index|-videos/.test(f))) {
+  const b = await load(`src/data/books/${f}`)
+  for (const c of b.chapters) {
+    const roles = storyVoiceRoles({ ...c, voices: b.voices })
+    c.items.forEach(it => it.zh && add(roles[it.s] || 'default', it.zh))
+    c.words?.forEach(([h]) => add('default', h))
+  }
+}
 
 // ---------- providers ----------
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

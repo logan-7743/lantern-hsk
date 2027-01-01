@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { TRACKS, TRACK_BY_ID, STORIES } from '../data/index'
+import { BOOKS } from '../data/books/index'
+import Cinema from './Cinema'
 import { speak, speakAsync, stop } from '../lib/speech'
 import { dictLoaded, loadDict } from '../lib/dict'
 import { storyVoiceRoles } from '../lib/voices'
@@ -8,7 +10,47 @@ import { confetti } from '../lib/confetti'
 import { DUNNO, RIGHT, WRONG, answered } from '../lib/answers'
 import StoryLine, { sideOf } from './StoryLine'
 
-export function StoryList({ state, onOpen }) {
+// One book: its chapters in order, each with the videos that go with it. The next unread chapter is marked.
+function Book({ book, state, onOpen, onAward, onAddReview }) {
+  const [cinema, setCinema] = useState(null)
+  const read = book.chapters.filter(c => state.stories[c.id]).length
+  const upNext = book.chapters.find(c => !state.stories[c.id])
+  return (
+    <section className="book" style={{ '--accent': book.color }}>
+      <div className="book-head">
+        <span className="book-zh">{book.zh}</span>
+        <div>
+          <h2>{book.title}</h2>
+          <p className="muted small">{book.sub} · HSK {book.level} · {read} of {book.chapters.length} chapters read</p>
+          <p className="book-blurb">{book.blurb}</p>
+        </div>
+        {upNext && <button className="btn primary" onClick={() => onOpen(upNext)}>{read ? 'Continue' : 'Start'} · 第{upNext.n}章 →</button>}
+      </div>
+      <ol className="book-chapters">
+        {book.chapters.map(c => {
+          const done = state.stories[c.id]
+          return (
+            <li key={c.id} className={done ? 'done' : c === upNext ? 'next' : ''}>
+              <button className="book-ch" onClick={() => onOpen(c)}>
+                <span className="book-n">{done ? '✓' : c.n}</span>
+                <span className="book-ch-text"><b className="book-ch-zh">{c.zh}</b><span>{c.title}</span></span>
+                <small className="muted">{done ? `${Math.round(done.best * 100)}%` : `${c.items.filter(i => !i.q).length} lines`}</small>
+              </button>
+              {c.videos.length > 0 && (
+                <div className="book-videos">
+                  {c.videos.map(v => <button key={v.id} className="chip small" title={v.why} onClick={() => setCinema({ items: c.videos, start: c.videos.indexOf(v), autostart: true, label: `${book.zh} · 第${c.n}章` })}>▶ {v.topic}{v.minutes ? ` · ${v.minutes} min` : ''}</button>)}
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+      {cinema && <Cinema {...cinema} lvlOf={() => book.level} onAward={onAward} state={state} onAddReview={onAddReview} onClose={() => setCinema(null)} />}
+    </section>
+  )
+}
+
+export function StoryList({ state, onOpen, onAward, onAddReview }) {
   const [track, setTrack] = useState('all')
   const [level, setLevel] = useState(0)
   const list = STORIES.filter(s => (track === 'all' || s.track === track) && (!level || s.level === level))
@@ -19,6 +61,8 @@ export function StoryList({ state, onOpen }) {
         <h1>Stories</h1>
         <p className="muted">{read} of {STORIES.length} read · short dialogues with audio, glosses and questions. Every story is open; pick any.</p>
       </div>
+      {BOOKS.map(b => <Book key={b.id} book={b} state={state} onOpen={onOpen} onAward={onAward} onAddReview={onAddReview} />)}
+      <h2 className="book-rest">Short stories</h2>
       <div className="filters">
         <div className="chips">
           <button className={`chip ${track === 'all' ? 'active' : ''}`} onClick={() => setTrack('all')}>All</button>
@@ -58,7 +102,8 @@ export function StoryList({ state, onOpen }) {
   )
 }
 
-export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onCost, onDictate }) {
+// onNext (a chapter of a book that has one after it): finish and open the next chapter.
+export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onCost, onDictate, onNext }) {
   const [shown, setShown] = useState(1)
   const [answers, setAnswers] = useState({}) // itemIndex -> chosen option, -1 = "I don’t know" (a miss)
   const [showEn, setShowEn] = useState(false)
@@ -135,7 +180,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
   }
 
   return (
-    <div className="lesson story" style={{ '--accent': track.color }}>
+    <div className="lesson story" style={{ '--accent': story.color || track.color }}>
       <header className="lesson-top">
         <button className="icon-btn" onClick={onQuit} title="Quit (Esc)" aria-label="Quit">✕</button>
         <div className="bar"><div style={{ width: `${(shown / items.length) * 100}%` }}><span className="bar-shine" /></div></div>
@@ -150,7 +195,7 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
         <div className="story-hero">
           <span className="story-hero-zh">{story.zh}</span>
           <h2>{story.title}</h2>
-          <span className="muted small">{track.title} · HSK {story.level}</span>
+          <span className="muted small">{story.book ? `${story.bookZh} ${story.bookTitle} · Chapter ${story.n}` : track.title} · HSK {story.level}</span>
         </div>
         {items.slice(0, shown).map((it, i) => it.q ? (
           <div key={i} className="story-q">
@@ -180,8 +225,10 @@ export function StoryPlayer({ story, showPinyin, autoplay, onFinish, onQuit, onC
         {finished && (
           <div className="story-end">
             <div className="done-badge">完</div>
-            <h3>Story complete</h3>
+            <h3>{story.book ? `Chapter ${story.n} complete` : 'Story complete'}</h3>
             <p className="muted">{questions.length ? `${correct} of ${questions.length} questions right · ` : ''}+{xp} XP</p>
+            {story.words?.length > 0 && <div className="book-words">{story.words.map(([h, p, e]) => <button key={h} onClick={() => speak(h)}><b>{h}</b><span>{p}</span><small>{e}</small></button>)}</div>}
+            {onNext && <button className="btn primary" onClick={() => onNext(xp, accuracy)}>Next chapter →</button>}
             {onDictate && <button className="btn" onClick={() => { onFinish(xp, accuracy, true); onDictate() }}>听写 Now dictate it: type every line you hear</button>}
           </div>
         )}

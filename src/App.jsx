@@ -31,6 +31,7 @@ import Settings from './components/Settings'
 import { StoryList, StoryPlayer } from './components/Stories'
 import { PlacementPage, PlacementTest } from './components/Placement'
 import { MobileHeader, MobileTabBar } from './components/MobileNav'
+import { CHAPTER_BY_ID } from './data/books/index'
 import { ChatList, ChatSession, chatXp } from './components/Chat'
 import Welcome, { Opening, isNew } from './components/Welcome'
 import { DONE_KEY, finishStep, sendToGame, takeGameRounds } from './lib/stations'
@@ -320,10 +321,11 @@ export default function App() {
   if (story) {
     return (<>
       <StoryPlayer
-        story={story} showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
+        key={story.id} story={story} showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
         onQuit={leave} onCost={onCost}
         onFinish={(xp, acc) => { done({ storyId: story.id }, xp, acc); if (story.step) stepDone(story.step, acc); setStory(null) }}
         onDictate={() => startStoryDictation(story)}
+        onNext={story.next ? (xp, acc) => { done({ storyId: story.id, track: story.track }, xp, acc); setStory(CHAPTER_BY_ID[story.next]); window.scrollTo(0, 0) } : undefined}
       />{notes}{cover}</>
     )
   }
@@ -389,7 +391,7 @@ export default function App() {
           const next = finishSession(s, { kind: 'theater', track: 'everyday' }, xp, accuracy)
           return { ...next, theater: { ...s.theater, [id]: { best: Math.max(prev?.best ?? 0, accuracy), times: (prev?.times ?? 0) + 1 } } }
         })} />}
-        {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
+        {view === 'stories' && <StoryList state={state} onOpen={setStory} onAward={award} onAddReview={addReview} />}
         {view === 'chat' && <ChatList state={state} onOpen={setChat} />}
         {view === 'words' && <Words state={state} onGrammar={() => setView('grammar')} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
         {view === 'grammar' && <Grammar state={state} point={point} onPoint={setPoint} onDrill={g => startGrammar(g)} onHomework={setHomework} onAward={award}
