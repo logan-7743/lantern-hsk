@@ -68,7 +68,7 @@ const fallbackCues = (ep, castBy) => {
 }
 
 // The anime series: full episodes hosted as plain pages under /watch/ (videos are not in the repo).
-const SERIES = [[1, '听懂了', 'Totally Got It', '9:20'], [2, '八千八', '8,888', '5:17'], [3, '星期五', 'Friday', '6:01'], [4, '没人要', 'Nobody Wants Us', '8:09'], [5, '四川（上）', 'Sichuan, Part 1', '6:51'], [6, '四川（下）', 'Sichuan, Part 2', '12:05'], [7, '踢馆', 'Kicking the Gym', '9:58']]
+const SERIES = [[1, '听懂了', 'Totally Got It', '9:20'], [2, '八千八', '8,888', '5:17'], [3, '星期五', 'Friday', '6:01'], [4, '没人要', 'Nobody Wants Us', '8:09'], [5, '四川（上）', 'Sichuan, Part 1', '6:51'], [6, '四川（下）', 'Sichuan, Part 2', '12:05'], [7, '踢馆', 'Kicking the Gym', '9:58'], [8, '天台', 'The Rooftop', '10:32']]
 
 export default function Theater({ state, onExit, onDone, onAddReview }) {
   const [ep, setEp] = useState(null)
