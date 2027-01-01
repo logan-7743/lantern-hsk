@@ -12,10 +12,10 @@ import { defaultState } from '../../src/lib/store'
 const unit = UNITS[0]
 
 describe('the steps of a unit', () => {
-  test('every unit has texting, characters and the game, with ids that never repeat', () => {
+  test('every unit has a grammar drill, texting, characters and the game, with ids that never repeat', () => {
     const all = UNITS.flatMap(stepsFor)
     expect(new Set(all.map(s => s.id)).size).toBe(all.length)
-    for (const u of UNITS) expect(stepsFor(u).map(s => s.kind), u.id).toEqual(expect.arrayContaining(['chat', 'chars', 'game']))
+    for (const u of UNITS) expect(stepsFor(u).map(s => s.kind), u.id).toEqual(expect.arrayContaining(['grammar', 'chat', 'chars', 'game']))
   })
   test('each story is on the path once, in its own track', () => {
     const placed = Object.entries(matchStories())

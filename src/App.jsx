@@ -220,9 +220,9 @@ export default function App() {
   }
   const setHomework = (id, fn) => setState(s => ({ ...s, homework: { ...s.homework, [id]: fn(s.homework?.[id] || {}) } }))
   // Grammar drill for one grammar point (Grammar page).
-  function startGrammar(g) {
+  function startGrammar(g, step) {
     setSession({
-      from: 'grammar', level: g.level, target: { mode: 'mixed', kind: 'grammar', track: g.track, point: g.id }, accent: TRACK_BY_ID[g.track].color,
+      from: 'grammar', level: g.level, step, target: { mode: 'mixed', kind: 'grammar', track: g.track, point: g.id }, accent: TRACK_BY_ID[g.track].color,
       title: `语法 · ${g.title}`, exercises: buildGrammar(g),
     })
   }
@@ -247,7 +247,8 @@ export default function App() {
   // One of a unit's other steps on the path (lib/stations.js).
   const stepDone = (id, score) => setState(s => finishStep(s, id, score))
   function startStep(st, unit) {
-    if (st.kind === 'story') setStory({ ...st.story, step: st.id })
+    if (st.kind === 'grammar') startGrammar(st.point, st.id)
+    else if (st.kind === 'story') setStory({ ...st.story, step: st.id })
     else if (st.kind === 'chat') setChat({ ...st.chat, step: st.id })
     else if (st.kind === 'game') { save(stateRef.current); sendToGame(st, unit) }
     else setStep({ step: st, unit })
@@ -287,7 +288,7 @@ export default function App() {
         onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
         ratings={state.ratings} onRate={(item, r, ex) => setState(s => rateItem(s, item, r, { k: ex.type, unit: ex.word?.unit || session.title.split(' · ')[0] }))}
         onQuit={leave} onCost={onCost}
-        onFinish={(xp, acc, passed, info) => { if (session.target.point) setHomework(session.target.point, r => drilled(r, acc)); done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
+        onFinish={(xp, acc, passed, info) => { if (session.step) stepDone(session.step, acc); if (session.target.point) setHomework(session.target.point, r => drilled(r, acc)); done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
       />{notes}{cover}</>
     )
   }
@@ -391,7 +392,7 @@ export default function App() {
         {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
         {view === 'chat' && <ChatList state={state} onOpen={setChat} />}
         {view === 'words' && <Words state={state} onGrammar={() => setView('grammar')} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
-        {view === 'grammar' && <Grammar state={state} point={point} onPoint={setPoint} onDrill={startGrammar} onHomework={setHomework} onAward={award}
+        {view === 'grammar' && <Grammar state={state} point={point} onPoint={setPoint} onDrill={g => startGrammar(g)} onHomework={setHomework} onAward={award}
           onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
         {view === 'characters' && <Characters state={state} inReview={t => inReview(state, t)} onAddReview={addReview} onReviewed={flashcardsDone}
           onMapDone={(c, n, of, all) => {

@@ -1,7 +1,7 @@
-// The steps of a unit on the Learn path beyond its three lessons: a story, a texting situation, a scene of the series,
+// The steps of a unit on the Learn path beyond its three lessons: a drill of its grammar point, a story, a texting situation, a scene of the series,
 // its characters and a round in the game, each built around the unit's own words. They open once Learn II is done and
 // never block the next lesson. Finished ones are kept in state.stations[step.id] = { t, best, times }.
-import { STORIES, UNITS, UNIQUE_WORDS, WORD_BY_ID } from '../data/index'
+import { GRAMMAR, STORIES, UNITS, UNIQUE_WORDS, WORD_BY_ID } from '../data/index'
 import { shuffle } from './util'
 import UNIT_CHATS from '../data/unit-chats'
 import SCENES from '../data/scenes'
@@ -28,13 +28,16 @@ export function charsOf(unit, n = 4) {
 }
 
 export const KINDS = {
-  story: { zh: '书', label: 'Story' }, chat: { zh: '聊', label: 'Text' }, watch: { zh: '影', label: 'Watch' },
+  grammar: { zh: '语', label: 'Grammar' }, story: { zh: '书', label: 'Story' }, chat: { zh: '聊', label: 'Text' }, watch: { zh: '影', label: 'Watch' },
   chars: { zh: '字', label: 'Characters' }, game: { zh: '拳', label: 'Train' },
 }
 
 export function stepsFor(unit) {
   const out = [], add = (kind, key, rest) => out.push({ id: `${unit.id}:${key}`, kind, unit: unit.id, ...rest })
   const story = STORY_OF[unit.id], chat = UNIT_CHATS[unit.id]
+  // The unit's grammar point, drilled: its guide, sentences that use the pattern, then its examples as dictation.
+  const point = GRAMMAR.find(g => g.id === unit.id)
+  if (point) add('grammar', 'grammar', { title: point.title, sub: point.anchors.join(' … ') || 'Drill the pattern', point })
   if (story) add('story', 'story', { title: story.title, sub: story.zh, story })
   if (chat) add('chat', 'chat', { title: chat.title, sub: chat.words.join(' '), chat: { ...chat, id: `unit-${unit.id}`, track: unit.track, level: unit.level } })
   for (const scene of SCENES.filter(s => s.unit === unit.id)) add('watch', `watch:${scene.id}`, { title: scene.title, sub: scene.zh, scene })
