@@ -315,7 +315,9 @@ function Player({ ep, state, reduced, onQuit, onFinish, onAddReview }) {
   )
 }
 
-function Quiz({ ep, onFinish, onRewatch, onQuit }) {
+// Also the quiz after a scene on the Learn path (components/SceneWatch.jsx): a question with `word` is a vocabulary
+// warm-up, reported through onWord(word, right).
+export function Quiz({ ep, onFinish, onRewatch, onQuit, onWord }) {
   const qs = ep.questions || []
   const [n, setN] = useState(0)
   const [answers, setAnswers] = useState({})
@@ -330,6 +332,7 @@ function Quiz({ ep, onFinish, onRewatch, onQuit }) {
     if (a != null) return
     setAnswers(x => ({ ...x, [n]: k }))
     answered({ s: 'theater', k: 'listen', q: q.q, a: q.options[q.answer], o: k === q.answer ? RIGHT : k < 0 ? DUNNO : WRONG, c: q.options[k], l: ep.level })
+    if (q.word) onWord?.(q.word, k === q.answer)
     k === q.answer ? sfx.correct() : sfx.wrong()
   }
   function next() {
@@ -359,9 +362,9 @@ function Quiz({ ep, onFinish, onRewatch, onQuit }) {
       ) : (
         <div className="th-qcard th-result">
           <div className="th-end-seal">完</div>
-          <h3>Episode complete</h3>
+          <h3>{ep.scene ? 'Scene complete' : 'Episode complete'}</h3>
           <p className="muted">{qs.length ? `${correct} of ${qs.length} right · ` : ''}+{xp} XP</p>
-          <div className="eyebrow">Words from this episode</div>
+          <div className="eyebrow">Words from this {ep.scene ? 'scene' : 'episode'}</div>
           <div className="th-vocab">
             {(ep.vocab || []).map(([h, p, e]) => (
               <button key={h} className="th-vocab-item" onClick={() => speak(h, 0.85)}><b>{h}</b><span>{p}</span><small>{e}</small></button>

@@ -10,6 +10,7 @@ export const defaultState = {
   dailyXp: {},      // { '2026-12-20': 40 }
   completed: {},    // { 'u1-1': { best: 0.9, times: 2, modes: { vocab: true } } }
   stories: {},      // { 's-food-1': { best: 1, times: 1 } }
+  stations: {},     // the other steps of a unit: { 'travel-3a:chat': { t, best, times } } (see lib/stations.js)
   words: {},        // { '打扫': { s, d, last, dueAt, due, reps, lapses, box, right, wrong, hist } }
   decks: [],        // custom flashcard decks: [{ id, name, cards: [{ id, front, back, note? }], created }]
   cards: {},        // scheduling for custom cards: { '<deckId>:<cardId>': { s, d, last, dueAt, ... } }

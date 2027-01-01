@@ -21,6 +21,8 @@ node scripts/validate.mjs   # check content files (pinyin is cross-checked with 
 ## What's in it
 - **6 tracks**: Everyday Life, Food & Dining, Travel & Transport, Business & Work, Social Life, Study & Culture.
   Each has 8 units (most run from HSK 3 to HSK 4; Everyday Life runs from HSK 4 to HSK 5) and its own progress, so tracks level up independently.
+- **A unit is more than its lessons**: besides Learn I, Learn II and the unit review, each unit's path has steps built on the words you just learned: a story, a texting situation that needs those words (a business unit gets an email to a client, a travel unit a driver or a hotel), a scene from the animated series about the same topic with a quiz after it, a close look at a few of the characters (radical, the other words they make, then writing them), and a round on the heavy bag in the game with exactly those words. The extra steps open after Learn II and never block the next lesson. Which steps a unit has is worked out in `src/lib/stations.js`; the texting situations are in `src/data/unit-chats.js` and the scenes in `src/data/scenes.js`.
+- **Review is part of every lesson**: a Learn lesson opens with up to three words from earlier lessons that are due, and the unit review is a Smart review: it picks this unit's words that need work, brings back weak words from earlier units of the track, and ends with the unit's sentences.
 - **Test out**: any locked unit has a "Test out" button. Score 80% or more to skip ahead within that track.
 - **Focus modes**: Mixed, Vocab, Listening, Speaking (mic scoring in Chrome), Writing (pinyin + characters via IME).
 - **36 stories** (6 per track): dialogues with audio, pinyin/English toggles, tap-to-gloss words and comprehension questions.
@@ -56,6 +58,7 @@ When you fix a bug, add the test that would have caught it.
 
 ## Content
 Content lives in `src/data/tracks/*.js`. The format is in [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md).
+Each unit's texting situation is an entry in `src/data/unit-chats.js`, and a scene of the series can be attached to a unit in `src/data/scenes.js`; both formats are in the content spec, and `npm test` checks them against the course.
 To add a track, create a file and import it in `src/data/index.js`.
 Progress is stored in the browser's localStorage (`lantern-hsk-v2`).
 

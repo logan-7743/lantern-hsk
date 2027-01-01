@@ -55,7 +55,8 @@ export default function Writing({ state, onAnswer, onDone, onOpen }) {
   )
 }
 
-function Session({ first, words, onAnswer, onDone, onClose, onAgain }) {
+// again: the label of the button that starts another round (left out: no such button). back: the label of the way out.
+export function Session({ first, words, onAnswer, onDone, onClose, onAgain, back = 'Back to writing' }) {
   const [steps, setSteps] = useState(first)
   const [i, setI] = useState(0)
   const [res, setRes] = useState(null) // { ok, strokes, mistakes } once the character is finished
@@ -94,7 +95,7 @@ function Session({ first, words, onAnswer, onDone, onClose, onAgain }) {
     <div className="wm-result rad-end wr-end">
       <b>{right} of {total - failed}</b>
       <span className="muted">{failed === total ? 'The strokes could not be loaded. Check your connection and try again.' : right === total - failed ? 'All from memory. 太棒了!' : 'The ones you missed come back first next time.'}</span>
-      <div><button className="btn primary" onClick={onAgain}>Practice 5 more</button><button className="btn soft" onClick={onClose}>Back to writing</button></div>
+      <div>{onAgain && <button className="btn primary" onClick={onAgain}>Practice 5 more</button>}<button className={`btn ${onAgain ? 'soft' : 'primary'}`} onClick={onClose}>{back}</button></div>
     </div>
   )
   const { c, kind } = step, w = wordFor(c, words), hide = kind === 'memory' && !res

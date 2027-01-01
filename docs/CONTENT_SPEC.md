@@ -63,6 +63,12 @@ export default {
 - Story object: `{ id: 's-<track>-<n>', level: 3, title: 'English Title', zh: '中文标题', items: [...] }`
 - Every speaker used must be in `speakers`.
 
+## The other steps of a unit
+
+**Texting** (`src/data/unit-chats.js`): one situation per unit, keyed by the unit id. Same fields as a situation in `src/data/scenarios.js` (channel, register, title, who, role, me, brief, three goals, optional opener and subject), without id, track or level, plus `words`: 5 or 6 of that unit's words which the situation cannot be handled without. The channel should fit the topic: email and formal WeChat for work, texts for drivers, couriers and hotels, casual WeChat for friends.
+
+**Scenes** (`src/data/scenes.js`): `{ id, ep, from, to, track, unit, title, zh, words, questions }`. `from` and `to` are the first and last cue (`i`) of the scene in `public/theater-video/series-ep0<ep>.subs.json`; a scene runs 25 to 100 seconds, makes sense on its own and never overlaps another. `words` are course words that are said in it (the app asks "How do you say …?" for up to three before the real questions). `questions` are 2 to 4 multiple-choice questions, in English, about what happens in the scene, each answerable only by someone who understood the Chinese. A unit gets a scene only when the topic really fits.
+
 ## Tracks (theme ownership)
 
 | id | zh | title | owns themes |

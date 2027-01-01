@@ -100,3 +100,19 @@
 .wr-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; min-height: 48px; margin-top: 10px; }
 .wr-more { margin-top: 14px; }
 .wr-credit { margin-top: 22px; }
+
+/* Characters step of a unit (UnitChars.jsx) */
+.uc { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; display: flex; flex-direction: column; gap: 14px; }
+.uc-card { display: grid; grid-template-columns: 148px 1fr; gap: 16px; align-items: start; padding: 16px; }
+.uc-draw { width: 132px; height: 132px; border-radius: 14px; background: var(--bg-2); display: grid; place-items: center; }
+.uc-plain { font-family: var(--zh); font-size: 5rem; line-height: 1; }
+.uc-body h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.uc-zh { font-family: var(--zh); font-size: 1.6rem; }
+.uc-from, .uc-rad { margin: 0 0 8px; font-size: .92rem; }
+.uc-rad-zh { font-family: var(--zh); color: #e04f3c; font-size: 1.2rem; margin-right: 4px; }
+.uc-family { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.uc-word { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); text-align: left; }
+.uc-word b { font-family: var(--zh); font-size: 1.05rem; }
+.uc-word span { font-size: .72rem; color: var(--muted); }
+.uc-word small { font-size: .74rem; }
+@media (max-width: 560px) { .uc-card { grid-template-columns: 1fr; } .uc-parts { display: flex; justify-content: center; } }

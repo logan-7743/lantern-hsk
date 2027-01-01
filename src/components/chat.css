@@ -168,3 +168,10 @@
 .welcome-pick span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .welcome-pick small { color: var(--muted); }
 .welcome .link-btn { align-self: center; padding: 8px; font-size: .9rem; }
+
+/* Words a unit's texting step wants used */
+.chat-words { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; }
+.chat-words.in-report { padding: 6px 0 0; }
+.chat-words small { width: 100%; }
+.chat-words button { font-family: var(--zh); font-size: .95rem; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink); }
+.chat-words button.used { border-color: var(--jade); background: var(--jade-soft); color: var(--jade); }

@@ -78,6 +78,7 @@ export function mergeState(server, local, base) {
     completed: mergeMap(server.completed, local.completed, bestOf),
     stories: mergeMap(server.stories, local.stories, bestOf),
     theater: mergeMap(server.theater, local.theater, bestOf),
+    stations: mergeMap(server.stations, local.stations, bestOf),
     maps: mergeMap(server.maps, local.maps, (a, b) => ({ ...a, ...b, n: Math.max(a.n || 0, b.n || 0), times: Math.max(a.times || 0, b.times || 0) })),
     radicals: mergeMap(server.radicals, local.radicals, byLast),
     writing: mergeMap(server.writing, local.writing, byLast),
