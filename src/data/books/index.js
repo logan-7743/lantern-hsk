@@ -5,9 +5,9 @@ import xiyoujiVideos from './xiyouji-videos'
 
 const COLORS = { xiyouji: '#c8442c' }
 const make = (b, videos = []) => {
-  const book = { id: b.id, zh: b.zh, title: b.title, sub: b.sub, blurb: b.blurb, level: b.level, color: COLORS[b.id] || '#5b5bd6', speakers: b.speakers }
+  const book = { id: b.id, track: b.track || 'culture', zh: b.zh, title: b.title, sub: b.sub, blurb: b.blurb, level: b.level, color: COLORS[b.id] || '#5b5bd6', speakers: b.speakers }
   book.chapters = b.chapters.map((c, i) => ({
-    ...c, book: b.id, bookZh: b.zh, bookTitle: b.title, track: 'culture', level: b.level, voices: b.voices, color: book.color,
+    ...c, book: b.id, bookZh: b.zh, bookTitle: b.title, track: book.track, level: b.level, voices: b.voices, color: book.color,
     next: b.chapters[i + 1]?.id || null,
     videos: videos.filter(v => v.chapter === c.id || v.also?.includes(c.id)),
   }))

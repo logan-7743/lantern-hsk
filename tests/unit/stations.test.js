@@ -89,3 +89,11 @@ describe('review inside lessons', () => {
     expect(ex.some(e => e.type === 'transcribe' || e.type === 'sentence')).toBe(true)
   })
 })
+
+describe('a book along its track', () => {
+  test('the six chapters of 西游记 sit on the last six units of Study & Culture, in order', () => {
+    const steps = UNITS.filter(u => u.track === 'culture').map(u => stepsFor(u).find(s => s.kind === 'book')?.chapter.id)
+    expect(steps).toEqual([undefined, undefined, 'xyj-01', 'xyj-02', 'xyj-03', 'xyj-04', 'xyj-05', 'xyj-06'])
+    expect(UNITS.filter(u => u.track !== 'culture').some(u => stepsFor(u).some(s => s.kind === 'book'))).toBe(false)
+  })
+})

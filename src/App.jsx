@@ -250,6 +250,7 @@ export default function App() {
   function startStep(st, unit) {
     if (st.kind === 'grammar') startGrammar(st.point, st.id)
     else if (st.kind === 'story') setStory({ ...st.story, step: st.id })
+    else if (st.kind === 'book') setStory({ ...st.chapter, step: st.id, next: null }) // as a step it ends back on the path
     else if (st.kind === 'chat') setChat({ ...st.chat, step: st.id })
     else if (st.kind === 'game') { save(stateRef.current); sendToGame(st, unit) }
     else setStep({ step: st, unit })
