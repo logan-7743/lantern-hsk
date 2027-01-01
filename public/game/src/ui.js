@@ -1,6 +1,6 @@
 // Shared screen code: pictures, captions, the answer box, and the "listen, then play it back" pad.
 import { LEVELS } from './levels/index.js'
-import { judge, pretty } from './logic.js'
+import { judge, pretty, typed } from './logic.js'
 import { voice, stopVoice, sfx, setSound, setMusic } from './sound.js'
 
 export const $ = s => document.querySelector(s)
@@ -30,7 +30,7 @@ export function slam(text, bad) { const s = $('#slam'); s.className = ''; s.text
 let clock = 0
 export const screen = n => { game.dataset.screen = n; clearInterval(clock); $('#tally').textContent = '' }
 export const tally = t => { $('#tally').textContent = t }
-const NAME = { ...Object.fromEntries(LEVELS.map(l => [l.id, l.zh])), siyu: '丝雨', owner: '老板', lei: '雷总', tielan: '铁兰', bai: '白师父' }
+const NAME = { ...Object.fromEntries(LEVELS.map(l => [l.id, l.zh])), siyu: '丝雨', owner: '老板', lei: '雷总', tielan: '铁兰', bai: '白师父', rider: '小雪', door: '门里' }
 // [who, Chinese, pinyin, English] as a caption
 export const spoken = ([who, t, py, en], withPy) => h('p', { class: 'note' }, zh(NAME[who], 'who'), zh(t), withPy && h('span', { class: 'py' }, ' ' + py), h('span', { class: 'en' }, ' ' + en))
 export const sayAs = (who, line, id, min = 1100) => { show(spoken([who, ...line])); return Promise.all([voice(id), wait(min)]) }
@@ -57,16 +57,16 @@ export function options() {
 }
 for (const [id, k] of OPTS) $(id).addEventListener('click', () => { opt[k] = !opt[k]; options(); $('#ans')?.focus() })
 // Leaving in the middle of anything reloads onto the map. Everything worth keeping is already saved.
-$('#o-map').addEventListener('click', () => { location.hash = 'map'; location.reload() })
+$('#o-map').addEventListener('click', () => { if (game.dataset.screen === 'walk') save('zp-3d', false); location.hash = 'map'; location.reload() })
 
-// ---- the answer box
+// ---- the answer box. A fully right answer on the clock also gets `fast`: 0, 1 or 2.
 export function ask(l, top, secs, said, done) {
   clearInterval(clock)
-  let over = false
+  let over = false, left = secs * 1000, timed = opt.time
   const gap = h('span', { class: 'gap' }, '□'.repeat([...l.word].length)), bar = h('b'), clk = h('div', { id: 'clock' }, bar)
   const inp = h('input', { id: 'ans', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'send', maxlength: '40', 'aria-label': 'The missing word', placeholder: 'Pinyin, like hao3',
     oninput: () => { gap.textContent = pretty(inp.value) || '□'.repeat([...l.word].length) } })
-  const finish = r => { if (over) return; over = true; clearInterval(clock); done(r) }
+  const finish = r => { if (over) return; over = true; clearInterval(clock); done(r.kind === 'crit' && timed && opt.time ? { ...r, fast: typed(l, r.word, secs - left / 1000) } : r) }
   const send = e => { e.preventDefault(); if (inp.value.trim()) finish(judge(l, inp.value)) }
   const tone = (mark, n) => h('button', { type: 'button', 'aria-label': `Tone ${n}`, onpointerdown: e => e.preventDefault(), onclick: () => { inp.setRangeText(String(n), inp.selectionStart, inp.selectionEnd, 'end'); inp.dispatchEvent(new Event('input')); inp.focus() } }, mark)
   show(opt.time && clk, ...top,
@@ -75,12 +75,13 @@ export function ask(l, top, secs, said, done) {
   inp.focus({ preventScroll: true })
   if (!opt.time) return
   // The clock waits for him to finish talking. It counts real time but skips time spent in another tab.
-  let left = secs * 1000, last = 0, beep = 5
+  let last = 0, beep = 5
   said.then(() => {
     if (over || !inp.isConnected) return
     last = performance.now()
     clock = setInterval(() => {
       const now = performance.now()
+      if (!opt.time) timed = false
       if (!document.hidden && opt.time) left -= Math.min(now - last, 250)
       last = now
       bar.style.transform = `scaleX(${Math.max(0, left / secs / 1000)})`; clk.classList.toggle('late', left < 5000)

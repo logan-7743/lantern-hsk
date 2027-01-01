@@ -288,6 +288,11 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .node-label { position: absolute; left: calc(50% + 50px); display: flex; flex-direction: column; min-width: 180px; max-width: 240px; }
 .node-label b { font-size: .92rem; }
 .node-label small { color: var(--muted); font-family: var(--zh); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A unit's other steps (story, texting, scene, characters, game): smaller, and named under the dot where labels don't fit. */
+.node.step .node-dot { width: 54px; height: 50px; font-family: var(--zh); font-size: 1.15rem; }
+.node.step.open .node-dot { background: var(--card); color: var(--accent-ink); border: 2.5px solid var(--accent-strong); box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 55%, var(--line-2)); }
+.node.step.locked .node-dot { font-size: .9rem; }
+.node-cap { display: none; margin-top: 10px; font-size: .72rem; font-weight: 700; color: var(--muted); }
 .mode-badges { display: flex; gap: 3px; margin-top: 4px; }
 .mode-badges i { font-style: normal; font-family: var(--zh); font-size: .75rem; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 5px; background: var(--bg-2); color: var(--muted); }
 .mode-badges i.on { background: #11805c; color: #fff; }
@@ -633,6 +638,7 @@ details.line-en summary::-webkit-details-marker { display: none; }
   .unit-actions .btn.small { min-height: 40px; }
   .path-row { width: auto; }
   .node-label { display: none; }
+  .node-cap { display: block; }
   .level-divider { margin: 30px 0 14px; }
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .two-col { grid-template-columns: 1fr; }
@@ -1041,3 +1047,24 @@ button.kpi:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(-
 .mis-words { display: flex; flex-wrap: wrap; gap: 6px; }
 .mis-words span { font-family: var(--zh); padding: 4px 10px; border-radius: 99px; background: var(--bg-2); }
 @media (max-width: 620px) { .mis-list li { grid-template-columns: 1fr; } }
+
+/* Books on the Stories page: a long story in chapters */
+.book { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 18px; margin-bottom: 26px; }
+.book-head { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; margin-bottom: 12px; }
+.book-head h2 { margin: 0; }
+.book-zh { writing-mode: vertical-rl; font-family: var(--zh); font-size: 1.7rem; font-weight: 700; color: #fff; background: var(--accent-strong); border-radius: 12px; padding: 14px 8px; letter-spacing: .12em; }
+.book-blurb { margin: 6px 0 0; font-size: .92rem; }
+.book-chapters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.book-ch { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.book-chapters li.next .book-ch { border-color: var(--accent-strong); }
+.book-n { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--line); font-weight: 800; font-size: .85rem; }
+.book-chapters li.done .book-n { background: var(--gold); color: #fff; }
+.book-ch-text { display: flex; flex-direction: column; min-width: 0; }
+.book-ch-text span { font-size: .8rem; color: var(--muted); }
+.book-ch-zh { font-family: var(--zh); font-size: 1.05rem; }
+.book-videos { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 2px 2px; }
+.book-rest { margin: 0 0 12px; font-size: 1.1rem; }
+.book-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0; }
+.book-words button { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); text-align: left; }
+.book-words b { font-family: var(--zh); } .book-words span { font-size: .72rem; color: var(--muted); } .book-words small { font-size: .74rem; }
+@media (max-width: 640px) { .book-head { grid-template-columns: auto 1fr; } .book-head .btn { grid-column: 1 / -1; } }

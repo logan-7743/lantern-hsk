@@ -1,9 +1,9 @@
 // Voice casting for studio audio. Shared by the app (Stories.jsx) and scripts/gen-audio.mjs, so keep it import-free.
 
 const MATURE_F = new Set(['妈妈', '张阿姨', '奶奶', '老奶奶'])
-const OLDER_M = new Set(['张叔叔', '李叔叔', '王师傅', '王校长', '陈总'])
-const FEMALE = new Set(['小林', '售货员', '王静', '张姐', '林雪', '安娜', '陈老师'])
-const MALE = new Set(['小王', '王老板', '大伟', '马克', '司机', '警察', '小李', '王经理', '阿明', '李明', '路人'])
+const OLDER_M = new Set(['张叔叔', '李叔叔', '王师傅', '王校长', '陈总', '爸爸'])
+const FEMALE = new Set(['小林', '售货员', '王静', '张姐', '林雪', '安娜', '陈老师', '朵朵', '周老师'])
+const MALE = new Set(['小王', '王老板', '大伟', '马克', '司机', '警察', '小李', '王经理', '阿明', '李明', '路人', '小天'])
 const ANNOUNCER = new Set(['广播'])
 
 // Roles -> Azure voices. Young pools rotate so speakers in one story sound different.
@@ -25,6 +25,7 @@ export function storyVoiceRoles(story) {
   for (const it of story.items) {
     const s = it.s
     if (!s || roles[s]) continue
+    if (story.voices?.[s]) { roles[s] = story.voices[s]; continue } // a book casts its own characters
     if (ANNOUNCER.has(s)) roles[s] = 'announcer'
     else if (MATURE_F.has(s)) roles[s] = 'fmature'
     else if (OLDER_M.has(s)) roles[s] = 'molder'

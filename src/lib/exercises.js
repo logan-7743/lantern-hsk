@@ -84,12 +84,17 @@ const keyed = ex => ex.map(e => ({ ...e, key: uid() }))
 // ratings: the learner's own "too easy / too hard" marks ({ [word or sentence]: { r } }). Easy words skip the
 // teaching card and warm-up question; hard ones get one more look at the end.
 const rated = (ratings, w) => ratings?.[w.h]?.r
-export function buildLesson(lesson, mode = 'mixed', ratings = {}) {
+// review (optional): { due: words from earlier lessons that are due now, earlier: every word of the track studied before
+// this unit, stats: state.words }. With it a Learn lesson opens with a few due words, and the unit review is a Smart
+// review: the words that need work, this unit's first and older ones after.
+export function buildLesson(lesson, mode = 'mixed', ratings = {}, review = null) {
   const ws = lesson.words
   const pool = POOL[mode]
   let ex = []
   if (lesson.kind === 'learn') {
     if (lesson.tip) ex.push({ type: 'tip', tip: lesson.tip, unitTitle: lesson.unit.title })
+    const mine = new Set(ws.map(w => w.h))
+    ;(review?.due || []).filter(w => !mine.has(w.h)).slice(0, WARM).forEach(w => ex.push({ ...wordEx(pickOne(pool), w), why: '◎ due from an earlier lesson' }))
     ws.forEach(w => rated(ratings, w) !== 'easy' && ex.push({ type: 'teach', word: w }, wordEx(INTRO[mode], w)))
     if (HAS_MATCH[mode]) ex.push({ type: 'match', words: sample(ws, 5) })
     shuffle(ws).forEach((w, i) => ex.push(wordEx(pool[i % pool.length], w)))
@@ -97,7 +102,7 @@ export function buildLesson(lesson, mode = 'mixed', ratings = {}) {
     const related = lesson.unit.sentences.filter(s => s[0].some(t => ws.some(w => w.h === t)))
     related.slice(0, mode === 'transcribe' ? 4 : mode === 'mixed' ? 3 : 2).forEach((s, i) => ex.push(sentenceEx(s, mode, i)))
   } else {
-    ex = reviewSet(ws, 10, mode, ratings)
+    ex = review ? unitReview(ws, review, mode, ratings) : reviewSet(ws, 10, mode, ratings)
     lesson.unit.sentences.forEach((s, i) => ex.push(sentenceEx(s, mode, i)))
   }
   return keyed(ex)
@@ -110,6 +115,14 @@ function reviewSet(words, n, mode, ratings = {}) {
   const ex = picked.map(w => wordEx(pool[Math.floor(Math.random() * pool.length)], w))
   if (HAS_MATCH[mode] && picked.length >= 4) ex.splice(Math.floor(ex.length / 2), 0, { type: 'match', words: sample(picked, 5) })
   return ex
+}
+
+const WARM = 3
+function unitReview(ws, { earlier = [], stats = {} }, mode, ratings) {
+  const own = buildSmart(shuffle(ws), stats, mode, 8, ratings).exercises
+  const mine = new Set(ws.map(w => w.h))
+  const old = buildSmart(earlier.filter(w => !mine.has(w.h)), stats, mode, 4, ratings, { twice: false, match: false }).exercises
+  return [...own, ...old.map(e => ({ ...e, why: e.why.replace('◎ ', '◎ earlier unit · ') }))]
 }
 
 export const buildPractice = (words, mode = 'mixed') => keyed(reviewSet(words, 12, mode))
@@ -173,7 +186,7 @@ function whyText(m) {
 }
 
 // words: candidate word objects; wordStats: state.words. Returns { exercises, picked }.
-export function buildSmart(words, wordStats, mode = 'mixed', n = 10, ratings = {}) {
+export function buildSmart(words, wordStats, mode = 'mixed', n = 10, ratings = {}, { twice = true, match = true } = {}) {
   const now = Date.now()
   const ranked = words
     .map(w => ({ w, m: metrics(wordStats[w.h] || {}, now) })) // a word missed outside lessons may not have a record of its own yet
@@ -187,8 +200,8 @@ export function buildSmart(words, wordStats, mode = 'mixed', n = 10, ratings = {
     ex.push({ ...wordEx(smartKind(m, mode), w), why: whyText(m) })
   }
   // A second, different pass on the top half so weak words are seen twice.
-  shuffle(ranked.slice(0, Math.ceil(ranked.length / 2))).forEach(({ w, m }) =>
+  if (twice) shuffle(ranked.slice(0, Math.ceil(ranked.length / 2))).forEach(({ w, m }) =>
     ex.push({ ...wordEx(pickOne(POOL[mode]), w), why: '◎ second look' }))
-  if (HAS_MATCH[mode] && ranked.length >= 4) ex.splice(Math.min(4, ex.length), 0, { type: 'match', words: sample(ranked.map(r => r.w), 5) })
+  if (match && HAS_MATCH[mode] && ranked.length >= 4) ex.splice(Math.min(4, ex.length), 0, { type: 'match', words: sample(ranked.map(r => r.w), 5) })
   return { exercises: keyed(ex), picked: ranked }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { LESSON_BY_ID, ALL_WORDS, WORD_BY_ID, TRACKS, TRACK_BY_ID, lessonsFor, unitsFor, UNIQUE_WORDS } from './data/index'
 import { load, save, STORE_KEY, recordAnswer, rateItem, gradeCard, addActivity, finishSession, dueWords, liveStreak, studyStats, today, resetProgress, addToReview, addToVideoDeck } from './lib/store'
 import { videoCard, inReview } from './components/SmartSubs'
@@ -31,8 +31,14 @@ import Settings from './components/Settings'
 import { StoryList, StoryPlayer } from './components/Stories'
 import { PlacementPage, PlacementTest } from './components/Placement'
 import { MobileHeader, MobileTabBar } from './components/MobileNav'
+import { CHAPTER_BY_ID } from './data/books/index'
 import { ChatList, ChatSession, chatXp } from './components/Chat'
 import Welcome, { Opening, isNew } from './components/Welcome'
+import { DONE_KEY, finishStep, sendToGame, takeGameRounds } from './lib/stations'
+
+// A unit's scene and its characters (Learn path) load when first opened.
+const SceneWatch = lazy(() => import('./components/SceneWatch'))
+const UnitChars = lazy(() => import('./components/UnitChars'))
 
 const NAV = [
   ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['game', '拳', 'Game'], ['words', '字', 'Words'], ['grammar', '语', 'Grammar'], ['characters', '网', 'Characters'],
@@ -46,6 +52,7 @@ const LEAVE = {
   placing: ['Leave the placement test?', 'You won’t get a result, and the test starts from the beginning next time.'],
   chat: ['Leave this conversation?', 'It won’t be graded or saved.'],
   story: ['Leave this story?', 'You won’t get its XP, and it starts from the beginning next time.'],
+  step: ['Leave this step?', 'It stays open on the path, so you can come back to it.'],
 }
 
 export default function App() {
@@ -55,6 +62,7 @@ export default function App() {
   const [story, setStory] = useState(null)
   const [chat, setChat] = useState(null) // texting simulator: the situation being played
   const [placing, setPlacing] = useState(null) // track id
+  const [step, setStep] = useState(null) // a unit's scene or characters step: { step, unit }
   const [point, setPoint] = useState(null) // Grammar page: the open grammar point
   const [logging, setLogging] = useState(null) // preset for the Log study dialog
   const [toast, setToast] = useState(null) // { xp, label, k }
@@ -67,8 +75,8 @@ export default function App() {
   // The open activity reports what leaving would cost: { ask: true } mid-way, { finish } once it is over and only needs saving.
   const cost = useRef(null)
   const onCost = c => { cost.current = c }
-  const open = session ? 'session' : placing ? 'placing' : story ? 'story' : chat ? 'chat' : null
-  const closeAll = () => { cost.current = null; setLeaving(false); setSession(null); setPlacing(null); setStory(null); setChat(null) }
+  const open = session ? 'session' : placing ? 'placing' : story ? 'story' : chat ? 'chat' : step ? 'step' : null
+  const closeAll = () => { cost.current = null; setLeaving(false); setSession(null); setPlacing(null); setStory(null); setChat(null); setStep(null) }
   // ✕, Esc and the browser's Back button all come here. false = still open.
   const leave = () => {
     if (cost.current?.finish) { cost.current.finish(); return }
@@ -89,8 +97,12 @@ export default function App() {
 
   // Words answered in the game: taken in when the app opens, when Back returns to it, and when another tab plays (lib/game.js).
   useEffect(() => {
-    const take = () => { const got = takeGameAnswers(); if (got.length) setState(s => addGameAnswers(s, got, deviceId())) }
-    const other = e => { if (e.key === GAME_KEY && e.newValue) take() }
+    const take = () => {
+      const got = takeGameAnswers(); if (got.length) setState(s => addGameAnswers(s, got, deviceId()))
+      // Rounds a unit sent you to play (lib/stations.js): tick that step on the path.
+      const rounds = takeGameRounds(); if (rounds.length) setState(s => rounds.reduce((x, r) => finishStep(x, r.id, r.of ? r.n / r.of : 1, r.t), s))
+    }
+    const other = e => { if ((e.key === GAME_KEY || e.key === DONE_KEY) && e.newValue) take() }
     take()
     window.addEventListener('pageshow', take); window.addEventListener('storage', other)
     return () => { window.removeEventListener('pageshow', take); window.removeEventListener('storage', other) }
@@ -157,11 +169,22 @@ export default function App() {
   const due = dueWords(state, trackWordIds)
   const seen = Object.keys(state.words).filter(id => trackWordIds.has(id))
 
+  // What a lesson reviews on the way: a few words that are due at the start of a Learn lesson, and for the unit review
+  // every word of the track studied before this unit, for Smart review to choose from.
+  function reviewFor(l) {
+    const inTrack = ALL_WORDS.filter(w => w.track === l.track), ids = new Set(inTrack.map(w => w.h))
+    const before = unitsFor(l.track).slice(0, l.unit.index).map(u => u.id)
+    return {
+      due: dueWords(state, ids).map(id => WORD_BY_ID[id]),
+      earlier: inTrack.filter(w => before.includes(w.unit) && state.words[w.h]),
+      stats: state.words,
+    }
+  }
   function startLesson(l) {
     setSession({
       from: 'lesson', level: l.unit.level, target: { lessonId: l.id, mode: mode.id, track: l.track }, accent: TRACK_BY_ID[l.track].color,
       title: `${l.unit.title} · ${l.title} · ${mode.label}`,
-      exercises: buildLesson(l, mode.id, state.ratings),
+      exercises: buildLesson(l, mode.id, state.ratings, reviewFor(l)),
     })
   }
   // Smart session: analytics pick the words that need work and the exercise that targets each weakness.
@@ -198,9 +221,9 @@ export default function App() {
   }
   const setHomework = (id, fn) => setState(s => ({ ...s, homework: { ...s.homework, [id]: fn(s.homework?.[id] || {}) } }))
   // Grammar drill for one grammar point (Grammar page).
-  function startGrammar(g) {
+  function startGrammar(g, step) {
     setSession({
-      from: 'grammar', level: g.level, target: { mode: 'mixed', kind: 'grammar', track: g.track, point: g.id }, accent: TRACK_BY_ID[g.track].color,
+      from: 'grammar', level: g.level, step, target: { mode: 'mixed', kind: 'grammar', track: g.track, point: g.id }, accent: TRACK_BY_ID[g.track].color,
       title: `语法 · ${g.title}`, exercises: buildGrammar(g),
     })
   }
@@ -222,6 +245,16 @@ export default function App() {
   const flashcardsDone = (xp, { n, ...entry }) =>
     award(xp, { kind: 'flashcards', label: `Flashcards · ${n} card${n > 1 ? 's' : ''}`, n, ...entry })
   const done = (target, xp, acc, info) => setState(s => finishSession(s, target, xp, acc, info))
+  // One of a unit's other steps on the path (lib/stations.js).
+  const stepDone = (id, score) => setState(s => finishStep(s, id, score))
+  function startStep(st, unit) {
+    if (st.kind === 'grammar') startGrammar(st.point, st.id)
+    else if (st.kind === 'story') setStory({ ...st.story, step: st.id })
+    else if (st.kind === 'book') setStory({ ...st.chapter, step: st.id, next: null }) // as a step it ends back on the path
+    else if (st.kind === 'chat') setChat({ ...st.chat, step: st.id })
+    else if (st.kind === 'game') { save(stateRef.current); sendToGame(st, unit) }
+    else setStep({ step: st, unit })
+  }
   function afterFirstChat(next) {
     setChat(null)
     const lesson = trackStatus(state, state.track).next
@@ -232,7 +265,7 @@ export default function App() {
   const openNotes = (state.feedback || []).filter(n => !n.deleted && !n.done).length
   const saveNote = n => setState(s => ({ ...s, feedback: [n, ...(s.feedback || []).filter(x => x.id !== n.id)] }))
   // What was on screen when a note was jotted, so it makes sense later.
-  const where = session ? `Lesson · ${session.title}` : placing ? `Placement · ${TRACK_BY_ID[placing].title}` : story ? `Story · ${story.title}` : chat ? `Texting · ${chat.title}`
+  const where = step ? `${step.unit.title} · ${step.step.kind}` : session ? `Lesson · ${session.title}` : placing ? `Placement · ${TRACK_BY_ID[placing].title}` : story ? `Story · ${story.title}` : chat ? `Texting · ${chat.title}`
     : (NAV.find(n => n[0] === view)?.[2] ?? view)
   const notes = (
     <>
@@ -257,7 +290,7 @@ export default function App() {
         onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))}
         ratings={state.ratings} onRate={(item, r, ex) => setState(s => rateItem(s, item, r, { k: ex.type, unit: ex.word?.unit || session.title.split(' · ')[0] }))}
         onQuit={leave} onCost={onCost}
-        onFinish={(xp, acc, passed, info) => { if (session.target.point) setHomework(session.target.point, r => drilled(r, acc)); done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
+        onFinish={(xp, acc, passed, info) => { if (session.step) stepDone(session.step, acc); if (session.target.point) setHomework(session.target.point, r => drilled(r, acc)); done({ ...session.target, passed }, xp, acc, info); setSession(null) }}
       />{notes}{cover}</>
     )
   }
@@ -280,6 +313,7 @@ export default function App() {
         onDone={({ fixes, ...r }) => {
           setState(s => addActivity({ ...s, chats: [...(s.chats || []), r].slice(-60) }, chatXp(r.overall), { kind: 'chat', label: `Texting · ${r.title}`, track: chat.track, acc: r.overall / 100, n: r.n, dur: r.dur }))
           fixes.forEach(answered)
+          if (chat.step) stepDone(chat.step, r.overall / 100)
           setToast({ xp: chatXp(r.overall), label: 'Texting simulation', k: Date.now() })
         }}
       />{notes}{cover}</>
@@ -288,11 +322,27 @@ export default function App() {
   if (story) {
     return (<>
       <StoryPlayer
-        story={story} showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
+        key={story.id} story={story} showPinyin={state.showPinyin} autoplay={state.settings.autoplay}
         onQuit={leave} onCost={onCost}
-        onFinish={(xp, acc) => { done({ storyId: story.id }, xp, acc); setStory(null) }}
+        onFinish={(xp, acc) => { done({ storyId: story.id }, xp, acc); if (story.step) stepDone(story.step, acc); setStory(null) }}
         onDictate={() => startStoryDictation(story)}
+        onNext={story.next ? (xp, acc) => { done({ storyId: story.id, track: story.track }, xp, acc); setStory(CHAPTER_BY_ID[story.next]); window.scrollTo(0, 0) } : undefined}
       />{notes}{cover}</>
+    )
+  }
+
+  if (step) {
+    const { step: st, unit } = step, onAnswer = (id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))
+    return (<>
+      <Suspense fallback={<div className="th3d-boot"><span>{TRACK_BY_ID[unit.track].zh}</span></div>}>
+        {st.kind === 'watch'
+          ? <SceneWatch scene={st.scene} state={state} onQuit={leave} onAnswer={onAnswer} onAddReview={addReview}
+              onDone={(xp, acc) => { setState(s => finishStep(finishSession(s, { kind: 'theater', track: unit.track }, xp, acc), st.id, acc)); setStep(null) }} />
+          : <UnitChars unit={unit} chars={st.chars} state={state} onQuit={leave}
+              onWrite={(c, ok) => setState(s => ({ ...s, writing: answerWriting(s.writing, c, ok) }))}
+              onDone={(n, of) => { stepDone(st.id, n / of); award(2 * of + 2 * n, { kind: 'writing', label: 'Writing practice', n: of, acc: n / of, track: unit.track }) }}
+              onMap={() => { closeAll(); setView('characters') }} />}
+      </Suspense>{notes}{cover}</>
     )
   }
 
@@ -332,7 +382,7 @@ export default function App() {
         {view === 'home' && (
           <Home state={state} setTrack={t => set({ track: t })} setMode={m => set({ mode: m })}
             isUnlocked={isUnlocked} dueCount={due.length} seenCount={seen.length}
-            onStart={startLesson} onPractice={startPractice} onTestOut={startTestOut}
+            onStart={startLesson} onStep={startStep} onPractice={startPractice} onTestOut={startTestOut}
             onPlacement={() => setView('placement')} onPlace={setPlacing} />
         )}
         {view === 'placement' && <PlacementPage state={state} onStart={setPlacing} />}
@@ -342,10 +392,10 @@ export default function App() {
           const next = finishSession(s, { kind: 'theater', track: 'everyday' }, xp, accuracy)
           return { ...next, theater: { ...s.theater, [id]: { best: Math.max(prev?.best ?? 0, accuracy), times: (prev?.times ?? 0) + 1 } } }
         })} />}
-        {view === 'stories' && <StoryList state={state} onOpen={setStory} />}
+        {view === 'stories' && <StoryList state={state} onOpen={setStory} onAward={award} onAddReview={addReview} />}
         {view === 'chat' && <ChatList state={state} onOpen={setChat} />}
         {view === 'words' && <Words state={state} onGrammar={() => setView('grammar')} onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
-        {view === 'grammar' && <Grammar state={state} point={point} onPoint={setPoint} onDrill={startGrammar} onHomework={setHomework} onAward={award}
+        {view === 'grammar' && <Grammar state={state} point={point} onPoint={setPoint} onDrill={g => startGrammar(g)} onHomework={setHomework} onAward={award}
           onAnswer={(id, ok, meta) => setState(s => recordAnswer(s, id, ok, meta))} onReviewed={flashcardsDone} />}
         {view === 'characters' && <Characters state={state} inReview={t => inReview(state, t)} onAddReview={addReview} onReviewed={flashcardsDone}
           onMapDone={(c, n, of, all) => {

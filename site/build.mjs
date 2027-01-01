@@ -11,6 +11,7 @@ import travel from '../src/data/tracks/travel.js'
 import business from '../src/data/tracks/business.js'
 import social from '../src/data/tracks/social.js'
 import culture from '../src/data/tracks/culture.js'
+import school from '../src/data/tracks/school.js'
 import { SCENARIOS, CHANNELS } from '../src/data/scenarios.js'
 import { EXAMPLES, TONE } from './texting.mjs'
 import { COMMAS } from './commas.mjs'
@@ -20,7 +21,7 @@ import { landing } from './landing/landing.mjs'
 export const SITE = (process.env.SITE_URL || 'https://lanternhsk.com').replace(/\/$/, '')
 const REPO = 'https://github.com/logan-7743/lantern-hsk'
 const here = dirname(fileURLToPath(import.meta.url))
-const TRACKS = [everyday, food, travel, business, social, culture]
+const TRACKS = [everyday, food, travel, business, social, culture, school]
 const LEVELS = [3, 4, 5]
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -35,7 +36,8 @@ const KNOWN = new Map(TRACKS.flatMap(t => t.units.flatMap(u => u.words.map(([h, 
 const FIXED = { 时候: 'shíhou', 麻烦: 'máfan', 收拾: 'shōushi', 谢谢: 'xièxie', 饺子: 'jiǎozi', 勺子: 'sháozi', 包子: 'bāozi', 意思: 'yìsi', 名字: 'míngzi', 看看: 'kànkan', 晒晒: 'shàishai', 试试: 'shìshi',
   女朋友: 'nǚpéngyou', 朋友: 'péngyou', 清楚: 'qīngchu', 月亮: 'yuèliang', 热闹: 'rènao', 消息: 'xiāoxi', 活泼: 'huópo', 故事: 'gùshi', 点儿: 'diǎnr', 有点儿: 'yǒudiǎnr', 一点儿: 'yìdiǎnr', 早点儿: 'zǎo diǎnr', 快点儿: 'kuài diǎnr',
   东西: 'dōngxi', 小王: 'Xiǎo Wáng', 都: 'dōu', 吧: 'ba', 还: 'hái', 中国: 'Zhōngguó', 长城: 'Chángchéng', 春节: 'Chūnjié', 中秋节: 'Zhōngqiūjié', 汉语: 'Hànyǔ',
-  空: 'kòng', 早上: 'zǎoshang', 晚上: 'wǎnshang', 天上: 'tiānshang' }
+  空: 'kòng', 早上: 'zǎoshang', 晚上: 'wǎnshang', 天上: 'tiānshang',
+  转: 'zhuàn', 日本: 'Rìběn', 北京: 'Běijīng', 东边: 'dōngbian', 西边: 'xībian' }
 export function sentencePinyin(tokens, written = tokens.join('')) {
   const text = tokens.join(''), all = pinyin(text, { type: 'array' })
   const commas = new Set(); { let n = 0; for (const c of written) if (c === '，') commas.add(n); else n++ }

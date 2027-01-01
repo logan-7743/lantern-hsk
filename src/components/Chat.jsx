@@ -144,6 +144,9 @@ export function ChatSession({ scenario: sc, onQuit, onCost, onDone, onNext }) {
   const mine = messages.filter(m => m.from === 'me').length
   useEffect(() => { onCost?.(mine && !report ? { ask: true } : null) }, [mine > 0, !!report])
   const payload = { scenario: { ...sc, opener: undefined, starters: undefined } }
+  // A unit's texting step brings the words it wants used: each is ticked once it is in something you sent.
+  const sent = messages.filter(m => m.from === 'me').map(m => m.text).join('\n')
+  const used = (sc.words || []).filter(w => sent.includes(w))
 
   useEffect(() => { threadRef.current?.scrollTo({ top: 1e9, behavior: 'smooth' }) }, [messages, busy, hint, wrapped])
   // Phones: size the screen to what is left above the keyboard, so the composer is never covered.
@@ -189,6 +192,7 @@ export function ChatSession({ scenario: sc, onQuit, onCost, onDone, onNext }) {
       if (g.overall >= 70) { sfx.complete(); confetti() }
       onDone({
         id: `${sc.id}-${Date.now().toString(36)}`, t: Date.now(), sid: sc.id, title: sc.title, channel: sc.channel, register: sc.register,
+        ...(sc.words ? { words: [used.length, sc.words.length] } : {}),
         overall: g.overall, scores: Object.fromEntries(SCORE_KEYS.map(([k]) => [k, g.scores[k].score])), n: mine, dur: Date.now() - startedAt.current,
         fixes: (g.corrections || []).filter(c => c.yours && c.better).map(c => ({ s: 'chat', k: 'text', q: c.better, a: c.why, o: WRONG, c: c.yours, l: sc.level })),
       })
@@ -205,7 +209,7 @@ export function ChatSession({ scenario: sc, onQuit, onCost, onDone, onNext }) {
     </header>
   )
 
-  if (report) return <div className={`chat-session ${sc.channel}`}>{head}<Report sc={sc} g={report} messages={messages} onQuit={onQuit} onNext={onNext} /></div>
+  if (report) return <div className={`chat-session ${sc.channel}`}>{head}<Report sc={sc} g={report} messages={messages} used={used} onQuit={onQuit} onNext={onNext} /></div>
 
   return (
     <div className={`chat-session ${sc.channel}`}>
@@ -223,6 +227,12 @@ export function ChatSession({ scenario: sc, onQuit, onCost, onDone, onNext }) {
             <small className="muted">You are {sc.me}. Tone: {REGISTERS[sc.register].hint}. {sc.opener ? '' : 'You write first.'}</small>
           </>}
         </div>
+        {sc.words?.length > 0 && (
+          <div className="chat-words" aria-label="Words to use">
+            <small className="muted">Use these: {used.length} of {sc.words.length}</small>
+            {sc.words.map(w => <button key={w} className={used.includes(w) ? 'used' : ''} onClick={() => speak(w)}>{used.includes(w) ? '✓ ' : ''}{w}</button>)}
+          </div>
+        )}
         {email && sc.subject && <div className="chat-subject"><small>主题</small> {sc.subject}</div>}
         {messages.map((m, k) => (
           <div key={k} className={`chat-row ${m.from}`}>
@@ -285,7 +295,7 @@ export function ChatSession({ scenario: sc, onQuit, onCost, onDone, onNext }) {
   )
 }
 
-function Report({ sc, g, messages, onQuit, onNext }) {
+function Report({ sc, g, messages, used = [], onQuit, onNext }) {
   const [showThread, setShowThread] = useState(false)
   return (
     <div className="chat-thread chat-report">
@@ -308,6 +318,12 @@ function Report({ sc, g, messages, onQuit, onNext }) {
           <div key={k} className={`chat-goal ${x.met ? 'met' : ''}`}><span>{x.met ? '✓' : '✕'}</span>{x.goal}</div>
         ))}
       </div>
+      {sc.words?.length > 0 && (
+        <div className="panel chat-goals">
+          <b className="card-title">Words from the unit · {used.length} of {sc.words.length} used</b>
+          <div className="chat-words in-report">{sc.words.map(w => <button key={w} className={used.includes(w) ? 'used' : ''} onClick={() => speak(w)}>{used.includes(w) ? '✓ ' : ''}{w}</button>)}</div>
+        </div>
+      )}
       {g.corrections?.length > 0 && (
         <div className="panel">
           <b className="card-title">Say it better</b>

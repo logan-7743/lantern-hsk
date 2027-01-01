@@ -3,6 +3,7 @@ import { TRACKS, TRACK_BY_ID, lessonsFor, unitsFor } from '../data/index'
 import { FOCUS_MODES } from '../lib/exercises'
 import { TipBody } from './Lesson'
 import Modal from './Modal'
+import { KINDS, stepsFor, stepsOpen } from '../lib/stations'
 
 // Where a track currently stands: the first unfinished lesson and its HSK level.
 export function trackStatus(state, trackId) {
@@ -14,7 +15,7 @@ export function trackStatus(state, trackId) {
 
 const WIGGLE = [0, 56, 84, 56, 0, -56, -84, -56] // px offsets for the winding path
 
-export default function Home({ state, setTrack, setMode, isUnlocked, dueCount, seenCount, onStart, onPractice, onTestOut, onPlacement, onPlace }) {
+export default function Home({ state, setTrack, setMode, isUnlocked, dueCount, seenCount, onStart, onStep, onPractice, onTestOut, onPlacement, onPlace }) {
   const track = TRACK_BY_ID[state.track] || TRACKS[0]
   const lessons = lessonsFor(track.id)
   const units = unitsFor(track.id)
@@ -84,6 +85,7 @@ export default function Home({ state, setTrack, setMode, isUnlocked, dueCount, s
         const done = uls.filter(l => state.completed[l.id]).length
         const locked = !isUnlocked(uls[0].id)
         const firstOfLevel = ui === 0 || units[ui - 1].level !== u.level
+        const steps = stepsFor(u), stepsUp = stepsOpen(state, u), stepsDone = steps.filter(x => state.stations?.[x.id]).length
         return (
           <div key={u.id}>
             {firstOfLevel && <div className="level-divider"><span>HSK {u.level}</span></div>}
@@ -97,11 +99,27 @@ export default function Home({ state, setTrack, setMode, isUnlocked, dueCount, s
                 <div className="unit-actions">
                   {u.tip && <button className="btn glass small" onClick={() => setGuide(u)}>📖 Guide</button>}
                   {locked && <button className="btn white small" onClick={() => onTestOut(u)}>Test out ⤴</button>}
-                  <span className="unit-count">{done}/{uls.length}</span>
+                  <span className="unit-count" title={`${done} of ${uls.length} lessons, ${stepsDone} of ${steps.length} extra steps`}>{done}/{uls.length}{stepsDone > 0 && ` +${stepsDone}`}</span>
                 </div>
               </div>
               <div className="path">
-                {uls.map(l => {
+                {uls.flatMap(l => (l.kind === 'review' ? [...steps, l] : [l])).map(l => {
+                  if (l.kind !== 'learn' && l.kind !== 'review') {
+                    // The unit's other steps: a story, texting, a scene, characters, the game. Optional, open after Learn II.
+                    const got = state.stations?.[l.id], off = WIGGLE[pathIdx++ % WIGGLE.length], k = KINDS[l.kind]
+                    return (
+                      <div key={l.id} className="path-row" style={{ transform: `translateX(${off}px)` }}>
+                        <button className={`node step ${got ? 'complete' : stepsUp ? 'open' : 'locked'}`} disabled={!stepsUp} onClick={() => onStep(l, u)} title={`${k.label}: ${l.title}`}>
+                          <span className="node-dot">{stepsUp ? k.zh : '🔒'}</span>
+                          <span className="node-cap">{got ? '✓ ' : ''}{k.label}</span>
+                        </button>
+                        <div className="node-label">
+                          <b>{k.label} · {l.title}</b>
+                          <small>{stepsUp ? l.sub : 'Opens after Learn II'}</small>
+                        </div>
+                      </div>
+                    )
+                  }
                   const c = state.completed[l.id]
                   const open = isUnlocked(l.id)
                   const current = open && !c

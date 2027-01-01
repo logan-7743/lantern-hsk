@@ -1,5 +1,7 @@
 // Everything outside the fights that people say: the noodle shop, 雷总's office, the monkey, 铁兰 and 白师父.
 
+import { VOICES3D } from './world/orders.js'
+
 // Short calls, strung together: 左！右！上！  who = whose voice.
 export const SHORT = { left: ['左！', 'zuǒ', 'left'], right: ['右！', 'yòu', 'right'], up: ['上！', 'shàng', 'up'], down: ['下！', 'xià', 'down'] }
 export const shortCalls = who => Object.entries(SHORT).map(([dir, [zh, py, en]]) => ({ dir, zh, py, en, id: `c-${who}-${dir}` }))
@@ -9,7 +11,8 @@ export const CHASE = [
 ]
 export const CHASE_FAKES = [{ zh: '等一下！', py: 'děng yíxià', en: 'wait a sec', id: 'c-siyu-wait' }, { zh: '好看！', py: 'hǎokàn', en: 'pretty! (she’s filming)', id: 'c-siyu-pretty' }]
 
-// ---- noodle shop. buff: hp, dmg (percent), combo (head start on the meter)
+// ---- noodle shop. buff: hp, dmg (percent), combo (head start on the meter). Each visit shows a few of these, and a dish costs more every time you order it again.
+// Most of the words are from Lantern's Food & Dining track, so ordering is practice.
 export const HELLO = ['小伙子，吃点儿什么？', 'Xiǎohuǒzi, chī diǎnr shénme?', 'What’ll it be, kid?']
 export const DISHES = [
   { id: 'd-niuroumian', pre: '来一碗', word: '牛肉面', post: '。', py: ['niu2', 'rou4', 'mian4'], gloss: 'beef noodles', en: 'A bowl of beef noodles.', price: 18, buff: { hp: 30 }, does: '+30 health' },
@@ -22,8 +25,29 @@ export const DISHES = [
   { id: 'd-gongbao', pre: '来一份', word: '宫保鸡丁', post: '。', py: ['gong1', 'bao3', 'ji1', 'ding1'], gloss: 'kung pao chicken', en: 'One kung pao chicken.', price: 28, buff: { dmg: 15 }, does: '+15% damage' },
   { id: 'd-kaoya', pre: '来半只', word: '烤鸭', post: '。', py: ['kao3', 'ya1'], gloss: 'roast duck', en: 'Half a roast duck.', price: 38, buff: { dmg: 20, hp: 15 }, does: '+20% damage, +15 health',
     trap: { py: ['kao3', 'ya2'], word: '烤牙', gloss: 'roast teeth', en: 'Half a set of ROAST TEETH.', line: ['烤牙？你去看牙医！', 'Kǎo yá? Nǐ qù kàn yáyī!', 'Roast teeth? Go see a dentist!'], buff: { hp: 5 }, does: 'You get a toothpick. +5 health' } },
+  { id: 'd-jiaozi', pre: '来一盘', word: '饺子', post: '。', py: ['jiao3', 'zi5'], gloss: 'dumplings', en: 'A plate of dumplings.', price: 15, buff: { combo: 40 }, does: 'Combo meter starts 40% full',
+    trap: { py: ['jiao4', 'zi5'], word: '轿子', gloss: 'sedan chair', en: 'A plate of SEDAN CHAIR.', line: ['轿子？你要结婚吗？', 'Jiàozi? Nǐ yào jiéhūn ma?', 'A sedan chair? Are you getting married?'], buff: { hp: 5 }, does: 'Nobody carries you anywhere. +5 health, out of pity' } },
+  { id: 'd-tang', pre: '来一碗', word: '汤', post: '。', py: ['tang1'], gloss: 'soup', en: 'A bowl of soup.', price: 8, buff: { hp: 12 }, does: '+12 health',
+    trap: { py: ['tang2'], word: '糖', gloss: 'sugar', en: 'A bowl of SUGAR.', line: ['一碗糖？你几岁？', 'Yì wǎn táng? Nǐ jǐ suì?', 'A bowl of sugar? How old are you?'], buff: { combo: 20 }, does: 'He pours it anyway. Combo head start, and a dentist’s bill' } },
+  { id: 'd-pijiu', pre: '来一瓶', word: '啤酒', post: '。', py: ['pi2', 'jiu3'], gloss: 'beer', en: 'A bottle of beer.', price: 10, buff: { dmg: 10 }, does: 'Liquid courage. +10% damage',
+    trap: { py: ['pi4', 'jiu3'], word: '屁酒', gloss: 'fart liquor', en: 'A bottle of FART LIQUOR.', line: ['屁酒？你自己做吧。', 'Pìjiǔ? Nǐ zìjǐ zuò ba.', 'Fart liquor? Make your own.'], buff: { hp: 3 }, does: 'He opens a window. +3 health' } },
+  { id: 'd-yan', pre: '多放一点儿', word: '盐', post: '。', py: ['yan2'], gloss: 'salt', en: 'A little extra salt.', price: 1, buff: { hp: 2, dmg: 5 }, does: 'It’s salt. +2 health, and +5% damage from the thirst',
+    trap: { py: ['yan1'], word: '烟', gloss: 'cigarette smoke', en: 'A little extra SMOKE.', line: ['这儿不能抽烟！', 'Zhèr bù néng chōu yān!', 'No smoking in here!'], buff: { hp: 1 }, does: 'He points at the sign. +1 health' } },
+  { id: 'd-xiangjiao', pre: '来一根', word: '香蕉', post: '。', py: ['xiang1', 'jiao1'], gloss: 'banana', en: 'One banana.', price: 4, buff: { hp: 6 }, does: '+6 health',
+    trap: { py: ['xiang4', 'jiao1'], word: '橡胶', gloss: 'rubber', en: 'One RUBBER.', line: ['橡胶？药店在对面。', 'Xiàngjiāo? Yàodiàn zài duìmiàn.', 'A rubber? The pharmacy’s across the street.'], buff: { hp: 2 }, does: 'He is disappointed in you. +2 health' } },
+  { id: 'd-xigua', pre: '来一块', word: '西瓜', post: '。', py: ['xi1', 'gua1'], gloss: 'watermelon', en: 'A slice of watermelon.', price: 8, buff: { hp: 10 }, does: '+10 health' },
+  { id: 'd-mianbao', pre: '来一个', word: '面包', post: '。', py: ['mian4', 'bao1'], gloss: 'bread', en: 'One bread roll.', price: 6, buff: { hp: 9 }, does: '+9 health' },
+  { id: 'd-dangao', pre: '来一块', word: '蛋糕', post: '。', py: ['dan4', 'gao1'], gloss: 'cake', en: 'A slice of cake.', price: 14, buff: { combo: 30 }, does: 'Sugar. Combo meter starts 30% full' },
+  { id: 'd-niunai', pre: '来一杯', word: '牛奶', post: '。', py: ['niu2', 'nai3'], gloss: 'milk', en: 'A glass of milk.', price: 7, buff: { hp: 11 }, does: 'Strong bones. +11 health' },
+  { id: 'd-jidan', pre: '来两个', word: '鸡蛋', post: '。', py: ['ji1', 'dan4'], gloss: 'eggs', en: 'Two eggs.', price: 5, buff: { hp: 8 }, does: '+8 health' },
+  { id: 'd-yinliao', pre: '来一杯', word: '饮料', post: '。', py: ['yin3', 'liao4'], gloss: 'a soft drink', en: 'One soft drink.', price: 6, buff: { combo: 12 }, does: 'A little combo' },
+  { id: 'd-xihongshi', pre: '来一份', word: '西红柿', post: '炒鸡蛋。', py: ['xi1', 'hong2', 'shi4'], gloss: 'tomato (and egg)', en: 'One tomato and scrambled egg.', price: 16, buff: { hp: 22 }, does: 'What everybody’s mother makes. +22 health' },
+  { id: 'd-xiaochi', pre: '来一份', word: '小吃', post: '。', py: ['xiao3', 'chi1'], gloss: 'street snacks', en: 'One plate of snacks.', price: 9, buff: { hp: 8, combo: 8 }, does: '+8 health, a little combo' },
+  { id: 'd-guozhi', pre: '来一杯', word: '果汁', post: '。', py: ['guo3', 'zhi1'], gloss: 'fruit juice', en: 'A glass of juice.', price: 9, buff: { hp: 6, combo: 10 }, does: '+6 health, a little combo' },
+  { id: 'd-putao', pre: '来一斤', word: '葡萄', post: '。', py: ['pu2', 'tao5'], gloss: 'grapes', en: 'Half a kilo of grapes.', price: 12, buff: { hp: 14 }, does: '+14 health' },
+  { id: 'd-kuangquanshui', pre: '来一瓶', word: '矿泉水', post: '。', py: ['kuang4', 'quan2', 'shui3'], gloss: 'mineral water', en: 'A bottle of mineral water.', price: 3, buff: { hp: 4 }, does: 'It’s water, but you paid. +4 health' },
 ]
-export const OWNER = { weak: ['什么？说清楚一点儿！', 'Shénme? Shuō qīngchu yìdiǎnr!', 'What? Say it clearly!'], miss: ['没有这个。喝水吧。', 'Méiyǒu zhège. Hē shuǐ ba.', 'We don’t have that. Drink some water.'], good: ['好嘞，马上来！', 'Hǎo lei, mǎshàng lái!', 'You got it, coming right up!'] }
+export const OWNER = { weak: ['什么？说清楚一点儿！', 'Shénme? Shuō qīngchu yìdiǎnr!', 'What? Say it clearly!'], miss: ['没有这个。喝水吧。', 'Méiyǒu zhège. Hē shuǐ ba.', 'We don’t have that. Drink some water.'], good: ['好嘞，马上来！', 'Hǎo lei, mǎshàng lái!', 'You got it, coming right up!'], again: ['又吃这个？涨价了。', 'Yòu chī zhège? Zhǎngjià le.', 'This again? Price went up.'] }
 // Then he asks something, out loud only. The first answer is the one that makes sense.
 export const FOLLOWUPS = [
   { id: 'q-here', ask: ['在这儿吃还是带走？', 'Zài zhèr chī háishi dài zǒu?', 'For here or to go?'], say: [['在这儿吃。', 'For here.'], ['十八块。', 'Eighteen kuai.'], ['我姓安。', 'My last name is An.']] },
@@ -74,6 +98,7 @@ const full = (l, w = l.word) => l.pre + w + l.post
 const lines = (ls, who) => ls.flatMap(l => [[l.id + '-reply', 'logan', full(l)], [l.id + '-word', 'siyu', l.word], ...(l.trap ? [[l.id + '-trap', 'logan', full(l, l.trap.word)], [l.id + '-note', who, l.trap.line[0]]] : [])])
 const set = (o, name, who) => Object.entries(o).filter(([, v]) => typeof v[0] === 'string').map(([k, v]) => [`${name}-${k}`, who, v[0]])
 export const VOICES = [
+  ...VOICES3D,
   ...['pang', 'tielan'].flatMap(w => shortCalls(w).map(c => [c.id, w, c.zh])), ...[...CHASE, ...CHASE_FAKES].map(c => [c.id, 'siyu', c.zh]),
   ['owner-hello', 'owner', HELLO[0]], ...set(OWNER, 'owner', 'owner'), ...lines(DISHES, 'owner'), ...FOLLOWUPS.flatMap(q => [[q.id, 'owner', q.ask[0]], ...q.say.map((s, i) => [`${q.id}-${i}`, 'logan', s[0]])]),
   ...DEAL.map(d => [d.id + '-ask', 'lei', d.ask[0]]), ...lines(DEAL, 'lei'), ...set(LEI, 'lei', 'lei'),

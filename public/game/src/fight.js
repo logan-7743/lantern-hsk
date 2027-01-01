@@ -1,6 +1,6 @@
 // The fights: his insult, your choice, his punches, the fallout, the endings.
 import { LEVELS, ALL, NOTES } from './levels/index.js'
-import { damage, hurt, charge, choose, string, lengths, windowMs, readings, file, pretty, COUNTER, BLANK_PAGE, BLOCKED, UNBLOCKED, FINISHER_HURT } from './logic.js'
+import { damage, hurt, charge, choose, string, lengths, windowMs, readings, file, pretty, reward, COUNTER, BLANK_PAGE, BLOCKED, UNBLOCKED, FINISHER_HURT } from './logic.js'
 import { MOVES, shortCalls } from './story.js'
 import { $, h, zh, show, read, save, wait, shot, preload, hit, slam, screen, spoken, next, words, opt, ask, echo, filled as line, ARROW } from './ui.js'
 import { sfx, voice, music } from './sound.js'
@@ -20,7 +20,11 @@ const label = t => { $('#round').textContent = t }
 // The face he makes when nothing is hitting him.
 const mood = () => L.fallout[S.fall]?.face || (S.him <= L.hp / 2 ? L.art.angry : L.art.idle)
 // Training: power scales every blow, technique fills the meter, speed buys time.
-const strike = n => { S.him -= Math.max(1, Math.round(n * S.mult)) }
+// Fast answers add a little on top; returns how much.
+const strike = (n, ...fast) => {
+  const blow = n => Math.max(1, Math.round(n * S.mult)), all = blow(fast.reduce((a, f) => a + reward(f).hit, n)), extra = all - blow(n)
+  S.him -= all; S.fast += fast.filter(Boolean).length; S.sped += extra; return extra
+}
 const fill = n => { S.combo = Math.max(0, Math.min(100, S.combo + (n > 0 ? n * (1 + stat('tech') / 100) : n))) }
 
 export function start(level = L) {
@@ -29,7 +33,7 @@ export function start(level = L) {
   const fights = read(key('zp-fights'), 0)
   const food = hero.food || {}, max = Math.round(100 + stat('stamina') * .6 + (food.hp || 0))
   hero.food = null; keep()
-  S = { me: max, max, him: L.hp, mult: 1 + stat('power') / 100 * .6 + (food.dmg || 0) / 100, secret: hero.moves.length > 0, combo: food.combo || 0, streak: 0, best: 0, round: 0, turns: 0, audited: 0, queue: [], again: [], seen: new Map(), fall: null, after: [], notes: [], counters: 0, used: [], order: choose(L.taunts, trouble, fights > 0) }
+  S = { me: max, max, him: L.hp, mult: 1 + stat('power') / 100 * .6 + (food.dmg || 0) / 100, secret: hero.moves.length > 0, combo: food.combo || 0, streak: 0, best: 0, fast: 0, sped: 0, round: 0, turns: 0, audited: 0, queue: [], again: [], seen: new Map(), fall: null, after: [], notes: [], counters: 0, used: [], order: choose(L.taunts, trouble, fights > 0) }
   save(key('zp-fights'), fights + 1)
   if (L.notebook) { const own = weakWords(4), game = file(ALL, trouble); S.notes = [...game.slice(0, Math.max(1, 4 - own.length)), ...own].slice(0, 5) }
   $('.him > span').textContent = L.zh; $('.him .hp').setAttribute('aria-label', L.name + '’s health')
@@ -80,7 +84,7 @@ async function turn() {
       if (a.kind !== 'crit' && a.kind !== 'weak') return answer(t, t.safe, a, how)
       record(t, t.safe, a.kind)
       shot('proud'); show(line(t.safe, t.safe.word, 'crit'), h('p', {}, t.safe.en)); await voice(t.safe.id + '-reply')
-      ask(t.savage, [h('h2', {}, 'And the second one')], secs, wait(0), b => answer(t, t.savage, b.kind === 'crit' && a.kind === 'weak' ? { kind: 'weak', word: b.word, why: 'first' } : b, how))
+      ask(t.savage, [h('h2', {}, 'And the second one')], secs, wait(0), b => answer(t, t.savage, b.kind === 'crit' && a.kind === 'weak' ? { kind: 'weak', word: b.word, why: 'first' } : b, how, a.fast))
     })
   }
   const option = (how, n, name, text) => h('button', { class: 'pick ' + how, onclick: () => play(how) }, h('b', {}, `${n}  ${name}`), h('span', {}, text))
@@ -100,7 +104,7 @@ function record(t, l, kind) {
 }
 
 const SLAM = { crit: ['爽！', '漂亮！', '牛！'], weak: ['呃……'], trap: ['完蛋！'], miss: ['啊？'], slow: ['……'] }
-async function answer(t, l, r, how) {
+async function answer(t, l, r, how, first) {
   const good = r.kind === 'crit', weak = r.kind === 'weak', bad = !good && !weak, trap = r.kind === 'trap'
   record(t, l, r.why === 'first' ? 'crit' : r.kind)
 
@@ -115,9 +119,10 @@ async function answer(t, l, r, how) {
   const torn = how === 'audit' && good
   if (torn) S.notes = S.notes.filter(n => n !== l)
   if (trap && L.fallout[l.id]) { S.fall = l.id; S.after = L.fallout[l.id].after.map((a, i) => Object.assign([...a], { file: `${l.id}-after${i}` })) }
-  const pick = SLAM[r.kind]; slam(torn ? '撕！' : how === 'secret' && !bad ? '绝招！' : how === 'combo' && !bad ? '连击！' : pick[Math.floor(Math.random() * pick.length)], bad)
+  let extra = 0
+  const pick = SLAM[r.kind]; slam(torn ? '撕！' : how === 'secret' && !bad ? '绝招！' : how === 'combo' && !bad ? '连击！' : reward(r.fast).say || pick[Math.floor(Math.random() * pick.length)], bad)
   if (bad) { S.me -= hurt(how); shot(L.art.attack); hit('hurt'); sfx.punch(1) }
-  else { strike(damage(how, r.kind, S.streak)); shot(good || how === 'combo' ? L.art.hurt : mood()); hit(good ? '' : 'soft'); sfx.punch(good ? how === 'safe' ? .8 : 1.2 : .35) }
+  else { extra = strike(damage(how, r.kind, S.streak), first, r.fast); shot(good || how === 'combo' ? L.art.hurt : mood()); hit(good ? '' : 'soft'); sfx.punch(good ? how === 'safe' ? .8 : 1.2 : .35) }
   if (torn) sfx.rip()
   if (how === 'combo' && !bad) { await wait(260); hit(); sfx.punch(1.4) }
   bars()
@@ -127,7 +132,7 @@ async function answer(t, l, r, how) {
   const verdict = torn ? `Page torn out. ${S.notes.length ? S.notes.length + ' left in the file.' : 'His file is empty.'}` : good ? S.streak > 1 ? `Clean hit. ${S.streak} in a row.` : 'Clean hit.'
     : weak ? r.why === 'none' ? 'Half a hit: right word, no tones.' : r.why === 'first' ? 'Half a hit: the first word was missing its tones.' : 'Half a hit: right word, wrong tone.'
     : trap ? `You said “${l.trap.gloss}”, not “${l.gloss}”.` : r.kind === 'slow' ? 'Too slow.' : 'Not the word.'
-  show(h('p', { class: 'verdict ' + (bad ? 'bad' : r.kind) }, verdict),
+  show(h('p', { class: 'verdict ' + (bad ? 'bad' : r.kind) }, verdict, extra > 0 && [' ', zh(reward(Math.max(first || 0, r.fast || 0)).say), ` +${extra} damage.`]),
     note && spoken(['shou', note[0], '', note[1]]),
     trap && h('p', {}, '✗ ', zh(l.trap.word), ` ${pretty(l.trap.py.join(''))} = ${l.trap.gloss}`),
     h('p', {}, bad ? '✓ ' : '', zh(l.word), ` ${pretty(l.py.join(''))} = ${l.gloss}`, r.word && r.word !== l.word ? ` (${r.word} works too)` : ''),
@@ -145,9 +150,9 @@ function counter() {
     const good = r.kind === 'crit', half = r.kind === 'weak'
     learn(w, r.kind, 'speed')
     if (good || half) {
-      strike(good ? COUNTER : COUNTER / 2); S.him = Math.max(1, S.him); fill(15); bars()
-      shot(L.art.hurt); hit(good ? '' : 'soft'); slam('啪！'); sfx.punch(.9); voice(w.id + '-word')
-      show(h('p', { class: 'verdict ' + r.kind }, good ? 'Counter!' : 'Counter, but without the tones.'), h('p', { class: 'say' }, zh(w.word), ` ${pretty(w.py.join(''))}`))
+      const extra = strike(good ? COUNTER : COUNTER / 2, r.fast); S.him = Math.max(1, S.him); fill(15); bars()
+      shot(L.art.hurt); hit(good ? '' : 'soft'); slam(reward(r.fast).say || '啪！'); sfx.punch(.9); voice(w.id + '-word')
+      show(h('p', { class: 'verdict ' + r.kind }, good ? 'Counter!' : 'Counter, but without the tones.', extra > 0 && ` +${extra} damage for speed.`), h('p', { class: 'say' }, zh(w.word), ` ${pretty(w.py.join(''))}`))
       await wait(1300); return turn()
     }
     sfx.dud()
@@ -249,6 +254,7 @@ function results(ending) {
   const bad = [...S.seen].filter(([, v]) => v === 'bad').map(([l]) => l), n = S.seen.size, up = ending !== 'lose' && LEVELS[LEVELS.indexOf(L) + 1]
   return [h('p', { class: 'ending' }, h('b', {}, `${fresh ? 'New ending' : 'Ending'}: ${L.endings[ending]}`), ` ${ends.length} of ${total(L)} found.`, ends.length < total(L) ? L.perfect ? ' The rest take a wrong tone, a beating, or a perfect fight.' : ' The rest start with a wrong tone, or a beating.' : ' That’s all of them.'),
     pay > 0 && h('p', {}, `Prize money: ¥${pay}.`),
+    S.fast > 0 && h('p', {}, `${S.fast} fast ${S.fast === 1 ? 'answer' : 'answers'}: +${S.sped} damage.`),
     h('p', {}, `${n - bad.length} of ${n} words clean. Best streak: ${S.best}.` + (bad.length ? ' These come up first in the rematch:' : '')), bad.length > 0 && words(bad),
     next('Back to town', town, h('button', { class: 'alt', onclick: () => start() }, 'Rematch'), up && h('button', { class: 'alt', onclick: () => start(up) }, `Next: ${up.name}`))]
 }

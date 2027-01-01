@@ -35,6 +35,8 @@ function cleanScenario(raw) {
     title: str(s.title, 80), who: str(s.who, 30), role: str(s.role, 160), me: str(s.me, 160),
     brief: str(s.brief, 600), subject: str(s.subject, 80), level: [2, 3, 4, 5, 6].includes(+s.level) ? +s.level : 4, short: s.short === true,
     goals: (Array.isArray(s.goals) ? s.goals : []).slice(0, 5).map(g => str(g, 160)).filter(Boolean),
+    // A unit's texting step (src/data/unit-chats.js): the words just learned, which this conversation is there to use.
+    words: (Array.isArray(s.words) ? s.words : []).slice(0, 8).map(w => str(w, 8)).filter(w => /^[\u3400-\u9fff]+$/.test(w)),
   }
 }
 const describe = s => [
@@ -44,6 +46,7 @@ const describe = s => [
   `Situation: ${s.brief}`,
   `The learner's goals:\n${s.goals.map((g, i) => `  ${i + 1}. ${g}`).join('\n')}`,
   `Register that fits this relationship: ${REGISTERS[s.register]}`,
+  ...(s.words.length ? [`Words the learner has just studied and should get to use: ${s.words.join('、')}`] : []),
 ].join('\n')
 const transcript = (s, messages) => messages.map(m => `${m.from === 'me' ? 'LEARNER' : s.who}: ${m.text}`).join('\n\n') || '(no messages yet)'
 
@@ -116,12 +119,12 @@ ${s.short ? `- This is the learner's very first conversation in the app. Be warm
 - Never do the learner's job for them, never correct or comment on their Chinese, and never switch to English. If the learner types pinyin instead of characters, read it as the Chinese it spells and carry on normally. If a message is confusing or rude for this relationship, react the way this person really would (puzzled, a little cold).
 - Use natural language a native speaker would use; keep it within reach of an HSK ${s.level} learner, with at most one or two harder words per message.
 - ${s.channel === 'email' ? 'Email: one complete email per turn. Wrap things up within two or three exchanges.' : s.short ? 'Close the conversation naturally in your reply to the learner\'s third message at the latest: no new question, a short friendly goodbye, done = true.' : 'Keep each turn to one to three short messages\' worth of text. Aim to wrap up within about six to eight learner messages.'}
-- Set done to true only when the matter is settled and the conversation has closed naturally.`,
+${s.words.length ? `- The learner has just studied the words listed above. Use them yourself where they fit naturally (two or three over the conversation, never forced), and ask things that give the learner a reason to use them.\n` : ''}- Set done to true only when the matter is settled and the conversation has closed naturally.`,
   hint: s => `You are a Mandarin tutor helping a learner (about HSK ${s.level}) who is stuck in a texting simulation.
 
 ${describe(s)}
 
-Suggest one thing they could send next that moves toward a goal that is still open. Match the register and the channel exactly. Keep it short enough that they still have to finish the conversation themselves.`,
+Suggest one thing they could send next that moves toward a goal that is still open.${s.words.length ? ' Where it fits, build it around one of the studied words they have not used yet.' : ''} Match the register and the channel exactly. Keep it short enough that they still have to finish the conversation themselves.`,
   grade: s => `You are a precise, encouraging Mandarin teacher grading a learner (about HSK ${s.level}) on a texting simulation. Grade only the LEARNER's messages.
 
 ${describe(s)}
@@ -133,7 +136,7 @@ Grading:
 - register: this matters as much as grammar, so check every learner message for it and put each slip in corrections. Flag 你 / 你好 to someone who needs 您 / 您好, missing titles or greetings, slang or emoji to a boss or client, stiff textbook phrasing to a friend or partner, and email without a proper opening and closing.
 - Pinyin in place of characters is fine (they may have no Chinese keyboard): grade the Chinese it spells and give corrections in characters.
 - ${s.short ? 'This was their first, deliberately short conversation (up to three messages). Do not mark it down for being short or simple; if they wrote in English, score low and say so kindly. Give at most three corrections.' : 'If the learner wrote very little, or wrote in English, score low and say so plainly.'}
-- overall is your holistic mark, not an average.
+${s.words.length ? `- The learner was asked to use the studied words listed above. In the vocab note, say which they used and whether each was used correctly. Do not lower a score for a word the conversation never called for.\n` : ''}- overall is your holistic mark, not an average.
 Write all notes in English with the Chinese quoted. Simplified Chinese only.`,
   scenario: () => `You design role-play situations for a Mandarin texting simulator used by an adult learner at about HSK 4–5 who lives an ordinary modern life (work, friends, dating, travel, renting, deliveries, the gym, services, family).
 
