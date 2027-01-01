@@ -5,7 +5,7 @@ const MARK = { '\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4 }
 export function readTones(input, py) {
   const want = py.map(s => s.slice(0, -1)), tones = want.map(() => 0)
   let syl = 0, at = 0
-  for (const c of input.normalize('NFD').toLowerCase()) {
+  for (const c of input.normalize('NFD').toLowerCase().replace(/u\u0308/g, 'v')) { // ü is kept as v: lv4, lǜ and lü4 are the same
     if (/[a-z]/.test(c)) {
       if (at === want[syl]?.length) { syl++; at = 0 }
       if (want[syl]?.[at] !== c) return null
@@ -39,6 +39,18 @@ export function judge(line, raw) {
     if (t) return { kind: 'weak', word, why: t.some(Boolean) ? 'off' : 'none' }
   }
   return { kind: 'miss' }
+}
+
+// ---- speed. A fully right answer is slow (0), quick (1) or lightning (2). Slow pays the normal amount.
+const FAST = [{ say: '', times: 1, yuan: 0, hit: 0, price: 0 }, { say: '快！', times: 1.25, yuan: 1, hit: 1, price: 500 }, { say: '闪电！', times: 1.5, yuan: 2, hit: 2, price: 1000 }]
+export const reward = fast => FAST[fast] || FAST[0]
+// Seconds allowed for lightning and quick: a base, plus so much for each key, tile or (by ear) nothing.
+const PACE = { type: [[1.8, .3], [3.5, .45]], build: [[2, 1.1], [4, 1.8]], hear: [[1.7, 0], [3, 0]] }
+export const pace = (how, secs, n = 0) => { const [bolt, quick] = PACE[how].map(([base, each]) => base + each * n); return secs <= bolt ? 2 : secs <= quick ? 1 : 0 }
+// Typing: keys in the pinyin of the word you said, plus a moment to read the sentence around it.
+export function typed(line, word, secs) {
+  const py = line.alts?.find(([w]) => w === word)?.[1] || line.py
+  return pace('type', secs - .1 * [...line.pre + line.post].length, py.join('').length)
 }
 
 export const MY_HP = 100, BLANK_PAGE = 14
@@ -118,9 +130,68 @@ export const COUNTER = 8
 export const windowMs = (round, n, bonus = 0) => [1900, 1650, 1450, 1500][Math.min(round, 4) - 1] + 550 * (n - 1) + bonus
 
 // wen4 -> wèn, for the live preview and the word cards
-const ROW = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù' }
+const ROW = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', v: 'ǖǘǚǜ' }
 export const pretty = s => s.toLowerCase().replace(/([a-z]+)([1-5])/g, (_, syl, n) => {
   if (n === '5') return syl
-  const i = /[ae]/.test(syl) ? syl.search(/[ae]/) : syl.includes('ou') ? syl.indexOf('o') : syl.search(/[aeiou][^aeiou]*$/)
+  const i = /[ae]/.test(syl) ? syl.search(/[ae]/) : syl.includes('ou') ? syl.indexOf('o') : syl.search(/[aeiouv][^aeiouv]*$/)
   return i < 0 ? syl : syl.slice(0, i) + ROW[syl[i]][n - 1] + syl.slice(i + 1)
-})
+}).replace(/v/g, 'ü')
+
+// ---- the noodle shop. A dish costs its base price the first time and a quarter more for every time he has had it, three times the base at most.
+export const dishPrice = (base, times = 0) => Math.min(base * 3, Math.ceil(base * (1 + times / 4)))
+// n dishes for this visit: ones never ordered first, then the ones ordered least; among equals the `liked` ones (words he has studied), then luck.
+// If he can't pay for any of them but could pay for something else, the cheapest of those takes the last place.
+export function menu(dishes, ate, n, money, liked = () => false, rnd = Math.random) {
+  const cost = d => dishPrice(d.price, ate[d.id]), all = dishes.map(d => ({ d, t: Math.min(ate[d.id] || 0, 3), l: liked(d) ? 0 : 1, x: rnd() })).sort((a, b) => a.t - b.t || a.l - b.l || a.x - b.x).map(a => a.d), out = all.slice(0, n)
+  if (!out.some(d => cost(d) <= money)) { const cheap = all.slice(n).filter(d => cost(d) <= money).sort((a, b) => cost(a) - cost(b))[0]; if (cheap) out[out.length - 1] = cheap }
+  return out
+}
+
+// ---- what to study first: which Lantern track and units hold the words an activity uses.
+// course = { tracks: [{ id, title, units: [{ id, words: [hanzi] }] }] }, from scripts/course.mjs.
+// Course words in some Chinese, longest match first, so 加油站 is not also 加油. One-character course words are left out
+// unless `min` is 1: without knowing where words start and end, 雷 turns up in every 雷总.
+export function wordsIn(texts, course, min = 2) {
+  const all = new Set(course.tracks.flatMap(t => t.units.flatMap(u => u.words))), max = Math.max(1, ...[...all].map(w => [...w].length)), out = new Set()
+  for (const text of [texts].flat()) {
+    const c = [...text]
+    for (let i = 0; i < c.length;) {
+      let n = Math.min(max, c.length - i)
+      while (n >= min && !all.has(c.slice(i, i + n).join(''))) n--
+      if (n >= min) { out.add(c.slice(i, i + n).join('')); i += n } else i++
+    }
+  }
+  return [...out]
+}
+// [{ id, title, n, units: [{ id, title, no (1 for the track's first unit), n }] }] for the tracks that have any of the words, most words first.
+export const tally = (words, course) => {
+  const has = new Set(words)
+  return course.tracks.map(t => {
+    const units = t.units.map((u, i) => ({ id: u.id, title: u.title, no: i + 1, n: u.words.filter(w => has.has(w)).length })).filter(u => u.n)
+    return { id: t.id, title: t.title, n: new Set(t.units.flatMap(u => u.words.filter(w => has.has(w)))).size, units }
+  }).filter(t => t.n).sort((a, b) => b.n - a.n)
+}
+// The track to do first, and a second one if it is close (at least 70% as many words). Up to four units each, the ones with the most words.
+// null when fewer than `least` words point anywhere: then there is nothing honest to say.
+export function prepare(words, course, least = 3) {
+  const ts = tally(words, course)
+  if (!ts.length || ts[0].n < least) return null
+  return ts.slice(0, 2).filter(t => t.n >= ts[0].n * .7).map(t => ({ ...t, units: [...t.units].sort((a, b) => b.n - a.n || a.no - b.no).slice(0, 4).sort((a, b) => a.no - b.no) }))
+}
+// A unit is finished when all three of its lessons are: completed = { '<unit id>-1': …, '-2', '-3' }.
+export const finished = (unit, completed) => [1, 2, 3].every(n => completed?.[`${unit.id}-${n}`])
+// 1, 2, 3, 6 -> "units 1–3, 6"
+export const span = nos => {
+  const runs = []
+  for (const n of nos) { const r = runs.at(-1); if (r && r[1] === n - 1) r[1] = n; else runs.push([n, n]) }
+  return (nos.length === 1 ? 'unit ' : 'units ') + runs.map(([a, b]) => a === b ? a : b === a + 1 ? `${a}, ${b}` : `${a}–${b}`).join(', ')
+}
+// "Prepare: Business & Work, units 1–4 · you’ve finished 2 of 4". Without `completed` (the game on its own) only the track is named.
+export function advice(rec, completed, lead = 'Prepare') {
+  if (!rec) return ''
+  return `${lead}: ` + rec.map(t => {
+    if (!completed) return t.title
+    const done = t.units.filter(u => finished(u, completed)).length
+    return `${t.title}, ${span(t.units.map(u => u.no))} · ${done === t.units.length ? 'all finished' : `you’ve finished ${done} of ${t.units.length}`}`
+  }).join('; ')
+}

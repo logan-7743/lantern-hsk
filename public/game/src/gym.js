@@ -1,74 +1,82 @@
 // Training. Every workout is a different way of remembering words, and only words that were due make him stronger.
-import { pretty, string, windowMs } from './logic.js'
+import { pace, pretty, reward, string, windowMs } from './logic.js'
 import { TIELAN, BAI, MOVES, shortCalls } from './story.js'
-import { h, zh, show, wait, shot, preload, hit, slam, screen, tally, spoken, sayAs, next, words, opt, askFor, answerLine, echo, filled } from './ui.js'
+import { h, zh, show, read, save, wait, shot, preload, hit, slam, screen, tally, spoken, sayAs, next, words, opt, askFor, answerLine, echo, filled } from './ui.js'
 import { sfx, voice, music } from './sound.js'
-import { bank, hero, keep, learn, choose, isNew, stat, STAT, dueCount, newLeft, strength } from './hero.js'
+import { bank, hero, keep, learn, choose, chooseFrom, source, wordsOf, isDue, inApp, isNew, stat, STAT, dueCount, newLeft, strength } from './hero.js'
 import { town } from './town.js'
 
-let T // this session: { before, log: [[word, kind, fresh]] }
-function begin(song = 'gym') { T = { before: { ...hero.xp }, money: hero.money, log: new Map() }; screen('gym'); music(song) }
-const note = (w, kind, stats, worth) => { const r = learn(w, kind, stats, worth); if (!T.log.has(w)) T.log.set(w, [kind, r.fresh]); return r }
+let T // this session: { before, log: [[word, kind, fresh]], fast: how many fast answers, yuan and points: what they earned }
+function begin(song = 'gym') { T = { before: { ...hero.xp }, money: hero.money, log: new Map(), fast: 0, bolts: 0, yuan: 0, points: 0 }; screen('gym'); music(song) }
+const note = (w, kind, stats, worth, fast) => { const r = learn(w, kind, stats, worth, fast); if (fast) T.fast++; if (fast === 2) T.bolts++; T.yuan += r.extra.yuan; T.points += r.extra.points; if (!T.log.has(w)) T.log.set(w, [kind, r.fresh]); return r }
 const bareWord = w => ({ ...w, pre: '', post: '', en: w.gloss })
 const good = k => k === 'crit' || k === 'weak'
 
 function ready(art, title, lines, go, label = 'Start') {
   screen('gym'); shot(art)
-  show(h('h2', {}, title), ...lines.map(l => h('p', {}, l)), next(label, go, h('button', { class: 'alt', onclick: town }, 'Not today')))
+  show(h('h2', {}, title), ...lines.filter(Boolean).map(l => h('p', {}, l)), next(label, go, h('button', { class: 'alt', onclick: town }, 'Not today')))
 }
+const from = () => source() ? `Words from ${source().title}. Change that at the gym door.` : 'Words from everything you’re learning.'
 // New words get one look before anyone hits you with them.
 const preview = ws => { const n = ws.filter(isNew); return n.length ? new Promise(go => show(h('h2', {}, n.length === 1 ? 'One new word. Take a good look.' : `${n.length} new words. Take a good look.`), words(n), next('Got it', go))) : null }
 
-function cooldown(title, art, again, extra) {
+// lesson: Lantern sent him here from a lesson, so that is the way out.
+function cooldown(title, art, again, extra, lesson) {
   screen('gym'); shot(art); music('town')
   const log = [...T.log], fresh = log.filter(([, [, f]]) => f).length, bad = log.filter(([, [k]]) => k !== 'crit').map(([w]) => w)
   const gains = Object.keys(STAT).filter(k => hero.xp[k] - T.before[k] > .04)
   if (gains.length) sfx.up()
   show(h('h2', {}, title), extra,
     gains.length ? h('p', { class: 'gains' }, ...gains.map(k => h('span', {}, `${STAT[k][1]} +${(hero.xp[k] - T.before[k]).toFixed(1)}`)), hero.money > T.money && h('span', {}, `¥${hero.money - T.money}`)) : h('p', {}, log.some(([, [k]]) => k !== 'crit') ? 'No gains. Words only count when you get them right.' : 'No gains: none of those words were due. That was a warm-up.'),
+    T.fast > 0 && h('p', {}, `${T.fast} fast ${T.fast === 1 ? 'answer' : 'answers'}`, T.bolts > 0 && [` (${T.bolts} `, zh('闪电'), ')'], T.yuan ? ` earned ¥${T.yuan} and ${T.points.toFixed(1)} points of that.` : ', but none were due, so no bonus.'),
     gains.length > 0 && fresh < log.length && h('p', { class: 'dim' }, `${log.length - fresh} of the ${log.length} words weren’t due yet, so they only counted as a warm-up.`),
     bad.length > 0 && h('p', {}, 'These come back in ten minutes, or tomorrow if only the tones were missing:'), bad.length > 0 && words(bad),
     h('p', { class: 'dim' }, dueCount() ? `${dueCount()} words still due today.` : newLeft() ? `Nothing left to review. ${newLeft()} new words available today.` : 'Everything’s done for today. Go eat something.'),
-    next('Back to town', town, h('button', { class: 'alt', onclick: again }, 'Another round')))
+    lesson ? next('Back to the lesson', () => { location.href = '/#/home' }, h('button', { class: 'alt', onclick: () => again() }, 'Another round'), h('button', { class: 'alt', onclick: town }, 'Back to town'))
+      : next('Back to town', town, h('button', { class: 'alt', onclick: () => again() }, 'Another round')))
 }
 
 // ---- 沙袋: a minute of words he already knows, as fast as they come
-export function bag() {
-  ready('bag_ready', 'Heavy bag', ['One minute. English comes up, you type the Chinese, and he hits the bag. These are words you mostly know, so go fast.', 'Speed goes up. Tones make it a clean punch.'], async () => {
+// focus: one unit's words, sent over from a Lantern lesson (see main.js). All of them, due or not, and the result goes back in zp-done.
+export function bag(focus) {
+  const f = focus?.words ? focus : null, mine = f && wordsOf(f.words), secs = f ? Math.max(60, mine.length * 6) : 60, due = f && mine.filter(isDue).length
+  ready('bag_ready', f ? `Heavy bag: ${f.title}` : 'Heavy bag', f ? [`The ${mine.length} words from “${f.title}”, ${secs} seconds. English comes up, you type the Chinese, and he hits the bag.`, due ? `${due} of them are due or new, so they build him. ${due < mine.length ? 'The rest are a warm-up.' : 'Tones make it a clean punch.'}` : 'None of them are due yet, so this is a warm-up: no gains, just reps.']
+    : ['One minute. English comes up, you type the Chinese, and he hits the bag. These are words you mostly know, so go fast.', 'Speed goes up. Tones make it a clean punch.', from()], async () => {
     begin(); preload(['bag_jab', 'bag_hook'])
-    const ws = choose({ lo: 55, n: 24, fresh: Math.min(10, newLeft()) })
-    let left = 60, hits = 0, run = 0
+    const ws = f ? choose({ n: mine.length, fresh: 99, only: w => mine.includes(w) }) : chooseFrom({ lo: 55, n: 24, fresh: Math.min(10, newLeft()) })
+    let left = secs, hits = 0, run = 0, tried = 0
     for (const w of ws) {
       if (left <= 0) break
       tally(`${hits} hits · ${Math.ceil(left)}s`); shot('bag_ready')
       const t0 = performance.now(), r = await askFor({ ...bareWord(w), en: `${w.gloss} · starts with ${w.py[0][0]}` }, [], Math.min(left, 12))
       if (opt.time) left -= (performance.now() - t0) / 1000
       if (r.kind === 'slow' && left <= .5) break
-      note(w, r.kind === 'trap' ? 'miss' : r.kind, 'speed', .5)
+      note(w, r.kind === 'trap' ? 'miss' : r.kind, 'speed', .5, r.fast); tried++
       if (good(r.kind)) {
         hits++; run = r.kind === 'crit' ? run + 1 : 0; shot(run > 2 && run % 3 === 0 ? 'bag_hook' : 'bag_jab'); hit(r.kind === 'crit' ? '' : 'soft'); sfx.thud(r.kind === 'crit' ? 1 : .5); voice(w.id + '-word')
-        if (run > 2 && run % 3 === 0) slam(`${run}连！`)
+        if (run > 2 && run % 3 === 0) slam(`${run}连！`); else if (r.fast) slam(reward(r.fast).say)
         show(h('p', { class: 'say' }, zh(w.word), ` ${pretty(w.py.join(''))}`), r.kind === 'weak' && h('p', { class: 'dim' }, 'Right word, but the tones were off or missing.')); await wait(r.kind === 'crit' ? 520 : 1300)
       } else { run = 0; sfx.dud(); show(h('p', { class: 'verdict bad' }, r.kind === 'slow' ? 'Skip it.' : 'Whiff.'), ...answerLine(w)); voice(w.id + '-word'); await wait(2400) }
     }
     sfx.bell(); hero.flags.bag = Math.max(hero.flags.bag || 0, hits); keep()
-    cooldown(`${hits} ${hits === 1 ? 'hit' : 'hits'} in a minute.`, 'bag_hook', bag, h('p', {}, `Best round: ${hero.flags.bag}.`))
+    if (f) { const was = read('zp-done', []); save('zp-done', [...(Array.isArray(was) ? was : []), { id: f.id, t: Date.now(), n: hits, of: tried }]); try { localStorage.removeItem('zp-focus') } catch { /* private window */ } }
+    cooldown(`${hits} ${hits === 1 ? 'hit' : 'hits'} in ${secs === 60 ? 'a minute' : secs + ' seconds'}.`, 'bag_hook', () => bag(f), h('p', {}, f ? `${hits} of the ${tried} you got to, from “${f.title}”.` : `Best round: ${hero.flags.bag}.`), f && inApp)
   })
 }
 
 // ---- 举重: four shaky words, three sets, less help every set
 export function lift() {
-  ready('lift_floor', 'Deadlift to press', ['Four words you’re shaky on, three sets. First set you copy the word, second set you get a sentence, third set you’re on your own with only the English.', 'Power goes up. Only the last set counts.'], async () => {
+  ready('lift_floor', 'Deadlift to press', ['Four words you’re shaky on, three sets. First set you copy the word, second set you get a sentence, third set you’re on your own with only the English.', 'Power goes up. Only the last set counts.', from()], async () => {
     begin(); preload(['lift_half', 'lift_up'])
-    const ws = choose({ lo: 20, hi: 62, n: 4 }), SETS = [['60 kg', 'lift_floor'], ['100 kg', 'lift_half'], ['140 kg', 'lift_up']]
+    const ws = chooseFrom({ lo: 20, hi: 62, n: 4 }), SETS = [['60 kg', 'lift_floor'], ['100 kg', 'lift_half'], ['140 kg', 'lift_up']]
     let ups = 0
     for (const [s, [kg, art]] of SETS.entries()) for (const [i, w] of (s ? [...ws].sort(() => Math.random() - .5) : ws).entries()) {
       tally(`Set ${s + 1} of 3 · ${kg} · rep ${i + 1}`); shot('lift_floor')
       if (!s) { show(words([w]), h('p', { class: 'say' }, zh(w.pre + w.word + w.post)), h('p', { class: 'en' }, w.en)); await Promise.all([voice(w.id + '-word'), wait(2600)]) }
-      const r = await askFor(s === 1 ? w : bareWord(w), [h('h2', {}, s ? s === 1 ? 'Same word, in a sentence.' : 'No help. All you.' : 'Now you.')], [15, 18, 15][s])
+      const r = await askFor(s === 1 ? w : bareWord(w), [h('h2', {}, s ? s === 1 ? w.alone ? 'Same word, without looking.' : 'Same word, in a sentence.' : 'No help. All you.' : 'Now you.')], [15, 18, 15][s])
       const ok = good(r.kind)
-      if (s === 2) note(w, r.kind === 'trap' ? 'miss' : r.kind, 'power', 1.6)
-      if (ok) { shot(art); hit('soft'); sfx.thud(.5 + s * .25); if (s === 2) { ups++; slam('起！'); sfx.clang() } show(h('p', { class: 'say' }, zh(w.word), ` ${pretty(w.py.join(''))}`)); await Promise.all([voice(s === 1 ? w.id + '-line' : w.id + '-word'), wait(800)]) }
+      if (s === 2) note(w, r.kind === 'trap' ? 'miss' : r.kind, 'power', 1.6, r.fast)
+      if (ok) { shot(art); hit('soft'); sfx.thud(.5 + s * .25); if (s === 2) { ups++; slam(reward(r.fast).say || '起！'); sfx.clang() } show(h('p', { class: 'say' }, zh(w.word), ` ${pretty(w.py.join(''))}`)); await Promise.all([voice(s === 1 ? w.id + '-line' : w.id + '-word'), wait(800)]) }
       else { shot('lift_floor'); hit('hurt'); slam('掉了！', true); sfx.clang(); show(h('p', { class: 'verdict bad' }, 'Dropped it.'), ...answerLine(w)); await Promise.all([voice(w.id + '-word'), wait(2600)]) }
     }
     cooldown(ups === 4 ? 'All four locked out overhead.' : `${ups} of 4 locked out at 140.`, ups > 1 ? 'lift_up' : 'lift_half', lift)
@@ -77,46 +85,48 @@ export function lift() {
 
 // ---- 跑步: words in his earbuds, meanings on screen, faster every time he gets one
 export function run() {
-  ready('run_easy', 'Run along the bay', ['Twelve words in your earbuds, nothing written down. Pick what each one means. Every right answer speeds you up; a wrong one gives you a stitch.', 'Stamina goes up. Keys 1 to 4 work too.'], async () => {
+  ready('run_easy', 'Run along the bay', ['Twelve words in your earbuds, nothing written down. Pick what each one means. Every right answer speeds you up; a wrong one gives you a stitch.', 'Stamina goes up. Keys 1 to 4 work too.', from()], async () => {
     begin('town'); preload(['run_fast', 'run_dead'])
-    const ws = choose({ lo: 45, n: 12 })
+    const ws = chooseFrom({ lo: 45, n: 12 })
     await preview(ws)
-    let pace = 0, metres = 0
+    let roll = 0, metres = 0
     for (const [i, w] of ws.entries()) {
-      tally(`${i + 1} of 12 · ${(metres / 1000).toFixed(1)} km`); shot(pace > 3 ? 'run_fast' : 'run_easy')
+      tally(`${i + 1} of 12 · ${(metres / 1000).toFixed(1)} km`); shot(roll > 3 ? 'run_fast' : 'run_easy')
       const wrong = bank.filter(b => b.word !== w.word && b.gloss !== w.gloss).map(b => ({ b, x: Math.random() + Math.abs(b.level - w.level) })).sort((a, b) => a.x - b.x).slice(0, 3).map(o => o.b)
-      const secs = Math.max(3.5, 8 - pace * .6) * (1 + stat('speed') / 200), pickd = await meaning(w, [w, ...wrong].map(o => ({ o, x: Math.random() })).sort((a, b) => a.x - b.x).map(o => o.o), secs)
-      const ok = pickd === w
-      note(w, ok ? 'crit' : 'miss', 'stamina', .8)
-      if (ok) { pace++; metres += 300 + pace * 40; hit('soft'); sfx.step(); show(h('p', { class: 'say' }, zh(w.word), ` ${pretty(w.py.join(''))}`), h('p', { class: 'en' }, w.gloss)); await wait(850) }
-      else { pace = 0; metres += 150; shot('run_dead'); hit('hurt'); sfx.dud(); show(h('p', { class: 'verdict bad' }, pickd ? `Not “${pickd.gloss}”.` : 'Too slow.'), ...answerLine(w)); voice(w.id + '-word'); await wait(2600) }
+      const secs = Math.max(3.5, 8 - roll * .6) * (1 + stat('speed') / 200), { o: pickd, fast } = await meaning(w, [w, ...wrong].map(o => ({ o, x: Math.random() })).sort((a, b) => a.x - b.x).map(o => o.o), secs)
+      const ok = pickd === w, quick = ok ? fast : 0
+      note(w, ok ? 'crit' : 'miss', 'stamina', .8, quick)
+      if (ok) { roll++; metres += 300 + roll * 40; hit('soft'); if (quick) slam(reward(quick).say); sfx.step(); show(h('p', { class: 'say' }, zh(w.word), ` ${pretty(w.py.join(''))}`), h('p', { class: 'en' }, w.gloss)); await wait(850) }
+      else { roll = 0; metres += 150; shot('run_dead'); hit('hurt'); sfx.dud(); show(h('p', { class: 'verdict bad' }, pickd ? `Not “${pickd.gloss}”.` : 'Too slow.'), ...answerLine(w)); voice(w.id + '-word'); await wait(2600) }
     }
     const km = +(metres / 1000).toFixed(1); hero.flags.run = Math.max(hero.flags.run || 0, km); keep()
-    cooldown(`${km} km.`, pace > 3 ? 'run_fast' : 'run_dead', run, h('p', {}, km < 4 ? 'A grandmother passed you. Twice.' : `Longest run: ${hero.flags.run} km.`))
+    cooldown(`${km} km.`, roll > 3 ? 'run_fast' : 'run_dead', run, h('p', {}, km < 4 ? 'A grandmother passed you. Twice.' : `Longest run: ${hero.flags.run} km.`))
   })
 }
+// Resolves { o: the one picked, fast }.
 function meaning(w, options, secs) {
   return new Promise(done => {
-    let over = false, left = secs, timer
+    let over = false, left = secs, timer, timed = opt.time
     const bar = h('b'), clk = h('div', { id: 'clock' }, bar), text = h('p', { class: 'taunt' }, '…')
-    const end = r => { if (over) return; over = true; clearInterval(timer); removeEventListener('keydown', keys); done(r) }
+    const end = r => { if (over) return; over = true; clearInterval(timer); removeEventListener('keydown', keys); done({ o: r, fast: timed && opt.time ? pace('hear', secs - left) : 0 }) }
     const keys = e => { if (!e.repeat && options[e.key - 1]) { e.preventDefault(); end(options[e.key - 1]) } }
     addEventListener('keydown', keys)
     show(opt.time && clk, text, h('div', { class: 'picks menu' }, ...options.map((o, i) => h('button', { class: 'pick', onclick: () => end(o) }, h('span', {}, h('small', {}, `${i + 1}  `), o.gloss)))), h('div', { class: 'row' }, h('button', { class: 'alt', onclick: () => voice(w.id + '-word') }, 'Hear it again')))
     const said = voice(w.id + '-word')
     said.started.then(heard => { if (!heard || !opt.snd) text.replaceChildren(zh(w.word)); else text.textContent = 'What did you hear?' })
-    said.then(() => { if (over) return; timer = setInterval(() => { if (document.hidden || !opt.time) return; left -= .1; bar.style.transform = `scaleX(${Math.max(0, left / secs)})`; clk.classList.toggle('late', left < 2); if (left <= 0) end(null) }, 100) })
+    said.then(() => { if (over) return; timer = setInterval(() => { if (!opt.time) timed = false; if (document.hidden || !opt.time) return; left -= .1; bar.style.transform = `scaleX(${Math.max(0, left / secs)})`; clk.classList.toggle('late', left < 2); if (left <= 0) end(null) }, 100) })
   })
 }
 
 // ---- 摔跤: put the sentence in order to finish the takedown
+// Resolves { kind, fast }; only a first try can be fast.
 function build(w, secs) {
   return new Promise(done => {
     const mixed = w.tiles.map((t, i) => ({ t, i, x: Math.random() })).sort((a, b) => a.x - b.x)
     if (mixed.every((m, i) => m.t === w.tiles[i])) mixed.reverse()
     const put = [], row = h('p', { class: 'say build' }), bar = h('b'), clk = h('div', { id: 'clock' }, bar)
-    let over = false, left = secs, tries = 0
-    const end = r => { if (over) return; over = true; clearInterval(timer); removeEventListener('keydown', keys); done(r) }
+    let over = false, left = secs, tries = 0, timed = opt.time
+    const end = r => { if (over) return; over = true; clearInterval(timer); removeEventListener('keydown', keys); done({ kind: r, fast: r === 'crit' && timed && opt.time ? pace('build', secs - left, mixed.length) : 0 }) }
     const draw = () => { row.replaceChildren(...put.map(m => zh(m.t)), '□'.repeat(mixed.length - put.length)); mixed.forEach(m => { m.b.disabled = put.includes(m) }) }
     const add = m => {
       if (over || put.includes(m)) return
@@ -133,19 +143,19 @@ function build(w, secs) {
     addEventListener('keydown', keys)
     show(opt.time && clk, h('p', {}, w.en), row, h('div', { class: 'tiles' }, ...mixed.map(m => m.b), h('button', { class: 'tile undo', onclick: undo }, '⌫')))
     draw()
-    const timer = setInterval(() => { if (document.hidden || !opt.time) return; left -= .1; bar.style.transform = `scaleX(${Math.max(0, left / secs)})`; clk.classList.toggle('late', left < 6); if (left <= 0) end('slow') }, 100)
+    const timer = setInterval(() => { if (!opt.time) timed = false; if (document.hidden || !opt.time) return; left -= .1; bar.style.transform = `scaleX(${Math.max(0, left / secs)})`; clk.classList.toggle('late', left < 6); if (left <= 0) end('slow') }, 100)
   })
 }
 export function wrestle() {
-  ready('mat_stance', 'Wrestling', ['Four sentences in pieces. Put each one in order, with the number keys or by tapping, before the dummy gets away.', 'Technique goes up. One wrong try is fine; the second loses the hold.'], async () => {
+  ready('mat_stance', 'Wrestling', ['Four sentences in pieces. Put each one in order, with the number keys or by tapping, before the dummy gets away.', 'Technique goes up. One wrong try is fine; the second loses the hold.', from()], async () => {
     begin(); preload(['mat_shot', 'mat_pin'])
-    const ws = choose({ lo: 15, hi: 80, n: 4, only: w => w.tiles })
+    const ws = chooseFrom({ lo: 15, hi: 80, n: 4, only: w => w.tiles })
     let pins = 0
     for (const [i, w] of ws.entries()) {
       tally(`Takedown ${i + 1} of 4`); shot('mat_stance')
-      const k = await build(w, 22 + w.tiles.length * 3 + stat('speed') / 10)
-      note(w, k, 'tech', 1.5)
-      if (good(k)) { pins++; shot('mat_shot'); hit('soft'); sfx.thud(.8); show(h('p', { class: 'say' }, zh(w.pre + w.word + w.post)), h('p', { class: 'en' }, w.en)); await Promise.all([voice(w.id + '-line'), wait(1000)]); shot('mat_pin'); hit(); slam('压住！'); sfx.thud(1); await wait(900) }
+      const { kind: k, fast } = await build(w, 22 + w.tiles.length * 3 + stat('speed') / 10)
+      note(w, k, 'tech', 1.5, fast)
+      if (good(k)) { pins++; shot('mat_shot'); hit('soft'); sfx.thud(.8); show(h('p', { class: 'say' }, zh(w.pre + w.word + w.post)), h('p', { class: 'en' }, w.en)); await Promise.all([voice(w.id + '-line'), wait(1000)]); shot('mat_pin'); hit(); slam(reward(fast).say || '压住！'); sfx.thud(1); await wait(900) }
       else { hit('hurt'); sfx.dud(); slam('跑了！', true); await new Promise(go => { show(h('p', { class: 'verdict bad' }, 'It slipped out. It’s a dummy.'), h('p', { class: 'say' }, zh(w.pre + w.word + w.post)), h('p', { class: 'py' }, w.sp), h('p', { class: 'en' }, w.en), next('Reset', go)); voice(w.id + '-line') }) }
     }
     cooldown(pins === 4 ? 'Four for four. The dummy respects you now.' : `${pins} of 4 takedowns.`, pins ? 'mat_pin' : 'mat_stance', wrestle)
@@ -154,11 +164,13 @@ export function wrestle() {
 
 // ---- 铁兰: the words you keep losing, tones or nothing, with pads coming at your head
 export const FEE = 20
-export function champ() {
+// The map draws her five words first, to say where they come from, and hands them over; on its own she draws them here.
+export const champWords = () => choose({ hi: 42, n: 5 })
+export function champ(ws) {
+  ws = Array.isArray(ws) ? ws : champWords()
   ready('tl_ready', '铁兰, the champ', ['Five of the words you keep forgetting. She wants the tones too. After each word she swings the pads and calls the sides: play them back in order.', `Three mistakes and she sends you home. Counts double, for power and speed. ¥${FEE} a session.`], async () => {
     if (hero.money < FEE) return show(h('p', {}, `She holds out a hand. You have ¥${hero.money}. Every word you get right on the bag earns ¥2.`), next('Back to town', town))
     hero.money -= FEE; keep(); begin('fight'); T.money = hero.money; preload(['tl_swing', 'tl_nod'])
-    const ws = choose({ hi: 42, n: 5 })
     await preview(ws); await sayAs('tielan', TIELAN.start, 'tielan-start', 700)
     let hearts = 3, clean = 0
     const lose = () => { hearts--; tally('♥'.repeat(hearts) + '♡'.repeat(3 - hearts)) }
@@ -166,8 +178,8 @@ export function champ() {
     for (const [i, w] of ws.entries()) {
       shot('tl_ready')
       const r = await askFor(w, [h('p', { class: 'dim' }, `“${w.gloss}”`)], 18 * (1 + stat('speed') / 200))
-      note(w, r.kind === 'trap' ? 'miss' : r.kind, ['power', 'speed'], 2.5)
-      if (r.kind === 'crit') { clean++; hit(); slam('啪！'); sfx.thud(1); shot('tl_nod'); show(filled(w, w.word, 'crit')); await Promise.all([voice(w.id + '-word'), wait(700)]) }
+      note(w, r.kind === 'trap' ? 'miss' : r.kind, ['power', 'speed'], 2.5, r.fast)
+      if (r.kind === 'crit') { clean++; hit(); slam(reward(r.fast).say || '啪！'); sfx.thud(1); shot('tl_nod'); show(filled(w, w.word, 'crit')); await Promise.all([voice(w.id + '-word'), wait(700)]) }
       else {
         const k = r.kind === 'weak' ? 'tones' : 'miss'
         lose(); shot('tl_swing'); hit('hurt'); sfx.punch(.8); await sayAs('tielan', TIELAN[k], 'tielan-' + k, 500)
@@ -185,11 +197,12 @@ export function champ() {
 }
 
 // ---- 白师父: hard words by ear. No pinyin, no English, nothing to read until you have heard it
-export function master() {
+export const masterWords = () => choose({ hi: 40, n: 5, only: w => w.level >= 4 && !w.alone }) // he says a whole sentence, so the word needs one
+export function master(ws) {
+  ws = Array.isArray(ws) ? ws : masterWords()
   const move = MOVES.find(m => !hero.moves.includes(m.id))
   ready('b_pose', '白师父, on the summit', ['Five hard sentences, out loud, with a hole where the word goes. No English until you answer. Press Hear it again as often as you like, but the clock doesn’t stop.', move ? 'Get four and he teaches you a secret technique: an idiom you can use once in every fight.' : 'You know all his techniques. He’s only here for the company.'], async () => {
     begin('mountain'); preload(['b_face', 'b_sit', 'b_air'])
-    const ws = choose({ hi: 40, n: 5, only: w => w.level >= 4 })
     await preview(ws); shot('b_pose'); await sayAs('bai', BAI.start, 'bai-start', 1500)
     let right = 0
     for (const [i, w] of ws.entries()) {
@@ -197,8 +210,8 @@ export function master() {
       // He says the whole sentence. It is on screen with the word missing.
       const again = h('button', { class: 'alt', onclick: () => voice(w.id + '-line') }, 'Hear it again')
       const r = await askFor({ ...w, en: '' }, [again], 26 * (1 + stat('speed') / 200), voice(w.id + '-line'))
-      note(w, r.kind === 'trap' ? 'miss' : r.kind, ['tech', 'stamina'], 2.5)
-      if (good(r.kind)) { right++; hit('soft'); sfx.block(); await sayAs('bai', BAI.good, 'bai-good', 300) } else { shot('b_sit'); hit('hurt'); sfx.punch(.5); await sayAs('bai', BAI.miss, 'bai-miss', 600) }
+      note(w, r.kind === 'trap' ? 'miss' : r.kind, ['tech', 'stamina'], 2.5, r.fast)
+      if (good(r.kind)) { right++; hit('soft'); if (r.fast) slam(reward(r.fast).say); sfx.block(); await sayAs('bai', BAI.good, 'bai-good', 300) } else { shot('b_sit'); hit('hurt'); sfx.punch(.5); await sayAs('bai', BAI.miss, 'bai-miss', 600) }
       await new Promise(go => show(h('p', { class: 'verdict ' + (good(r.kind) ? r.kind : 'bad') }, r.kind === 'crit' ? 'You heard it.' : r.kind === 'weak' ? 'You heard the word, not the tones.' : 'You heard something else.'), ...answerLine(w), next('Listen', go)))
     }
     if (right < 4) { await sayAs('bai', BAI.fail, 'bai-fail'); return cooldown(`${right} of 5. He goes back to his noodles.`, 'b_sit', master) }
