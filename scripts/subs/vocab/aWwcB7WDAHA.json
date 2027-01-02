@@ -1,4 +1,7 @@
 {
+ "一定要": {
+  "e": "must; be sure to"
+ },
  "要不要": {
   "e": "want to or not; should I"
  },
@@ -23,9 +26,6 @@
  },
  "订阅": {
   "e": "to subscribe"
- },
- "年": {
-  "e": "year"
  },
  "烦": {
   "e": "annoyed; annoying"
@@ -68,7 +68,8 @@
   "e": "microphone"
  },
  "嗨": {
-  "e": "hi"
+  "e": "hi",
+  "p": "hāi"
  },
  "篇": {
   "e": "(measure word for articles)"
@@ -88,6 +89,9 @@
  },
  "碰": {
   "e": "to touch"
+ },
+ "去年": {
+  "e": "last year"
  },
  "有点": {
   "e": "a bit"
@@ -128,17 +132,11 @@
  "差": {
   "e": "to differ; poor; short of"
  },
- "一定": {
-  "e": "definitely; must"
- },
  "一座": {
   "e": "one (mountain, statue, building)"
  },
  "车": {
   "e": "car; vehicle"
- },
- "我去": {
-  "e": "I go; wow (slang)"
  },
  "没什么": {
   "e": "nothing much"
@@ -189,6 +187,10 @@
  },
  "一点点": {
   "e": "a little bit"
+ },
+ "等一会儿": {
+  "e": "wait a moment",
+  "p": "děng yí huìr"
  },
  "现在": {
   "e": "now"
@@ -483,12 +485,6 @@
  "建": {
   "e": "to build"
  },
- "等": {
-  "e": "when"
- },
- "儿": {
-  "e": "child; son"
- },
  "开": {
   "e": "to open"
  },
@@ -534,6 +530,9 @@
  },
  "哪": {
   "e": "which; where"
+ },
+ "儿": {
+  "e": "child; son"
  },
  "狗": {
   "e": "dog"

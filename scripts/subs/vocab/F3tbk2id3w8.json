@@ -43,11 +43,11 @@
  "微波炉": {
   "e": "microwave oven"
  },
- "年": {
-  "e": "year"
- },
  "原来": {
   "e": "it turns out; originally"
+ },
+ "去年": {
+  "e": "last year"
  },
  "有点": {
   "e": "a bit"
@@ -106,9 +106,6 @@
  "下来": {
   "e": "(to come) down",
   "p": "xiàlai"
- },
- "我去": {
-  "e": "I go; wow (slang)"
  },
  "挂": {
   "e": "to hang"

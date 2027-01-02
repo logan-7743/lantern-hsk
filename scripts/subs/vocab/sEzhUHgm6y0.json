@@ -29,9 +29,6 @@
  "撒哟娜拉": {
   "e": "sayonara"
  },
- "得很": {
-  "e": "very"
- },
  "其它": {
   "e": "other"
  },
@@ -47,9 +44,6 @@
  "拜拜": {
   "e": "bye-bye",
   "p": "bái bái"
- },
- "我去": {
-  "e": "I go; wow (slang)"
  },
  "点": {
   "e": "a bit; to order; o'clock"
@@ -68,6 +62,13 @@
  },
  "前天": {
   "e": "the day before yesterday"
+ },
+ "哈喽": {
+  "e": "hello",
+  "p": "hā lóu"
+ },
+ "自": {
+  "e": "self"
  },
  "上班": {
   "e": "to work (at a job)"
@@ -194,12 +195,6 @@
  "好看": {
   "e": "good-looking; nice"
  },
- "哈": {
-  "e": "ha"
- },
- "喽": {
-  "e": "(particle)"
- },
  "嗯": {
   "e": "mm"
  },
@@ -230,9 +225,6 @@
  "干": {
   "e": "dry"
  },
- "自": {
-  "e": "self; oneself"
- },
  "由": {
   "e": "by"
  },
@@ -253,5 +245,9 @@
  },
  "帅": {
   "e": "handsome"
+ },
+ "得": {
+  "e": "must",
+  "p": "děi"
  }
 }

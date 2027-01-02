@@ -189,9 +189,6 @@
  "子": {
   "e": "(noun ending)"
  },
- "得很": {
-  "e": "very"
- },
  "大声": {
   "e": "loudly"
  },
@@ -299,9 +296,6 @@
  },
  "一次": {
   "e": "one time; once"
- },
- "我去": {
-  "e": "I go; wow (slang)"
  },
  "没什么": {
   "e": "nothing much"
@@ -1282,6 +1276,10 @@
  },
  "洗": {
   "e": "to wash"
+ },
+ "得": {
+  "e": "must",
+  "p": "děi"
  },
  "蛮": {
   "e": "quite; pretty"

@@ -1,4 +1,7 @@
 {
+ "一定要": {
+  "e": "must; be sure to"
+ },
  "羊台山": {
   "e": "Yangtai Mountain (Shenzhen)",
   "p": "yáng tái shān"
@@ -128,9 +131,6 @@
  "看来": {
   "e": "it seems"
  },
- "一定": {
-  "e": "definitely; must"
- },
  "一座": {
   "e": "one (mountain, statue, building)"
  },
@@ -158,9 +158,6 @@
  },
  "一次": {
   "e": "one time; once"
- },
- "我去": {
-  "e": "I go; wow (slang)"
  },
  "没什么": {
   "e": "nothing much"

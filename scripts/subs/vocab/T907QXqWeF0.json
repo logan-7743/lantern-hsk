@@ -184,9 +184,6 @@
  "子": {
   "e": "(noun ending)"
  },
- "得很": {
-  "e": "very"
- },
  "男孩子": {
   "e": "boy"
  },
@@ -332,9 +329,6 @@
  "都有": {
   "e": "all have"
  },
- "我去": {
-  "e": "I go; wow (slang)"
- },
  "来说": {
   "e": "to say; as for"
  },
@@ -425,6 +419,9 @@
  },
  "一点点": {
   "e": "a little bit"
+ },
+ "不顾及": {
+  "e": "not consider (others)"
  },
  "来到": {
   "e": "to come to"
@@ -568,9 +565,6 @@
  },
  "中心": {
   "e": "center; heart"
- },
- "不顾": {
-  "e": "in spite of; regardless of"
  },
  "刚刚": {
   "e": "just",
@@ -1037,9 +1031,6 @@
  },
  "想": {
   "e": "to want; to think"
- },
- "及": {
-  "e": "and; to reach"
  },
  "但": {
   "e": "but"

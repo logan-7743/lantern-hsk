@@ -1,9 +1,9 @@
 {
- "要不": {
-  "e": "how about; or else"
- },
  "不好吃": {
   "e": "doesn't taste good"
+ },
+ "一定要": {
+  "e": "must; be sure to"
  },
  "你想要": {
   "e": "you want"
@@ -280,9 +280,6 @@
  "完了": {
   "e": "finished"
  },
- "一定": {
-  "e": "definitely; must"
- },
  "千万": {
   "e": "be sure to (not)"
  },
@@ -292,9 +289,6 @@
  "拜拜": {
   "e": "bye-bye",
   "p": "bái bái"
- },
- "跳": {
-  "e": "to jump; to dance"
  },
  "笑": {
   "e": "to laugh; to smile"
@@ -412,6 +406,9 @@
  },
  "一点点": {
   "e": "a little bit"
+ },
+ "跳起来": {
+  "e": "to jump up"
  },
  "来到": {
   "e": "to come to"
@@ -1077,9 +1074,6 @@
  },
  "水": {
   "e": "water"
- },
- "起": {
-  "e": "to rise; to raise"
  },
  "伤": {
   "e": "to hurt"

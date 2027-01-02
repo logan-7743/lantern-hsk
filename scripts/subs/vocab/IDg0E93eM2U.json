@@ -22,6 +22,9 @@
  "好的话": {
   "e": "if it's good"
  },
+ "一定要": {
+  "e": "must; be sure to"
+ },
  "乐山": {
   "e": "Leshan (a city in Sichuan)"
  },
@@ -427,9 +430,6 @@
  },
  "气喘吁吁": {
   "e": "out of breath"
- },
- "不清": {
-  "e": "not clearly"
  },
  "佛脚": {
   "e": "Buddha's feet"
@@ -986,9 +986,6 @@
  "看来": {
   "e": "it seems"
  },
- "一定": {
-  "e": "definitely; must"
- },
  "想想": {
   "e": "to think about"
  },
@@ -1090,6 +1087,9 @@
  },
  "一点点": {
   "e": "a little bit"
+ },
+ "之行": {
+  "e": "trip to"
  },
  "一位": {
   "e": "one (polite)"
@@ -1983,6 +1983,9 @@
  "同样": {
   "e": "the same"
  },
+ "不清": {
+  "e": "unclear"
+ },
  "一丁点": {
   "e": "a tiny bit"
  },
@@ -2651,9 +2654,6 @@
  },
  "念": {
   "e": "to read aloud"
- },
- "之": {
-  "e": "); him"
  },
  "喽": {
   "e": "(particle)"

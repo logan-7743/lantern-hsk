@@ -5,8 +5,8 @@
  "不好吃": {
   "e": "doesn't taste good"
  },
- "得很快": {
-  "e": "very fast (after a verb)"
+ "一定要": {
+  "e": "must; be sure to"
  },
  "你想要": {
   "e": "you want"
@@ -23,8 +23,8 @@
  "这样的话": {
   "e": "in that case"
  },
- "不清": {
-  "e": "not clearly"
+ "听不清": {
+  "e": "can't hear clearly"
  },
  "该": {
   "e": "should"
@@ -165,9 +165,6 @@
  "放下": {
   "e": "to put down"
  },
- "得很": {
-  "e": "very"
- },
  "鲜美": {
   "e": "delicious"
  },
@@ -250,9 +247,6 @@
  "拜拜": {
   "e": "bye-bye",
   "p": "bái bái"
- },
- "跳": {
-  "e": "to jump; to dance"
  },
  "笑": {
   "e": "to laugh; to smile"
@@ -345,6 +339,9 @@
  },
  "一点点": {
   "e": "a little bit"
+ },
+ "跳起来": {
+  "e": "to jump up"
  },
  "来到": {
   "e": "to come to"
@@ -817,6 +814,10 @@
  "血": {
   "e": "blood"
  },
+ "得": {
+  "e": "must",
+  "p": "děi"
+ },
  "搞": {
   "e": "to do"
  },
@@ -859,10 +860,6 @@
  },
  "留": {
   "e": "to keep"
- },
- "得": {
-  "e": "must",
-  "p": "děi"
  },
  "次": {
   "e": "times"
