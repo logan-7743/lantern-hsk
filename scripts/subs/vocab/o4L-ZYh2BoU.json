@@ -1,0 +1,953 @@
+{
+ "要不要": {
+  "e": "want to or not; should I"
+ },
+ "你想要": {
+  "e": "you want"
+ },
+ "微信": {
+  "e": "WeChat"
+ },
+ "千": {
+  "e": "thousand"
+ },
+ "电视": {
+  "e": "TV"
+ },
+ "呃": {
+  "e": "uh"
+ },
+ "赞": {
+  "e": "a like (online)"
+ },
+ "女性": {
+  "e": "female"
+ },
+ "陌生": {
+  "e": "unfamiliar"
+ },
+ "不想": {
+  "e": "don't want to"
+ },
+ "个人": {
+  "e": "personal; oneself"
+ },
+ "假": {
+  "e": "fake"
+ },
+ "女": {
+  "e": "female"
+ },
+ "要求": {
+  "e": "to demand; requirement"
+ },
+ "愿意": {
+  "e": "willing"
+ },
+ "痒": {
+  "e": "itchy"
+ },
+ "嗨": {
+  "e": "hi"
+ },
+ "碰": {
+  "e": "to touch"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "既": {
+  "e": "both"
+ },
+ "也就是": {
+  "e": "that is"
+ },
+ "大胆": {
+  "e": "bold"
+ },
+ "单身": {
+  "e": "single"
+ },
+ "女友": {
+  "e": "girlfriend"
+ },
+ "附上": {
+  "e": "to attach"
+ },
+ "两万名": {
+  "e": "twenty thousand (people)"
+ },
+ "奇葩": {
+  "e": "weirdo; oddball"
+ },
+ "男方": {
+  "e": "the man's side"
+ },
+ "女店员": {
+  "e": "female shop assistant"
+ },
+ "倒霉": {
+  "e": "unlucky"
+ },
+ "下山": {
+  "e": "to go down the mountain"
+ },
+ "更新": {
+  "e": "to update"
+ },
+ "终生": {
+  "e": "lifelong"
+ },
+ "销售员": {
+  "e": "salesperson"
+ },
+ "广告牌": {
+  "e": "billboard"
+ },
+ "心惊胆战": {
+  "e": "terrified"
+ },
+ "搭讪": {
+  "e": "to chat up (a stranger)"
+ },
+ "择偶标准": {
+  "e": "standards for choosing a partner"
+ },
+ "过激": {
+  "e": "extreme"
+ },
+ "页面": {
+  "e": "web page"
+ },
+ "视频": {
+  "e": "video"
+ },
+ "音频": {
+  "e": "audio"
+ },
+ "拼音": {
+  "e": "pinyin"
+ },
+ "三十": {
+  "e": "thirty"
+ },
+ "几年": {
+  "e": "a few years"
+ },
+ "说出": {
+  "e": "to say"
+ },
+ "外界": {
+  "e": "the outside world"
+ },
+ "实话": {
+  "e": "the truth"
+ },
+ "意向": {
+  "e": "intention; interest"
+ },
+ "等会儿": {
+  "e": "wait a moment; later"
+ },
+ "求": {
+  "e": "to pray for; to ask for"
+ },
+ "举着": {
+  "e": "holding up"
+ },
+ "感兴趣的": {
+  "e": "interested in"
+ },
+ "不是": {
+  "e": "isn't; no"
+ },
+ "你想": {
+  "e": "you think; think about it"
+ },
+ "也是": {
+  "e": "is also"
+ },
+ "都是": {
+  "e": "all are"
+ },
+ "地": {
+  "e": "ground; (adverb marker)",
+  "p": "de"
+ },
+ "是不是": {
+  "e": "is it or not"
+ },
+ "前": {
+  "e": "front; before; ago"
+ },
+ "说的": {
+  "e": "what is said"
+ },
+ "搞笑": {
+  "e": "funny"
+ },
+ "为": {
+  "e": "for; to be"
+ },
+ "个子": {
+  "e": "height"
+ },
+ "完": {
+  "e": "to finish; done"
+ },
+ "回": {
+  "e": "to return; time (occurrence)"
+ },
+ "上了": {
+  "e": "put on; applied"
+ },
+ "事": {
+  "e": "thing; matter"
+ },
+ "来说": {
+  "e": "to say; as for"
+ },
+ "早点": {
+  "e": "earlier"
+ },
+ "当": {
+  "e": "to be; to serve as"
+ },
+ "关注": {
+  "e": "to follow; to pay attention to"
+ },
+ "有些": {
+  "e": "some; somewhat"
+ },
+ "并不": {
+  "e": "not really"
+ },
+ "又要": {
+  "e": "about to again; also have to"
+ },
+ "使用": {
+  "e": "to use"
+ },
+ "不大": {
+  "e": "not big; not very"
+ },
+ "号": {
+  "e": "number; date"
+ },
+ "班": {
+  "e": "class; shift"
+ },
+ "招": {
+  "e": "trick; move"
+ },
+ "谈": {
+  "e": "to talk about"
+ },
+ "根本": {
+  "e": "at all; fundamentally"
+ },
+ "点": {
+  "e": "a bit; to order; o'clock"
+ },
+ "死": {
+  "e": "to die; extremely"
+ },
+ "上": {
+  "e": "on; up; above"
+ },
+ "下": {
+  "e": "down; under; next"
+ },
+ "到": {
+  "e": "to arrive; until"
+ },
+ "只不过": {
+  "e": "it's just that",
+  "p": "zhǐ bú guò"
+ },
+ "哪儿": {
+  "e": "where",
+  "p": "nǎr"
+ },
+ "牛人": {
+  "e": "impressive person"
+ },
+ "来到": {
+  "e": "to come to"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "顺便": {
+  "e": "while at it"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "一名": {
+  "e": "a (person)"
+ },
+ "男子": {
+  "e": "a man; a male"
+ },
+ "正如": {
+  "e": "just as; precisely as"
+ },
+ "他的": {
+  "e": "his"
+ },
+ "一位": {
+  "e": "one (polite)"
+ },
+ "之所以": {
+  "e": "the reason why"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "行为": {
+  "e": "behavior"
+ },
+ "做法": {
+  "e": "method"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "那么": {
+  "e": "so; that"
+ },
+ "这位": {
+  "e": "this"
+ },
+ "大哥": {
+  "e": "big brother; sir"
+ },
+ "今年": {
+  "e": "this year"
+ },
+ "没有": {
+  "e": "not have; there isn't"
+ },
+ "女朋友": {
+  "e": "girlfriend",
+  "p": "nǚpéngyou"
+ },
+ "愿望": {
+  "e": "desire; wish"
+ },
+ "作为": {
+  "e": "as"
+ },
+ "伴侣": {
+  "e": "companion; mate"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "求爱": {
+  "e": "to woo"
+ },
+ "方式": {
+  "e": "way; manner"
+ },
+ "独特": {
+  "e": "unique"
+ },
+ "一样": {
+  "e": "the same; like"
+ },
+ "大街": {
+  "e": "street; main street"
+ },
+ "那些": {
+  "e": "those"
+ },
+ "房子": {
+  "e": "houses"
+ },
+ "销售": {
+  "e": "to sell; to market"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "人家": {
+  "e": "her; others"
+ },
+ "不要": {
+  "e": "don't; don't want"
+ },
+ "放在": {
+  "e": "to put in"
+ },
+ "上来": {
+  "e": "to come up"
+ },
+ "刚刚": {
+  "e": "just",
+  "p": "gānggang"
+ },
+ "忘了": {
+  "e": "forgot"
+ },
+ "上坡": {
+  "e": "uphill; upslope"
+ },
+ "下坡": {
+  "e": "downhill slope"
+ },
+ "并且": {
+  "e": "and also"
+ },
+ "每次": {
+  "e": "every time"
+ },
+ "接到": {
+  "e": "to receive"
+ },
+ "家里": {
+  "e": "at home"
+ },
+ "成语": {
+  "e": "Chinese set expression, typically of 4 cha"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "牌子": {
+  "e": "brands"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "女孩子": {
+  "e": "girl"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "好久": {
+  "e": "a long time"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "鼓起": {
+  "e": "to summon one's; to puff up"
+ },
+ "勇气": {
+  "e": "courage"
+ },
+ "说话": {
+  "e": "to speak; to say"
+ },
+ "男朋友": {
+  "e": "boyfriend",
+  "p": "nánpéngyou"
+ },
+ "肯定": {
+  "e": "surely"
+ },
+ "吓到": {
+  "e": "to scare"
+ },
+ "这种": {
+  "e": "this kind of"
+ },
+ "大部分": {
+  "e": "most"
+ },
+ "情况": {
+  "e": "situation"
+ },
+ "真的": {
+  "e": "really"
+ },
+ "很多": {
+  "e": "many; a lot"
+ },
+ "网友": {
+  "e": "netizens; followers"
+ },
+ "就要": {
+  "e": "about to"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "恋爱": {
+  "e": "romance"
+ },
+ "哲学": {
+  "e": "philosophy"
+ },
+ "有些人": {
+  "e": "some people"
+ },
+ "不可能": {
+  "e": "impossible"
+ },
+ "有人": {
+  "e": "someone"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "引起": {
+  "e": "to give rise to; to lead to"
+ },
+ "媒体": {
+  "e": "media"
+ },
+ "采访": {
+  "e": "to interview"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "有意思": {
+  "e": "interesting",
+  "p": "yǒuyìsi"
+ },
+ "好友": {
+  "e": "close friend; pal"
+ },
+ "将近": {
+  "e": "nearly"
+ },
+ "删掉": {
+  "e": "to delete"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "找到": {
+  "e": "to find"
+ },
+ "经历": {
+  "e": "experience"
+ },
+ "不被": {
+  "e": "without being"
+ },
+ "效率": {
+  "e": "efficiency"
+ },
+ "尤其是": {
+  "e": "especially"
+ },
+ "事情": {
+  "e": "thing; matter",
+  "p": "shìqing"
+ },
+ "而是": {
+  "e": "but rather"
+ },
+ "长得": {
+  "e": "looks (appearance)",
+  "p": "zhǎng de"
+ },
+ "吹牛": {
+  "e": "to talk big; to brag"
+ },
+ "男人": {
+  "e": "a man; a male"
+ },
+ "后面": {
+  "e": "back; behind"
+ },
+ "标准": {
+  "e": "standard"
+ },
+ "难看": {
+  "e": "ugly"
+ },
+ "反正": {
+  "e": "anyway"
+ },
+ "漂亮": {
+  "e": "pretty"
+ },
+ "正常": {
+  "e": "normal"
+ },
+ "舒服": {
+  "e": "comfortable",
+  "p": "shūfu"
+ },
+ "脑子": {
+  "e": "brains; mind",
+  "p": "nǎozi"
+ },
+ "问题": {
+  "e": "issue"
+ },
+ "还是": {
+  "e": "still; or",
+  "p": "háishi"
+ },
+ "坚持": {
+  "e": "to persevere with; to persist in"
+ },
+ "策略": {
+  "e": "strategy; tactics"
+ },
+ "一家": {
+  "e": "a (shop)"
+ },
+ "老板": {
+  "e": "boss; owner"
+ },
+ "员工": {
+  "e": "staff; personnel"
+ },
+ "按照": {
+  "e": "according to"
+ },
+ "时候": {
+  "e": "time; moment",
+  "p": "shíhou"
+ },
+ "做了": {
+  "e": "made"
+ },
+ "那种": {
+  "e": "that kind of"
+ },
+ "卡片": {
+  "e": "card"
+ },
+ "哎哟": {
+  "e": "oh dear"
+ },
+ "男士": {
+  "e": "man; gentleman"
+ },
+ "具体": {
+  "e": "specifically"
+ },
+ "大概": {
+  "e": "about"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "通过": {
+  "e": "through"
+ },
+ "虽然": {
+  "e": "although"
+ },
+ "不能": {
+  "e": "cannot"
+ },
+ "佩服": {
+  "e": "to admire"
+ },
+ "就像": {
+  "e": "just like"
+ },
+ "不太": {
+  "e": "not very"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "渺茫": {
+  "e": "uncertain; remote"
+ },
+ "能够": {
+  "e": "to be able to"
+ },
+ "相对": {
+  "e": "relatively"
+ },
+ "说不定": {
+  "e": "maybe"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "火花": {
+  "e": "spark; sparkle"
+ },
+ "类型": {
+  "e": "type; kind"
+ },
+ "总之": {
+  "e": "anyway"
+ },
+ "店员": {
+  "e": "staff"
+ },
+ "真的是": {
+  "e": "honestly"
+ },
+ "不知道": {
+  "e": "don't know"
+ },
+ "皮肤": {
+  "e": "skin"
+ },
+ "好多": {
+  "e": "lots of"
+ },
+ "虫子": {
+  "e": "insect; bug",
+  "p": "chóngzi"
+ },
+ "回去": {
+  "e": "to go back",
+  "p": "huíqu"
+ },
+ "太多": {
+  "e": "too many"
+ },
+ "好了": {
+  "e": "OK; alright"
+ },
+ "本来": {
+  "e": "originally"
+ },
+ "下班": {
+  "e": "to get off work"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "好多人": {
+  "e": "lots of people"
+ },
+ "为了": {
+  "e": "in order to"
+ },
+ "避免": {
+  "e": "to avoid"
+ },
+ "撞到": {
+  "e": "to crash into"
+ },
+ "车祸": {
+  "e": "traffic accident; car crash )"
+ },
+ "就在": {
+  "e": "right"
+ },
+ "出来": {
+  "e": "to leave (home)"
+ },
+ "赶紧": {
+  "e": "quickly"
+ },
+ "休息": {
+  "e": "to rest"
+ },
+ "同样": {
+  "e": "the same"
+ },
+ "文件": {
+  "e": "document; file"
+ },
+ "网站": {
+  "e": "website"
+ },
+ "下载": {
+  "e": "to download"
+ },
+ "叫做": {
+  "e": "called"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "做成": {
+  "e": "to make into"
+ },
+ "版本": {
+  "e": "version"
+ },
+ "文本": {
+  "e": "a text"
+ },
+ "另外": {
+  "e": "another"
+ },
+ "只有": {
+  "e": "only"
+ },
+ "汉字": {
+  "e": "Chinese character"
+ },
+ "中级": {
+  "e": "middle level"
+ },
+ "学生": {
+  "e": "student",
+  "p": "xuésheng"
+ },
+ "新的": {
+  "e": "new"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "隧道": {
+  "e": "tunnel"
+ },
+ "上升": {
+  "e": "to rise"
+ },
+ "跟": {
+  "e": "with; to"
+ },
+ "两": {
+  "e": "two"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "牛": {
+  "e": "cow"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "岁": {
+  "e": "years old"
+ },
+ "要": {
+  "e": "to want; should"
+ },
+ "找": {
+  "e": "to look for"
+ },
+ "像": {
+  "e": "like; to resemble"
+ },
+ "卖": {
+  "e": "to sell"
+ },
+ "问": {
+  "e": "to ask"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "吓": {
+  "e": "to scare"
+ },
+ "指": {
+  "e": "to refer to"
+ },
+ "块": {
+  "e": "yuan; piece"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "但": {
+  "e": "but"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "算": {
+  "e": "to count as"
+ },
+ "次": {
+  "e": "times"
+ },
+ "得": {
+  "e": "must",
+  "p": "děi"
+ },
+ "件": {
+  "e": "(measure word: clothes)"
+ },
+ "高": {
+  "e": "high; tall"
+ },
+ "钱": {
+  "e": "money"
+ },
+ "帅": {
+  "e": "handsome"
+ },
+ "话": {
+  "e": "words; (if)"
+ },
+ "挣": {
+  "e": "to earn"
+ },
+ "三": {
+  "e": "three"
+ },
+ "月": {
+  "e": "month"
+ },
+ "脸": {
+  "e": "face"
+ },
+ "开": {
+  "e": "to open"
+ },
+ "店": {
+  "e": "shop"
+ },
+ "外": {
+  "e": "outside"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "出": {
+  "e": "to put out"
+ },
+ "油": {
+  "e": "oil"
+ },
+ "咬": {
+  "e": "to bite"
+ },
+ "脚": {
+  "e": "feet"
+ },
+ "等": {
+  "e": "when"
+ },
+ "睡": {
+  "e": "to sleep"
+ },
+ "觉": {
+  "e": "sleep",
+  "p": "jiào"
+ },
+ "见": {
+  "e": "to see"
+ },
+ "请": {
+  "e": "please; to invite"
+ },
+ "读": {
+  "e": "to read aloud"
+ },
+ "咯": {
+  "e": "(particle)"
+ }
+}

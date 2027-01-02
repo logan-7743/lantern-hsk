@@ -1,0 +1,517 @@
+{
+ "最好的": {
+  "e": "the best"
+ },
+ "深圳": {
+  "e": "Shenzhen (city)"
+ },
+ "大芬": {
+  "e": "Dafen (area of Shenzhen)",
+  "p": "dà fēn"
+ },
+ "好朋友": {
+  "e": "good friend",
+  "p": "hǎopéngyou"
+ },
+ "美金": {
+  "e": "US dollar"
+ },
+ "圣经": {
+  "e": "the Bible"
+ },
+ "圣诞礼物": {
+  "e": "Christmas present"
+ },
+ "吉他": {
+  "e": "guitar"
+ },
+ "僵尸": {
+  "e": "zombie"
+ },
+ "护肤": {
+  "e": "skincare"
+ },
+ "水电费": {
+  "e": "water and electricity bill"
+ },
+ "洗洁精": {
+  "e": "dish soap"
+ },
+ "梳妆台": {
+  "e": "dressing table"
+ },
+ "微波炉": {
+  "e": "microwave oven"
+ },
+ "年": {
+  "e": "year"
+ },
+ "原来": {
+  "e": "it turns out; originally"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "一层": {
+  "e": "a layer"
+ },
+ "名": {
+  "e": "(measure word for people)"
+ },
+ "寄": {
+  "e": "to send by post"
+ },
+ "照": {
+  "e": "to take (a photo)"
+ },
+ "七": {
+  "e": "seven"
+ },
+ "子": {
+  "e": "(noun ending)"
+ },
+ "束": {
+  "e": "(measure word) bunch"
+ },
+ "纸": {
+  "e": "paper"
+ },
+ "单词": {
+  "e": "word"
+ },
+ "衣柜": {
+  "e": "wardrobe"
+ },
+ "床单": {
+  "e": "bed sheet"
+ },
+ "一下午": {
+  "e": "the whole afternoon"
+ },
+ "已经": {
+  "e": "already"
+ },
+ "安利": {
+  "e": "Amway (brand)"
+ },
+ "笔": {
+  "e": "pen; (measure word for money)"
+ },
+ "成": {
+  "e": "to become"
+ },
+ "不是": {
+  "e": "isn't; no"
+ },
+ "下来": {
+  "e": "(to come) down",
+  "p": "xiàlai"
+ },
+ "我去": {
+  "e": "I go; wow (slang)"
+ },
+ "挂": {
+  "e": "to hang"
+ },
+ "上": {
+  "e": "on; up; above"
+ },
+ "下": {
+  "e": "down; under; next"
+ },
+ "过": {
+  "e": "to pass; (past experience)"
+ },
+ "到": {
+  "e": "to arrive; until"
+ },
+ "花": {
+  "e": "flower; to spend"
+ },
+ "本": {
+  "e": "(measure word for books); this"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "公寓": {
+  "e": "apartment"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "时候": {
+  "e": "time; moment",
+  "p": "shíhou"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "当时": {
+  "e": "at that time"
+ },
+ "差不多": {
+  "e": "about; nearly the same"
+ },
+ "走到": {
+  "e": "to walk to"
+ },
+ "这边": {
+  "e": "here"
+ },
+ "第一次": {
+  "e": "first time"
+ },
+ "上来": {
+  "e": "to come up"
+ },
+ "走进": {
+  "e": "to enter; to step into"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "干净": {
+  "e": "clean"
+ },
+ "厕所": {
+  "e": "toilet; bathroom"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "调料": {
+  "e": "condiment; seasoning"
+ },
+ "基本": {
+  "e": "basic"
+ },
+ "美国": {
+  "e": "USA"
+ },
+ "产品": {
+  "e": "product"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "太大": {
+  "e": "too big"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "阳光": {
+  "e": "sunlight"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "视线": {
+  "e": "line of sight"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "不错": {
+  "e": "not bad; pretty good"
+ },
+ "进来": {
+  "e": "to come in"
+ },
+ "基本上": {
+  "e": "basically"
+ },
+ "还是": {
+  "e": "still; or",
+  "p": "háishi"
+ },
+ "学习": {
+  "e": "to study"
+ },
+ "商场": {
+  "e": "mall"
+ },
+ "值得一提": {
+  "e": "to be worth mentioning"
+ },
+ "网上": {
+  "e": "online"
+ },
+ "只要": {
+  "e": "as long as"
+ },
+ "老师": {
+  "e": "teacher"
+ },
+ "一样": {
+  "e": "the same; like"
+ },
+ "写字": {
+  "e": "to write (calligraphy)"
+ },
+ "刚刚": {
+  "e": "just",
+  "p": "gānggang"
+ },
+ "英文": {
+  "e": "English"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "雏菊": {
+  "e": "daisy"
+ },
+ "颜色": {
+  "e": "color"
+ },
+ "蓝色": {
+  "e": "blue"
+ },
+ "白色": {
+  "e": "white"
+ },
+ "搬家": {
+  "e": "to move house"
+ },
+ "送给": {
+  "e": "to give (as gift)"
+ },
+ "漂亮": {
+  "e": "pretty"
+ },
+ "多少钱": {
+  "e": "how much money"
+ },
+ "人民": {
+  "e": "the people"
+ },
+ "不到": {
+  "e": "less than"
+ },
+ "放在": {
+  "e": "to put in"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "加拿大": {
+  "e": "Canada"
+ },
+ "平常": {
+  "e": "usually"
+ },
+ "化妆": {
+  "e": "to do makeup"
+ },
+ "书桌": {
+  "e": "desk"
+ },
+ "很多": {
+  "e": "many; a lot"
+ },
+ "中文": {
+  "e": "Chinese"
+ },
+ "猜猜": {
+  "e": "guess"
+ },
+ "演讲": {
+  "e": "to give a lecture; to make a speech"
+ },
+ "正在": {
+  "e": "in the middle of"
+ },
+ "没有": {
+  "e": "not have; there isn't"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "第一": {
+  "e": "first"
+ },
+ "便宜": {
+  "e": "cheap"
+ },
+ "肯定": {
+  "e": "surely"
+ },
+ "加上": {
+  "e": "plus; adding"
+ },
+ "五十": {
+  "e": "fifty"
+ },
+ "换算": {
+  "e": "to convert; conversion"
+ },
+ "销售": {
+  "e": "to sell; to market"
+ },
+ "好的": {
+  "e": "OK"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "不要": {
+  "e": "don't; don't want"
+ },
+ "裙子": {
+  "e": "dress; skirt",
+  "p": "qúnzi"
+ },
+ "好了": {
+  "e": "OK; alright"
+ },
+ "间": {
+  "e": "(measure word for rooms)"
+ },
+ "找": {
+  "e": "to look for"
+ },
+ "从": {
+  "e": "from"
+ },
+ "新": {
+  "e": "new"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "要": {
+  "e": "to want; should"
+ },
+ "油": {
+  "e": "oil"
+ },
+ "刷": {
+  "e": "to brush"
+ },
+ "破": {
+  "e": "broken; run-down"
+ },
+ "挡": {
+  "e": "to block"
+ },
+ "风": {
+  "e": "wind"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "住": {
+  "e": "to live"
+ },
+ "贴": {
+  "e": "to stick on"
+ },
+ "跟": {
+  "e": "with; to"
+ },
+ "干": {
+  "e": "dry"
+ },
+ "墙": {
+  "e": "wall"
+ },
+ "像": {
+  "e": "like; to resemble"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "黑": {
+  "e": "black"
+ },
+ "教": {
+  "e": "to teach"
+ },
+ "学": {
+  "e": "to learn"
+ },
+ "叫": {
+  "e": "called"
+ },
+ "刚": {
+  "e": "just"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "猜": {
+  "e": "to guess"
+ },
+ "六": {
+  "e": "six"
+ },
+ "百": {
+  "e": "hundred"
+ },
+ "块": {
+  "e": "yuan; piece"
+ },
+ "币": {
+  "e": "coin"
+ },
+ "书": {
+  "e": "book"
+ },
+ "读": {
+  "e": "to read aloud"
+ },
+ "得": {
+  "e": "must",
+  "p": "děi"
+ },
+ "第": {
+  "e": "(ordinal prefix)"
+ },
+ "三": {
+  "e": "three"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "怕": {
+  "e": "to be afraid of"
+ },
+ "段": {
+  "e": "section; period"
+ },
+ "月": {
+  "e": "month"
+ },
+ "五": {
+  "e": "five"
+ },
+ "每": {
+  "e": "each; every"
+ },
+ "付": {
+  "e": "to pay"
+ },
+ "两": {
+  "e": "two"
+ },
+ "根": {
+  "e": "(measure word: long things)"
+ },
+ "蛮": {
+  "e": "quite; pretty"
+ },
+ "拍": {
+  "e": "to film; to shoot"
+ }
+}
