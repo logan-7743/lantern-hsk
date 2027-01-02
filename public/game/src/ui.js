@@ -96,17 +96,23 @@ export const answerLine = l => [h('p', {}, '✓ ', zh(l.word), ` ${pretty(l.py.j
 
 // ---- listen, then play it back
 export const ARROW = { left: '←', up: '↑', down: '↓', right: '→' }
+// The compass pad, laid out like a map. Its keys sit in the same square on a keyboard (Q W E / A D / Z X C), and on a number pad.
+const ROSE = [['nw', '↖', 'Q', 7], ['n', '↑', 'W', 8], ['ne', '↗', 'E', 9], ['w', '←', 'A', 4], null, ['e', '→', 'D', 6], ['sw', '↙', 'Z', 1], ['s', '↓', 'X', 2], ['se', '↘', 'C', 3]]
+const ROSE_KEY = Object.fromEntries(ROSE.filter(Boolean).flatMap(([d, , k, n]) => [['Key' + k, d], ['Numpad' + n, d]]).concat([['ArrowUp', 'n'], ['ArrowDown', 's'], ['ArrowLeft', 'w'], ['ArrowRight', 'e']]))
+const ROSE_NAME = { n: 'north', e: 'east', s: 'south', w: 'west', ne: 'northeast', se: 'southeast', sw: 'southwest', nw: 'northwest' }
+export const mark = d => ARROW[d] || ROSE.find(r => r?.[0] === d)[1]
 const KEY = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
-// seq: what is said. With `options` (two words) the answers are ← and → for the words; otherwise they are directions, and anything without a dir is a fake to skip.
+// seq: what is said. With `options` (two words) the answers are ← and → for the words; otherwise they are directions (eight of them with `compass`), and anything without a dir is a fake to skip.
 // You can start pressing as the last one is said. Resolves { ok, slow }.
-export async function echo({ seq, ms, options: two, onReady }) {
+export async function echo({ seq, ms, options: two, compass, onReady }) {
   const val = c => two ? c : c.dir, want = seq.map(val).filter(Boolean)
   let press = null
   const cap = h('p', { class: 'taunt' }, '…'), dots = h('p', { class: 'dots', 'aria-hidden': 'true' }, ...want.map(() => h('i')))
   const btn = (v, cls, label, ...kids) => h('button', { class: cls, 'aria-label': label, onpointerdown: e => { e.preventDefault(); press?.(v) }, onclick: e => { if (!e.detail) press?.(v) } }, ...kids)
   const pad = two ? h('div', { class: 'picks duel' }, ...two.map(w => btn(w, 'pick word', w.zh, h('b', { lang: 'zh' }, w.zh), h('span', {}, opt.snd ? `${w.py} · ${w.en}` : w.en))))
+    : compass ? h('div', { class: 'pad rose' }, ...ROSE.map(r => r ? btn(r[0], '', ROSE_NAME[r[0]], r[1], h('small', { 'aria-hidden': 'true' }, r[2])) : h('i')))
     : h('div', { class: 'pad' }, ...Object.keys(ARROW).map(d => btn(d, d, d, ARROW[d])))
-  const keys = e => { const d = KEY[e.key]; if (!d) return; e.preventDefault(); if (!e.repeat) press?.(two ? { left: two[0], right: two[1] }[d] : d) }
+  const keys = e => { const d = e.metaKey || e.ctrlKey || e.altKey ? null : compass ? ROSE_KEY[e.code] : KEY[e.key]; if (!d) return; e.preventDefault(); if (!e.repeat) press?.(two ? { left: two[0], right: two[1] }[d] : d) }
   addEventListener('keydown', keys)
   show(cap, want.length > 1 && dots, pad); onReady?.()
   await wait(two ? 900 : 350 + Math.random() * 400)
@@ -122,6 +128,6 @@ export async function echo({ seq, ms, options: two, onReady }) {
   }
   const r = await done
   press = null; removeEventListener('keydown', keys)
-  cap.replaceChildren(r.ok ? '✓ ' : '✗ ', ...seq.flatMap((c, i) => [i ? '  ' : '', zh(c.zh), two ? ` ${c.py}` : c.dir ? ` ${ARROW[c.dir]}` : ` = ${c.en}`]))
+  cap.replaceChildren(r.ok ? '✓ ' : '✗ ', ...seq.flatMap((c, i) => [i ? '  ' : '', zh(c.zh), two ? ` ${c.py}` : c.dir ? ` ${mark(c.dir)}` : ` = ${c.en}`]))
   return r
 }
