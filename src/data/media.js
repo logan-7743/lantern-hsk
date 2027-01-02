@@ -2095,6 +2095,296 @@ export default [
     ]
   },
   {
+    "id": "yt-PsfLDrvfj1I",
+    "kind": "video",
+    "format": "clip",
+    "title": "Cooking Video Goes Wrong! - Chinese Listening Practice | Chinese Conversation",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=PsfLDrvfj1I",
+    "youtubeId": "PsfLDrvfj1I",
+    "audience": "learner",
+    "level": 4,
+    "pace": "natural",
+    "tracks": [
+      "food"
+    ],
+    "topic": "Cooking a spicy stir-fry at home",
+    "minutes": 17,
+    "subtitles": "zh+en",
+    "why": "Eileen stir-fries smoked tofu, green peppers and pork in her own kitchen, chatting the whole way, until the chili fumes win. Everyday cooking verbs you can see being done, with Chinese, pinyin and English captions.",
+    "words": [
+      "辣",
+      "盐",
+      "健康"
+    ]
+  },
+  {
+    "id": "yt-bcUj3faSM6Y",
+    "kind": "video",
+    "format": "clip",
+    "title": "Learn Cooking AND Chinese at The SAME Time - Chinese Egg Fried Rice - Intermediate Chinese",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=bcUj3faSM6Y",
+    "youtubeId": "bcUj3faSM6Y",
+    "audience": "learner",
+    "level": 4,
+    "pace": "natural",
+    "tracks": [
+      "food"
+    ],
+    "topic": "Cooking egg fried rice",
+    "minutes": 18,
+    "subtitles": "zh+en",
+    "why": "The follow-up cooking lesson: egg fried rice from chopping to tasting, in clear standard Mandarin with a little 营养 talk along the way.",
+    "words": [
+      "鸡蛋",
+      "香",
+      "营养"
+    ]
+  },
+  {
+    "id": "yt-aWwcB7WDAHA",
+    "kind": "video",
+    "format": "clip",
+    "title": "Bicycle Ride To The Park - Lower Intermediate Chinese - Chinese Conversation - HSK 3 / HSK 4",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=aWwcB7WDAHA",
+    "youtubeId": "aWwcB7WDAHA",
+    "audience": "learner",
+    "level": 3,
+    "pace": "natural",
+    "tracks": [
+      "travel"
+    ],
+    "topic": "Bike ride to the park",
+    "minutes": 15,
+    "subtitles": "zh+en",
+    "why": "Ride along to the park at dusk while Eileen describes what she passes. Short, everyday sentences about things you can see.",
+    "words": [
+      "自行车",
+      "公园",
+      "骑"
+    ]
+  },
+  {
+    "id": "yt-W21-KwY5AI4",
+    "kind": "video",
+    "format": "long",
+    "title": "Bicycle Ride To Downtown - Slow Chinese for Upper Level Beginners and Lower Level Intermediates",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=W21-KwY5AI4",
+    "youtubeId": "W21-KwY5AI4",
+    "audience": "learner",
+    "level": 3,
+    "pace": "slow",
+    "tracks": [
+      "travel"
+    ],
+    "topic": "Bike ride downtown, in slow Chinese",
+    "minutes": 36,
+    "subtitles": "zh+en",
+    "why": "A rainy ride through streets, shops and no-cycling zones, spoken slowly on purpose. Good for your first long stretch of listening.",
+    "words": [
+      "自行车",
+      "骑",
+      "街道"
+    ]
+  },
+  {
+    "id": "yt-IDg0E93eM2U",
+    "kind": "video",
+    "format": "long",
+    "title": "Visit To The World's Largest Stone Buddha - Intermediate Chinese | Chinese Conversation - HSK 5",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=IDg0E93eM2U",
+    "youtubeId": "IDg0E93eM2U",
+    "audience": "learner",
+    "level": 5,
+    "pace": "natural",
+    "tracks": [
+      "travel",
+      "culture"
+    ],
+    "topic": "A visit to the Leshan Giant Buddha",
+    "minutes": 31,
+    "subtitles": "zh+en",
+    "why": "Eileen and a friend walk round the 1,200-year-old Leshan Buddha, asking how anyone carved it. Sightseeing talk with real history in it.",
+    "words": [
+      "历史",
+      "著名",
+      "景色"
+    ]
+  },
+  {
+    "id": "yt-F3tbk2id3w8",
+    "kind": "video",
+    "format": "clip",
+    "title": "My Apartment in China - with English Translations - Intermediate Chinese - Chinese Conversation",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=F3tbk2id3w8",
+    "youtubeId": "F3tbk2id3w8",
+    "audience": "learner",
+    "level": 3,
+    "pace": "natural",
+    "tracks": [
+      "everyday"
+    ],
+    "topic": "A tour of a rented apartment",
+    "minutes": 6,
+    "subtitles": "zh+en",
+    "why": "The channel's first video: a quick tour of a small rented flat, from the balcony to the guitar on the bed to the monthly rent.",
+    "words": [
+      "阳台",
+      "租",
+      "房东"
+    ]
+  },
+  {
+    "id": "yt-Io9iLFWEcaE",
+    "kind": "video",
+    "format": "clip",
+    "title": "Early Morning Run in China - Intermediate Chinese Listening Practice | Chinese Conversation",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=Io9iLFWEcaE",
+    "youtubeId": "Io9iLFWEcaE",
+    "audience": "learner",
+    "level": 4,
+    "pace": "natural",
+    "tracks": [
+      "everyday",
+      "social"
+    ],
+    "topic": "An early morning run",
+    "minutes": 18,
+    "subtitles": "zh",
+    "why": "A dawn run to the park, past commuters, schoolchildren and people exercising. Chinese and pinyin captions, no English.",
+    "words": [
+      "健身",
+      "锻炼",
+      "公园"
+    ]
+  },
+  {
+    "id": "yt-sEzhUHgm6y0",
+    "kind": "video",
+    "format": "clip",
+    "title": "Bored at Work | Intermediate Chinese Listening Practice with Pinyin | Chinese Conversation",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=sEzhUHgm6y0",
+    "youtubeId": "sEzhUHgm6y0",
+    "audience": "learner",
+    "level": 3,
+    "pace": "natural",
+    "tracks": [
+      "business"
+    ],
+    "topic": "Bored at the office",
+    "minutes": 5,
+    "subtitles": "zh+en",
+    "why": "Nothing to do at work, so Eileen films her colleagues being bored too. Five silly minutes of real office chat.",
+    "words": [
+      "办公室",
+      "同事",
+      "无聊"
+    ]
+  },
+  {
+    "id": "yt-dJ2C94C1uxg",
+    "kind": "video",
+    "format": "clip",
+    "title": "I Quit My Job - Intermediate Chinese Listening Practice | Chinese Conversation",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=dJ2C94C1uxg",
+    "youtubeId": "dJ2C94C1uxg",
+    "audience": "learner",
+    "level": 4,
+    "pace": "natural",
+    "tracks": [
+      "business"
+    ],
+    "topic": "Why I quit my job",
+    "minutes": 7,
+    "subtitles": "zh+en",
+    "why": "Eileen explains, straight to camera, why she left her job as a teaching assistant. Useful for talking about work and for interviews.",
+    "words": [
+      "工作",
+      "经验",
+      "职业"
+    ]
+  },
+  {
+    "id": "yt-o4L-ZYh2BoU",
+    "kind": "video",
+    "format": "clip",
+    "title": "Man Rejected 80,000 Times - Intermediate Chinese Listening Practice | Chinese Conversation | HSK 3",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=o4L-ZYh2BoU",
+    "youtubeId": "o4L-ZYh2BoU",
+    "audience": "learner",
+    "level": 4,
+    "pace": "natural",
+    "tracks": [
+      "social"
+    ],
+    "topic": "The man rejected 80,000 times",
+    "minutes": 12,
+    "subtitles": "zh",
+    "why": "The odd true story of a man who asked tens of thousands of women out, told on a riverside walk. Chinese and pinyin captions, no English.",
+    "words": [
+      "拒绝",
+      "结婚",
+      "约会"
+    ]
+  },
+  {
+    "id": "yt-T907QXqWeF0",
+    "kind": "video",
+    "format": "clip",
+    "title": "China's Princess Syndrome - Intermediate Chinese - Chinese Conversation | Level: HSK 4 - HSK 5",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=T907QXqWeF0",
+    "youtubeId": "T907QXqWeF0",
+    "audience": "learner",
+    "level": 5,
+    "pace": "natural",
+    "tracks": [
+      "social"
+    ],
+    "topic": "What is “princess syndrome”?",
+    "minutes": 19,
+    "subtitles": "zh+en",
+    "why": "Two friends act out and argue about 公主病: what it looks like, and where it comes from. Lots of personality words.",
+    "words": [
+      "性格",
+      "脾气",
+      "受不了"
+    ]
+  },
+  {
+    "id": "yt-JOL8sFYlBU4",
+    "kind": "video",
+    "format": "clip",
+    "title": "China's Mama's Boy - Intermediate Chinese - Chinese Conversation | HSK 4 - HSK 5",
+    "creator": "Mandarin Corner",
+    "url": "https://www.youtube.com/watch?v=JOL8sFYlBU4",
+    "youtubeId": "JOL8sFYlBU4",
+    "audience": "learner",
+    "level": 5,
+    "pace": "natural",
+    "tracks": [
+      "social"
+    ],
+    "topic": "What is a “mama’s boy”?",
+    "minutes": 23,
+    "subtitles": "zh+en",
+    "why": "The same two friends on 妈宝男, the grown man who still asks his mum. A hot topic in Chinese dating, and a fun one to borrow for your own chats.",
+    "words": [
+      "性格",
+      "独立",
+      "结婚"
+    ]
+  },
+  {
     "id": "yt-VH7aC2lbg1c",
     "kind": "video",
     "format": "clip",
