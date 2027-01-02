@@ -7,7 +7,7 @@ import { $, h, zh, show, screen, next, read, save } from './ui.js'
 import { sfx, music } from './sound.js'
 import { inApp, hero, stat, level, idle, STAT, STATS, GOAL, WAKE, dueCount, newLeft, TRACKS, completed, appTrack, source, setSource } from './hero.js'
 import { start, found, total } from './fight.js'
-import { bag, run, lift, wrestle, champ, master, champWords, masterWords, FEE } from './gym.js'
+import { bag, run, lift, wrestle, compass, champ, master, champWords, masterWords, FEE } from './gym.js'
 import { noodles, contract, chase } from './scenes.js'
 import { cinema } from './theater.js'
 
@@ -22,7 +22,7 @@ const drawn = (ws, go, lead) => [() => go(ws), advice(prepare(ws.map(w => w.word
 // at: where the pin sits on the map, in percent
 export const PLACES = [
   { id: 'gym', zh: '拳馆', en: 'Gym', at: [46, 50], art: 'bag_ready', about: 'Where your reviews turn into muscle.', acts: () => [
-    ['沙袋', 'Heavy bag', 'Easy', 'Words you know, fast. Speed.', bag], ['跑步', 'Running', 'Easy', 'Words in your earbuds. Stamina.', run], ['举重', 'Lifting', 'Medium', 'Shaky words, three sets. Power.', lift], ['摔跤', 'Wrestling', 'Medium', 'Build sentences. Technique.', wrestle],
+    ['沙袋', 'Heavy bag', 'Easy', 'Words you know, fast. Speed.', bag], ['跑步', 'Running', 'Easy', 'Words in your earbuds. Stamina.', run], ['举重', 'Lifting', 'Medium', 'Shaky words, three sets. Power.', lift], ['摔跤', 'Wrestling', 'Medium', 'Build sentences. Technique.', wrestle], ['方向', 'Compass pads', 'Medium', `North, southwest, and the rest, by ear. Pays a little.${hero.flags.compass ? ` Best: ${hero.flags.compass} of 15.` : ''}`, compass],
     ['铁兰', 'The champ', 'Hard', `Words you keep forgetting, with tones, while she swings at you. ¥${FEE}.`, ...drawn(champWords(), champ, 'Her words today')]] },
   { id: 'noodles', zh: '面馆', en: 'Noodles', at: [13, 68], art: 'n_shop', about: 'Order in Chinese. You get what you said.', acts: () => [['吃饭', 'Eat', 'Easy', `A meal helps in your next fight. You have ¥${hero.money}.`, noodles, PREP.noodles()]] },
   { id: 'garage', zh: '车库', en: 'Garage', at: [80, 74], art: 'four', about: 'Rex’s people are waiting.', acts: () => LEVELS.map((l, i) => [l.zh, l.name, ['Easy', 'Medium', 'Hard'][i], `${l.pitch} ${found(l).length} of ${total(l)} endings.`, () => start(l), PREP.fight(l)]) },

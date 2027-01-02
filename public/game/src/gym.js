@@ -1,7 +1,7 @@
 // Training. Every workout is a different way of remembering words, and only words that were due make him stronger.
 import { pace, pretty, reward, string, windowMs } from './logic.js'
-import { TIELAN, BAI, MOVES, shortCalls } from './story.js'
-import { h, zh, show, read, save, wait, shot, preload, hit, slam, screen, tally, spoken, sayAs, next, words, opt, askFor, answerLine, echo, filled } from './ui.js'
+import { TIELAN, BAI, MOVES, shortCalls, COMPASS, COMPASS_FAKES } from './story.js'
+import { h, zh, show, read, save, wait, shot, preload, hit, slam, screen, tally, spoken, sayAs, next, words, opt, askFor, answerLine, echo, mark, filled } from './ui.js'
 import { sfx, voice, music } from './sound.js'
 import { bank, hero, keep, learn, choose, chooseFrom, source, wordsOf, isDue, inApp, isNew, stat, STAT, dueCount, newLeft, strength } from './hero.js'
 import { town } from './town.js'
@@ -160,6 +160,35 @@ export function wrestle() {
     }
     cooldown(pins === 4 ? 'Four for four. The dummy respects you now.' : `${pins} of 4 takedowns.`, pins ? 'mat_pin' : 'mat_stance', wrestle)
   })
+}
+
+// ---- 方向: eight directions by ear. Not review words, so it pays a little and builds nothing.
+export function compass() {
+  screen('gym'); shot('tl_ready')
+  show(h('h2', {}, 'Compass pads'), h('p', {}, '铁兰 calls a direction and you hit that side: north is up. First the main four, then all eight, then two at a time, with words mixed in that only sound like a direction. Leave those alone.'),
+    h('p', { class: 'dim' }, 'Tap the pad, or use the keys around S: Q W E, A D, Z X C. Chinese puts east and west first: 东南 is southeast. Tap one to hear it.'),
+    h('ul', { class: 'words calls' }, ...COMPASS.map(c => h('li', {}, h('button', { onclick: () => voice(c.id) }, h('b', { lang: 'zh' }, c.zh.slice(0, -1)), h('span', {}, c.py), h('span', { class: 'en' }, `${mark(c.dir)} ${c.en}`))))),
+    next('Start', async () => {
+      begin('fight'); preload(['tl_swing', 'tl_nod'])
+      let clean = 0, fooled = 0, was
+      const missed = new Set()
+      for (let i = 0; i < 15; i++) {
+        tally(`${i + 1} of 15 · ${clean} clean`); shot('tl_ready')
+        const pool = i < 4 ? COMPASS.slice(0, 4) : COMPASS, n = i < 10 ? 1 : 2
+        let seq
+        do seq = string(pool, n > 1 ? COMPASS_FAKES : [], n, Math.random, .6); while (n === 1 && seq[0] === was) // never the same call twice running
+        was = seq[0]
+        const r = await echo({ seq, compass: true, ms: (i < 4 ? 2200 : 2600) + 700 * (n - 1) + stat('speed') * 6, onReady: () => shot('tl_swing') })
+        if (r.ok) { clean++; slam('好！'); hit('soft'); sfx.block(); await wait(700) }
+        else { seq.forEach(c => missed.add(c)); if (seq.some(c => !c.dir)) fooled++; hit('hurt'); slam(r.slow ? '太慢！' : '砰！', true); sfx.punch(.8); await wait(1800) }
+      }
+      const pay = Math.floor(clean / 3), best = Math.max(hero.flags.compass || 0, clean)
+      hero.money += pay; hero.flags.compass = best; keep(); sfx.bell(); music('town'); shot(clean > 10 ? 'tl_nod' : 'flat')
+      show(h('h2', {}, `${clean} of 15 clean.`), h('p', {}, clean > 12 ? 'You could work for a map company.' : clean > 7 ? 'You’d get there. Eventually. By way of Mongolia.' : 'Do not go hiking alone.', ` Best: ${best}.`, pay > 0 && ` She tosses you ¥${pay}.`),
+        fooled > 0 && h('p', { class: 'dim' }, zh('东西'), ' on its own means “stuff”. Not every word with a direction in it is one.'),
+        missed.size > 0 && h('p', {}, 'The ones you missed:'), missed.size > 0 && h('ul', { class: 'words calls' }, ...[...missed].map(c => h('li', {}, h('button', { onclick: () => voice(c.id) }, h('b', { lang: 'zh' }, c.zh.slice(0, -1)), h('span', {}, c.py), h('span', { class: 'en' }, c.dir ? `${mark(c.dir)} ${c.en}` : c.en))))),
+        next('Back to town', town, h('button', { class: 'alt', onclick: compass }, 'Another round')))
+    }, h('button', { class: 'alt', onclick: town }, 'Not today')))
 }
 
 // ---- 铁兰: the words you keep losing, tones or nothing, with pads coming at your head

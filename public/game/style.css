@@ -65,6 +65,7 @@ form { display: flex; gap: 8px; flex-wrap: wrap }
 .picks { display: flex; flex-wrap: wrap; gap: 8px } .pick { flex: 1 1 240px; text-align: left; background: var(--deep); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; cursor: pointer } .pick:hover { border-color: var(--paper) }
 .pick b { display: block } .pick.savage b { color: var(--blood) } .pick.combo { background: #69b7e8; color: #06141d; border-color: #69b7e8 }
 .pad { display: grid; grid-template: "l u r" 68px "l d r" 68px / 1fr 1fr 1fr; gap: 8px; max-width: 460px; touch-action: none } .pad button { font-size: 30px; background: var(--deep); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; touch-action: none } .pad button:active { background: var(--tape); color: var(--ink) }
+.pad.rose { grid-template: repeat(3, 64px) / repeat(3, 1fr) } .rose button { position: relative } .rose small { position: absolute; right: 8px; bottom: 4px; font-size: 12px; opacity: .55 }
 .pad .left { grid-area: l } .pad .up { grid-area: u } .pad .down { grid-area: d } .pad .right { grid-area: r }
 #notes { font-style: normal; font-size: 13px; text-shadow: 0 1px 4px #000 }
 .pick span { display: block } .pick.word { text-align: center } .pick.word b { font: 700 34px/1.2 var(--zh) } .duel { flex-wrap: nowrap } .duel .pick { flex: 1 1 0 } .pick.yes { border-color: var(--good); box-shadow: inset 0 0 0 2px var(--good) } .pick.no { border-color: var(--blood); box-shadow: inset 0 0 0 2px var(--blood) }

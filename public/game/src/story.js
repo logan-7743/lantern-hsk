@@ -5,6 +5,11 @@ import { VOICES3D } from './world/orders.js'
 // Short calls, strung together: 左！右！上！  who = whose voice.
 export const SHORT = { left: ['左！', 'zuǒ', 'left'], right: ['右！', 'yòu', 'right'], up: ['上！', 'shàng', 'up'], down: ['下！', 'xià', 'down'] }
 export const shortCalls = who => Object.entries(SHORT).map(([dir, [zh, py, en]]) => ({ dir, zh, py, en, id: `c-${who}-${dir}` }))
+// The eight compass directions. Chinese says east and west first: 东南, never 南东.
+export const COMPASS = [['n', '北！', 'běi', 'north'], ['e', '东！', 'dōng', 'east'], ['s', '南！', 'nán', 'south'], ['w', '西！', 'xī', 'west'],
+  ['ne', '东北！', 'dōngběi', 'northeast'], ['se', '东南！', 'dōngnán', 'southeast'], ['sw', '西南！', 'xīnán', 'southwest'], ['nw', '西北！', 'xīběi', 'northwest']].map(([dir, zh, py, en]) => ({ dir, zh, py, en, id: 'c-tielan-' + dir }))
+// They start like a direction and aren't one.
+export const COMPASS_FAKES = [['dongxi', '东西！', 'dōngxi', 'stuff'], ['nangua', '南瓜！', 'nánguā', 'pumpkin'], ['xigua', '西瓜！', 'xīguā', 'watermelon'], ['beijing', '北京！', 'Běijīng', 'Beijing']].map(([k, zh, py, en]) => ({ zh, py, en, id: 'c-tielan-' + k }))
 export const CHASE = [
   { dir: 'left', zh: '左！', py: 'zuǒ', en: 'left', id: 'c-siyu-left' }, { dir: 'right', zh: '右！', py: 'yòu', en: 'right', id: 'c-siyu-right' },
   { dir: 'up', zh: '跳！', py: 'tiào', en: 'jump', id: 'c-siyu-up' }, { dir: 'down', zh: '低头！', py: 'dītóu', en: 'duck', id: 'c-siyu-down' },
@@ -99,7 +104,7 @@ const lines = (ls, who) => ls.flatMap(l => [[l.id + '-reply', 'logan', full(l)],
 const set = (o, name, who) => Object.entries(o).filter(([, v]) => typeof v[0] === 'string').map(([k, v]) => [`${name}-${k}`, who, v[0]])
 export const VOICES = [
   ...VOICES3D,
-  ...['pang', 'tielan'].flatMap(w => shortCalls(w).map(c => [c.id, w, c.zh])), ...[...CHASE, ...CHASE_FAKES].map(c => [c.id, 'siyu', c.zh]),
+  ...['pang', 'tielan'].flatMap(w => shortCalls(w).map(c => [c.id, w, c.zh])), ...[...CHASE, ...CHASE_FAKES].map(c => [c.id, 'siyu', c.zh]), ...[...COMPASS, ...COMPASS_FAKES].map(c => [c.id, 'tielan', c.zh]),
   ['owner-hello', 'owner', HELLO[0]], ...set(OWNER, 'owner', 'owner'), ...lines(DISHES, 'owner'), ...FOLLOWUPS.flatMap(q => [[q.id, 'owner', q.ask[0]], ...q.say.map((s, i) => [`${q.id}-${i}`, 'logan', s[0]])]),
   ...DEAL.map(d => [d.id + '-ask', 'lei', d.ask[0]]), ...lines(DEAL, 'lei'), ...set(LEI, 'lei', 'lei'),
   ...set(MONKEY, 'monkey', 'siyu'), ...lines(MONKEY.trade, 'siyu'), ...set(TIELAN, 'tielan', 'tielan'), ...set(BAI, 'bai', 'bai'), ...lines(MOVES, 'bai'),
