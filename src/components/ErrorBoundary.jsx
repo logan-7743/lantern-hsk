@@ -1,6 +1,7 @@
 import { Component } from 'react'
 
 // Never show a blank page: catch render errors and offer a way back.
+// The way back is a real page load: a screen whose file failed to load stays broken until then.
 export default class ErrorBoundary extends Component {
   state = { error: null }
   static getDerivedStateFromError(error) { return { error } }
@@ -14,7 +15,7 @@ export default class ErrorBoundary extends Component {
           <h2>Something went wrong</h2>
           <p className="muted">Your progress is saved. Head back home and carry on.</p>
           <pre>{String(this.state.error?.message || this.state.error)}</pre>
-          <button className="btn primary" onClick={() => { this.setState({ error: null }); this.props.onReset?.() }}>Back to home</button>
+          <button className="btn primary" onClick={() => location.assign('/')}>Back to home</button>
         </div>
       </div>
     )

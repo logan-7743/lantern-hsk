@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { loadScreen } from './lib/load'
 import { LESSON_BY_ID, ALL_WORDS, WORD_BY_ID, TRACKS, TRACK_BY_ID, lessonsFor, unitsFor, UNIQUE_WORDS } from './data/index'
 import { load, save, STORE_KEY, recordAnswer, rateItem, gradeCard, addActivity, finishSession, dueWords, liveStreak, studyStats, today, resetProgress, addToReview, addToVideoDeck } from './lib/store'
 import { videoCard, inReview } from './components/SmartSubs'
@@ -37,8 +38,8 @@ import Welcome, { Opening, isNew } from './components/Welcome'
 import { DONE_KEY, finishStep, sendToGame, takeGameRounds } from './lib/stations'
 
 // A unit's scene and its characters (Learn path) load when first opened.
-const SceneWatch = lazy(() => import('./components/SceneWatch'))
-const UnitChars = lazy(() => import('./components/UnitChars'))
+const SceneWatch = lazy(() => loadScreen(() => import('./components/SceneWatch')))
+const UnitChars = lazy(() => loadScreen(() => import('./components/UnitChars')))
 
 const NAV = [
   ['home', '学', 'Learn'], ['review', '复', 'Review'], ['placement', '测', 'Placement'], ['stories', '书', 'Stories'], ['chat', '聊', 'Texting'], ['theater', '影', 'Theater'], ['watch', '看', 'Watch & Listen'], ['game', '拳', 'Game'], ['words', '字', 'Words'], ['grammar', '语', 'Grammar'], ['characters', '网', 'Characters'],
