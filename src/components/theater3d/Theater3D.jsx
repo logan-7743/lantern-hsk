@@ -3,6 +3,7 @@
 // is in the main bundle.
 // Props: ep, state, onQuit(), onQuestions(), onFallback() (open the 2D version), onAddReview(token, line)
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { loadScreen } from '../../lib/load'
 import './theater3d.css'
 import { TRACK_BY_ID } from '../../data/index'
 import { stop as stopSpeech } from '../../lib/speech'
@@ -52,7 +53,7 @@ export default function Theater3D({ ep, state, onQuit, onQuestions, onFallback, 
     audio.current = a
     ;(async () => {
       try {
-        const mod = await import('./engine')
+        const mod = await loadScreen(() => import('./engine'))
         if (!mod.hasWebGL2()) return !dead && setLoad({ status: 'nogl' })
         const json = await fetch(`${BASE}${ep.id}.json`).then(r => (r.ok ? r.json() : Promise.reject(new Error('missing voice data'))))
         data.current = { lines: json.lines, speakers: beats.map(b => b.s) }

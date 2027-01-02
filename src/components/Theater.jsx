@@ -5,6 +5,7 @@
 // lazy-loaded so neither it nor three.js is in the main bundle.
 import { BackGuard } from '../lib/nav'
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { loadScreen } from '../lib/load'
 import './theater.css'
 import { EPISODES } from '../data/episodes'
 import { SERIES, SERIES_TITLE } from '../data/series'
@@ -18,10 +19,10 @@ import SmartSubs, { useSubs, useSubsPrefs } from './SmartSubs'
 
 const wait = ms => new Promise(r => setTimeout(r, ms))
 const SPEEDS = [0.75, 0.9, 1, 1.2]
-const Theater3D = lazy(() => import('./theater3d/Theater3D'))
+const Theater3D = lazy(() => loadScreen(() => import('./theater3d/Theater3D')))
 const HAS_3D = new Set(['ep-parcel'])
 // Pre-rendered anime (Blender) versions: a plain <video> + SmartSubs (src/components/TheaterVideo.jsx).
-const TheaterVideo = lazy(() => import('./TheaterVideo'))
+const TheaterVideo = lazy(() => loadScreen(() => import('./TheaterVideo')))
 // Illustrated edition: AI-painted stills animated in code (parallax, puppet lip-sync). Only list episodes that have a file.
 const HAS_ANIME = {
   'ep-parcel': { poster: '/theater-video/parcel-illustrated-poster.jpg', mb: 16, label: 'Illustrated', blurb: 'Illustrated anime edition: hand-painted scenes brought to life with lip-sync, rain and city lights.' },

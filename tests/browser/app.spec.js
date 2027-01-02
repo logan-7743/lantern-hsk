@@ -983,3 +983,36 @@ test('theater: an episode without its video file says so', async ({ page }) => {
   await page.getByRole('button', { name: 'Back to Theater' }).click()
   await expect(page.locator('.th-series')).toBeVisible()
 })
+
+// A release renames the files that load on demand, so a tab left open across one asks for a file that is gone.
+test('an old tab picks up the new version by itself when a screen is missing', async ({ page }) => {
+  let old = true
+  await page.route('**/assets/TheaterVideo-*.js', r => (old ? r.fulfill({ status: 404, body: '' }) : r.fallback()))
+  await open(page)
+  await page.goto('/#/theater')
+  const reloaded = page.waitForEvent('load')
+  await page.locator('.th-series .th-card', { hasText: 'Friday' }).click()
+  await reloaded
+  old = false
+  await expect(page.locator('.crash')).toHaveCount(0)
+  await page.locator('.th-series .th-card', { hasText: 'Friday' }).click()
+  await expect(page.locator('.thv')).toBeVisible()
+})
+
+test('a screen that stays missing shows the error once, and Back to home loads the app afresh', async ({ page }) => {
+  await page.route('**/assets/TheaterVideo-*.js', r => r.fulfill({ status: 404, body: '' }))
+  await open(page)
+  await page.goto('/#/theater')
+  const card = page.locator('.th-series .th-card', { hasText: 'Friday' })
+  const reloaded = page.waitForEvent('load')
+  await card.click()
+  await reloaded
+  await card.click()
+  await expect(page.locator('.crash')).toBeVisible()
+  const home = page.waitForEvent('load')
+  await page.getByRole('button', { name: 'Back to home' }).click()
+  await home
+  await expect(page.locator('.crash')).toHaveCount(0)
+  await expect(page.locator('.m-tabs')).toBeVisible()
+  errors = errors.filter(e => !/dynamically imported module/.test(e))
+})
