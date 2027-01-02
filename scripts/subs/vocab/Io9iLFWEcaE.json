@@ -1,0 +1,580 @@
+{
+ "一定要": {
+  "e": "must; be sure to"
+ },
+ "羊台山": {
+  "e": "Yangtai Mountain (Shenzhen)",
+  "p": "yáng tái shān"
+ },
+ "官田村": {
+  "e": "Guantian Village",
+  "p": "guān tián cūn"
+ },
+ "罗租": {
+  "e": "Luozu (place name)",
+  "p": "luó zū"
+ },
+ "咧": {
+  "e": "(sentence particle)",
+  "p": "lie"
+ },
+ "全国": {
+  "e": "the whole country"
+ },
+ "摔下去": {
+  "e": "to fall down"
+ },
+ "怎么办": {
+  "e": "what to do"
+ },
+ "不了": {
+  "e": "can't (do)"
+ },
+ "爬": {
+  "e": "to climb"
+ },
+ "点钟": {
+  "e": "o'clock"
+ },
+ "拉伸": {
+  "e": "to stretch"
+ },
+ "呃": {
+  "e": "uh"
+ },
+ "额": {
+  "e": "uh",
+  "p": "é"
+ },
+ "脚部": {
+  "e": "feet"
+ },
+ "广场舞": {
+  "e": "square dancing"
+ },
+ "踢毽子": {
+  "e": "to kick a shuttlecock"
+ },
+ "毽子": {
+  "e": "shuttlecock (kicked)",
+  "p": "jiànzi"
+ },
+ "地名": {
+  "e": "place name"
+ },
+ "老人家": {
+  "e": "elderly person"
+ },
+ "有空": {
+  "e": "to have free time"
+ },
+ "大妈": {
+  "e": "older woman; auntie"
+ },
+ "摔跤": {
+  "e": "to trip and fall"
+ },
+ "第二次": {
+  "e": "the second time"
+ },
+ "点赞": {
+  "e": "to give a like"
+ },
+ "订阅": {
+  "e": "to subscribe"
+ },
+ "年": {
+  "e": "year"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "视频": {
+  "e": "video"
+ },
+ "子": {
+  "e": "(noun ending)"
+ },
+ "似的": {
+  "e": "as if"
+ },
+ "放下": {
+  "e": "to put down"
+ },
+ "保险": {
+  "e": "insurance; to be safe"
+ },
+ "山": {
+  "e": "mountain"
+ },
+ "走了": {
+  "e": "let's go; left"
+ },
+ "样": {
+  "e": "kind; appearance"
+ },
+ "也是": {
+  "e": "is also"
+ },
+ "坐": {
+  "e": "to sit; to ride"
+ },
+ "唉": {
+  "e": "ah; sigh"
+ },
+ "打": {
+  "e": "to hit; to fish; to make"
+ },
+ "回": {
+  "e": "to return; time (occurrence)"
+ },
+ "看来": {
+  "e": "it seems"
+ },
+ "一座": {
+  "e": "one (mountain, statue, building)"
+ },
+ "拜拜": {
+  "e": "bye-bye",
+  "p": "bái bái"
+ },
+ "车": {
+  "e": "car; vehicle"
+ },
+ "跳": {
+  "e": "to jump; to dance"
+ },
+ "身体": {
+  "e": "body; health"
+ },
+ "笑": {
+  "e": "to laugh; to smile"
+ },
+ "喂": {
+  "e": "hello (to get attention)"
+ },
+ "都有": {
+  "e": "all have"
+ },
+ "一次": {
+  "e": "one time; once"
+ },
+ "没什么": {
+  "e": "nothing much"
+ },
+ "下": {
+  "e": "down; under; next"
+ },
+ "过": {
+  "e": "to pass; (past experience)"
+ },
+ "到": {
+  "e": "to arrive; until"
+ },
+ "没空": {
+  "e": "no free time",
+  "p": "méi kòng"
+ },
+ "等一下": {
+  "e": "wait a moment"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "哈啰": {
+  "e": "hello"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "出去": {
+  "e": "to go out"
+ },
+ "跑步": {
+  "e": "to run; to jog"
+ },
+ "开始": {
+  "e": "to start"
+ },
+ "准备": {
+  "e": "to get ready"
+ },
+ "介绍": {
+  "e": "to introduce"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "英文": {
+  "e": "English"
+ },
+ "这边": {
+  "e": "here"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "钥匙": {
+  "e": "key"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "好了": {
+  "e": "OK; alright"
+ },
+ "哎哟": {
+  "e": "oh dear"
+ },
+ "跟着": {
+  "e": "to follow"
+ },
+ "上班": {
+  "e": "to work (at a job)"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "路上": {
+  "e": "on the road"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "很多": {
+  "e": "many; a lot"
+ },
+ "走过": {
+  "e": "to walk past; to pass by"
+ },
+ "去了": {
+  "e": "went"
+ },
+ "跟不上": {
+  "e": "not able to keep up with"
+ },
+ "到了": {
+  "e": "arrived at"
+ },
+ "刚刚": {
+  "e": "just",
+  "p": "gānggang"
+ },
+ "不太": {
+  "e": "not very"
+ },
+ "还是": {
+  "e": "still; or",
+  "p": "háishi"
+ },
+ "以后": {
+  "e": "after"
+ },
+ "时候": {
+  "e": "time; moment",
+  "p": "shíhou"
+ },
+ "篮球": {
+  "e": "basketball"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "不知道": {
+  "e": "don't know"
+ },
+ "会不会": {
+  "e": "can or cannot?; is able to or not"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "设立": {
+  "e": "to set up; to establish"
+ },
+ "小孩子": {
+  "e": "child"
+ },
+ "想去": {
+  "e": "want to go"
+ },
+ "可是": {
+  "e": "but"
+ },
+ "如何": {
+  "e": "how; what way"
+ },
+ "没有": {
+  "e": "not have; there isn't"
+ },
+ "入口": {
+  "e": "entrance; to import"
+ },
+ "休息": {
+  "e": "to rest"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "方式": {
+  "e": "way; manner"
+ },
+ "中国": {
+  "e": "China"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "起来": {
+  "e": "(up; together)",
+  "p": "qǐlai"
+ },
+ "并且": {
+  "e": "and also"
+ },
+ "流行": {
+  "e": "popular"
+ },
+ "目前": {
+  "e": "currently"
+ },
+ "包括": {
+  "e": "to include"
+ },
+ "老家": {
+  "e": "hometown"
+ },
+ "虽然": {
+  "e": "although"
+ },
+ "乡下": {
+  "e": "countryside"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "老人": {
+  "e": "old man or woman; the elderly"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "凉快": {
+  "e": "pleasantly cool; to cool oneself"
+ },
+ "算了": {
+  "e": "forget it"
+ },
+ "器械": {
+  "e": "apparatus; instrument"
+ },
+ "好玩": {
+  "e": "fun"
+ },
+ "哪里": {
+  "e": "where"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "那样": {
+  "e": "like that"
+ },
+ "不敢": {
+  "e": "don't dare"
+ },
+ "平衡": {
+  "e": "balance; equilibrium"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "小孩": {
+  "e": "child"
+ },
+ "上学": {
+  "e": "to go to school"
+ },
+ "才可以": {
+  "e": "only then can"
+ },
+ "呵呵": {
+  "e": "gentle laughter; chuckle"
+ },
+ "挺好": {
+  "e": "pretty good"
+ },
+ "什么时候": {
+  "e": "when?; at what time?",
+  "p": "shénmeshíhou"
+ },
+ "好久": {
+  "e": "a long time"
+ },
+ "就在": {
+  "e": "right"
+ },
+ "上来": {
+  "e": "to come up"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "装修": {
+  "e": "decor"
+ },
+ "没开": {
+  "e": "not open"
+ },
+ "那么": {
+  "e": "so; that"
+ },
+ "还好": {
+  "e": "OK"
+ },
+ "不多": {
+  "e": "not many"
+ },
+ "就像": {
+  "e": "just like"
+ },
+ "一样": {
+  "e": "the same; like"
+ },
+ "一年": {
+  "e": "a year"
+ },
+ "过来": {
+  "e": "over (here)"
+ },
+ "下坡": {
+  "e": "downhill slope"
+ },
+ "跑下去": {
+  "e": "ran down"
+ },
+ "猜猜": {
+  "e": "guess"
+ },
+ "乐器": {
+  "e": "musical instrument"
+ },
+ "二胡": {
+  "e": "erhu; alto fiddle"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "频道": {
+  "e": "channel"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "要": {
+  "e": "to want; should"
+ },
+ "从": {
+  "e": "from"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "试": {
+  "e": "to try"
+ },
+ "学": {
+  "e": "to learn"
+ },
+ "玩": {
+  "e": "to hang out"
+ },
+ "热": {
+  "e": "hot"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "跟": {
+  "e": "with; to"
+ },
+ "进": {
+  "e": "to enter; into"
+ },
+ "够": {
+  "e": "enough"
+ },
+ "往": {
+  "e": "toward"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "弄": {
+  "e": "to do"
+ },
+ "哪": {
+  "e": "which; where"
+ },
+ "高": {
+  "e": "high; tall"
+ },
+ "啦": {
+  "e": "(particle: emphasis)"
+ },
+ "新": {
+  "e": "new"
+ },
+ "开": {
+  "e": "to open"
+ },
+ "两": {
+  "e": "two"
+ },
+ "住": {
+  "e": "to live"
+ },
+ "更": {
+  "e": "even more"
+ },
+ "耶": {
+  "e": "(particle)",
+  "p": "ye"
+ },
+ "怕": {
+  "e": "to be afraid of"
+ },
+ "们": {
+  "e": "(plural suffix)"
+ },
+ "哈": {
+  "e": "ha"
+ },
+ "第": {
+  "e": "(ordinal prefix)"
+ },
+ "三": {
+  "e": "three"
+ },
+ "次": {
+  "e": "times"
+ },
+ "拍": {
+  "e": "to film; to shoot"
+ }
+}

@@ -1,0 +1,1123 @@
+{
+ "不好吃": {
+  "e": "doesn't taste good"
+ },
+ "一定要": {
+  "e": "must; be sure to"
+ },
+ "你想要": {
+  "e": "you want"
+ },
+ "微波炉": {
+  "e": "microwave oven"
+ },
+ "电磁炉": {
+  "e": "induction cooker"
+ },
+ "煤气灶": {
+  "e": "gas stove"
+ },
+ "所": {
+  "e": "(makes the verb a noun)"
+ },
+ "所有": {
+  "e": "all"
+ },
+ "临时": {
+  "e": "at the last minute"
+ },
+ "款": {
+  "e": "funds; (measure word) style"
+ },
+ "点赞": {
+  "e": "to give a like"
+ },
+ "订阅": {
+  "e": "to subscribe"
+ },
+ "个人": {
+  "e": "personal; oneself"
+ },
+ "切成": {
+  "e": "to cut into",
+  "p": "qiē chéng"
+ },
+ "盛": {
+  "e": "to scoop out",
+  "p": "chéng"
+ },
+ "熟": {
+  "e": "cooked"
+ },
+ "备": {
+  "e": "to get ready"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "二合一": {
+  "e": "two in one"
+ },
+ "蛋炒饭": {
+  "e": "egg fried rice"
+ },
+ "毛豆": {
+  "e": "edamame"
+ },
+ "橄榄油": {
+  "e": "olive oil"
+ },
+ "生抽": {
+  "e": "light soy sauce"
+ },
+ "不起眼": {
+  "e": "not eye-catching"
+ },
+ "小葱": {
+  "e": "spring onion"
+ },
+ "葱": {
+  "e": "spring onion"
+ },
+ "葱花": {
+  "e": "chopped spring onion"
+ },
+ "淡": {
+  "e": "light (colour)"
+ },
+ "丁": {
+  "e": "small cubes"
+ },
+ "胡萝卜丁": {
+  "e": "diced carrot"
+ },
+ "小丁": {
+  "e": "small cubes"
+ },
+ "富含": {
+  "e": "rich in"
+ },
+ "伯伯": {
+  "e": "uncle"
+ },
+ "敲": {
+  "e": "to knock; to crack"
+ },
+ "敲开": {
+  "e": "to crack open"
+ },
+ "垃圾篓": {
+  "e": "rubbish basket"
+ },
+ "蛋液": {
+  "e": "beaten egg"
+ },
+ "蛋黄": {
+  "e": "egg yolk"
+ },
+ "打成": {
+  "e": "to beat into"
+ },
+ "弄碎": {
+  "e": "to break into pieces"
+ },
+ "锅铲": {
+  "e": "spatula"
+ },
+ "铲": {
+  "e": "to scoop; to stir (with a spatula)"
+ },
+ "涂": {
+  "e": "to coat"
+ },
+ "一层": {
+  "e": "a layer"
+ },
+ "粘": {
+  "e": "to stick",
+  "p": "zhān"
+ },
+ "粘锅": {
+  "e": "to stick to the pan"
+ },
+ "不粘锅": {
+  "e": "non-stick pan"
+ },
+ "便携": {
+  "e": "portable"
+ },
+ "人身安全": {
+  "e": "personal safety"
+ },
+ "黄黄": {
+  "e": "yellowish"
+ },
+ "嫌麻烦": {
+  "e": "to find it too much trouble"
+ },
+ "凑进来": {
+  "e": "to lean in"
+ },
+ "榨": {
+  "e": "to press (oil)"
+ },
+ "诱人": {
+  "e": "tempting"
+ },
+ "烧": {
+  "e": "to burn"
+ },
+ "炒热": {
+  "e": "to fry until hot"
+ },
+ "人间美味": {
+  "e": "the most delicious food in the world"
+ },
+ "掰": {
+  "e": "to break off"
+ },
+ "扑面而来": {
+  "e": "to hit you in the face (a smell)"
+ },
+ "迫不及待": {
+  "e": "can't wait"
+ },
+ "既": {
+  "e": "both"
+ },
+ "鸡胸肉": {
+  "e": "chicken breast"
+ },
+ "转发": {
+  "e": "to share; to forward"
+ },
+ "视频": {
+  "e": "video"
+ },
+ "子": {
+  "e": "(noun ending)"
+ },
+ "备用": {
+  "e": "to keep for later"
+ },
+ "煤气": {
+  "e": "gas"
+ },
+ "色": {
+  "e": "colour"
+ },
+ "玉米": {
+  "e": "corn"
+ },
+ "豌豆": {
+  "e": "pea"
+ },
+ "做菜": {
+  "e": "to cook"
+ },
+ "钟": {
+  "e": "o'clock"
+ },
+ "者": {
+  "e": "person who"
+ },
+ "等会儿": {
+  "e": "wait a moment; later"
+ },
+ "饭": {
+  "e": "food; meal"
+ },
+ "已经": {
+  "e": "already"
+ },
+ "不是": {
+  "e": "isn't; no"
+ },
+ "样": {
+  "e": "kind; appearance"
+ },
+ "什么东西": {
+  "e": "what; something"
+ },
+ "也是": {
+  "e": "is also"
+ },
+ "放进去": {
+  "e": "to put in"
+ },
+ "下来": {
+  "e": "(to come) down",
+  "p": "xiàlai"
+ },
+ "地": {
+  "e": "ground; (adverb marker)",
+  "p": "de"
+ },
+ "放了": {
+  "e": "put; placed"
+ },
+ "是不是": {
+  "e": "is it or not"
+ },
+ "少": {
+  "e": "few; little"
+ },
+ "一块": {
+  "e": "a piece; an area"
+ },
+ "打": {
+  "e": "to hit; to fish; to make"
+ },
+ "做的": {
+  "e": "made; done"
+ },
+ "完": {
+  "e": "to finish; done"
+ },
+ "回": {
+  "e": "to return; time (occurrence)"
+ },
+ "完了": {
+  "e": "finished"
+ },
+ "千万": {
+  "e": "be sure to (not)"
+ },
+ "长": {
+  "e": "long; to grow"
+ },
+ "拜拜": {
+  "e": "bye-bye",
+  "p": "bái bái"
+ },
+ "笑": {
+  "e": "to laugh; to smile"
+ },
+ "都有": {
+  "e": "all have"
+ },
+ "来说": {
+  "e": "to say; as for"
+ },
+ "看起来": {
+  "e": "to look (like)",
+  "p": "kànqǐlai"
+ },
+ "不好": {
+  "e": "not good"
+ },
+ "道": {
+  "e": "(measure word for dishes); way"
+ },
+ "随便": {
+  "e": "casually; any"
+ },
+ "当": {
+  "e": "to be; to serve as"
+ },
+ "火": {
+  "e": "heat; fire; popular"
+ },
+ "一条": {
+  "e": "one (long thing)"
+ },
+ "很香": {
+  "e": "smells very good"
+ },
+ "或": {
+  "e": "or"
+ },
+ "并": {
+  "e": "and; (not) at all"
+ },
+ "待会儿": {
+  "e": "in a little while",
+  "p": "dāi huìr"
+ },
+ "分开": {
+  "e": "to separate"
+ },
+ "掉了": {
+  "e": "fell off; gone"
+ },
+ "掉": {
+  "e": "to drop; (off, away)"
+ },
+ "烂": {
+  "e": "soft (from cooking)"
+ },
+ "翻": {
+  "e": "to stir; to turn over"
+ },
+ "翻炒": {
+  "e": "to stir-fry"
+ },
+ "一圈": {
+  "e": "one round; a lap"
+ },
+ "有了": {
+  "e": "have (now)"
+ },
+ "将": {
+  "e": "to take (formal 把); will"
+ },
+ "实际上": {
+  "e": "actually"
+ },
+ "搅开": {
+  "e": "to stir apart"
+ },
+ "做好": {
+  "e": "finished making; done well"
+ },
+ "一口": {
+  "e": "a mouthful; one bite"
+ },
+ "点": {
+  "e": "a bit; to order; o'clock"
+ },
+ "中": {
+  "e": "middle; in"
+ },
+ "上": {
+  "e": "on; up; above"
+ },
+ "下": {
+  "e": "down; under; next"
+ },
+ "片": {
+  "e": "slice; thin piece"
+ },
+ "样子": {
+  "e": "appearance; way"
+ },
+ "过": {
+  "e": "to pass; (past experience)"
+ },
+ "到": {
+  "e": "to arrive; until"
+ },
+ "切": {
+  "e": "to cut",
+  "p": "qiē"
+ },
+ "本": {
+  "e": "(measure word for books); this"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "跳起来": {
+  "e": "to jump up"
+ },
+ "来到": {
+  "e": "to come to"
+ },
+ "系列": {
+  "e": "series"
+ },
+ "学习": {
+  "e": "to study"
+ },
+ "如何": {
+  "e": "how; what way"
+ },
+ "中国": {
+  "e": "China"
+ },
+ "同时": {
+  "e": "at the same time"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "关于": {
+  "e": "pertaining to; concerning"
+ },
+ "食物": {
+  "e": "food"
+ },
+ "汉语": {
+  "e": "Chinese language"
+ },
+ "美食": {
+  "e": "good food"
+ },
+ "开始": {
+  "e": "to start"
+ },
+ "首先": {
+  "e": "first"
+ },
+ "介绍": {
+  "e": "to introduce"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "主要": {
+  "e": "mainly"
+ },
+ "食材": {
+  "e": "ingredients"
+ },
+ "最主要": {
+  "e": "main"
+ },
+ "米饭": {
+  "e": "cooked rice"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "隔夜": {
+  "e": "overnight; of the previous day"
+ },
+ "放进": {
+  "e": "to put into"
+ },
+ "也就是说": {
+  "e": "that is to say"
+ },
+ "剩饭": {
+  "e": "leftover food"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "最后": {
+  "e": "finally; lastly"
+ },
+ "为了": {
+  "e": "in order to"
+ },
+ "颜色": {
+  "e": "color"
+ },
+ "更加": {
+  "e": "even more"
+ },
+ "漂亮": {
+  "e": "pretty"
+ },
+ "胡萝卜": {
+  "e": "carrot"
+ },
+ "大概": {
+  "e": "about"
+ },
+ "三分之一": {
+  "e": "one third"
+ },
+ "代替": {
+  "e": "to replace; to take the place of"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "市场": {
+  "e": "market"
+ },
+ "都没有": {
+  "e": "don't have at all"
+ },
+ "买到": {
+  "e": "to buy; to get"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "一样": {
+  "e": "the same; like"
+ },
+ "虽然": {
+  "e": "although"
+ },
+ "灵魂": {
+  "e": "soul"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "调料": {
+  "e": "condiment; seasoning"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "只要": {
+  "e": "as long as"
+ },
+ "必不可少": {
+  "e": "absolutely necessary; indispensable"
+ },
+ "植物油": {
+  "e": "vegetable oil"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "花生油": {
+  "e": "peanut oil"
+ },
+ "其他": {
+  "e": "other"
+ },
+ "酱油": {
+  "e": "soy sauce"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "就要": {
+  "e": "about to"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "菜刀": {
+  "e": "vegetable knife; kitchen knife"
+ },
+ "砧板": {
+  "e": "cutting board; chopping block"
+ },
+ "时候": {
+  "e": "time; moment",
+  "p": "shíhou"
+ },
+ "不要": {
+  "e": "don't; don't want"
+ },
+ "手指": {
+  "e": "finger"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "类似": {
+  "e": "similar"
+ },
+ "丰富": {
+  "e": "rich; varied"
+ },
+ "半天": {
+  "e": "half a day"
+ },
+ "维生素": {
+  "e": "vitamin"
+ },
+ "眼睛": {
+  "e": "eyes",
+  "p": "yǎnjing"
+ },
+ "问题": {
+  "e": "issue"
+ },
+ "好的": {
+  "e": "OK"
+ },
+ "快速": {
+  "e": "quick"
+ },
+ "很小": {
+  "e": "very small"
+ },
+ "一位": {
+  "e": "one (polite)"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "当时": {
+  "e": "at that time"
+ },
+ "不敢": {
+  "e": "don't dare"
+ },
+ "诀窍": {
+  "e": "secret; trick"
+ },
+ "好了": {
+  "e": "OK; alright"
+ },
+ "放在": {
+  "e": "to put in"
+ },
+ "盆子": {
+  "e": "basin",
+  "p": "pénzi"
+ },
+ "红色": {
+  "e": "red"
+ },
+ "绿色": {
+  "e": "green"
+ },
+ "加上": {
+  "e": "plus; adding"
+ },
+ "黄色": {
+  "e": "yellow"
+ },
+ "直接": {
+  "e": "directly"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "不需要": {
+  "e": "don't need"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "篮子": {
+  "e": "basket )"
+ },
+ "切断": {
+  "e": "to cut off; to sever"
+ },
+ "准备": {
+  "e": "to get ready"
+ },
+ "蛋清": {
+  "e": "egg white"
+ },
+ "出来": {
+  "e": "to leave (home)"
+ },
+ "蛋壳": {
+  "e": "eggshell"
+ },
+ "扔掉": {
+  "e": "to throw away"
+ },
+ "旁边": {
+  "e": "beside"
+ },
+ "叉子": {
+  "e": "fork"
+ },
+ "差不多": {
+  "e": "about; nearly the same"
+ },
+ "不到": {
+  "e": "less than"
+ },
+ "继续": {
+  "e": "to continue"
+ },
+ "搅拌": {
+  "e": "to stir; to agitate"
+ },
+ "均匀": {
+  "e": "even"
+ },
+ "结成": {
+  "e": "to form; to forge"
+ },
+ "那样": {
+  "e": "like that"
+ },
+ "好看": {
+  "e": "good-looking; nice"
+ },
+ "正式": {
+  "e": "proper; formal"
+ },
+ "炒菜": {
+  "e": "stir-frying"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "工具": {
+  "e": "tool"
+ },
+ "网上": {
+  "e": "online"
+ },
+ "变成": {
+  "e": "to become"
+ },
+ "喜爱": {
+  "e": "to like; to love"
+ },
+ "没有": {
+  "e": "not have; there isn't"
+ },
+ "而是": {
+  "e": "but rather"
+ },
+ "安全": {
+  "e": "safe"
+ },
+ "考虑": {
+  "e": "to consider"
+ },
+ "那种": {
+  "e": "that kind of"
+ },
+ "爆炸": {
+  "e": "explosion; to explode"
+ },
+ "一步": {
+  "e": "a step"
+ },
+ "太多": {
+  "e": "too many"
+ },
+ "感觉": {
+  "e": "to feel; feeling"
+ },
+ "进去": {
+  "e": "to go in"
+ },
+ "确保": {
+  "e": "to ensure; to guarantee"
+ },
+ "赶紧": {
+  "e": "quickly"
+ },
+ "不用": {
+  "e": "no need to"
+ },
+ "很久": {
+  "e": "a long time"
+ },
+ "保持": {
+  "e": "to keep; maintain"
+ },
+ "这种": {
+  "e": "this kind of"
+ },
+ "这些": {
+  "e": "these"
+ },
+ "同样": {
+  "e": "the same"
+ },
+ "哎哟": {
+  "e": "oh dear"
+ },
+ "盖子": {
+  "e": "lid"
+ },
+ "那么": {
+  "e": "so; that"
+ },
+ "豆子": {
+  "e": "bean; pea",
+  "p": "dòuzi"
+ },
+ "确实": {
+  "e": "indeed; really"
+ },
+ "分钟": {
+  "e": "minute"
+ },
+ "里边": {
+  "e": "inside",
+  "p": "lǐbian"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "才能": {
+  "e": "in order to"
+ },
+ "碍事": {
+  "e": "to be in the way; to be a hindrance"
+ },
+ "香味": {
+  "e": "aroma"
+ },
+ "那里": {
+  "e": "there",
+  "p": "nàli"
+ },
+ "烧烤": {
+  "e": "barbecue; to roast"
+ },
+ "青豆": {
+  "e": "green soybean; green peas"
+ },
+ "左右": {
+  "e": "about; or so"
+ },
+ "很好": {
+  "e": "very nice"
+ },
+ "五颜六色": {
+  "e": "multicolored; every color under the sun"
+ },
+ "适合": {
+  "e": "to suit"
+ },
+ "很简单": {
+  "e": "very simple"
+ },
+ "真的": {
+  "e": "really"
+ },
+ "没了": {
+  "e": "gone"
+ },
+ "超市": {
+  "e": "supermarket"
+ },
+ "美味": {
+  "e": "delicious; delicious food"
+ },
+ "掰开": {
+  "e": "to pull apart; to pry open with the hands"
+ },
+ "变得": {
+  "e": "to become"
+ },
+ "牛肉": {
+  "e": "beef"
+ },
+ "它们": {
+  "e": "they (things)"
+ },
+ "吃不完": {
+  "e": "can't finish (eating)"
+ },
+ "早餐": {
+  "e": "breakfast"
+ },
+ "偷懒": {
+  "e": "to slack off"
+ },
+ "咱们": {
+  "e": "we; us"
+ },
+ "包含": {
+  "e": "to contain; to embody"
+ },
+ "吃完": {
+  "e": "finish eating"
+ },
+ "吃到": {
+  "e": "to get to eat"
+ },
+ "平常": {
+  "e": "usually"
+ },
+ "做饭": {
+  "e": "to cook"
+ },
+ "鸡肉": {
+  "e": "chicken"
+ },
+ "蔬菜": {
+  "e": "vegetables"
+ },
+ "一碗": {
+  "e": "a bowl"
+ },
+ "反正": {
+  "e": "anyway"
+ },
+ "不错": {
+  "e": "not bad; pretty good"
+ },
+ "频道": {
+  "e": "channel"
+ },
+ "再见": {
+  "e": "goodbye"
+ },
+ "鱼尾纹": {
+  "e": "crow's feet"
+ },
+ "要": {
+  "e": "to want; should"
+ },
+ "教": {
+  "e": "to teach"
+ },
+ "菜": {
+  "e": "dish; vegetable"
+ },
+ "白": {
+  "e": "white; fair"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "两": {
+  "e": "two"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "半": {
+  "e": "half"
+ },
+ "根": {
+  "e": "(measure word: long things)"
+ },
+ "够": {
+  "e": "enough"
+ },
+ "三": {
+  "e": "three"
+ },
+ "勺": {
+  "e": "scoop; spoon"
+ },
+ "却": {
+  "e": "but; yet"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "更": {
+  "e": "even more"
+ },
+ "四": {
+  "e": "four"
+ },
+ "油": {
+  "e": "oil"
+ },
+ "叫": {
+  "e": "called"
+ },
+ "厚": {
+  "e": "thick"
+ },
+ "得": {
+  "e": "must",
+  "p": "děi"
+ },
+ "薄": {
+  "e": "thin",
+  "p": "báo"
+ },
+ "每": {
+  "e": "each; every"
+ },
+ "炒": {
+  "e": "to stir-fry"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "手": {
+  "e": "hand"
+ },
+ "怕": {
+  "e": "to be afraid of"
+ },
+ "往": {
+  "e": "toward"
+ },
+ "像": {
+  "e": "like; to resemble"
+ },
+ "弄": {
+  "e": "to do"
+ },
+ "粒": {
+  "e": "small grain; piece"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "从": {
+  "e": "from"
+ },
+ "啦": {
+  "e": "(particle: emphasis)"
+ },
+ "接": {
+  "e": "to pick up"
+ },
+ "跟": {
+  "e": "with; to"
+ },
+ "儿": {
+  "e": "child; son"
+ },
+ "料": {
+  "e": "material; the stuff (to be)"
+ },
+ "锅": {
+  "e": "pot; wok"
+ },
+ "肉": {
+  "e": "meat"
+ },
+ "第": {
+  "e": "(ordinal prefix)"
+ },
+ "蛋": {
+  "e": "egg"
+ },
+ "等": {
+  "e": "when"
+ },
+ "热": {
+  "e": "hot"
+ },
+ "水": {
+  "e": "water"
+ },
+ "伤": {
+  "e": "to hurt"
+ },
+ "几": {
+  "e": "a few"
+ },
+ "咯": {
+  "e": "(particle)"
+ },
+ "硬": {
+  "e": "hard"
+ },
+ "五": {
+  "e": "five"
+ },
+ "开": {
+  "e": "to open"
+ },
+ "吵": {
+  "e": "noisy"
+ },
+ "闻": {
+  "e": "to smell"
+ },
+ "煮": {
+  "e": "to cook; to boil"
+ },
+ "软": {
+  "e": "soft"
+ },
+ "短": {
+  "e": "short"
+ },
+ "比": {
+  "e": "than; compared to"
+ },
+ "秒": {
+  "e": "second"
+ },
+ "帮": {
+  "e": "to help"
+ },
+ "人": {
+  "e": "person; people"
+ }
+}

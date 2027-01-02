@@ -1,0 +1,766 @@
+{
+ "第二": {
+  "e": "second"
+ },
+ "好朋友": {
+  "e": "good friend",
+  "p": "hǎopéngyou"
+ },
+ "所": {
+  "e": "(makes the verb a noun)"
+ },
+ "所有": {
+  "e": "all"
+ },
+ "怎么办": {
+  "e": "what to do"
+ },
+ "任": {
+  "e": "(measure word for terms of office)"
+ },
+ "点赞": {
+  "e": "to give a like"
+ },
+ "订阅": {
+  "e": "to subscribe"
+ },
+ "原来": {
+  "e": "it turns out; originally"
+ },
+ "好好": {
+  "e": "properly; well"
+ },
+ "必要": {
+  "e": "necessary"
+ },
+ "顿": {
+  "e": "(measure word for meals)"
+ },
+ "而已": {
+  "e": "that's all"
+ },
+ "要求": {
+  "e": "to demand; requirement"
+ },
+ "愿意": {
+  "e": "willing"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "助教": {
+  "e": "teaching assistant"
+ },
+ "也就是": {
+  "e": "that is"
+ },
+ "外教": {
+  "e": "foreign teacher"
+ },
+ "任职": {
+  "e": "to work (at a post)"
+ },
+ "本土": {
+  "e": "native; local"
+ },
+ "用心": {
+  "e": "to put one's heart into it"
+ },
+ "敬佩有加": {
+  "e": "to admire greatly"
+ },
+ "尽力而为": {
+  "e": "to do one's best"
+ },
+ "造就": {
+  "e": "to create; to make"
+ },
+ "主教": {
+  "e": "main teacher"
+ },
+ "总共": {
+  "e": "in total"
+ },
+ "不耻": {
+  "e": "to despise"
+ },
+ "盼着": {
+  "e": "to hope for"
+ },
+ "奇不奇怪": {
+  "e": "isn't it strange"
+ },
+ "也仅": {
+  "e": "also only"
+ },
+ "综上所述": {
+  "e": "to sum up"
+ },
+ "撤": {
+  "e": "to quit; to remove"
+ },
+ "本着": {
+  "e": "in line with"
+ },
+ "动力": {
+  "e": "motivation"
+ },
+ "视频": {
+  "e": "video"
+ },
+ "自以为是": {
+  "e": "to think one is always right"
+ },
+ "顾名思义": {
+  "e": "as the name suggests"
+ },
+ "重视": {
+  "e": "to value"
+ },
+ "俄罗斯": {
+  "e": "Russia"
+ },
+ "课堂": {
+  "e": "classroom"
+ },
+ "上帝": {
+  "e": "God"
+ },
+ "就已经": {
+  "e": "already"
+ },
+ "积极性": {
+  "e": "enthusiasm"
+ },
+ "自认为": {
+  "e": "to believe oneself"
+ },
+ "满足于": {
+  "e": "to be satisfied with"
+ },
+ "感兴趣的": {
+  "e": "interested in"
+ },
+ "不是": {
+  "e": "isn't; no"
+ },
+ "也是": {
+  "e": "is also"
+ },
+ "都是": {
+  "e": "all are"
+ },
+ "地": {
+  "e": "ground; (adverb marker)",
+  "p": "de"
+ },
+ "为": {
+  "e": "for; to be"
+ },
+ "事": {
+  "e": "thing; matter"
+ },
+ "想想": {
+  "e": "to think about"
+ },
+ "心里": {
+  "e": "in one's heart",
+  "p": "xīnli"
+ },
+ "不同": {
+  "e": "different"
+ },
+ "千万": {
+  "e": "be sure to (not)"
+ },
+ "难": {
+  "e": "difficult"
+ },
+ "不好": {
+  "e": "not good"
+ },
+ "当": {
+  "e": "to be; to serve as"
+ },
+ "轻松": {
+  "e": "easily; relaxed"
+ },
+ "并": {
+  "e": "and; (not) at all"
+ },
+ "负": {
+  "e": "negative"
+ },
+ "点": {
+  "e": "a bit; to order; o'clock"
+ },
+ "上": {
+  "e": "on; up; above"
+ },
+ "到": {
+  "e": "to arrive; until"
+ },
+ "背单词": {
+  "e": "to memorise words",
+  "p": "bèi dān cí"
+ },
+ "本": {
+  "e": "(measure word for books); this"
+ },
+ "得好好": {
+  "e": "must properly",
+  "p": "děi hǎo hǎo"
+ },
+ "哈啰": {
+  "e": "hello"
+ },
+ "来到": {
+  "e": "to come to"
+ },
+ "宣布": {
+  "e": "to declare; to announce"
+ },
+ "辞职": {
+  "e": "to quit"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "全职": {
+  "e": "full-time"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "今后": {
+  "e": "hereafter; henceforth"
+ },
+ "更多": {
+  "e": "more"
+ },
+ "时间": {
+  "e": "time"
+ },
+ "制作": {
+  "e": "to make; to manufacture"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "话题": {
+  "e": "topic"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "评论": {
+  "e": "to comment on; to discuss"
+ },
+ "希望": {
+  "e": "to hope"
+ },
+ "能够": {
+  "e": "to be able to"
+ },
+ "坚持": {
+  "e": "to persevere with; to persist in"
+ },
+ "学习": {
+  "e": "to study"
+ },
+ "中文": {
+  "e": "Chinese"
+ },
+ "谢谢": {
+  "e": "thanks",
+  "p": "xièxie"
+ },
+ "首先": {
+  "e": "first"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "工作": {
+  "e": "work; to work"
+ },
+ "以及": {
+  "e": "as well as"
+ },
+ "一名": {
+  "e": "a (person)"
+ },
+ "协助": {
+  "e": "to provide assistance; to aid"
+ },
+ "上课": {
+  "e": "to teach / have class"
+ },
+ "分别": {
+  "e": "respectively"
+ },
+ "来自": {
+  "e": "to come from"
+ },
+ "美国": {
+  "e": "USA"
+ },
+ "加拿大": {
+  "e": "Canada"
+ },
+ "搭档": {
+  "e": "to cooperate; partner"
+ },
+ "一位": {
+  "e": "one (polite)"
+ },
+ "学校": {
+  "e": "school"
+ },
+ "将近": {
+  "e": "nearly"
+ },
+ "一年半": {
+  "e": "a year and a half"
+ },
+ "期间": {
+  "e": "during"
+ },
+ "人员": {
+  "e": "staff"
+ },
+ "稳定": {
+  "e": "stable"
+ },
+ "增添": {
+  "e": "to add; to increase"
+ },
+ "困难": {
+  "e": "difficulty",
+  "p": "kùnnan"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "熬过来": {
+  "e": "to pull through"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "变动": {
+  "e": "to change; to fluctuate"
+ },
+ "成长": {
+  "e": "to grow up"
+ },
+ "很多": {
+  "e": "many; a lot"
+ },
+ "欣慰": {
+  "e": "to be gratified"
+ },
+ "中国": {
+  "e": "China"
+ },
+ "家长": {
+  "e": "head of a household; family head"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "导致": {
+  "e": "to lead to"
+ },
+ "一种": {
+  "e": "a kind of"
+ },
+ "现象": {
+  "e": "phenomenon"
+ },
+ "中国人": {
+  "e": "Chinese people"
+ },
+ "反对": {
+  "e": "to oppose; to be against"
+ },
+ "高薪": {
+  "e": "high salary"
+ },
+ "可是": {
+  "e": "but"
+ },
+ "教育": {
+  "e": "to educate; to teach"
+ },
+ "心中": {
+  "e": "in one's heart"
+ },
+ "神圣": {
+  "e": "divine; hallow"
+ },
+ "事业": {
+  "e": "career"
+ },
+ "学生": {
+  "e": "student",
+  "p": "xuésheng"
+ },
+ "态度": {
+  "e": "attitude",
+  "p": "tàidu"
+ },
+ "如何": {
+  "e": "how; what way"
+ },
+ "认为": {
+  "e": "to think; to believe"
+ },
+ "这种": {
+  "e": "this kind of"
+ },
+ "仔细": {
+  "e": "carefully"
+ },
+ "分析": {
+  "e": "analysis"
+ },
+ "一部分": {
+  "e": "a part"
+ },
+ "反正": {
+  "e": "anyway"
+ },
+ "无所谓": {
+  "e": "to be indifferent; not to matter"
+ },
+ "万一": {
+  "e": "just in case; if by any chance"
+ },
+ "领导": {
+  "e": "boss; leader"
+ },
+ "沟通": {
+  "e": "to join; to connect"
+ },
+ "而是": {
+  "e": "but rather"
+ },
+ "每天": {
+  "e": "every day"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "为什么": {
+  "e": "why"
+ },
+ "人家": {
+  "e": "her; others"
+ },
+ "他的": {
+  "e": "his"
+ },
+ "本领": {
+  "e": "skill"
+ },
+ "完全": {
+  "e": "completely"
+ },
+ "没有": {
+  "e": "not have; there isn't"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "外国": {
+  "e": "foreign country"
+ },
+ "苛刻": {
+  "e": "harsh; severe"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "英语": {
+  "e": "English"
+ },
+ "问题": {
+  "e": "issue"
+ },
+ "立场": {
+  "e": "position; standpoint"
+ },
+ "想要": {
+  "e": "to want"
+ },
+ "赚钱": {
+  "e": "to make money"
+ },
+ "总之": {
+  "e": "anyway"
+ },
+ "描述": {
+  "e": "to describe; description"
+ },
+ "部分": {
+  "e": "part"
+ },
+ "私人": {
+  "e": "private; personal"
+ },
+ "接触": {
+  "e": "to touch; to contact"
+ },
+ "有所": {
+  "e": "somewhat; to some extent"
+ },
+ "帮助": {
+  "e": "to help"
+ },
+ "进步": {
+  "e": "progress"
+ },
+ "反而": {
+  "e": "instead"
+ },
+ "退步": {
+  "e": "to do less well than before; to make a con"
+ },
+ "第一": {
+  "e": "first"
+ },
+ "充其量": {
+  "e": "at most; at best"
+ },
+ "小学": {
+  "e": "primary school"
+ },
+ "动物": {
+  "e": "animal"
+ },
+ "或者": {
+  "e": "or"
+ },
+ "对话": {
+  "e": "to talk; dialogue"
+ },
+ "限于": {
+  "e": "to be limited to; to be confined to"
+ },
+ "基本": {
+  "e": "basic"
+ },
+ "之前": {
+  "e": "before"
+ },
+ "能力": {
+  "e": "ability"
+ },
+ "突破": {
+  "e": "to break through; to make a breakthrough"
+ },
+ "达到": {
+  "e": "to reach"
+ },
+ "预期": {
+  "e": "expectation"
+ },
+ "那种": {
+  "e": "that kind of"
+ },
+ "效果": {
+  "e": "effect"
+ },
+ "关键": {
+  "e": "key"
+ },
+ "那么": {
+  "e": "so; that"
+ },
+ "找到": {
+  "e": "to find"
+ },
+ "之后": {
+  "e": "after"
+ },
+ "不错": {
+  "e": "not bad; pretty good"
+ },
+ "一份": {
+  "e": "a portion"
+ },
+ "还是": {
+  "e": "still; or",
+  "p": "háishi"
+ },
+ "现状": {
+  "e": "current situation"
+ },
+ "早起": {
+  "e": "to get up early"
+ },
+ "路上": {
+  "e": "on the road"
+ },
+ "疯狂": {
+  "e": "crazy; frenzied"
+ },
+ "早就": {
+  "e": "long ago"
+ },
+ "好了": {
+  "e": "OK; alright"
+ },
+ "这下": {
+  "e": "now; this time"
+ },
+ "充电": {
+  "e": "to charge"
+ },
+ "开心": {
+  "e": "happy"
+ },
+ "至少": {
+  "e": "at least"
+ },
+ "欣赏": {
+  "e": "to enjoy"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "以后": {
+  "e": "after"
+ },
+ "经常": {
+  "e": "often"
+ },
+ "继续": {
+  "e": "to continue"
+ },
+ "赶紧": {
+  "e": "quickly"
+ },
+ "频道": {
+  "e": "channel"
+ },
+ "不要": {
+  "e": "don't; don't want"
+ },
+ "错过": {
+  "e": "to miss"
+ },
+ "任何": {
+  "e": "any"
+ },
+ "最后": {
+  "e": "finally; lastly"
+ },
+ "送给": {
+  "e": "to give (as gift)"
+ },
+ "祝福": {
+  "e": "to wish; to bless"
+ },
+ "天天": {
+  "e": "every day"
+ },
+ "向上": {
+  "e": "upward; up"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "跟": {
+  "e": "with; to"
+ },
+ "让": {
+  "e": "to let; to make"
+ },
+ "聊": {
+  "e": "to chat"
+ },
+ "四": {
+  "e": "four"
+ },
+ "位": {
+  "e": "(polite measure word for people)"
+ },
+ "从": {
+  "e": "from"
+ },
+ "之": {
+  "e": "); him"
+ },
+ "远": {
+  "e": "far"
+ },
+ "比": {
+  "e": "than; compared to"
+ },
+ "高": {
+  "e": "high; tall"
+ },
+ "得": {
+  "e": "must",
+  "p": "děi"
+ },
+ "拿": {
+  "e": "to take; to pick up"
+ },
+ "却": {
+  "e": "but; yet"
+ },
+ "抱": {
+  "e": "to hug"
+ },
+ "可": {
+  "e": "but"
+ },
+ "哪": {
+  "e": "which; where"
+ },
+ "课": {
+  "e": "class"
+ },
+ "忙": {
+  "e": "busy"
+ },
+ "用": {
+  "e": "to use"
+ },
+ "教": {
+  "e": "to teach"
+ },
+ "留": {
+  "e": "to keep"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "两": {
+  "e": "two"
+ },
+ "算": {
+  "e": "to count as"
+ },
+ "进": {
+  "e": "to enter; into"
+ },
+ "拍": {
+  "e": "to film; to shoot"
+ },
+ "老": {
+  "e": "old; long-time"
+ },
+ "话": {
+  "e": "words; (if)"
+ }
+}

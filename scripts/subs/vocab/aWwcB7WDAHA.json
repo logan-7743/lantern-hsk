@@ -1,0 +1,574 @@
+{
+ "一定要": {
+  "e": "must; be sure to"
+ },
+ "要不要": {
+  "e": "want to or not; should I"
+ },
+ "羊台山": {
+  "e": "Yangtai Mountain (Shenzhen)",
+  "p": "yáng tái shān"
+ },
+ "城": {
+  "e": "city"
+ },
+ "这样的话": {
+  "e": "in that case"
+ },
+ "该": {
+  "e": "should"
+ },
+ "广场舞": {
+  "e": "square dancing"
+ },
+ "点赞": {
+  "e": "to give a like"
+ },
+ "订阅": {
+  "e": "to subscribe"
+ },
+ "烦": {
+  "e": "annoyed; annoying"
+ },
+ "老是": {
+  "e": "always",
+  "p": "lǎoshi"
+ },
+ "个人": {
+  "e": "personal; oneself"
+ },
+ "便利店": {
+  "e": "convenience store"
+ },
+ "斑马线": {
+  "e": "crosswalk"
+ },
+ "奔驰": {
+  "e": "Mercedes-Benz"
+ },
+ "麻辣烫": {
+  "e": "malatang (spicy hot pot in a bowl)"
+ },
+ "难闻": {
+  "e": "smelly"
+ },
+ "我的妈呀": {
+  "e": "oh my god"
+ },
+ "哎哟妈呀": {
+  "e": "oh my god"
+ },
+ "不开": {
+  "e": "not open"
+ },
+ "青蛙": {
+  "e": "frog"
+ },
+ "麦克风": {
+  "e": "microphone"
+ },
+ "嗨": {
+  "e": "hi",
+  "p": "hāi"
+ },
+ "篇": {
+  "e": "(measure word for articles)"
+ },
+ "女汉子": {
+  "e": "tough girl",
+  "p": "nǚhànzi"
+ },
+ "跑过步": {
+  "e": "have gone running"
+ },
+ "游泳馆": {
+  "e": "swimming pool (indoor)"
+ },
+ "进球": {
+  "e": "to score"
+ },
+ "碰": {
+  "e": "to touch"
+ },
+ "去年": {
+  "e": "last year"
+ },
+ "有点": {
+  "e": "a bit"
+ },
+ "视频": {
+  "e": "video"
+ },
+ "恐怖": {
+  "e": "scary"
+ },
+ "院子": {
+  "e": "courtyard"
+ },
+ "山": {
+  "e": "mountain"
+ },
+ "公交车": {
+  "e": "bus"
+ },
+ "不太会游": {
+  "e": "can't swim very well"
+ },
+ "走了": {
+  "e": "let's go; left"
+ },
+ "也是": {
+  "e": "is also"
+ },
+ "坐": {
+  "e": "to sit; to ride"
+ },
+ "是不是": {
+  "e": "is it or not"
+ },
+ "唉": {
+  "e": "ah; sigh"
+ },
+ "差": {
+  "e": "to differ; poor; short of"
+ },
+ "一座": {
+  "e": "one (mountain, statue, building)"
+ },
+ "车": {
+  "e": "car; vehicle"
+ },
+ "没什么": {
+  "e": "nothing much"
+ },
+ "十圈": {
+  "e": "ten laps"
+ },
+ "等到": {
+  "e": "to wait until"
+ },
+ "想说": {
+  "e": "to want to say"
+ },
+ "八号": {
+  "e": "number eight"
+ },
+ "根本": {
+  "e": "at all; fundamentally"
+ },
+ "点": {
+  "e": "a bit; to order; o'clock"
+ },
+ "死": {
+  "e": "to die; extremely"
+ },
+ "上": {
+  "e": "on; up; above"
+ },
+ "过": {
+  "e": "to pass; (past experience)"
+ },
+ "到": {
+  "e": "to arrive; until"
+ },
+ "干嘛": {
+  "e": "why; what for",
+  "p": "gàn má"
+ },
+ "花": {
+  "e": "flower; to spend"
+ },
+ "等一下": {
+  "e": "wait a moment"
+ },
+ "右转": {
+  "e": "to turn right",
+  "p": "yòu zhuǎn"
+ },
+ "一点点": {
+  "e": "a little bit"
+ },
+ "等一会儿": {
+  "e": "wait a moment",
+  "p": "děng yí huìr"
+ },
+ "现在": {
+  "e": "now"
+ },
+ "这里": {
+  "e": "here"
+ },
+ "一下": {
+  "e": "once; a bit"
+ },
+ "好了": {
+  "e": "OK; alright"
+ },
+ "一家": {
+  "e": "a (shop)"
+ },
+ "可以": {
+  "e": "can; may"
+ },
+ "一些": {
+  "e": "some; a bit"
+ },
+ "零食": {
+  "e": "snacks"
+ },
+ "等等": {
+  "e": "and so on"
+ },
+ "这边": {
+  "e": "here"
+ },
+ "房子": {
+  "e": "houses"
+ },
+ "不好意思": {
+  "e": "sorry"
+ },
+ "正在": {
+  "e": "in the middle of"
+ },
+ "差点": {
+  "e": "almost"
+ },
+ "好久": {
+  "e": "a long time"
+ },
+ "所以": {
+  "e": "so; therefore"
+ },
+ "不太": {
+  "e": "not very"
+ },
+ "的话": {
+  "e": "if"
+ },
+ "看到": {
+  "e": "to see"
+ },
+ "不太好": {
+  "e": "not so good; not too well"
+ },
+ "好多": {
+  "e": "lots of"
+ },
+ "往前走": {
+  "e": "go ahead"
+ },
+ "一点": {
+  "e": "a bit"
+ },
+ "红绿灯": {
+  "e": "traffic light; traffic signal"
+ },
+ "不知道": {
+  "e": "don't know"
+ },
+ "什么时候": {
+  "e": "when?; at what time?",
+  "p": "shénmeshíhou"
+ },
+ "才能": {
+  "e": "in order to"
+ },
+ "差不多": {
+  "e": "about; nearly the same"
+ },
+ "刚刚": {
+  "e": "just",
+  "p": "gānggang"
+ },
+ "开始": {
+  "e": "to start"
+ },
+ "左边": {
+  "e": "left; the left side",
+  "p": "zuǒbian"
+ },
+ "时候": {
+  "e": "time; moment",
+  "p": "shíhou"
+ },
+ "商场": {
+  "e": "mall"
+ },
+ "期待": {
+  "e": "to look forward to"
+ },
+ "右边": {
+  "e": "right side; right, to the right",
+  "p": "yòubian"
+ },
+ "以后": {
+  "e": "after"
+ },
+ "会不会": {
+  "e": "can or cannot?; is able to or not"
+ },
+ "还是": {
+  "e": "still; or",
+  "p": "háishi"
+ },
+ "因为": {
+  "e": "because"
+ },
+ "知道": {
+  "e": "to know"
+ },
+ "昨天": {
+  "e": "yesterday"
+ },
+ "网上": {
+  "e": "online"
+ },
+ "文章": {
+  "e": "piece of writing"
+ },
+ "如果": {
+  "e": "if"
+ },
+ "真的": {
+  "e": "really"
+ },
+ "喜欢": {
+  "e": "to like"
+ },
+ "这样": {
+  "e": "this way; like this"
+ },
+ "那里": {
+  "e": "there",
+  "p": "nàli"
+ },
+ "好多人": {
+  "e": "lots of people"
+ },
+ "非常": {
+  "e": "very; extremely"
+ },
+ "过去": {
+  "e": "to pass; past"
+ },
+ "哎哟": {
+  "e": "oh dear"
+ },
+ "但是": {
+  "e": "but"
+ },
+ "很好": {
+  "e": "very nice"
+ },
+ "赶快": {
+  "e": "quickly; at once"
+ },
+ "跑步": {
+  "e": "to run; to jog"
+ },
+ "不能": {
+  "e": "cannot"
+ },
+ "游泳": {
+  "e": "swimming; to swim"
+ },
+ "十块钱": {
+  "e": "10 yuan"
+ },
+ "到了": {
+  "e": "arrived at"
+ },
+ "冬天": {
+  "e": "winter"
+ },
+ "选手": {
+  "e": "athlete; contestant"
+ },
+ "马上": {
+  "e": "right away"
+ },
+ "过来": {
+  "e": "over (here)"
+ },
+ "运动": {
+  "e": "to exercise"
+ },
+ "漂亮": {
+  "e": "pretty"
+ },
+ "走上去": {
+  "e": "to walk up"
+ },
+ "好的": {
+  "e": "OK"
+ },
+ "有人": {
+  "e": "someone"
+ },
+ "古代": {
+  "e": "ancient times"
+ },
+ "然后": {
+  "e": "then; after that"
+ },
+ "这种": {
+  "e": "this kind of"
+ },
+ "风格": {
+  "e": "style"
+ },
+ "建筑": {
+  "e": "architecture; building"
+ },
+ "住在": {
+  "e": "to live in"
+ },
+ "好看": {
+  "e": "good-looking; nice"
+ },
+ "休息": {
+  "e": "to rest"
+ },
+ "一杯": {
+  "e": "a cup of"
+ },
+ "喝完": {
+  "e": "finish drinking"
+ },
+ "重新": {
+  "e": "again"
+ },
+ "并且": {
+  "e": "and also"
+ },
+ "频道": {
+  "e": "channel"
+ },
+ "好不好": {
+  "e": "all right?; OK?"
+ },
+ "忘了": {
+  "e": "forgot"
+ },
+ "不到": {
+  "e": "less than"
+ },
+ "就在": {
+  "e": "right"
+ },
+ "上来": {
+  "e": "to come up"
+ },
+ "太高": {
+  "e": "too high"
+ },
+ "碰到": {
+  "e": "to touch; to hit"
+ },
+ "辆": {
+  "e": "(measure word: vehicles)",
+  "p": "liàng"
+ },
+ "哦": {
+  "e": "oh"
+ },
+ "要": {
+  "e": "to want; should"
+ },
+ "水": {
+  "e": "water"
+ },
+ "栋": {
+  "e": "(measure word: buildings)"
+ },
+ "建": {
+  "e": "to build"
+ },
+ "开": {
+  "e": "to open"
+ },
+ "行": {
+  "e": "OK; capable",
+  "p": "xíng"
+ },
+ "哇": {
+  "e": "wow"
+ },
+ "咯": {
+  "e": "(particle)"
+ },
+ "走": {
+  "e": "to walk"
+ },
+ "啦": {
+  "e": "(particle: emphasis)"
+ },
+ "三": {
+  "e": "three"
+ },
+ "管": {
+  "e": "to care about"
+ },
+ "怕": {
+  "e": "to be afraid of"
+ },
+ "钱": {
+  "e": "money"
+ },
+ "每": {
+  "e": "each; every"
+ },
+ "小": {
+  "e": "small; little"
+ },
+ "住": {
+  "e": "to live"
+ },
+ "人": {
+  "e": "person; people"
+ },
+ "哪": {
+  "e": "which; where"
+ },
+ "儿": {
+  "e": "child; son"
+ },
+ "狗": {
+  "e": "dog"
+ },
+ "从": {
+  "e": "from"
+ },
+ "臭": {
+  "e": "stink"
+ },
+ "想": {
+  "e": "to want; to think"
+ },
+ "进": {
+  "e": "to enter; into"
+ },
+ "帅": {
+  "e": "handsome"
+ },
+ "请": {
+  "e": "please; to invite"
+ },
+ "喝": {
+  "e": "to drink"
+ },
+ "茶": {
+  "e": "tea"
+ },
+ "呗": {
+  "e": "(particle)",
+  "p": "bei"
+ },
+ "两": {
+  "e": "two"
+ },
+ "帮": {
+  "e": "to help"
+ }
+}
